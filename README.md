@@ -2,7 +2,7 @@
 
 Serious game contre la désinformation. Projet AdoptAI 2026, défi « Disinformation & Democratic Sovereignty » : un kit pour la population, du lycée à l'EHPAD.
 
-**▶ Jouer :** https://oveurlamenace.github.io/declic/
+**▶ Jouer :** https://adopt-ai-jih.github.io/declic/
 
 ## Le principe
 

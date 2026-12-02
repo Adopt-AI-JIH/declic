@@ -16,7 +16,7 @@ Une IA d'État, ORACLE, publie chaque manche une information par pôle. Un pôle
 - Format : jeu de plateau, 3 à 5 équipes ; une partie suit un seul scénario sur 5 manches
 - Public : tous les âges, des lycéens aux résidents d'EHPAD (lycées, associations, collectivités, entreprises, maisons de retraite) ; parties possibles entre générations
 - Lien avec Déclic : mêmes 6 techniques de manipulation (émotion, urgence, fausse autorité, faux consensus, polarisation, faux dilemme)
-- Prototype : [maquette web jouable](https://oveurlamenace.github.io/declic/), contre 4 bots
+- Prototype : [maquette web jouable](https://adopt-ai-jih.github.io/declic/), contre 4 bots
 
 ## Univers et rôles
 
