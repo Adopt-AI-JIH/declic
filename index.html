@@ -7,7 +7,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Rajdhani:wght@500;600;700&family=Orbitron:wght@500;700;800&display=swap">
 <style>
 /* Layout : un plateau de jeu cartoon. Tableau des scores en haut, une phase de jeu à la fois, scènes illustrées.
    Look volontairement unique (clair, contours encrés façon BD) : un seul thème, couleurs toutes explicites. */
@@ -176,6 +176,72 @@ details summary { cursor: pointer; font-family: var(--f-display); font-weight: 6
 .print-kit div { border: 2px dashed var(--line); border-radius: 12px; padding: 10px 12px; background: var(--paper-2); font-size: .88rem; }
 .print-kit b { display: block; font-family: var(--f-display); font-weight: 600; }
 @media (max-width: 520px) { .tabs { grid-template-columns: 1fr; } }
+
+/* Écran de démarrage : interface HUD « guerre de l'information » (bleu nuit, lignes lumineuses, cadres à crochets) */
+body.hud {
+  --h-bg: #05111f; --h-panel: rgba(8, 30, 54, .72); --h-line: rgba(127, 212, 255, .45); --h-cyan: #7fd4ff; --h-bright: #d9f6ff; --h-text: #cfe6f5; --h-dim: #7e9bb3;
+  --f-hud: "Rajdhani", "Segoe UI", system-ui, sans-serif; --f-title: "Orbitron", "Rajdhani", sans-serif;
+  color-scheme: dark; color: var(--h-text); font-family: var(--f-hud); font-size: 16.5px;
+  background:
+    radial-gradient(ellipse 90% 60% at 60% 10%, rgba(46, 120, 190, .35), transparent 70%),
+    repeating-linear-gradient(0deg, rgba(127, 212, 255, .045) 0 1px, transparent 1px 40px),
+    repeating-linear-gradient(90deg, rgba(127, 212, 255, .045) 0 1px, transparent 1px 40px),
+    linear-gradient(180deg, #0a2340, var(--h-bg) 60%);
+  background-attachment: fixed;
+}
+body.hud::after { content: ""; position: fixed; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .12) 0 1px, transparent 1px 3px); }
+body.hud .hero { position: relative; min-height: 340px; display: grid; align-items: center; overflow: hidden; border: 1px solid var(--h-line); background: linear-gradient(100deg, rgba(5, 17, 31, .9) 30%, rgba(5, 17, 31, .2)); padding: 34px clamp(18px, 4vw, 44px); }
+body.hud .globe { position: absolute; right: -40px; top: -20px; width: min(760px, 110%); height: auto; opacity: .95; }
+body.hud .hero-txt { position: relative; display: grid; gap: 10px; justify-items: start; max-width: 600px; }
+body.hud .hud-tag { background: #0b0f14; color: #fff; font-family: var(--f-title); font-weight: 700; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; padding: 4px 10px; border-left: 3px solid var(--h-cyan); }
+body.hud .hero h1 { display: grid; gap: 6px; justify-items: start; font-family: var(--f-title); text-transform: uppercase; letter-spacing: .04em; line-height: 1; }
+body.hud .hero h1 span { background: #fff; color: #0b1a2b; padding: 8px 14px 6px; }
+body.hud .hero .t1 { font-weight: 800; font-size: clamp(2rem, 6vw, 3.4rem); }
+body.hud .hero .t2 { font-weight: 500; font-size: clamp(1.4rem, 4vw, 2.3rem); background: rgba(255, 255, 255, .92); }
+body.hud .hud-sub { background: rgba(11, 15, 20, .85); color: #fff; font-weight: 600; font-size: 1.15rem; padding: 5px 12px; border-left: 3px solid var(--h-cyan); }
+body.hud .seal { font-family: var(--f-mono); color: var(--h-dim); font-size: .74rem; }
+body.hud .reticle { position: absolute; right: clamp(12px, 3vw, 34px); bottom: 18px; width: clamp(96px, 16vw, 150px); }
+body.hud .hud-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; display: flex; gap: 6px; }
+body.hud .hud-bar span { flex: 1; background: linear-gradient(90deg, transparent, var(--h-cyan), transparent); opacity: .6; animation: hudscan 3.5s linear infinite; }
+body.hud .hud-bar span:nth-child(2) { animation-delay: -1.2s; } body.hud .hud-bar span:nth-child(3) { animation-delay: -2.4s; }
+@keyframes hudscan { 0%, 100% { opacity: .15; } 50% { opacity: .8; } }
+body.hud .spin { transform-origin: 80px 80px; animation: hudspin 14s linear infinite; }
+@keyframes hudspin { to { transform: rotate(360deg); } }
+body.hud .pulse, body.hud .nd { animation: hudpulse 2.6s ease-in-out infinite; }
+body.hud .lk { animation: hudlink 3s ease-in-out infinite; }
+@keyframes hudpulse { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
+@keyframes hudlink { 0%, 100% { stroke-opacity: .25; } 50% { stroke-opacity: .85; } }
+@media (prefers-reduced-motion: reduce) { body.hud .spin, body.hud .pulse, body.hud .nd, body.hud .lk, body.hud .hud-bar span { animation: none; } }
+
+/* Cadres HUD : fond translucide, filet cyan, crochets aux 4 coins */
+body.hud .panel, body.hud .tab, body.hud .module, body.hud .pick { position: relative; background: var(--h-panel); border: 1px solid var(--h-line); border-radius: 2px; box-shadow: inset 0 0 24px rgba(127, 212, 255, .06); color: var(--h-text); backdrop-filter: blur(3px); }
+body.hud .panel::before, body.hud .tab::before, body.hud .module::before, body.hud .pick::before {
+  content: ""; position: absolute; inset: -3px; pointer-events: none; --k: var(--h-cyan);
+  background:
+    linear-gradient(var(--k), var(--k)) top left / 16px 2px no-repeat, linear-gradient(var(--k), var(--k)) top left / 2px 16px no-repeat,
+    linear-gradient(var(--k), var(--k)) top right / 16px 2px no-repeat, linear-gradient(var(--k), var(--k)) top right / 2px 16px no-repeat,
+    linear-gradient(var(--k), var(--k)) bottom left / 16px 2px no-repeat, linear-gradient(var(--k), var(--k)) bottom left / 2px 16px no-repeat,
+    linear-gradient(var(--k), var(--k)) bottom right / 16px 2px no-repeat, linear-gradient(var(--k), var(--k)) bottom right / 2px 16px no-repeat;
+}
+body.hud .panel h2 { font-family: var(--f-title); font-weight: 700; font-size: 1.35rem; letter-spacing: .06em; text-transform: uppercase; color: var(--h-bright); }
+body.hud .eyebrow { font-family: var(--f-title); font-size: .7rem; letter-spacing: .18em; color: var(--h-cyan); }
+body.hud .lead { color: var(--h-text); }
+body.hud .muted, body.hud .pick span, body.hud .module span.d, body.hud .tab span { color: var(--h-dim); }
+body.hud .tab b, body.hud .module b, body.hud .pick b { font-family: var(--f-title); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--h-bright); font-size: 1.05rem; }
+body.hud .tab:hover, body.hud .module:hover, body.hud .pick:hover { border-color: var(--h-cyan); }
+body.hud .tab[aria-selected="true"], body.hud .module[aria-pressed="true"], body.hud .pick[aria-pressed="true"] { background: linear-gradient(180deg, rgba(127, 212, 255, .22), rgba(127, 212, 255, .06)); border-color: var(--h-cyan); box-shadow: 0 0 18px rgba(127, 212, 255, .35), inset 0 0 24px rgba(127, 212, 255, .12); }
+body.hud .tab[aria-selected="true"] span { color: var(--h-text); }
+body.hud .module .eyebrow { color: color-mix(in srgb, var(--mc) 45%, white); }
+body.hud .module[aria-pressed="true"]::before { --k: color-mix(in srgb, var(--mc) 40%, white); }
+body.hud .pick[aria-pressed="true"]::before { --k: color-mix(in srgb, var(--pc) 45%, white); }
+body.hud .pick .avatar, body.hud .pick svg { filter: drop-shadow(0 0 6px rgba(127, 212, 255, .35)); }
+body.hud .reflex { background: rgba(127, 212, 255, .08); border: 1px solid var(--h-line); border-left: 3px solid var(--h-cyan); border-radius: 0; color: var(--h-bright); font-family: var(--f-hud); font-weight: 700; letter-spacing: .02em; }
+body.hud .print-kit div { background: rgba(127, 212, 255, .05); border: 1px dashed var(--h-line); border-radius: 0; color: var(--h-dim); }
+body.hud .print-kit b { font-family: var(--f-hud); color: var(--h-bright); font-weight: 700; }
+body.hud .btn { background: var(--h-cyan); color: #04182b; border: 0; border-radius: 0; box-shadow: 0 0 22px rgba(127, 212, 255, .45); font-family: var(--f-title); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: .95rem; padding: 12px 26px; clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); }
+body.hud .btn:hover:not(:disabled) { transform: none; background: #b5e9ff; box-shadow: 0 0 30px rgba(127, 212, 255, .7); }
+body.hud .btn:disabled { background: rgba(127, 212, 255, .25); color: var(--h-dim); box-shadow: none; }
+@media (max-width: 640px) { body.hud .globe { opacity: .45; right: -160px; } body.hud .reticle { display: none; } }
 </style>
 </head>
 <body>
@@ -757,11 +823,48 @@ function rulesHTML() {
       <li>Un pôle à 0 Confiance est discrédité et ne joue plus. Après 5 manches, le pôle encore en jeu avec le plus d’Intérêt gagne.</li>
     </ul></details>`;
 }
+function heroGlobe() {
+  const nodes = [[250, 120], [330, 95], [410, 150], [300, 210], [380, 250], [460, 225], [215, 270], [330, 320], [430, 330], [520, 160], [170, 180]];
+  const links = [[0, 1], [1, 2], [0, 3], [3, 4], [4, 5], [2, 5], [3, 6], [6, 7], [7, 8], [4, 8], [2, 9], [5, 9], [0, 10], [10, 6], [1, 4], [3, 7]];
+  return `<svg class="globe" viewBox="0 0 640 420" aria-hidden="true">
+    <defs>
+      <radialGradient id="gl" cx="45%" cy="35%" r="65%"><stop offset="0" stop-color="#3e7fb8" stop-opacity=".55"/><stop offset=".6" stop-color="#14375c" stop-opacity=".45"/><stop offset="1" stop-color="#071a2e" stop-opacity="0"/></radialGradient>
+      <filter id="glow"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <circle cx="340" cy="230" r="230" fill="url(#gl)"/>
+    <g fill="none" stroke="#7fd4ff" stroke-opacity=".18" stroke-width="1">
+      ${[60, 120, 175, 215].map(r => `<ellipse cx="340" cy="230" rx="${r}" ry="230"/>`).join("")}
+      ${[-150, -90, -30, 30, 90, 150].map(d => { const ry = Math.sqrt(230 * 230 - d * d); return `<ellipse cx="340" cy="${230 + d}" rx="${ry}" ry="${ry * 0.16}"/>`; }).join("")}
+      <circle cx="340" cy="230" r="230" stroke-opacity=".35"/>
+    </g>
+    <g stroke="#bfefff" stroke-width="1.2" filter="url(#glow)">
+      ${links.map(([a, b], i) => `<line x1="${nodes[a][0]}" y1="${nodes[a][1]}" x2="${nodes[b][0]}" y2="${nodes[b][1]}" stroke-opacity=".55" class="lk" style="animation-delay:${(i % 6) * .5}s"/>`).join("")}
+    </g>
+    <g fill="#e8fbff" filter="url(#glow)">${nodes.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 3 ? 2.6 : 4}" class="nd" style="animation-delay:${(i % 5) * .6}s"/>`).join("")}</g>
+  </svg>`;
+}
+function heroHUD() {
+  return `<svg class="reticle" viewBox="0 0 160 160" aria-hidden="true">
+    <defs><path id="rp" d="M80 80 m-58 0 a58 58 0 1 1 116 0 a58 58 0 1 1 -116 0"/></defs>
+    <circle cx="80" cy="80" r="74" fill="rgba(5,20,38,.75)" stroke="#7fd4ff" stroke-width="1.5"/>
+    <g class="spin"><circle cx="80" cy="80" r="66" fill="none" stroke="#7fd4ff" stroke-width="3" stroke-dasharray="40 14 6 14"/></g>
+    <text font-family="Orbitron, sans-serif" font-size="8.5" fill="#bfefff"><textPath href="#rp" textLength="356" lengthAdjust="spacing">ORACLE · IA OFFICIELLE · INFO CERTIFIÉE ·</textPath></text>
+    <circle cx="80" cy="80" r="30" fill="none" stroke="#7fd4ff" stroke-width="1.5"/>
+    <path d="M80 42v14M80 104v14M42 80h14M104 80h14" stroke="#7fd4ff" stroke-width="2"/>
+    <circle cx="80" cy="80" r="9" fill="#7fd4ff" class="pulse"/>
+  </svg>`;
+}
 function homeHTML() {
-  return `<header class="masthead">
-      <span class="eyebrow">Déclic · maquette jouable</span>
-      <h1>Ministère de la Vérité</h1>
-      <p class="seal">République de Frankia · ORACLE, IA officielle d’information · Toute information diffusée est certifiée ✓</p>
+  return `<header class="hero">
+      ${heroGlobe()}
+      <div class="hero-txt">
+        <span class="hud-tag">Déclic · serious game</span>
+        <h1><span class="t1">Ministère</span><span class="t2">de la Vérité</span></h1>
+        <p class="hud-sub">Suis-je manipulé ? Si oui, pourquoi ?</p>
+        <p class="seal">République de Frankia · ORACLE, IA officielle d’information · Toute information diffusée est certifiée ✓</p>
+      </div>
+      ${heroHUD()}
+      <div class="hud-bar" aria-hidden="true"><span></span><span></span><span></span></div>
     </header>
     <div class="tabs" role="tablist" aria-label="Format du jeu">
       <button type="button" class="tab" role="tab" data-act="mode" data-id="virtuel" aria-selected="${S.mode === "virtuel"}"><b>Jeu virtuel</b><span>Jouer en ligne, ici, contre les autres pôles</span></button>
@@ -1005,6 +1108,7 @@ function endHTML() {
 
 const $app = document.getElementById("app");
 function render() {
+  document.body.classList.toggle("hud", S.screen === "home");
   $app.innerHTML = S.screen === "home" ? homeHTML() : S.screen === "end" ? endHTML() : gameHTML();
 }
 $app.addEventListener("click", ev => {
