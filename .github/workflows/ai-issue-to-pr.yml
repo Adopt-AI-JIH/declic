@@ -1,0 +1,188 @@
+name: Agent IA — Issue vers PR
+
+on:
+  issues:
+    types: [labeled]
+  workflow_dispatch:
+    inputs:
+      issue_number:
+        description: "Numéro de l'issue à implémenter"
+        required: true
+        type: string
+      agent:
+        description: "Agent IA à utiliser"
+        required: false
+        default: "auto"
+        type: choice
+        options:
+          - auto
+          - claude
+          - gemini
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+  id-token: write
+
+jobs:
+  implement-issue:
+    name: Générer une PR depuis l'Issue
+    if: >
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'issues' && github.event.label.name == 'ai-pr')
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.BOT_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
+      ISSUE_NUMBER: ${{ github.event_name == 'workflow_dispatch' && inputs.issue_number || github.event.issue.number }}
+      REQUESTED_AGENT: ${{ github.event_name == 'workflow_dispatch' && inputs.agent || 'auto' }}
+    steps:
+      - name: Vérifier que l'acteur est membre de l'équipe (sécurité dépôt public)
+        id: authz
+        run: |
+          PERM=$(gh api "repos/${GITHUB_REPOSITORY}/collaborators/${GITHUB_ACTOR}/permission" --jq '.permission' 2>/dev/null || echo "none")
+          echo "Permission de ${GITHUB_ACTOR} : ${PERM}"
+          case "$PERM" in
+            admin|maintain|write|triage)
+              echo "allowed=true" >> "$GITHUB_OUTPUT"
+              ;;
+            *)
+              echo "allowed=false" >> "$GITHUB_OUTPUT"
+              echo "❌ Seuls les membres de l'équipe peuvent déclencher l'agent IA."
+              exit 1
+              ;;
+          esac
+
+      - name: Sélectionner l'agent IA disponible
+        id: agent
+        env:
+          HAS_CLAUDE: ${{ secrets.ANTHROPIC_API_KEY != '' }}
+          HAS_GEMINI: ${{ secrets.GEMINI_API_KEY != '' }}
+        run: |
+          if [ "$REQUESTED_AGENT" = "claude" ] && [ "$HAS_CLAUDE" = "true" ]; then
+            echo "engine=claude" >> "$GITHUB_OUTPUT"
+          elif [ "$REQUESTED_AGENT" = "gemini" ] && [ "$HAS_GEMINI" = "true" ]; then
+            echo "engine=gemini" >> "$GITHUB_OUTPUT"
+          elif [ "$REQUESTED_AGENT" = "auto" ] && [ "$HAS_CLAUDE" = "true" ]; then
+            echo "engine=claude" >> "$GITHUB_OUTPUT"
+          elif [ "$REQUESTED_AGENT" = "auto" ] && [ "$HAS_GEMINI" = "true" ]; then
+            echo "engine=gemini" >> "$GITHUB_OUTPUT"
+          else
+            echo "engine=none" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Informer sur l'Issue si aucune clé API n'est configurée
+        if: steps.agent.outputs.engine == 'none'
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --body "⚠️ **Agent IA non configuré** : ajoutez au moins un secret \`ANTHROPIC_API_KEY\` (Claude) ou \`GEMINI_API_KEY\` (Gemini) dans **Settings → Secrets and variables → Actions**, puis ré-appliquez le label \`ai-pr\` (voir \`docs/guide-equipe.md\`)."
+          exit 1
+
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Configurer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Extraire le contenu de l'Issue dans un fichier sécurisé
+        run: |
+          gh issue view "$ISSUE_NUMBER" --json number,title,body,labels,comments > /tmp/issue.json
+          node -e '
+            const fs = require("fs");
+            const issue = JSON.parse(fs.readFileSync("/tmp/issue.json", "utf8"));
+            const comments = (issue.comments || []).map(c => `- @${c.author?.login || "membre"} : ${c.body}`).join("\n");
+            const md = [
+              `# Issue #${issue.number} : ${issue.title}`,
+              "",
+              "## Description",
+              issue.body || "(vide)",
+              "",
+              comments ? "## Commentaires\n" + comments : ""
+            ].join("\n");
+            fs.writeFileSync("/tmp/issue.md", md);
+          '
+
+      - name: Commenter le démarrage sur l'Issue
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --body "🤖 L'agent IA (\`${{ steps.agent.outputs.engine }}\`) prend en charge cette issue. Une Pull Request avec un lien de preview sera proposée dès que la validation \`node scripts/validate.mjs\` sera verte."
+
+      - name: Préparer la branche de travail
+        id: branch
+        run: |
+          BRANCH="ai/issue-${ISSUE_NUMBER}"
+          echo "name=${BRANCH}" >> "$GITHUB_OUTPUT"
+          git config user.name "declic-ai-bot"
+          git config user.email "declic-ai-bot@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+
+      - name: Implémenter avec Claude Code
+        if: steps.agent.outputs.engine == 'claude'
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          github_token: ${{ secrets.BOT_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
+          prompt: |
+            Tu travailles sur le dépôt Déclic sur la branche déjà créée `ai/issue-${{ env.ISSUE_NUMBER }}`.
+            1. Lis impérativement `AGENTS.md`, `specs/00-invariants.md`, puis `/tmp/issue.md`.
+            2. Implémente proprement et de manière chirurgicale ce qui est demandé dans `/tmp/issue.md`, sans jamais violer les invariants.
+            3. Exécute `node scripts/validate.mjs` et corrige toute erreur jusqu'à obtenir le message `✅`.
+            4. Ne fais PAS de `git push` ni de `gh pr create` : le workflow s'en charge juste après la validation finale.
+          claude_args: "--max-turns 20"
+
+      - name: Implémenter avec Gemini CLI
+        if: steps.agent.outputs.engine == 'gemini'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          npx -y @google/gemini-cli@latest --yolo --prompt "Tu travailles sur le dépôt Déclic sur la branche déjà créée ai/issue-${ISSUE_NUMBER}. 1) Lis impérativement AGENTS.md, specs/00-invariants.md et /tmp/issue.md. 2) Implémente de manière chirurgicale ce qui est demandé dans /tmp/issue.md sans violer les invariants. 3) Exécute node scripts/validate.mjs jusqu'à ce que tous les contrôles passent. 4) Ne fais ni git push ni gh pr create, le workflow s'en charge après."
+
+      - name: Exécuter la validation obligatoire (Harness SDD)
+        run: node scripts/validate.mjs
+
+      - name: Committer, pousser et ouvrir la Pull Request
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            gh issue comment "$ISSUE_NUMBER" --body "ℹ️ L'agent IA n'a produit aucune modification de fichier. Vérifiez les logs du workflow ou précisez la demande dans l'issue."
+            exit 1
+          fi
+
+          git add -A
+          TITLE=$(node -e 'console.log(JSON.parse(require("fs").readFileSync("/tmp/issue.json","utf8")).title)')
+          git commit -m "feat(#${ISSUE_NUMBER}): ${TITLE}"
+
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git push -f -u origin "${{ steps.branch.outputs.name }}"
+
+          EXISTING_PR=$(gh pr list --head "${{ steps.branch.outputs.name }}" --json url --jq '.[0].url // ""')
+          if [ -z "$EXISTING_PR" ]; then
+            PR_BODY=$(cat <<EOF
+          ## Issue liée
+
+          Closes #${ISSUE_NUMBER}
+
+          ## Ce qui change
+
+          Proposition générée automatiquement par l'agent IA (\`${{ steps.agent.outputs.engine }}\`) à partir de l'issue #${ISSUE_NUMBER}.
+
+          ## Comment tester dans l'environnement de preview (staging)
+
+          1. Ouvrir le lien de preview posté en commentaire sur cette PR.
+          2. Vérifier les critères décrits dans l'issue #${ISSUE_NUMBER}.
+          3. Approuver la PR si tout est bon, ou laisser un commentaire pour ajuster.
+
+          ## Vérifications automatiques
+
+          - [x] \`node scripts/validate.mjs\` passé avec succès (\`✅\`)
+          EOF
+            )
+            PR_URL=$(gh pr create --base main --head "${{ steps.branch.outputs.name }}" --title "${TITLE}" --body "$PR_BODY")
+            gh issue comment "$ISSUE_NUMBER" --body "✅ Pull Request créée : ${PR_URL}
+
+          > **Note** : si le lien de preview n'apparaît pas automatiquement sur la PR (limitation de \`GITHUB_TOKEN\` par défaut), configurez un secret \`BOT_GITHUB_TOKEN\` ou cliquez sur **Close → Reopen** sur la PR."
+          else
+            gh issue comment "$ISSUE_NUMBER" --body "✅ Branche mise à jour sur la Pull Request existante : ${EXISTING_PR}"
+          fi
