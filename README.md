@@ -26,7 +26,21 @@ Le joueur choisit un module. L'IA tire ensuite au sort une thématique et un sc�
 | Démocratie nationale (le quotidien, la proximité) | Affaires publiques locales, politique locale, entreprises locales, faits divers |
 | Souveraineté nationale (Frankia face au monde) | Ingérence étrangère, géopolitique, guerre économique, guerre, Europa, IA, cyberattaque |
 
-Scénarios jouables aujourd'hui : *L'affaire des Hautes-Brumes* (parc éolien, Démocratie nationale).
+Scénarios jouables aujourd'hui (un par thématique, 11 au total) :
+
+| Module | Thématique | Scénario | Fichier |
+| --- | --- | --- | --- |
+| Démocratie nationale | Affaires publiques locales | L'affaire des Hautes-Brumes (parc éolien) | dans `index.html` |
+| Démocratie nationale | Politique locale | L'école de Valbrune | `scenarios/ecole-valbrune.js` |
+| Démocratie nationale | Entreprises locales | Le plan social de Méridia | `scenarios/usine-meridia.js` |
+| Démocratie nationale | Faits divers | Les poissons de l'Orsanne | `scenarios/riviere-orsanne.js` |
+| Souveraineté nationale | Ingérence étrangère | Les 4 000 faux comptes | `scenarios/faux-comptes.js` |
+| Souveraineté nationale | Géopolitique | La crise du détroit de Varn | `scenarios/crise-gazovie.js` |
+| Souveraineté nationale | Guerre économique | L'affaire Lumio | `scenarios/rachat-lumio.js` |
+| Souveraineté nationale | Guerre | La guerre de Varnie | `scenarios/crise-varnie.js` |
+| Souveraineté nationale | Europa | La directive des champs | `scenarios/directive-europa.js` |
+| Souveraineté nationale | IA | Le deepfake du ministre | `scenarios/deepfake-ministre.js` |
+| Souveraineté nationale | Cyberattaque | Le CHU en otage | `scenarios/hopitaux-rancon.js` |
 
 ## Règles en bref
 
@@ -38,17 +52,29 @@ Scénarios jouables aujourd'hui : *L'affaire des Hautes-Brumes* (parc éolien, D
 
 ## Contribuer
 
-Tout le jeu tient dans `index.html` : HTML, CSS et JavaScript, sans dépendance ni étape de build.
+Le moteur du jeu tient dans `index.html` (HTML, CSS et JavaScript, sans dépendance ni étape de build). Les scénarios sont dans `scenarios/`, un fichier par affaire.
 
 - **Depuis le navigateur :** ouvrez `index.html` sur GitHub, cliquez sur le crayon, modifiez, puis « Commit changes ». Le site se met à jour en une à deux minutes.
 - **En local :** clonez le dépôt, puis ouvrez `index.html` dans un navigateur.
 
 Dans le code :
 
-- `SCENARIO` contient un scénario : contexte de chaque manche, fausses infos du désinformateur et vraies infos d'ORACLE.
-- `MORE_FAKES` contient les fausses infos des autres pôles.
 - `MODULES` liste les modules, les thématiques et les idées de scénarios.
 - `DELIB_SECONDS` est la durée de délibération : 30 s en test, 180 s en vraie partie.
+- `EXTRA_SCENES` contient les scènes illustrées réutilisables (mairie, école, usine, rivière, écrans, carte, parlement, champs, télé, hôpital, alerte, frontière).
+
+### Écrire un nouveau scénario
+
+1. Copiez un fichier de `scenarios/` et renommez-le.
+2. Changez `id`, `module`, `theme` (un identifiant de `MODULES`), le titre, le pitch, les 5 acteurs et leurs 5 intérêts.
+3. Pour chacune des 5 manches, écrivez :
+   - un titre, une scène (`"usine:TEXTE DU PANNEAU"`), un titre d'annonce et 3 paragraphes de contexte ;
+   - pour chaque pôle, 3 fausses infos qui servent son intérêt, de la plus crédible à la moins crédible : `[texte, source, "techniques", pourquoi c'est faux]` ;
+   - 9 vraies infos : `[niveau, texte, source]`, avec le niveau `b` (banale), `s` (surprenante) ou `i` (invraisemblable mais vraie).
+4. Ajoutez une ligne `<script src="scenarios/mon-fichier.js"></script>` dans `index.html`, à côté des autres.
+5. Ouvrez le jeu, puis tapez `checkScenarios()` dans la console du navigateur : la liste doit être vide.
+
+Les techniques possibles sont `emotion`, `urgence`, `autorite`, `consensus`, `polarisation` et `dilemme`.
 
 Pour ne pas se marcher dessus : prévenez l'équipe avant de modifier une grosse partie, ou travaillez sur une branche et ouvrez une pull request.
 
