@@ -51,3 +51,7 @@ Dans le code :
 - `DELIB_SECONDS` est la durée de délibération : 30 s en test, 180 s en vraie partie.
 
 Pour ne pas se marcher dessus : prévenez l'équipe avant de modifier une grosse partie, ou travaillez sur une branche et ouvrez une pull request.
+
+## Documentation
+
+- [Fiche synthèse](docs/fiche-synthese.md) : le concept, les rôles, le déroulement d'une manche, le barème et les points à trancher en groupe.
