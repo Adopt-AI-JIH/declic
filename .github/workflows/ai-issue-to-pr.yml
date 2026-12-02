@@ -32,6 +32,7 @@ jobs:
       github.event_name == 'workflow_dispatch' ||
       (github.event_name == 'issues' && github.event.label.name == 'ai-pr')
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     env:
       GH_TOKEN: ${{ secrets.BOT_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
       ISSUE_NUMBER: ${{ github.event_name == 'workflow_dispatch' && inputs.issue_number || github.event.issue.number }}
@@ -88,14 +89,17 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Extraire le contenu de l'Issue dans un fichier sécurisé
+      - name: Extraire le contenu de l'Issue dans un prompt sécurisé
         run: |
           gh issue view "$ISSUE_NUMBER" --json number,title,body,labels,comments > /tmp/issue.json
           node -e '
             const fs = require("fs");
             const issue = JSON.parse(fs.readFileSync("/tmp/issue.json", "utf8"));
-            const comments = (issue.comments || []).map(c => `- @${c.author?.login || "membre"} : ${c.body}`).join("\n");
-            const md = [
+            const comments = (issue.comments || [])
+              .filter(c => c.author?.login !== "github-actions")
+              .map(c => `- @${c.author?.login || "membre"} : ${c.body}`)
+              .join("\n");
+            const issueText = [
               `# Issue #${issue.number} : ${issue.title}`,
               "",
               "## Description",
@@ -103,7 +107,18 @@ jobs:
               "",
               comments ? "## Commentaires\n" + comments : ""
             ].join("\n");
-            fs.writeFileSync(".issue-context.md", md);
+            const prompt = [
+              `Tu travailles sur le dépôt Déclic sur la branche déjà créée \`ai/issue-${issue.number}\`.`,
+              "1. Lis impérativement `AGENTS.md` et `specs/00-invariants.md`.",
+              "2. Implémente proprement et de manière chirurgicale ce qui est demandé dans l'\''issue ci-dessous, sans jamais violer les invariants.",
+              "3. Exécute `node scripts/validate.mjs` et corrige toute erreur jusqu'\''à obtenir le message `✅`.",
+              "4. Ne fais PAS de `git push` ni de `gh pr create` : le workflow s'\''en charge juste après la validation finale.",
+              "",
+              "---",
+              issueText
+            ].join("\n");
+            fs.writeFileSync("/tmp/issue.md", issueText);
+            fs.writeFileSync("/tmp/prompt.txt", prompt);
           '
 
       - name: Commenter le démarrage sur l'Issue
@@ -127,8 +142,8 @@ jobs:
           github_token: ${{ secrets.BOT_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
           prompt: |
             Tu travailles sur le dépôt Déclic sur la branche déjà créée `ai/issue-${{ env.ISSUE_NUMBER }}`.
-            1. Lis impérativement `AGENTS.md`, `specs/00-invariants.md`, puis `.issue-context.md`.
-            2. Implémente proprement et de manière chirurgicale ce qui est demandé dans `.issue-context.md`, sans jamais violer les invariants.
+            1. Lis impérativement `AGENTS.md`, `specs/00-invariants.md`, puis `/tmp/issue.md`.
+            2. Implémente proprement et de manière chirurgicale ce qui est demandé dans `/tmp/issue.md`, sans jamais violer les invariants.
             3. Exécute `node scripts/validate.mjs` et corrige toute erreur jusqu'à obtenir le message `✅`.
             4. Ne fais PAS de `git push` ni de `gh pr create` : le workflow s'en charge juste après la validation finale.
           claude_args: "--max-turns 20"
@@ -144,16 +159,14 @@ jobs:
           if [ -n "$GEMINI_MODEL" ]; then
             MODEL_ARGS=(-m "$GEMINI_MODEL")
           fi
-          npx -y @google/gemini-cli@latest --skip-trust --yolo "${MODEL_ARGS[@]}" --prompt "Tu travailles sur le dépôt Déclic sur la branche déjà créée ai/issue-${ISSUE_NUMBER}. 1) Lis impérativement AGENTS.md, specs/00-invariants.md et .issue-context.md. 2) Implémente de manière chirurgicale ce qui est demandé dans .issue-context.md sans violer les invariants. 3) Exécute node scripts/validate.mjs jusqu'à ce que tous les contrôles passent. 4) Ne fais ni git push ni gh pr create, le workflow s'en charge après."
+          PROMPT="$(cat /tmp/prompt.txt)"
+          npx -y @google/gemini-cli@latest --skip-trust --yolo "${MODEL_ARGS[@]}" --prompt "$PROMPT"
 
-      - name: Nettoyer le fichier temporaire et exécuter la validation obligatoire (Harness SDD)
-        run: |
-          rm -f .issue-context.md
-          node scripts/validate.mjs
+      - name: Exécuter la validation obligatoire (Harness SDD)
+        run: node scripts/validate.mjs
 
       - name: Committer, pousser et ouvrir la Pull Request
         run: |
-          rm -f .issue-context.md
           if [ -z "$(git status --porcelain)" ]; then
             gh issue comment "$ISSUE_NUMBER" --body "ℹ️ L'agent IA n'a produit aucune modification de fichier. Vérifiez les logs du workflow ou précisez la demande dans l'issue."
             exit 1
