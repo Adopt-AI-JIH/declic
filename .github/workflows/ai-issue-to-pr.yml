@@ -103,7 +103,7 @@ jobs:
               "",
               comments ? "## Commentaires\n" + comments : ""
             ].join("\n");
-            fs.writeFileSync("/tmp/issue.md", md);
+            fs.writeFileSync(".issue-context.md", md);
           '
 
       - name: Commenter le démarrage sur l'Issue
@@ -127,8 +127,8 @@ jobs:
           github_token: ${{ secrets.BOT_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
           prompt: |
             Tu travailles sur le dépôt Déclic sur la branche déjà créée `ai/issue-${{ env.ISSUE_NUMBER }}`.
-            1. Lis impérativement `AGENTS.md`, `specs/00-invariants.md`, puis `/tmp/issue.md`.
-            2. Implémente proprement et de manière chirurgicale ce qui est demandé dans `/tmp/issue.md`, sans jamais violer les invariants.
+            1. Lis impérativement `AGENTS.md`, `specs/00-invariants.md`, puis `.issue-context.md`.
+            2. Implémente proprement et de manière chirurgicale ce qui est demandé dans `.issue-context.md`, sans jamais violer les invariants.
             3. Exécute `node scripts/validate.mjs` et corrige toute erreur jusqu'à obtenir le message `✅`.
             4. Ne fais PAS de `git push` ni de `gh pr create` : le workflow s'en charge juste après la validation finale.
           claude_args: "--max-turns 20"
@@ -137,14 +137,23 @@ jobs:
         if: steps.agent.outputs.engine == 'gemini'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_CLI_TRUST_WORKSPACE: "true"
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || '' }}
         run: |
-          npx -y @google/gemini-cli@latest --yolo --prompt "Tu travailles sur le dépôt Déclic sur la branche déjà créée ai/issue-${ISSUE_NUMBER}. 1) Lis impérativement AGENTS.md, specs/00-invariants.md et /tmp/issue.md. 2) Implémente de manière chirurgicale ce qui est demandé dans /tmp/issue.md sans violer les invariants. 3) Exécute node scripts/validate.mjs jusqu'à ce que tous les contrôles passent. 4) Ne fais ni git push ni gh pr create, le workflow s'en charge après."
+          MODEL_ARGS=()
+          if [ -n "$GEMINI_MODEL" ]; then
+            MODEL_ARGS=(-m "$GEMINI_MODEL")
+          fi
+          npx -y @google/gemini-cli@latest --skip-trust --yolo "${MODEL_ARGS[@]}" --prompt "Tu travailles sur le dépôt Déclic sur la branche déjà créée ai/issue-${ISSUE_NUMBER}. 1) Lis impérativement AGENTS.md, specs/00-invariants.md et .issue-context.md. 2) Implémente de manière chirurgicale ce qui est demandé dans .issue-context.md sans violer les invariants. 3) Exécute node scripts/validate.mjs jusqu'à ce que tous les contrôles passent. 4) Ne fais ni git push ni gh pr create, le workflow s'en charge après."
 
-      - name: Exécuter la validation obligatoire (Harness SDD)
-        run: node scripts/validate.mjs
+      - name: Nettoyer le fichier temporaire et exécuter la validation obligatoire (Harness SDD)
+        run: |
+          rm -f .issue-context.md
+          node scripts/validate.mjs
 
       - name: Committer, pousser et ouvrir la Pull Request
         run: |
+          rm -f .issue-context.md
           if [ -z "$(git status --porcelain)" ]; then
             gh issue comment "$ISSUE_NUMBER" --body "ℹ️ L'agent IA n'a produit aucune modification de fichier. Vérifiez les logs du workflow ou précisez la demande dans l'issue."
             exit 1
