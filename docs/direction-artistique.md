@@ -1,6 +1,6 @@
 # Direction artistique des illustrations de contexte
 
-Les illustrations qui ouvrent chaque manche sont générées en SVG par `illustrations.js`, sans aucune image externe. Elles suivent un style d'**illustration éditoriale en ligne claire** : celui des dessins de presse et des couvertures de magazine, avec des aplats, un trait fin, peu de couleurs et une lumière très travaillée.
+Les illustrations qui ouvrent chaque manche sont générées en SVG par `js/illustrations.js`, sans aucune image externe. Elles suivent un style d'**illustration éditoriale en ligne claire** : celui des dessins de presse et des couvertures de magazine, avec des aplats, un trait fin, peu de couleurs et une lumière très travaillée.
 
 Ce document fixe les règles du style. Toute nouvelle scène, ou toute retouche, doit les respecter.
 
@@ -87,7 +87,7 @@ Un type inconnu affiche une rue de ville par défaut (`ville`).
 
 ## 8. Ajouter ou retoucher une scène
 
-1. Toutes les briques de dessin sont dans `illustrations.js` :
+1. Toutes les briques de dessin sont dans `js/illustrations.js` :
    - décor : `sky`, `cloud`, `canopy`, `foliageFrame`, `tree`, `water`, `railing`, `pavement` ;
    - architecture : `building`, `skyline`, `houses`, `bigWindow`, `sign`, `turbine` ;
    - personnages : `figure`, `someone`, `backFigure`, `crowdBack` ;

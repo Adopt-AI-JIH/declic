@@ -324,7 +324,7 @@ body.hud .dossier li { border-left: 2px solid var(--h-cyan); }
 
 <!-- Scénarios : un fichier par affaire dans scenarios/. Pour en ajouter un, copier un fichier existant et ajouter sa ligne ici. -->
 <!-- Illustrations de contexte (style dessin de presse) : voir docs/direction-artistique.md -->
-<script src="illustrations.js"></script>
+<script src="js/illustrations.js"></script>
 <script>window.DECLIC_SCENARIOS = [];</script>
 <script src="scenarios/ecole-valbrune.js"></script>
 <script src="scenarios/usine-meridia.js"></script>
@@ -1010,7 +1010,7 @@ function gameHTML() {
   let body = "";
 
   if (S.phase === "news") {
-    body = `<div class="scene">${sceneSVG(r.scene)}</div>${oracle}
+    body = `<div class="scene">${drawScene(r.scene)}</div>${oracle}
       <section class="panel">
         <h3>Le contexte</h3>
         <div class="brief">${r.brief.map(t => `<p>${t}</p>`).join("")}</div>
@@ -1154,7 +1154,7 @@ function endHTML() {
   const title = meOut ? "Vous êtes discrédité" : win.id === S.player ? "Vous gagnez" : `${win.name} gagne`;
   return `<header class="masthead"><span class="eyebrow">Fin de partie · ${SCENARIO.title}</span><h1>${title}</h1>
       <p class="seal">Le pôle encore en jeu avec le plus d’Intérêt l’emporte. Un pôle à 0 Confiance est éliminé.</p></header>
-    <div class="scene">${sceneSVG(SCENARIO.end || SCENARIO.rounds[SCENARIO.rounds.length - 1].scene)}</div>
+    <div class="scene">${drawScene(SCENARIO.end || SCENARIO.rounds[SCENARIO.rounds.length - 1].scene)}</div>
     ${boardHTML()}
     <section class="panel">
       <h3>Classement</h3>
@@ -1177,6 +1177,11 @@ function endHTML() {
     </section>`;
 }
 
+/* Illustration de la manche (js/illustrations.js). Si le fichier manque, la partie continue sans image. */
+const drawScene = spec => {
+  try { return typeof window.sceneSVG === "function" ? window.sceneSVG(spec) : ""; }
+  catch (e) { console.warn("Illustration indisponible :", spec, e); return ""; }
+};
 const $app = document.getElementById("app");
 function render() {
   document.body.classList.add("hud");

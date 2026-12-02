@@ -19,7 +19,7 @@ L’écran d’accueil a un style HUD « guerre de l’information » : bleu nui
   - grain et vignettage ;
   - personnages aux proportions réalistes, vus de profil, au visage minimal ;
   - compositions cinématographiques, cadrées par des feuillages ou des fenêtres.
-- Le dessin est regroupé dans un fichier dédié, `illustrations.js`, pour ne pas alourdir `index.html`.
+- Le dessin est regroupé dans un fichier dédié, `js/illustrations.js` (le dossier `js/` est publié par le workflow GitHub Pages), pour ne pas alourdir `index.html`.
 
 ## 3. Hors périmètre (ce qu’on ne fait PAS)
 
@@ -29,8 +29,8 @@ L’écran d’accueil a un style HUD « guerre de l’information » : bleu nui
 
 ## 4. Fichiers probablement impactés
 
-- `index.html` : bloc CSS « Écran de démarrage : interface HUD » étendu aux écrans de jeu, fonction `render()` (classe `hud` toujours active), suppression de l’ancien code de dessin cartoon, chargement de `illustrations.js`.
-- `illustrations.js` (nouveau) : moteur d’illustration et les 17 types de scènes.
+- `index.html` : bloc CSS « Écran de démarrage : interface HUD » étendu aux écrans de jeu, fonction `render()` (classe `hud` toujours active), suppression de l’ancien code de dessin cartoon, chargement de `js/illustrations.js`.
+- `js/illustrations.js` (nouveau) : moteur d’illustration et les 17 types de scènes.
 - `docs/direction-artistique.md` (nouveau) : règles du style, à suivre pour toute nouvelle scène.
 
 ## 5. Critères d’acceptation (testables dans la preview PR)

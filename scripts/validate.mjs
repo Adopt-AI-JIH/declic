@@ -6,6 +6,7 @@
  * Vérifie :
  * 1. Présence et structure de index.html et scenarios/*.js
  * 2. Synchronisation exacte entre scenarios/*.js sur disque et <script src="..."> dans index.html
+ * 2 bis. Tout script local est dans un dossier publié par GitHub Pages (scenarios/, assets/, css/, js/, img/)
  * 3. Absence d'erreur JS et de console.error au chargement
  * 4. Résultat vide de checkScenarios() sur tous les scénarios chargés
  * 5. Unicité des identifiants de scénarios
@@ -59,6 +60,18 @@ while ((match = scriptRegex.exec(html)) !== null) {
 
 if (scripts.length === 0) {
   fail("Aucune balise <script> trouvée dans index.html.");
+}
+
+// 1 bis. Chaque script local doit être dans un dossier publié par .github/workflows/pages.yml
+// (index.html, scenarios/, assets/, css/, js/, img/). Sinon il renvoie 404 en preview et en production,
+// alors qu'il marche en local.
+const PUBLISHED_DIRS = ["scenarios/", "assets/", "css/", "js/", "img/"];
+for (const s of scripts) {
+  if (!s.src || /^https?:\/\//i.test(s.src)) continue;
+  const rel = s.src.replace(/^\.\//, "").split(/[?#]/)[0];
+  if (!PUBLISHED_DIRS.some((dir) => rel.startsWith(dir))) {
+    fail(`Le script "${s.src}" n'est pas dans un dossier publié par GitHub Pages (${PUBLISHED_DIRS.join(", ")}) : il ne sera pas déployé. Déplacez-le, par exemple dans js/.`);
+  }
 }
 
 // 2. Vérifier la synchronisation des fichiers scenarios/*.js
