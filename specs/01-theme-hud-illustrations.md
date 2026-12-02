@@ -13,7 +13,13 @@ L’écran d’accueil a un style HUD « guerre de l’information » : bleu nui
 - Tous les écrans (accueil, manche, choix de carte, délibération, vote, révélation, fin de partie) utilisent le fond bleu nuit quadrillé, les panneaux translucides à crochets cyan et les polices Orbitron / Rajdhani.
 - Le bulletin d’ORACLE, le tableau des scores, les cartes, la délibération, le vote, la révélation et le tableau de fin sont lisibles en clair sur fond sombre.
 - La fausse info révélée reste très visible (cadre rouge corail lumineux), une info vraie en vert.
-- Les illustrations de contexte (toutes les scènes, y compris celles des Hautes-Brumes) passent en palette éditoriale : ciel vert d’eau, corail et saumon, verts profonds, crème. Traits fins, grain de papier léger, feuillages en premier plan sur les scènes d’extérieur. Le soleil n’a plus de visage.
+- Les illustrations de contexte (toutes les scènes, y compris celles des Hautes-Brumes) sont entièrement redessinées dans un style d’illustration éditoriale en ligne claire, décrit précisément dans `docs/direction-artistique.md` :
+  - trait fin bleu-noir sur les plans proches ;
+  - une ambiance par image (jour, bureau, soir, orage, alerte, poussière), avec un seul accent saturé et une perspective atmosphérique ;
+  - grain et vignettage ;
+  - personnages aux proportions réalistes, vus de profil, au visage minimal ;
+  - compositions cinématographiques, cadrées par des feuillages ou des fenêtres.
+- Le dessin est regroupé dans un fichier dédié, `illustrations.js`, pour ne pas alourdir `index.html`.
 
 ## 3. Hors périmètre (ce qu’on ne fait PAS)
 
@@ -23,7 +29,9 @@ L’écran d’accueil a un style HUD « guerre de l’information » : bleu nui
 
 ## 4. Fichiers probablement impactés
 
-- `index.html` : bloc CSS « Écran de démarrage : interface HUD » étendu aux écrans de jeu, fonction `render()` (classe `hud` toujours active), fonction `sceneSVG()` (post-traitement éditorial des scènes).
+- `index.html` : bloc CSS « Écran de démarrage : interface HUD » étendu aux écrans de jeu, fonction `render()` (classe `hud` toujours active), suppression de l’ancien code de dessin cartoon, chargement de `illustrations.js`.
+- `illustrations.js` (nouveau) : moteur d’illustration et les 17 types de scènes.
+- `docs/direction-artistique.md` (nouveau) : règles du style, à suivre pour toute nouvelle scène.
 
 ## 5. Critères d’acceptation (testables dans la preview PR)
 

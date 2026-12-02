@@ -8,6 +8,7 @@ Ce fichier est la **source de vérité unique** pour tous les agents IA et contr
 - **Site en production :** https://adopt-ai-jih.github.io/declic/
 - **Architecture volontairement simple (zéro build, zéro dépendance) :**
   - `index.html` : moteur complet du jeu (HTML, CSS, JavaScript vanilla).
+  - `illustrations.js` : illustrations de contexte en SVG (`sceneSVG`), selon `docs/direction-artistique.md`.
   - `scenarios/*.js` : un fichier par scénario au format compact (enregistré via `window.DECLIC_SCENARIOS.push(...)` et déclaré par `<script src="scenarios/...">` dans `index.html`).
   - `specs/` : invariants et spécifications fonctionnelles (méthode SDD).
   - `docs/` : documentation produit (`docs/fiche-synthese.md`) et guide d'équipe (`docs/guide-equipe.md`).
