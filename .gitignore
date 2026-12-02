@@ -2,3 +2,4 @@
 .gemini/
 _site/
 gha-creds-*.json
+.issue-context.md
