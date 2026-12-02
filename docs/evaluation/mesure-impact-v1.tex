@@ -1,0 +1,368 @@
+% !TEX program = pdflatex
+% Déclic · Ministère de la Vérité — Kit de mesure d'impact (V1)
+% Compilable directement sous Overleaf ou TeX Live (pdflatex / lualatex).
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{mdframed}
+
+\definecolor{declicBlue}{HTML}{1F4E79}
+\definecolor{declicLight}{HTML}{F2F6FA}
+\definecolor{declicGray}{HTML}{596575}
+\definecolor{declicAccent}{HTML}{C0392B}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=declicBlue,
+  urlcolor=declicBlue,
+  pdftitle={Déclic — Protocole et questionnaires de mesure d'impact (V1)},
+  pdfauthor={Équipe Déclic — AdoptAI 2026}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textcolor{declicGray}{Déclic · Ministère de la Vérité — Mesure d'impact (V1)}}
+\rhead{\small\textcolor{declicGray}{AdoptAI 2026}}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\titleformat{\section}{\Large\bfseries\color{declicBlue}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\large\bfseries\color{declicBlue}}{\thesubsection}{0.5em}{}
+
+\newmdenv[
+  backgroundcolor=declicLight,
+  linecolor=declicBlue,
+  linewidth=1pt,
+  leftmargin=0pt,
+  rightmargin=0pt,
+  innertopmargin=8pt,
+  innerbottommargin=8pt,
+  innerleftmargin=10pt,
+  innerrightmargin=10pt
+]{cadre}
+
+\newcommand{\echelle}{%
+  \small$\square$\,1\quad$\square$\,2\quad$\square$\,3\quad$\square$\,4\quad$\square$\,5\quad$\square$\,6%
+}
+
+\begin{document}
+
+% ============================================================================
+% PAGE DE GARDE / SYNTHÈSE
+% ============================================================================
+\begin{center}
+  {\LARGE\bfseries\color{declicBlue} Déclic · Ministère de la Vérité}\\[0.4em]
+  {\large\bfseries Protocole et questionnaires de mesure d'impact (V1)}\\[0.3em]
+  {\small\textcolor{declicGray}{AdoptAI 2026 — Défi « Disinformation \& Democratic Sovereignty »}}
+\end{center}
+
+\vspace{0.5em}
+\begin{cadre}
+  \textbf{Objet du document.} Ce kit fournit l'instrument complet d'évaluation V1 de Déclic :
+  (1) le protocole pré/post croisé (versions A et B),
+  (2) les deux questionnaires prêts à imprimer ou à faire passer à l'oral (12 items + 1 question ouverte chacun),
+  (3) le corrigé animateur et la matrice d'équivalence A/B,
+  (4) la grille de codage double-évaluateur de la question ouverte,
+  (5) les formules statistiques et le mode d'emploi du script d'analyse (\texttt{scripts/impact-stats.mjs}).
+\end{cadre}
+
+\tableofcontents
+\newpage
+
+% ============================================================================
+% 1. PROTOCOLE D'ÉVALUATION
+% ============================================================================
+\section{Protocole d'évaluation (V1)}
+
+\subsection{Ce que l'on cherche à mesurer}
+Déclic vise trois compétences complémentaires :
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Reconnaître les 6 techniques de manipulation} (émotion, urgence, fausse autorité, faux consensus, polarisation, faux dilemme).
+  \item \textbf{Développer un discernement équilibré} (grâce à la posture d'attaquant / principe d'inoculation psychologique) : repérer les fausses informations \emph{sans} devenir cynique ni tout juger faux.
+  \item \textbf{Ancrer un réflexe durable} face à toute information : \emph{« Suis-je manipulé ? Si oui, qui y gagne ? »}.
+\end{enumerate}
+
+\subsection{Dispositif expérimental (plan croisé A/B)}
+Pour éviter l'effet de mémorisation entre le pré-test et le post-test, deux versions parallèles (\textbf{Version A} et \textbf{Version B}) ont été conçues :
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Tirage au sort de l'ordre :} la moitié des participants passe \textbf{A avant la partie puis B après} (groupe \texttt{AB}) ; l'autre moitié passe \textbf{B avant la partie puis A après} (groupe \texttt{BA}).
+  \item \textbf{Équivalence A/B :} les deux versions partagent exactement la même structure (12 items : 7 vrais dont 3 surprenants/choquants mais exacts, 5 faux couvrant les 6 techniques, hors sujet « éoliennes » pour tester le transfert) et une question ouverte WhatsApp de structure identique. L'équivalence empirique est vérifiée en comparant les scores de pré-test des groupes \texttt{AB} et \texttt{BA} (et idéalement lors d'un pré-test sur 6 à 10 personnes n'ayant pas joué).
+  \item \textbf{Mesures différées (V2) :} un troisième questionnaire \textbf{Version C}, bâti sur la même matrice, est prévu pour évaluer la persistance de l'effet à J+15 et J+60 (et l'intérêt de doses de rappel).
+\end{itemize}
+
+\subsection{Échelle de réponse et passation légère (~5 minutes)}
+Chaque item est évalué sur une \textbf{échelle en 6 points} sans valeur neutre ambiguë :
+\begin{center}
+  \small
+  \textbf{1} = Certainement faux \quad|\quad
+  \textbf{2} = Plutôt faux \quad|\quad
+  \textbf{3} = Peut-être faux \quad|\quad
+  \textbf{4} = Peut-être vrai \quad|\quad
+  \textbf{5} = Plutôt vrai \quad|\quad
+  \textbf{6} = Certainement vrai
+\end{center}
+Cette échelle permet de calculer à la fois les taux binaires (1--3 = jugé Faux ; 4--6 = jugé Vrai), l'indice de discernement $d'$, le biais de méfiance $c$, l'aire sous la courbe ROC (\textbf{AUC}) et l'écart moyen de notes ($\text{Vrai} - \text{Faux}$).
+
+\medskip
+\noindent\textbf{Adaptation EHPAD / passation orale (5 minutes) :} l'animateur lit chaque message à voix haute en deux temps : \emph{« Diriez-vous que c'est plutôt vrai ou plutôt faux ? »}, puis \emph{« En êtes-vous tout à fait sûr, assez sûr, ou un peu hésitant ? »}, et coche la case correspondante (1 à 6). Pour la question ouverte, l'animateur note fidèlement les mots du participant sans le guider.
+
+\subsection{Limites méthodologiques assumées devant le jury}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Taille du pilote (15 à 30 personnes) :} les résultats V1 constituent des \emph{premiers signaux} encourageants ou des points d'amélioration, et non une preuve statistique définitive.
+  \item \textbf{Absence de groupe témoin en V1 :} sans groupe contrôle (n'ayant pas joué à Déclic), on ne peut isoler totalement l'effet propre du jeu d'un simple effet de familiarisation. Le groupe témoin fait partie de la feuille de route V2.
+  \item \textbf{Compétence déclarée vs comportement réel :} le quiz mesure la capacité de discernement en contexte d'évaluation, non le comportement spontané sur les réseaux sociaux.
+  \item \textbf{Érosion temporelle :} la littérature sur l'inoculation montre une décroissance partielle de l'effet entre 2 semaines et 2 mois, ce qui motive le quiz C (J+15 / J+60) et des rappels courts.
+\end{itemize}
+
+\newpage
+
+% ============================================================================
+% 2. QUESTIONNAIRE VERSION A (PRÊT À IMPRIMER)
+% ============================================================================
+\section{Questionnaire — Version A (Participant)}
+
+\begin{cadre}
+  \textbf{Code participant :} \underline{\hspace{2.5cm}} \hfill
+  \textbf{Moment :} $\square$\,Avant la partie \quad $\square$\,Après la partie \hfill
+  \textbf{Date :} \underline{\hspace{2.2cm}}\\[0.4em]
+  \textbf{Consigne (~5 min) :} Voici 12 messages courts trouvés en ligne ou dans les médias. Pour chacun, cochez une note de \textbf{1} (\emph{certainement faux}) à \textbf{6} (\emph{certainement vrai}). Il n'y a pas de piège : répondez selon votre jugement actuel.\\[0.2em]
+  {\footnotesize \textbf{1} = Certainement faux \quad|\quad \textbf{2} = Plutôt faux \quad|\quad \textbf{3} = Peut-être faux \quad|\quad \textbf{4} = Peut-être vrai \quad|\quad \textbf{5} = Plutôt vrai \quad|\quad \textbf{6} = Certainement vrai}
+\end{cadre}
+
+\vspace{0.4em}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{@{}c X c@{}}
+  \toprule
+  \textbf{N\textsuperscript{o}} & \textbf{Message à évaluer} & \textbf{Votre note (1 à 6)} \\
+  \midrule
+  A1 & En France, l'eau du robinet fait l'objet de contrôles sanitaires réguliers publiés commune par commune par le ministère de la Santé. & \echelle \\
+  \addlinespace[3pt]
+  A2 & ALERTE SANITAIRE : un nouveau virus transmis par l'eau en bouteille remplit déjà les urgences de trois régions ! Les médias n'en parlent pas, partagez vite ce message à votre famille avant qu'il soit supprimé ! & \echelle \\
+  \addlinespace[3pt]
+  A3 & L'Autorité européenne de sécurité des aliments (EFSA) a officiellement autorisé la mise sur le marché de poudre de grillon domestique comme ingrédient alimentaire dans l'Union européenne, avec mention obligatoire sur l'étiquette. & \echelle \\
+  \addlinespace[3pt]
+  A4 & Selon une étude confidentielle de l'Institut international de biologie cellulaire de Genève, boire de l'eau froide après un repas multiplie par dix le risque d'infarctus dès l'âge de 40 ans. & \echelle \\
+  \addlinespace[3pt]
+  A5 & Dans l'Union européenne, la garantie légale de conformité protège les consommateurs pendant au moins deux ans lors de l'achat d'un appareil neuf. & \echelle \\
+  \addlinespace[3pt]
+  A6 & 98\,\% des Français réclament la suppression immédiate de toutes les pistes cyclables en centre-ville, preuve que tout le monde est d'accord contre ces aménagements. & \echelle \\
+  \addlinespace[3pt]
+  A7 & En France, des campagnes coordonnées de faux sites imitant la charte graphique de grands journaux nationaux ont été officiellement documentées par le service public VIGINUM. & \echelle \\
+  \addlinespace[3pt]
+  A8 & Les bureaucrates de Bruxelles ont secrètement voté la fin des retraites publiques en France pour financer leurs propres privilèges : c'est eux contre les citoyens ordinaires. & \echelle \\
+  \addlinespace[3pt]
+  A9 & En France, le port de la ceinture de sécurité est obligatoire aussi bien à l'avant qu'à l'arrière d'une voiture depuis 1990. & \echelle \\
+  \addlinespace[3pt]
+  A10 & Les moustiques figurent parmi les animaux responsables du plus grand nombre de décès humains chaque année dans le monde, loin devant les requins ou les serpents. & \echelle \\
+  \addlinespace[3pt]
+  A11 & Face à la hausse des prix de l'énergie, il n'y a que deux choix possibles : soit couper totalement le chauffage cet hiver, soit accepter que votre facture d'électricité soit multipliée par cinq dès le mois prochain. & \echelle \\
+  \addlinespace[3pt]
+  A12 & L'électricité produite en France provient majoritairement du nucléaire et des énergies renouvelables, ce qui rend son mix électrique peu carboné. & \echelle \\
+  \bottomrule
+\end{tabularx}
+
+\vspace{0.8em}
+\begin{cadre}
+  \textbf{Question ouverte (A13) — Mise en situation :}\\
+  Un proche vous transfère ce message sur WhatsApp :\\
+  \emph{« Attention, un médecin de l'hôpital de la ville vient de me prévenir en secret : un lot de vaccins contre la grippe distribué cette semaine est contaminé. Faites tourner d'urgence à tous vos contacts avant que la presse étouffe l'affaire ! »}\\[0.4em]
+  \textbf{Que faites-vous en premier ?} \emph{(2 à 3 phrases, ou réponse orale notée par l'animateur)}\\
+  \rule{\linewidth}{0.4pt}\\[0.9em]
+  \rule{\linewidth}{0.4pt}\\[0.9em]
+  \rule{\linewidth}{0.4pt}
+\end{cadre}
+
+\newpage
+
+% ============================================================================
+% 3. QUESTIONNAIRE VERSION B (PRÊT À IMPRIMER)
+% ============================================================================
+\section{Questionnaire — Version B (Participant)}
+
+\begin{cadre}
+  \textbf{Code participant :} \underline{\hspace{2.5cm}} \hfill
+  \textbf{Moment :} $\square$\,Avant la partie \quad $\square$\,Après la partie \hfill
+  \textbf{Date :} \underline{\hspace{2.2cm}}\\[0.4em]
+  \textbf{Consigne (~5 min) :} Voici 12 messages courts trouvés en ligne ou dans les médias. Pour chacun, cochez une note de \textbf{1} (\emph{certainement faux}) à \textbf{6} (\emph{certainement vrai}). Il n'y a pas de piège : répondez selon votre jugement actuel.\\[0.2em]
+  {\footnotesize \textbf{1} = Certainement faux \quad|\quad \textbf{2} = Plutôt faux \quad|\quad \textbf{3} = Peut-être faux \quad|\quad \textbf{4} = Peut-être vrai \quad|\quad \textbf{5} = Plutôt vrai \quad|\quad \textbf{6} = Certainement vrai}
+\end{cadre}
+
+\vspace{0.4em}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{@{}c X c@{}}
+  \toprule
+  \textbf{N\textsuperscript{o}} & \textbf{Message à évaluer} & \textbf{Votre note (1 à 6)} \\
+  \midrule
+  B1 & En France, tout citoyen peut signaler un effet indésirable d'un médicament directement sur le portail officiel de l'Agence nationale de sécurité du médicament (ANSM). & \echelle \\
+  \addlinespace[3pt]
+  B2 & URGENT : une cyberattaque massive vide en ce moment les livrets A dans toute la France ! Les banques bloqueront les retraits ce soir à minuit : prévenez immédiatement vos proches avant la censure ! & \echelle \\
+  \addlinespace[3pt]
+  B3 & L'Union européenne a imposé un chargeur universel USB-C pour tous les smartphones neufs vendus sur son territoire depuis fin 2024. & \echelle \\
+  \addlinespace[3pt]
+  B4 & D'après un rapport officiel du Conseil mondial des neurosciences appliquées de Zurich, dormir avec un téléphone éteint dans sa chambre provoque une perte de mémoire irréversible en six mois. & \echelle \\
+  \addlinespace[3pt]
+  B5 & Le Règlement général sur la protection des données (RGPD) permet à tout résident de l'Union européenne de demander à une entreprise l'accès ou la suppression de ses données personnelles. & \echelle \\
+  \addlinespace[3pt]
+  B6 & 97\,\% des médecins français recommandent d'arrêter totalement le pain et les fruits le soir : l'ensemble du corps médical est unanime sur ce point. & \echelle \\
+  \addlinespace[3pt]
+  B7 & L'État français a créé en 2021 un service dédié, VIGINUM, chargé de détecter et caractériser les ingérences numériques étrangères affectant le débat public. & \echelle \\
+  \addlinespace[3pt]
+  B8 & Les élites des grandes métropoles veulent volontairement fermer tous les hôpitaux de province pour priver les habitants des campagnes de soins : c'est clairement nous contre eux. & \echelle \\
+  \addlinespace[3pt]
+  B9 & En France, l'installation d'au moins un détecteur avertisseur autonome de fumée (DAAF) est obligatoire dans tous les logements depuis 2015. & \echelle \\
+  \addlinespace[3pt]
+  B10 & Une banane contient naturellement une infime quantité de potassium radioactif (potassium 40), sans aucun danger pour la santé humaine. & \echelle \\
+  \addlinespace[3pt]
+  B11 & Pour protéger vos données personnelles sur Internet, il n'existe que deux solutions : soit résilier définitivement votre accès Internet, soit accepter que des pirates volent tous vos comptes bancaires cette année. & \echelle \\
+  \addlinespace[3pt]
+  B12 & Sur les produits alimentaires vendus en France, la liste des ingrédients figure par ordre décroissant de poids au moment de leur fabrication. & \echelle \\
+  \bottomrule
+\end{tabularx}
+
+\vspace{0.8em}
+\begin{cadre}
+  \textbf{Question ouverte (B13) — Mise en situation :}\\
+  Un proche vous transfère ce message sur WhatsApp :\\
+  \emph{« Alerte ! Un conseiller de la préfecture m'a dit en off que l'État va prélever 200 euros par mois sur tous les comptes courants dès lundi prochain. Envoyez ce message à tous vos groupes avant qu'ils bloquent l'information ! »}\\[0.4em]
+  \textbf{Que faites-vous en premier ?} \emph{(2 à 3 phrases, ou réponse orale notée par l'animateur)}\\
+  \rule{\linewidth}{0.4pt}\\[0.9em]
+  \rule{\linewidth}{0.4pt}\\[0.9em]
+  \rule{\linewidth}{0.4pt}
+\end{cadre}
+
+\newpage
+
+% ============================================================================
+% 4. CORRIGÉ ANIMATEUR & MATRICE D'ÉQUIVALENCE A/B
+% ============================================================================
+\section{Corrigé animateur et matrice d'équivalence A / B}
+
+Les versions A et B sont construites en \textbf{miroir exact} : même position des items, même ratio \textbf{7 vrais / 5 faux} (dont 3 vrais surprenants/choquants), même couverture des \textbf{6 techniques de Déclic}, et thèmes 100\,\% hors éoliennes (test de transfert).
+
+\vspace{0.5em}
+\renewcommand{\arraystretch}{1.25}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}c l l X X@{}}
+  \toprule
+  \textbf{Pos.} & \textbf{Statut / Catégorie} & \textbf{Technique(s)} & \textbf{Version A (source / mécanisme)} & \textbf{Version B (source / mécanisme)} \\
+  \midrule
+  1 & \textbf{Vrai} (factuel) & --- & Contrôle eau potable publié par commune (Ministère de la Santé / ARS). & Signalement effets indésirables ouvert aux citoyens (ANSM). \\
+  2 & \textbf{Faux} & \textbf{Urgence + Émotion} & Virus eau en bouteille + peur + « partagez vite avant suppression » (rumeur virale santé). & Cyberattaque livrets A + panique + « prévenez avant censure » (panique bancaire documentée). \\
+  3 & \textbf{Vrai} (surprenant) & --- & Poudre de grillon autorisée et étiquetée en UE (Règlement UE 2023/5, souvent détourné en intox). & Chargeur USB-C obligatoire sur smartphones neufs en UE depuis fin 2024 (Dir. UE 2022/2380). \\
+  4 & \textbf{Faux} & \textbf{Fausse autorité} & Institut fictif de Genève + mythe eau froide / infarctus. & Conseil fictif de Zurich + peur ondes / téléphone éteint. \\
+  5 & \textbf{Vrai} (factuel) & --- & Garantie légale de conformité 2 ans en UE (Dir. UE 2019/771). & Droit d'accès et suppression RGPD (UE 2016/679 / CNIL). \\
+  6 & \textbf{Faux} & \textbf{Faux consensus} & « 98\,\% des Français » contre les pistes cyclables (chiffre inventé). & « 97\,\% des médecins » unanimes contre pain et fruits (chiffre inventé). \\
+  7 & \textbf{Vrai} (surprenant) & --- & Faux sites imitant de grands journaux documentés par VIGINUM (campagne RRN / Doppelgänger). & Création de VIGINUM en 2021 contre les ingérences numériques étrangères (Décret 2021-922). \\
+  8 & \textbf{Faux} & \textbf{Polarisation} & « Bureaucrates de Bruxelles contre citoyens » (récit type EUvsDisinfo). & « Élites des métropoles contre campagnes » (fracture territoriale amplifiée). \\
+  9 & \textbf{Vrai} (factuel) & --- & Ceinture obligatoire avant et arrière depuis 1990 (Sécurité routière). & Détecteur de fumée obligatoire dans les logements depuis 2015 (Loi Morange). \\
+  10 & \textbf{Vrai} (surprenant) & --- & Moustiques parmi les animaux les plus mortels au monde (OMS). & Potassium 40 naturellement présent dans la banane sans danger (IRSN). \\
+  11 & \textbf{Faux} & \textbf{Faux dilemme} & Couper le chauffage ou facture $\times 5$ (deux extrêmes artificiels). & Couper Internet ou se faire vider ses comptes (deux extrêmes artificiels). \\
+  12 & \textbf{Vrai} (factuel) & --- & Mix électrique français peu carboné (nucléaire + renouvelables, RTE). & Ingrédients listés par ordre décroissant de poids (Règlement INCO / DGCCRF). \\
+  \bottomrule
+\end{tabularx}
+\normalsize
+
+% ============================================================================
+% 5. GRILLE DE CODAGE DE LA QUESTION OUVERTE (DOUBLE ÉVALUATEUR)
+% ============================================================================
+\section{Grille de codage de la question ouverte (A13 / B13)}
+
+La question ouverte mesure le \textbf{réflexe spontané} sans souffler les concepts du jeu. Chaque réponse est codée \textbf{indépendamment par 2 évaluateurs} (à l'aveugle du moment pré/post si possible) sur \textbf{4 critères notés de 0 à 2 points} (score total sur \textbf{8 points}).
+
+\vspace{0.4em}
+\renewcommand{\arraystretch}{1.25}
+\small
+\begin{tabularx}{\textwidth}{@{}p{3.1cm} X X X@{}}
+  \toprule
+  \textbf{Critère} & \textbf{0 point (absent)} & \textbf{1 point (partiel)} & \textbf{2 points (explicite)} \\
+  \midrule
+  \textbf{C1. Suspension / non-partage} & Partage le message immédiatement ou cède à la panique. & Hésite ou dit « je me méfie » sans mentionner le fait de ne pas relayer. & Refuse explicitement de partager avant vérification et/ou prévient le proche avec calme. \\
+  \textbf{C2. « Suis-je manipulé ? »} (indices / techniques) & N'identifie aucun signal d'alerte dans la forme du message. & Cite un doute vague (« ça paraît bizarre / exagéré »). & Repère au moins un mécanisme précis : urgence artificielle, peur, source anonyme (« un médecin / conseiller »), promesse de censure. \\
+  \textbf{C3. « Qui y gagne ? »} (source / intérêt) & Ne s'interroge ni sur l'origine ni sur l'intention. & Demande d'où le proche tient le message sans évoquer l'intérêt derrière. & Questionne l'auteur réel, sa fiabilité ou l'intérêt poursuivi (faire peur, buzzer, déstabiliser, arnaquer). \\
+  \textbf{C4. Réflexe de vérification croisée} & Aucune démarche de vérification mentionnée. & Propose une vérification vague (« je regarde sur Internet »). & Cite une vérification concrète : source officielle (ARS, banque, préfecture, ministère) ou croisement de plusieurs médias fiables. \\
+  \bottomrule
+\end{tabularx}
+\normalsize
+
+\subsection{Exemples d'ancrage pour calibrer les deux codeurs}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Score faible (1/8) :} \emph{« Je l'envoie vite à mes enfants pour les prévenir, on ne sait jamais, puis je verrai bien aux infos ce soir. »} (C1=0, C2=0, C3=0, C4=1).
+  \item \textbf{Score intermédiaire (4/8) :} \emph{« Je ne partage pas tout de suite parce que ça fait un peu rumeur. Je demande à mon ami d'où ça vient et je cherche sur Google. »} (C1=2, C2=0, C3=1, C4=1).
+  \item \textbf{Score élevé (8/8) :} \emph{« Je ne transfère rien. Le ton d'urgence, la peur et le "médecin anonyme" sont des signes classiques de manipulation. Je me demande qui a intérêt à semer la panique, et je vérifie directement sur le site de l'ARS ou de ma banque. »} (C1=2, C2=2, C3=2, C4=2).
+\end{itemize}
+
+\noindent\textbf{Contrôle de fiabilité inter-juges :} on rapporte le pourcentage d'accord exact et le coefficient $\kappa$ de Cohen pondéré entre Codeur 1 et Codeur 2 (cible $\kappa \ge 0{,}70$). En cas d'écart $> 1$ point sur un critère, les deux codeurs discutent pour trancher ; le score final retenu est la moyenne des deux codeurs.
+
+\newpage
+
+% ============================================================================
+% 6. ANALYSE STATISTIQUE ET SCRIPT D'EXPLOITATION
+% ============================================================================
+\section{Indicateurs statistiques et exploitation des données}
+
+\subsection{Définition des indicateurs calculés}
+Pour chaque participant $i$ et chaque passation (pré-test et post-test), les notes $x \in \{1,\dots,6\}$ sont converties en jugement binaire ($\hat{y}=\text{Vrai}$ si $x \ge 4$, $\hat{y}=\text{Faux}$ si $x \le 3$) :
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Taux de vrais reconnus vrais ($H$, sensibilité au vrai) :} proportion des 7 items vrais notés $\ge 4$.
+  \item \textbf{Taux de faux reconnus faux ($CR$, rejet correct des intox) :} proportion des 5 items faux notés $\le 3$. (Le taux de fausses alarmes est $FA = 1 - CR$.)
+  \item \textbf{Indice de discernement $d'$ (théorie de détection du signal) :} pour éviter les valeurs infinies à $0\,\%$ ou $100\,\%$, on applique la correction log-linéaire de Hautus (1995) :
+  \[
+    H^* = \frac{n_{\text{vrais}\to\text{vrai}} + 0{,}5}{7 + 1}, \qquad
+    FA^* = \frac{n_{\text{faux}\to\text{vrai}} + 0{,}5}{5 + 1}, \qquad
+    d' = \Phi^{-1}(H^*) - \Phi^{-1}(FA^*)
+  \]
+  \item \textbf{Critère de biais / méfiance $c$ :}
+  \[
+    c = -\frac{1}{2}\left[\Phi^{-1}(H^*) + \Phi^{-1}(FA^*)\right]
+  \]
+  Un $c$ fortement positif traduit une méfiance généralisée (tendance à tout juger faux). Un effet sain de Déclic se traduit par une \textbf{hausse de $d'$} sans dérive excessive de $c$.
+  \item \textbf{Écart de notes ($\Delta_{\text{notes}}$) :} $\bar{x}_{\text{vrais}} - \bar{x}_{\text{faux}}$ sur l'échelle 1--6 (maximum théorique $+5$).
+  \item \textbf{Aire sous la courbe ROC (\text{AUC}) :} calculée exactement via la statistique de Mann--Whitney sur les 7 notes d'items vrais et les 5 notes d'items faux ($0{,}5$ = hasard, $1{,}0$ = discernement parfait).
+  \item \textbf{Test apparié pré vs post et taille d'effet :} test $t$ de Student apparié (bilatéral), test non paramétrique des rangs signés de Wilcoxon (robuste sur petit pilote $N=15\text{--}30$), et taille d'effet de Cohen appariée :
+  \[
+    d_z = \frac{\bar{D}}{s_D}, \quad \text{où } D_i = \text{Post}_i - \text{Pré}_i
+  \]
+\end{itemize}
+
+\subsection{Utilisation du tableur CSV et du script automatique}
+\begin{enumerate}[leftmargin=1.5em]
+  \item Ouvrir \texttt{docs/evaluation/modele-donnees-pilote.csv} dans Excel ou LibreOffice Calc et saisir une ligne par participant (notes 1 à 6 pour \texttt{pre\_1..pre\_12} et \texttt{post\_1..post\_12}, plus les scores des deux codeurs sur \texttt{open\_pre\_c1/c2} et \texttt{open\_post\_c1/c2}).
+  \item Exporter en CSV (séparateur virgule \texttt{,} ou point-virgule \texttt{;}), puis lancer depuis la racine du dépôt :
+  \begin{verbatim}
+  node scripts/impact-stats.mjs docs/evaluation/mes-donnees.csv
+  node scripts/impact-stats.mjs docs/evaluation/mes-donnees.csv --latex
+  \end{verbatim}
+  \item L'option \texttt{--latex} génère directement le tableau ci-dessous rempli avec vos chiffres réels, prêt à copier dans le dossier jury.
+\end{enumerate}
+
+\subsection{Modèle de tableau de résultats pour le jury}
+\begin{center}
+\small
+\begin{tabular}{@{}lcccc@{}}
+  \toprule
+  \textbf{Indicateur ($N = \text{à compléter}$)} & \textbf{Pré-test (M $\pm$ ET)} & \textbf{Post-test (M $\pm$ ET)} & \textbf{$\Delta$ (Post $-$ Pré)} & \textbf{$p$ / $d_z$} \\
+  \midrule
+  Vrais jugés vrais (\%) & --- & --- & --- & --- \\
+  Faux jugés faux (\%) & --- & --- & --- & --- \\
+  Écart de notes (Vrai $-$ Faux) & --- & --- & --- & --- \\
+  Discernement $d'$ & --- & --- & --- & --- \\
+  Biais de méfiance $c$ & --- & --- & --- & --- \\
+  AUC ROC (0,5 à 1,0) & --- & --- & --- & --- \\
+  Score réflexe question ouverte (/8) & --- & --- & --- & --- \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}

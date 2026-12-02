@@ -86,3 +86,4 @@ Les techniques possibles sont `emotion`, `urgence`, `autorite`, `consensus`, `po
 - [Règles agents IA (`AGENTS.md`)](AGENTS.md) : harness lu par Claude, Mistral, ChatGPT et Gemini.
 - [Invariants du projet (`specs/00-invariants.md`)](specs/00-invariants.md) : règles produit, pédagogiques et techniques intouchables.
 - [Fiche synthèse](docs/fiche-synthese.md) : le concept, les rôles, le déroulement d'une manche, le barème et les points à trancher en groupe.
+- [Mesure d'impact V1 (LaTeX + stats)](docs/evaluation/mesure-impact-v1.tex) : protocole croisé A/B, questionnaires 12 items + question ouverte, grille de codage double-évaluateur, modèle CSV et script `scripts/impact-stats.mjs`.
