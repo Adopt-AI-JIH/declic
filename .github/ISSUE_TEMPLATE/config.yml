@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: ▶ Jouer à la version en ligne (Production)
+    url: https://adopt-ai-jih.github.io/declic/
+    about: Tester le jeu actuel avant de signaler un problème ou proposer une amélioration.
+  - name: 📖 Guide d'équipe Déclic (Comment contribuer & reviewer)
+    url: https://github.com/Adopt-AI-JIH/declic/blob/main/docs/guide-equipe.md
+    about: Mode d'emploi rapide pour les membres non-techniques et les vibecoders.

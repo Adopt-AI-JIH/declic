@@ -1,0 +1,57 @@
+name: "🎭 Proposer ou corriger un scénario"
+description: "Nouvelle affaire pour Déclic ou correction pédagogique/texte d'un scénario existant."
+title: "[Scénario] "
+labels: ["scenario", "triage"]
+body:
+  - type: dropdown
+    id: action_type
+    attributes:
+      label: "Type de demande"
+      options:
+        - "Créer un nouveau scénario"
+        - "Corriger / améliorer un scénario existant"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: module
+    attributes:
+      label: "Module"
+      options:
+        - "Démocratie nationale (le quotidien, la proximité)"
+        - "Souveraineté nationale (Frankia face au monde)"
+    validations:
+      required: true
+
+  - type: input
+    id: theme
+    attributes:
+      label: "Thématique"
+      placeholder: "Ex. : Politique locale, Faits divers, IA, Cyberattaque, Europa..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: pitch
+    attributes:
+      label: "Pitch / résumé ou corrections demandées"
+      description: "Pour un nouveau scénario : le cadre de l'affaire en Frankia sur 5 étapes. Pour une correction : indiquez la manche et la carte concernée."
+    validations:
+      required: true
+
+  - type: textarea
+    id: actors
+    attributes:
+      label: "Les 5 pôles : acteurs et intérêts (pour un nouveau scénario)"
+      placeholder: |
+        - Journaux : ... (intérêt : ...)
+        - Réseaux sociaux : ... (intérêt : ...)
+        - Entreprises : ... (intérêt : ...)
+        - Puissance étrangère : ... (intérêt : ...)
+        - Politique : ... (intérêt : ...)
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: "Notes pédagogiques / sources d'inspiration (optionnel)"
+      placeholder: "Points d'attention, public visé, techniques de manipulation à mettre en avant..."

@@ -1,0 +1,50 @@
+name: "🐛 Signaler un bug"
+description: "Quelque chose ne fonctionne pas ou s'affiche mal dans le jeu."
+title: "[Bug] "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Merci de décrire le problème simplement (pas besoin de vocabulaire technique).
+        Vous pouvez glisser-déposer une capture d'écran directement dans la description !
+
+  - type: dropdown
+    id: env
+    attributes:
+      label: "Où avez-vous vu le problème ?"
+      options:
+        - "Version en ligne (production)"
+        - "Lien de preview d'une Pull Request"
+        - "En local (index.html)"
+    validations:
+      required: true
+
+  - type: input
+    id: scenario
+    attributes:
+      label: "Scénario et manche concernés (si applicable)"
+      placeholder: "Ex. : L'école de Valbrune, manche 3 — ou écran d'accueil"
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: "Que s'est-il passé ?"
+      description: "Décrivez ce que vous avez fait et ce qui a posé problème."
+      placeholder: "Ex. : Quand j'ai cliqué sur « Voter », rien ne s'est passé et le texte sort de l'écran sur téléphone."
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Que devrait-il se passer à la place ?"
+      placeholder: "Ex. : Le vote doit être validé et afficher l'écran de révélation."
+    validations:
+      required: true
+
+  - type: input
+    id: device
+    attributes:
+      label: "Appareil / navigateur (optionnel)"
+      placeholder: "Ex. : iPhone Safari, PC Chrome, tablette..."

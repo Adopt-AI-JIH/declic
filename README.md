@@ -54,8 +54,10 @@ Scénarios jouables aujourd'hui (un par thématique, 11 au total) :
 
 Le moteur du jeu tient dans `index.html` (HTML, CSS et JavaScript, sans dépendance ni étape de build). Les scénarios sont dans `scenarios/`, un fichier par affaire.
 
-- **Depuis le navigateur :** ouvrez `index.html` sur GitHub, cliquez sur le crayon, modifiez, puis « Commit changes ». Le site se met à jour en une à deux minutes.
-- **En local :** clonez le dépôt, puis ouvrez `index.html` dans un navigateur.
+**Méthode de travail de l'équipe (SDD + Pull Requests + Previews) :**
+- **Signaler un bug, proposer une idée ou un scénario (sans coder) :** ouvrez une [Issue](https://github.com/Adopt-AI-JIH/declic/issues/new/choose) grâce aux formulaires guidés.
+- **Modifier le jeu ou ajouter un scénario :** travaillez sur une branche dédiée, vérifiez vos changements avec `node scripts/validate.mjs`, puis ouvrez une **Pull Request**. Un lien de **preview (staging)** est généré automatiquement dans les commentaires de la PR pour tester avant le merge sur `main`.
+- **Travailler avec une IA (Claude, Mistral, ChatGPT, Gemini…) :** les règles complètes sont dans [`AGENTS.md`](AGENTS.md) et [`specs/00-invariants.md`](specs/00-invariants.md).
 
 Dans le code :
 
@@ -65,19 +67,22 @@ Dans le code :
 
 ### Écrire un nouveau scénario
 
-1. Copiez un fichier de `scenarios/` et renommez-le.
-2. Changez `id`, `module`, `theme` (un identifiant de `MODULES`), le titre, le pitch, les 5 acteurs et leurs 5 intérêts.
-3. Pour chacune des 5 manches, écrivez :
+1. Créez une branche (`git checkout -b scenario/mon-scenario`).
+2. Copiez un fichier de `scenarios/` et renommez-le.
+3. Changez `id`, `module`, `theme` (un identifiant de `MODULES`), le titre, le pitch, les 5 acteurs et leurs 5 intérêts.
+4. Pour chacune des 5 manches, écrivez :
    - un titre, une scène (`"usine:TEXTE DU PANNEAU"`), un titre d'annonce et 3 paragraphes de contexte ;
    - pour chaque pôle, 3 fausses infos qui servent son intérêt, de la plus crédible à la moins crédible : `[texte, source, "techniques", pourquoi c'est faux]` ;
    - 9 vraies infos : `[niveau, texte, source]`, avec le niveau `b` (banale), `s` (surprenante) ou `i` (invraisemblable mais vraie).
-4. Ajoutez une ligne `<script src="scenarios/mon-fichier.js"></script>` dans `index.html`, à côté des autres.
-5. Ouvrez le jeu, puis tapez `checkScenarios()` dans la console du navigateur : la liste doit être vide.
+5. Ajoutez une ligne `<script src="scenarios/mon-fichier.js"></script>` dans `index.html`, à côté des autres.
+6. Lancez `node scripts/validate.mjs` (qui exécute automatiquement `checkScenarios()` et les smoke tests) et vérifiez que tout est `✅`.
+7. Ouvrez une Pull Request et testez le lien de preview généré automatiquement.
 
 Les techniques possibles sont `emotion`, `urgence`, `autorite`, `consensus`, `polarisation` et `dilemme`.
 
-Pour ne pas se marcher dessus : prévenez l'équipe avant de modifier une grosse partie, ou travaillez sur une branche et ouvrez une pull request.
-
 ## Documentation
 
+- [Guide d'équipe](docs/guide-equipe.md) : mode d'emploi pour les membres non-techniques, les vibecoders multi-LLM et l'automatisation GitHub.
+- [Règles agents IA (`AGENTS.md`)](AGENTS.md) : harness lu par Claude, Mistral, ChatGPT et Gemini.
+- [Invariants du projet (`specs/00-invariants.md`)](specs/00-invariants.md) : règles produit, pédagogiques et techniques intouchables.
 - [Fiche synthèse](docs/fiche-synthese.md) : le concept, les rôles, le déroulement d'une manche, le barème et les points à trancher en groupe.

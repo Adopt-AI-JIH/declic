@@ -1,0 +1,45 @@
+name: "✨ Proposer une amélioration / fonctionnalité"
+description: "Idée de nouvelle fonctionnalité, amélioration visuelle ou pédagogique."
+title: "[Feature] "
+labels: ["feature", "spec-a-valider"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ce formulaire sert de point de départ à notre méthode SDD : plus le besoin et les critères de test sont clairs, plus un membre de l'équipe (ou l'agent IA) pourra proposer rapidement une Pull Request avec un lien de preview à tester.
+
+  - type: textarea
+    id: need
+    attributes:
+      label: "Quel est le besoin / problème à résoudre ?"
+      description: "Pourquoi cette amélioration serait-elle utile pour les joueurs ou l'animateur ?"
+      placeholder: "Ex. : En atelier avec des lycéens, l'animateur aimerait pouvoir mettre le minuteur en pause pour laisser finir un débat."
+    validations:
+      required: true
+
+  - type: textarea
+    id: behavior
+    attributes:
+      label: "Comportement souhaité"
+      description: "Décrivez concrètement ce que l'utilisateur devrait voir et pouvoir faire."
+      placeholder: "Ex. : Ajouter un bouton « Pause » à côté du minuteur pendant la délibération. Un clic met le temps en pause, un second clic le reprend."
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: "Comment saurons-nous que c'est réussi ? (Critères de test)"
+      description: "Ce que vous vérifierez dans le lien de preview avant de valider la PR."
+      placeholder: |
+        - Le bouton Pause est visible pendant la délibération
+        - Le minuteur s'arrête bien quand on clique dessus
+        - Le bouton fonctionne sur ordinateur et téléphone
+    validations:
+      required: true
+
+  - type: textarea
+    id: out_of_scope
+    attributes:
+      label: "Ce qu'il ne faut PAS changer (optionnel)"
+      placeholder: "Ex. : Ne pas modifier la durée par défaut de délibération ni les scores."

@@ -1,0 +1,81 @@
+name: Pages (Production & PR Previews)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, closed]
+  workflow_dispatch:
+
+# Empêche toute collision sur la branche gh-pages lorsqu'une PR est mergée
+# (nettoyage de la preview + déploiement de main s'exécutent à la suite).
+concurrency:
+  group: gh-pages
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  deploy-prod:
+    name: Déployer la production (main)
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer main
+        uses: actions/checkout@v4
+
+      - name: Préparer les fichiers statiques du jeu
+        run: |
+          mkdir -p _site
+          cp index.html _site/
+          cp -r scenarios _site/
+          for dir in assets css js img; do
+            if [ -d "$dir" ]; then cp -r "$dir" _site/; fi
+          done
+          touch _site/.nojekyll
+
+      - name: Publier sur la branche gh-pages (en préservant pr-preview/)
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          branch: gh-pages
+          folder: _site
+          clean: true
+          clean-exclude: |
+            pr-preview/
+          commit-message: "Deploy production from ${{ github.sha }}"
+
+  pr-preview:
+    name: Staging / Preview de la PR
+    # Sécurité dépôt public : uniquement pour les branches internes au dépôt (pas les forks externes)
+    if: >
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer la branche de la PR
+        uses: actions/checkout@v4
+
+      - name: Préparer les fichiers statiques de la preview
+        run: |
+          mkdir -p _site
+          if [ "${{ github.event.action }}" != "closed" ]; then
+            cp index.html _site/
+            cp -r scenarios _site/
+            for dir in assets css js img; do
+              if [ -d "$dir" ]; then cp -r "$dir" _site/; fi
+            done
+            touch _site/.nojekyll
+          fi
+
+      - name: Déployer ou nettoyer la preview sur gh-pages/pr-preview/
+        uses: rossjrw/pr-preview-action@v1
+        with:
+          source-dir: _site
+          preview-branch: gh-pages
+          umbrella-dir: pr-preview
+          action: auto
+          deploy-commit-message: "Deploy preview for PR #${{ github.event.number }}"
+          remove-commit-message: "Remove preview for PR #${{ github.event.number }}"
