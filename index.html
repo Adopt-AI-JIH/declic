@@ -241,6 +241,80 @@ body.hud .print-kit b { font-family: var(--f-hud); color: var(--h-bright); font-
 body.hud .btn { background: var(--h-cyan); color: #04182b; border: 0; border-radius: 0; box-shadow: 0 0 22px rgba(127, 212, 255, .45); font-family: var(--f-title); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: .95rem; padding: 12px 26px; clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); }
 body.hud .btn:hover:not(:disabled) { transform: none; background: #b5e9ff; box-shadow: 0 0 30px rgba(127, 212, 255, .7); }
 body.hud .btn:disabled { background: rgba(127, 212, 255, .25); color: var(--h-dim); box-shadow: none; }
+
+/* Écrans de jeu en HUD : même univers que l'accueil (spec 01). */
+body.hud h1, body.hud h2, body.hud h3 { color: var(--h-bright); font-family: var(--f-title); letter-spacing: .03em; }
+body.hud .masthead h1 { font-family: var(--f-title); text-transform: uppercase; letter-spacing: .04em; }
+body.hud .masthead .eyebrow, body.hud .row .eyebrow { color: var(--h-cyan); }
+body.hud .btn.ghost { background: transparent; color: var(--h-cyan); border: 1px solid var(--h-line); box-shadow: none; font-size: .78rem; padding: 8px 14px; }
+body.hud .btn.ghost:hover:not(:disabled) { background: rgba(127, 212, 255, .12); box-shadow: 0 0 14px rgba(127, 212, 255, .35); }
+body.hud details summary { color: var(--h-cyan); font-family: var(--f-hud); letter-spacing: .04em; }
+body.hud strong { color: var(--h-bright); }
+
+/* Scène : cadre HUD autour de l'illustration */
+body.hud .scene { position: relative; border: 1px solid var(--h-line); border-radius: 2px; box-shadow: 0 0 24px rgba(127, 212, 255, .12); background: #0a2340; }
+body.hud .scene::before { content: ""; position: absolute; inset: -3px; pointer-events: none; z-index: 1; --k: var(--h-cyan);
+  background: linear-gradient(var(--k), var(--k)) top left / 16px 2px no-repeat, linear-gradient(var(--k), var(--k)) top left / 2px 16px no-repeat,
+    linear-gradient(var(--k), var(--k)) top right / 16px 2px no-repeat, linear-gradient(var(--k), var(--k)) top right / 2px 16px no-repeat,
+    linear-gradient(var(--k), var(--k)) bottom left / 16px 2px no-repeat, linear-gradient(var(--k), var(--k)) bottom left / 2px 16px no-repeat,
+    linear-gradient(var(--k), var(--k)) bottom right / 16px 2px no-repeat, linear-gradient(var(--k), var(--k)) bottom right / 2px 16px no-repeat; }
+
+/* Bulletin d'ORACLE */
+body.hud .oracle { background: rgba(3, 12, 22, .85); border: 1px solid var(--h-line); border-left: 3px solid var(--h-cyan); border-radius: 0; box-shadow: inset 0 0 30px rgba(127, 212, 255, .08); color: #bff5df; }
+body.hud .brief { color: var(--h-text); }
+
+/* Tableau des scores */
+body.hud .pole { background: var(--h-panel); border: 1px solid var(--h-line); border-top: 3px solid var(--pc); border-radius: 2px; box-shadow: none; color: var(--h-text); }
+body.hud .pole.me { background: color-mix(in srgb, var(--pc) 22%, #08182c); box-shadow: 0 0 16px color-mix(in srgb, var(--pc) 45%, transparent); }
+body.hud .pole .name { font-family: var(--f-hud); font-weight: 700; color: var(--h-bright); letter-spacing: .02em; }
+body.hud .pole .you { color: color-mix(in srgb, var(--pc) 55%, white); }
+body.hud .bar { background: rgba(255, 255, 255, .08); border: 1px solid var(--h-line); border-radius: 0; }
+body.hud .stat { color: var(--h-dim); } body.hud .stat b { color: var(--h-bright); }
+
+/* Cartes */
+body.hud .card { background: rgba(10, 34, 60, .82); border: 1px solid var(--h-line); border-radius: 2px; box-shadow: inset 0 0 20px rgba(127, 212, 255, .05); color: var(--h-text); }
+body.hud button.card:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--h-cyan); box-shadow: 0 0 16px rgba(127, 212, 255, .3); }
+body.hud .card.sel { background: linear-gradient(180deg, rgba(127, 212, 255, .24), rgba(127, 212, 255, .08)); border-color: var(--h-cyan); box-shadow: 0 0 22px rgba(127, 212, 255, .45); }
+body.hud .card .cert { color: var(--h-cyan); }
+body.hud .card .txt { color: var(--h-bright); font-weight: 600; font-size: 1.05rem; }
+body.hud .card .src { color: var(--h-dim); }
+body.hud .card.isfake { background: rgba(80, 14, 22, .9); border: 2px solid #ff5d6c; box-shadow: 0 0 26px rgba(255, 93, 108, .55); transform: none; }
+body.hud .verdict .card, body.hud .verdict .card .txt { color: var(--h-bright); transform: none; }
+body.hud .chip { background: rgba(127, 212, 255, .1); border: 1px solid var(--h-line); color: var(--h-text); }
+body.hud .chip.fake { background: rgba(255, 93, 108, .16); border-color: #ff5d6c; color: #ffb3ba; }
+body.hud .chip.true { background: rgba(61, 220, 132, .14); border-color: #3ddc84; color: #a8f0c6; }
+body.hud .stampmark { background: rgba(3, 12, 22, .9); font-family: var(--f-title); font-size: .85rem; letter-spacing: .08em; border-width: 2px; border-radius: 0; }
+body.hud .stampmark.fake { color: #ff5d6c; } body.hud .stampmark.true { color: #3ddc84; }
+
+/* Délibération et vote */
+body.hud .timer { background: rgba(3, 12, 22, .85); color: var(--h-cyan); border: 1px solid var(--h-cyan); border-radius: 0; box-shadow: 0 0 18px rgba(127, 212, 255, .35); font-family: var(--f-title); }
+body.hud .timer.done { color: #3ddc84; border-color: #3ddc84; background: rgba(61, 220, 132, .1); }
+body.hud .bubble { background: rgba(127, 212, 255, .08); border: 1px solid var(--h-line); border-radius: 0 10px 10px 10px; color: var(--h-text); }
+body.hud .bubble b { color: color-mix(in srgb, var(--pc) 55%, white); font-family: var(--f-hud); font-weight: 700; }
+body.hud .step { border-top: 1px dashed var(--h-line); }
+body.hud .opt { background: rgba(10, 34, 60, .82); border: 1px solid var(--h-line); border-radius: 0; color: var(--h-text); }
+body.hud .opt:hover:not(:disabled) { border-color: var(--h-cyan); }
+body.hud .opt[aria-pressed="true"] { background: var(--h-cyan); color: #04182b; border-color: var(--h-cyan); box-shadow: 0 0 16px rgba(127, 212, 255, .45); }
+body.hud .opt[aria-pressed="true"] small { color: #04182b; }
+body.hud .dot { border-color: rgba(255, 255, 255, .5); }
+body.hud .secret { background: rgba(255, 93, 108, .1); border: 1px dashed #ff5d6c; border-radius: 0; color: var(--h-text); }
+body.hud .secret .eyebrow { color: #ff8a95; }
+
+/* Révélation */
+body.hud .verdict { border: 1px solid currentColor; border-radius: 2px; box-shadow: 0 0 30px rgba(0, 0, 0, .35); color: var(--h-bright); }
+body.hud .verdict.fake { background: linear-gradient(160deg, rgba(120, 18, 30, .92), rgba(40, 8, 16, .92)); color: #ffd6da; border-color: #ff5d6c; box-shadow: 0 0 36px rgba(255, 93, 108, .4); }
+body.hud .verdict.clean { background: linear-gradient(160deg, rgba(16, 92, 58, .92), rgba(6, 36, 24, .92)); color: #d4f8e4; border-color: #3ddc84; box-shadow: 0 0 36px rgba(61, 220, 132, .35); }
+body.hud .verdict h2 { font-family: var(--f-title); text-transform: uppercase; letter-spacing: .04em; color: #fff; }
+body.hud .verdict .you-line { background: rgba(0, 0, 0, .35); border-radius: 0; border-left: 3px solid currentColor; }
+
+/* Tableaux, acteurs, dossier */
+body.hud table { color: var(--h-text); }
+body.hud th { color: var(--h-cyan); font-family: var(--f-title); font-size: .68rem; letter-spacing: .12em; }
+body.hud th, body.hud td { border-bottom: 1px solid rgba(127, 212, 255, .18); }
+body.hud .plus { color: #3ddc84; } body.hud .minus { color: #ff5d6c; }
+body.hud .actor { color: var(--h-text); }
+body.hud .actor b { color: color-mix(in srgb, var(--pc) 55%, white); font-family: var(--f-hud); font-weight: 700; }
+body.hud .dossier li { border-left: 2px solid var(--h-cyan); }
 @media (max-width: 640px) { body.hud .globe { opacity: .45; right: -160px; } body.hud .reticle { display: none; } }
 </style>
 </head>
@@ -632,11 +706,18 @@ function town() {
 const sea = (c1 = "#2f86c9") => `<rect x="0" y="150" width="640" height="90" fill="${c1}"/><path d="M200 150 q 20 -8 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0" fill="none" stroke="#fff" stroke-width="2.5" opacity=".8"/><path d="M0 190 q 25 -7 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0" fill="none" stroke="#fff" stroke-width="2" opacity=".45"/>`;
 const cloud = (x, y, s = 1, c = "#fff") => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 20 a14 14 0 0 1 14-14 a18 18 0 0 1 32-2 a14 14 0 0 1 22 16z" fill="${c}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/></g>`;
 const bubble = (x, y, w, t) => `<g><rect x="${x}" y="${y}" width="${w}" height="28" rx="12" fill="#fff" stroke="${INK}" stroke-width="2.5"/><path d="M${x + 18} ${y + 28} l-6 10 l14 -10" fill="#fff" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/><text x="${x + w / 2}" y="${y + 19}" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="600" font-size="13" fill="${INK}">${t}</text></g>`;
-const sun = (x, y, face) => `<g><circle cx="${x}" cy="${y}" r="24" fill="#ffcc33" stroke="${INK}" stroke-width="2.5"/>${face ? `<circle cx="${x - 8}" cy="${y - 3}" r="2.5" fill="${INK}"/><circle cx="${x + 8}" cy="${y - 3}" r="2.5" fill="${INK}"/><path d="M${x - 9} ${y + 7} q9 8 18 0" fill="none" stroke="${INK}" stroke-width="2.5" stroke-linecap="round"/>` : ""}</g>`;
+const sun = (x, y) => `<g><circle cx="${x}" cy="${y}" r="34" fill="#ffcc33" opacity=".25"/><circle cx="${x}" cy="${y}" r="22" fill="#ffcc33"/></g>`;
+/* Silhouette de dessin de presse : sans visage, cheveux, bras et jambes fins. */
 function person(x, y, c, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-16 40 q0 -26 16 -26 q16 0 16 26z" fill="${c}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="0" cy="0" r="12" fill="#ffd9b5" stroke="${INK}" stroke-width="2.5"/><circle cx="-4" cy="-1" r="1.8" fill="${INK}"/><circle cx="4" cy="-1" r="1.8" fill="${INK}"/></g>`;
+  const hair = ["#2b2b2b", "#7a4a2a", "#d9b38c", "#5a3a2a", "#c9c2b8"][Math.abs(Math.round(x / 7)) % 5];
+  return `<g transform="translate(${x} ${y}) scale(${s})">`
+    + `<path d="M-5 24 L-6 40 M5 24 L6 40" stroke="#22313a" stroke-width="5" stroke-linecap="round"/>`
+    + `<path d="M-10 14 L-15 28 M10 14 L15 28" stroke="#ffd9b5" stroke-width="4.5" stroke-linecap="round"/>`
+    + `<path d="M-10 28 Q-12 10 0 9 Q12 10 10 28 Z" fill="${c}" stroke="#22313a" stroke-width="2.5" stroke-linejoin="round"/>`
+    + `<circle cx="0" cy="0" r="7.5" fill="#ffd9b5" stroke="#22313a" stroke-width="2.5"/>`
+    + `<path d="M-7.8 0 A7.8 7.8 0 0 1 7.8 0 Q3 -3.5 -7.8 0Z" fill="${hair}"/></g>`;
 }
-function sceneSVG(spec) {
+function sceneRaw(spec) {
   const [kind, a, b, c, d] = String(spec).split(":");
   if (EXTRA_SCENES[kind]) return `<svg viewBox="0 0 640 240" role="img" aria-label="Illustration de la scène" xmlns="http://www.w3.org/2000/svg">${EXTRA_SCENES[kind](a, b, c, d)}</svg>`;
   const open = (bg) => `<svg viewBox="0 0 640 240" role="img" aria-label="Illustration de la scène" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="240" fill="${bg}"/>`;
@@ -666,6 +747,49 @@ function sceneSVG(spec) {
     + `<path d="M0 12 Q160 50 320 12 T640 12" fill="none" stroke="${INK}" stroke-width="2"/>` + Array.from({ length: 14 }, (_, i) => { const x = 20 + i * 45, y = 12 + Math.sin((i / 13) * Math.PI * 2) * 0 + (i % 7 < 4 ? 14 : 14); return `<path d="M${x} ${y + (i % 2 ? 4 : 10)} l10 0 l-5 16z" fill="${["#e5484d", "#ffcc33", "#3e63dd", "#2a9d4b"][i % 4]}" stroke="${INK}" stroke-width="1.5"/>`; }).join("")
     + `<path d="M210 140 h-10 l6 -8 l-6 -8 h20" fill="#e5484d" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><rect x="214" y="122" width="6" height="28" fill="${INK}"/></svg>`;
   return "";
+}
+
+/* Style « dessin de presse » : chaque scène dessinée par sceneRaw() est retraitée ici.
+   Palette réduite (vert d'eau, corail, crème, verts profonds), traits fins, grain de papier,
+   feuillages au premier plan sur les scènes d'extérieur. Pour retoucher une couleur, modifier EDITO_PALETTE. */
+const EDITO_PALETTE = {
+  "#9fd3f5": "#bfe0dc", "#bfe6ff": "#cde6e0", "#a7d8f0": "#bfe0dc", "#cfe3f5": "#d3e6e0", "#bcd0f7": "#cfdfe0", "#cfd8e3": "#d8ddd5",
+  "#6b7a99": "#5f7a7c", "#8d99ae": "#8fa3a0", "#9fb4c7": "#a9c4c0",
+  "#ffcc33": "#f2b880", "#fff6cc": "#f6ead2", "#ffd166": "#f0c08a", "#e9c46a": "#e6c38e", "#c99a3b": "#c9a06a",
+  "#fff": "#f7efe1", "#ffffff": "#f7efe1", "#dfeefa": "#e8efe9", "#e9eef3": "#eef0ea",
+  "#e5484d": "#e07a5f", "#ffb4a2": "#f1a98f", "#ffafcc": "#eba3a0", "#e93d82": "#d9707a", "#f76b15": "#e8835a",
+  "#3e63dd": "#2f6f8f", "#2b2d6e": "#1f3f4f", "#6aa8d8": "#7fb3b0", "#8fb3d9": "#8fb8b3", "#5aa9d6": "#4f9c95",
+  "#2a9d4b": "#2f7d6d", "#8fd18a": "#6fa58f", "#a8dc8a": "#7aae95", "#7d8f6a": "#5f8572", "#5f6f52": "#4f6a5c",
+  "#2f86c9": "#3f8f8a", "#2470ad": "#2f6f6c", "#245f91": "#2a5f60",
+  "#8e4ec6": "#6b5b8c", "#cdb4db": "#c3b0c6", "#a0e7e5": "#a9d6cf",
+  "#e9d8a6": "#ead9bf", "#d4c08a": "#d9c3a0", "#f4e1c1": "#f1dcc0", "#f2c9a0": "#efcfb0", "#ffe8b3": "#f3dfc2", "#d7c4a3": "#dcc7a8",
+  "#d9a066": "#c98b6b", "#d9a07a": "#d7a184", "#b07a52": "#a8735a", "#8a5a3c": "#7d5540",
+  "#c9d3e0": "#d3d9d2", "#dfe6f2": "#e4e7e0", "#eef2f8": "#eef0ea", "#b9c2cc": "#bfc6bd", "#b0b8c4": "#b8bfb5",
+  "#1d2433": "#22313a", "#14182b": "#16242b", "#ffd9b5": "#f0c9a8"
+};
+const OUTDOOR = new Set(["annonce", "inauguration", "mairie", "ecole", "usine", "riviere", "champs", "hopital", "parlement", "frontiere"]);
+function foliage() {
+  const blob = (x, y, r, c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+  const side = (flip) => `<g transform="${flip ? "translate(640 0) scale(-1 1)" : ""}">
+    <path d="M-10 40 Q40 30 80 4" fill="none" stroke="#2b4a42" stroke-width="5" stroke-linecap="round"/>
+    ${[[0, 0, 46, "#24574d"], [48, -6, 36, "#2f6b5e"], [86, 8, 26, "#24574d"], [18, 40, 30, "#2f6b5e"], [-8, 70, 26, "#24574d"], [60, 26, 18, "#3b7d6c"], [30, 14, 14, "#4a8c79"]].map(([x, y, r, c]) => blob(x, y, r, c)).join("")}
+    ${Array.from({ length: 14 }, (_, i) => `<path d="M${(i * 37) % 110} ${(i * 23) % 70} l5 -3" stroke="#183a33" stroke-width="1.2" stroke-linecap="round" opacity=".6"/>`).join("")}
+  </g>`;
+  return side(false) + side(true);
+}
+const birds = () => [[230, 34], [246, 28], [262, 40], [420, 22], [436, 30]].map(([x, y]) => `<path d="M${x - 5} ${y} q5 -4 5 0 q0 -4 5 0" fill="none" stroke="#22313a" stroke-width="1.2" stroke-linecap="round"/>`).join("");
+const EDITO_DEFS = `<defs><filter id="edito-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter></defs>`;
+function sceneSVG(spec) {
+  const raw = sceneRaw(spec);
+  if (!raw) return raw;
+  const kind = String(spec).split(":")[0];
+  let svg = raw
+    .replace(/#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b/g, c => EDITO_PALETTE[c.toLowerCase()] || c)
+    .replace(/stroke-width="(\d+(?:\.\d+)?)"/g, (_, w) => `stroke-width="${Math.max(1, Math.round(w * 0.55 * 10) / 10)}"`)
+    .replace(/font-family="Fredoka, sans-serif"/g, `font-family="Rajdhani, sans-serif"`);
+  const extra = (OUTDOOR.has(kind) ? birds() + foliage() : "")
+    + `<rect width="640" height="240" filter="url(#edito-grain)" opacity=".16" style="mix-blend-mode:multiply" pointer-events="none"/>`;
+  return svg.replace(/(<svg[^>]*>)/, `$1${EDITO_DEFS}`).replace(/<\/svg>\s*$/, `${extra}</svg>`);
 }
 
 /* Scènes génériques pour les autres scénarios. Dans un scénario : scene: "type:TEXTE" (ex. "usine:USINE MÉRIDIA"). */
@@ -1222,7 +1346,7 @@ function endHTML() {
 
 const $app = document.getElementById("app");
 function render() {
-  document.body.classList.toggle("hud", S.screen === "home");
+  document.body.classList.add("hud");
   $app.innerHTML = S.screen === "home" ? homeHTML() : S.screen === "end" ? endHTML() : gameHTML();
 }
 $app.addEventListener("click", ev => {
