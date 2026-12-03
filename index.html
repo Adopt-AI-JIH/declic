@@ -192,7 +192,7 @@ body.dk {
   --d-grad: linear-gradient(90deg, rgba(89, 95, 109, .96), rgba(15, 61, 86, .96));
   --f-display: "Urbanist", "Segoe UI", system-ui, sans-serif; --f-body: "Urbanist", "Segoe UI", system-ui, sans-serif; --f-logo: "Playfair Display", Georgia, serif;
   color-scheme: dark; color: var(--d-text); font-size: 17px; padding: 0;
-  background: var(--d-bg) url("assets/fond-reseau.svg?v=f88348ad") center / cover fixed;
+  background: var(--d-bg) url("assets/fond-reseau.svg?v=e39743c3") center / cover fixed;
 }
 body.dk :focus-visible { outline: 3px solid var(--d-acc); outline-offset: 3px; }
 body.dk .wrap { max-width: 1100px; padding: 0 max(16px, env(safe-area-inset-right, 0px)) 56px max(16px, env(safe-area-inset-left, 0px)); }
@@ -372,6 +372,129 @@ body.dk .print-kit b { color: var(--d-bright); }
 }
 @media (prefers-reduced-motion: reduce) { .toggle::after, .pick .toggle.on::after, .toast { transition: none; animation: none; } }
 .lang-note { font-size: .86rem; color: var(--d-dim, var(--muted)); font-style: italic; }
+
+/* Écrans de jeu (spec 04) : préparation, mise en contexte, main. Couleurs relevées sur les maquettes. */
+body.dk { --d-teal: #0e3a48; --d-teal-2: #155366; --d-slate: #5b606d; --card-green: #4c9a2a; --card-red: #c8202b; --pill-line: #a35aa8; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.gobtn { background: var(--d-teal); color: #fff; border: 0; border-radius: 10px; font-family: var(--f-body); font-weight: 700; font-size: clamp(1.25rem, 2vw, 1.75rem); letter-spacing: .04em; text-transform: uppercase; padding: 8px 40px; min-width: min(370px, 100%); box-shadow: 0 8px 22px rgba(0, 0, 0, .35); transition: background .15s, transform .15s; }
+.gobtn:hover:not(:disabled) { background: var(--d-teal-2); transform: translateY(-1px); }
+.gobtn:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+
+/* En-tête : logo, pastille du module au centre, maison */
+.gamehead { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+.gamehead .homebtn { justify-self: end; }
+.modpill { display: inline-flex; align-items: center; gap: 22px; background: rgba(30, 41, 59, .92); border: 0; border-radius: 99px; padding: 10px 30px; color: var(--d-bright); transition: filter .15s; }
+.modpill:hover { filter: brightness(1.15); }
+.modpill svg { width: 52px; height: 52px; flex: none; }
+.modpill b { font-weight: 700; font-size: clamp(1.05rem, 1.8vw, 1.55rem); letter-spacing: .03em; text-transform: uppercase; }
+.modpill .toggle { --w: 78px; --h: 38px; --p: 5px; }
+
+/* Écran 1 : tuiles de pôle et liste déroulante des scénarios */
+.setup { width: 100%; max-width: 1366px; margin: 0 auto; padding: 8px clamp(16px, 7vw, 100px) 28px; display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 584px); justify-content: space-between; gap: 28px clamp(24px, 5vw, 70px); }
+.who { display: grid; gap: 6px; justify-items: center; align-content: start; text-align: center; }
+.who h1 { font-family: var(--f-body); font-weight: 700; font-size: clamp(1.4rem, 2.2vw, 1.75rem); color: var(--d-bright); margin-top: 10px; }
+.who p { font-style: italic; font-size: clamp(1.05rem, 1.6vw, 1.4rem); color: var(--d-text); }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 26px; width: 100%; margin-top: 18px; }
+.tile { background: linear-gradient(100deg, rgba(91, 96, 109, .95), rgba(15, 61, 86, .95)); border: 0; border-radius: 10px; color: var(--d-bright); display: grid; justify-items: center; align-content: space-between; gap: 10px; padding: 18px 12px 12px; min-height: 128px; transition: filter .15s, transform .15s, box-shadow .15s; }
+.tile b { font-weight: 700; font-size: clamp(1.1rem, 1.7vw, 1.45rem); line-height: 1.15; }
+.tile svg { width: 64px; height: 64px; }
+.tile:hover { filter: brightness(1.15); transform: translateY(-2px); }
+.tile[aria-pressed="true"] { box-shadow: 0 0 0 4px var(--d-acc); }
+.scen-frame { background: var(--d-slate); border: 4px solid #f4f6f8; border-radius: 34px; padding: 22px 20px 22px 26px; display: grid; gap: 16px; align-content: start; min-width: 0; }
+.scen-scroll { display: flex; flex-direction: column; gap: 18px; max-height: 372px; overflow-y: auto; padding: 3px 26px 3px 3px; scrollbar-width: auto; scrollbar-color: var(--d-acc) transparent; }
+.scen-scroll::-webkit-scrollbar { width: 16px; }
+.scen-scroll::-webkit-scrollbar-track { border: 3px solid #f4f6f8; border-radius: 99px; background: transparent; }
+.scen-scroll::-webkit-scrollbar-thumb { background: var(--d-acc); border-radius: 99px; border: 3px solid var(--d-slate); background-clip: padding-box; min-height: 40px; }
+.scen-item { flex: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 210px); align-items: center; gap: 14px; background: var(--d-slate); border: 3px solid #f4f6f8; border-radius: 12px; padding: 10px 12px 10px 18px; color: #fff; text-align: center; min-height: 104px; transition: filter .15s, box-shadow .15s; }
+.scen-item:hover { filter: brightness(1.12); }
+.scen-item[aria-pressed="true"] { border-color: var(--d-acc); box-shadow: 0 0 0 2px var(--d-acc); }
+.scen-item .t { display: grid; gap: 4px; justify-items: center; }
+.scen-item b { font-weight: 700; font-size: clamp(1rem, 1.45vw, 1.2rem); text-transform: uppercase; letter-spacing: .03em; line-height: 1.3; }
+.scen-item small { font-size: .82rem; color: #fde68a; font-weight: 600; }
+.scen-item .d { display: none; font-size: .9rem; line-height: 1.35; color: #e2e8f0; }
+.scen-item[aria-pressed="true"] .d { display: block; }
+.scen-item.random { grid-template-columns: 1fr; min-height: 70px; padding: 10px 18px; }
+.scen-item.random .d { font-size: .88rem; }
+.thumb { aspect-ratio: 236 / 96; background: #bfe6f5; overflow: hidden; line-height: 0; }
+.thumb img, .thumb svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+.setup-go { grid-column: 1 / -1; display: grid; justify-items: center; gap: 8px; }
+
+/* Partie : colonne large pour la mise en contexte et la main */
+body.dk .wrap.game { gap: 16px; }
+body.dk .wrap.game.wide { max-width: 1320px; }
+body.dk .wrap.game .board { width: min(1000px, 100%); margin: 0 auto; padding: 8px; gap: 8px; background: rgba(15, 61, 86, .45); border: 1px solid var(--d-line); border-radius: 6px; }
+body.dk .wrap.game .pole { padding: 8px 10px; gap: 4px; border-radius: 6px; }
+body.dk .wrap.game .pole .avatar { width: 28px; height: 28px; }
+body.dk .wrap.game .pole .name { font-size: .86rem; }
+body.dk .wrap.game .stat { font-size: .76rem; }
+body.dk .wrap.game .bar { height: 6px; }
+.roundbar { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 16px; text-align: center; }
+
+/* Écran 2 : mise en contexte */
+.ctx { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 510px); gap: 0; align-items: start; }
+.ctx-text { display: grid; gap: 16px; margin-top: 14px; position: relative; z-index: 1; margin-right: -8px; }
+body.dk .ctx .oracle { border-radius: 0; border-left-width: 4px; padding: 18px 20px; }
+body.dk .ctx .oracle .news { font-size: 1.12rem; min-height: 1.6em; }
+body.dk .ctx-panel { border-radius: 0; border-left: 4px solid rgba(125, 211, 252, .55); }
+.ctx-panel .brief { font-size: .98rem; line-height: 1.6; }
+.scene.comic { aspect-ratio: 4 / 3; border-radius: 0; box-shadow: 0 14px 34px rgba(0, 0, 0, .45); border-top: 3px solid #f1e4c8; }
+.scene.comic img, .scene.comic svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+.deck { position: relative; height: 142px; margin-top: -36px; overflow: hidden; display: grid; justify-items: center; align-content: start; padding-top: 30px; }
+.backs { position: absolute; left: 50%; bottom: -112px; width: 0; height: 0; }
+.back { position: absolute; left: -82px; bottom: 0; width: 164px; height: 232px; background: #f8fafc; border: 2px solid #1b2a33; border-radius: 22px; transform-origin: 50% 330%; transform: rotate(calc(var(--k) * 10deg)); display: grid; place-items: start center; padding-top: 52px; box-shadow: 0 6px 18px rgba(0, 0, 0, .35); }
+.back b { font-family: var(--f-logo); font-weight: 900; font-size: 2.2rem; color: #0f172a; }
+.deck .gobtn { position: relative; z-index: 2; }
+
+/* Écran 3 : la main */
+.banner { width: min(926px, 100%); margin: 0 auto; background: var(--d-teal); color: #fff; border-radius: 8px; padding: 6px 20px; text-align: center; font-size: clamp(1.05rem, 1.7vw, 1.4rem); line-height: 1.35; }
+.banner span { text-transform: uppercase; letter-spacing: .03em; }
+.banner.red { width: min(604px, 100%); padding: 4px 20px; color: #ef4444; text-transform: uppercase; letter-spacing: .04em; font-size: clamp(1.1rem, 1.9vw, 1.6rem); }
+.hand { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; padding: 22px 8px 0; }
+.hcard { position: relative; background: #f8fafc; color: #111827; border: 5px solid var(--card-green); border-radius: 18px; padding: 26px 14px 14px; display: grid; grid-template-rows: 1fr auto auto auto; gap: 10px; text-align: center; min-height: 268px; transition: transform .18s, box-shadow .18s; }
+.hcard.fake { border-color: var(--card-red); }
+.hcard:hover { transform: translateY(-6px); }
+.hcard[aria-pressed="true"] { transform: translateY(-16px); box-shadow: 0 0 0 4px var(--d-acc), 0 18px 30px rgba(0, 0, 0, .45); }
+.hcheck { position: absolute; top: -24px; left: -32px; width: 68px; height: 68px; }
+.hcheck svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .3)); }
+.hstamp { position: absolute; top: -30px; left: -18px; background: #fff; color: #e11d2a; border: 4px solid #e11d2a; border-radius: 6px; padding: 0 8px; font-family: "Arial Black", Impact, var(--f-body); font-weight: 900; font-size: 1.6rem; line-height: 1.25; transform: rotate(-7deg); box-shadow: 0 2px 4px rgba(0, 0, 0, .25); }
+.htxt { font-size: .98rem; font-weight: 600; line-height: 1.38; align-self: center; }
+.hmeta { font-size: .76rem; font-weight: 700; color: #6b7280; text-transform: uppercase; letter-spacing: .03em; }
+.hsrc { font-size: .84rem; font-style: italic; text-transform: uppercase; text-align: left; color: #1f2937; }
+.hpts { justify-self: center; background: #d9d9d9; border: 4px solid var(--pill-line); border-radius: 99px; padding: 4px 20px; font-weight: 800; font-size: 1.05rem; text-transform: uppercase; color: #111827; white-space: nowrap; }
+.hand-hint { text-align: center; color: var(--d-dim); font-size: .95rem; max-width: 80ch; margin: 0 auto; }
+.hand-go { display: grid; justify-items: center; }
+
+/* Panneau « Dossier » */
+.drawer-bg { position: fixed; inset: 0; background: rgba(2, 6, 23, .6); z-index: 20; }
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(560px, 100vw); overflow-y: auto; z-index: 21; background: #0f172a; border-left: 4px solid var(--d-acc); padding: 22px; display: grid; gap: 16px; align-content: start; box-shadow: -12px 0 30px rgba(0, 0, 0, .5); animation: drawer-in .2s ease; }
+@keyframes drawer-in { from { transform: translateX(40px); opacity: 0; } }
+
+@media (max-width: 1100px) {
+  .hand { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 40px; }
+}
+@media (max-width: 900px) {
+  .setup { grid-template-columns: minmax(0, 1fr); }
+  .gamehead { grid-template-columns: 1fr auto; }
+  .gamehead .modpill, .gamehead .roundbar { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
+  .ctx { grid-template-columns: minmax(0, 1fr); }
+  .ctx-text { margin-right: 0; }
+  .scene.comic { margin-top: 14px; }
+  .deck { margin-top: 0; }
+}
+@media (max-width: 560px) {
+  .modpill { gap: 12px; padding: 8px 16px; }
+  .modpill svg { width: 36px; height: 36px; }
+  .tiles { gap: 12px; }
+  .tile { min-height: 120px; }
+  .scen-frame { border-radius: 22px; padding: 16px 12px; }
+  .scen-item { grid-template-columns: 1fr; }
+  .hand { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 14px; }
+  .hcard { min-height: 240px; padding: 26px 10px 12px; }
+  .hcheck { width: 50px; height: 50px; top: -20px; left: -14px; }
+  .hstamp { font-size: 1.2rem; left: -8px; top: -24px; }
+  .hpts { padding: 3px 12px; font-size: .9rem; }
+}
+@media (prefers-reduced-motion: reduce) { .hcard, .tile, .drawer { transition: none; animation: none; } }
 </style>
 </head>
 <body>
@@ -380,28 +503,28 @@ body.dk .print-kit b { color: var(--d-bright); }
 
 <!-- Scénarios : un fichier par affaire dans scenarios/. Pour en ajouter un, copier un fichier existant et ajouter sa ligne ici. -->
 <!-- Illustrations de contexte (style dessin de presse) : voir docs/direction-artistique.md -->
-<script src="js/illustrations.js?v=f88348ad"></script>
+<script src="js/illustrations.js?v=e39743c3"></script>
 <script>window.DECLIC_SCENARIOS = [];</script>
-<script src="scenarios/hautes-brumes.js?v=f88348ad"></script>
-<script src="scenarios/ecole-valbrune.js?v=f88348ad"></script>
-<script src="scenarios/usine-meridia.js?v=f88348ad"></script>
-<script src="scenarios/riviere-orsanne.js?v=f88348ad"></script>
-<script src="scenarios/faux-comptes.js?v=f88348ad"></script>
-<script src="scenarios/crise-gazovie.js?v=f88348ad"></script>
-<script src="scenarios/rachat-lumio.js?v=f88348ad"></script>
-<script src="scenarios/crise-varnie.js?v=f88348ad"></script>
-<script src="scenarios/directive-europa.js?v=f88348ad"></script>
-<script src="scenarios/deepfake-ministre.js?v=f88348ad"></script>
-<script src="scenarios/hopitaux-rancon.js?v=f88348ad"></script>
-<script src="scenarios/comptes-belcourt.js?v=f88348ad"></script>
-<script src="scenarios/rocade-montclair.js?v=f88348ad"></script>
-<script src="scenarios/cantine-ravel.js?v=f88348ad"></script>
-<script src="scenarios/incendie-port-sable.js?v=f88348ad"></script>
-<script src="scenarios/penurie-febrilex.js?v=f88348ad"></script>
+<script src="scenarios/hautes-brumes.js?v=e39743c3"></script>
+<script src="scenarios/ecole-valbrune.js?v=e39743c3"></script>
+<script src="scenarios/usine-meridia.js?v=e39743c3"></script>
+<script src="scenarios/riviere-orsanne.js?v=e39743c3"></script>
+<script src="scenarios/faux-comptes.js?v=e39743c3"></script>
+<script src="scenarios/crise-gazovie.js?v=e39743c3"></script>
+<script src="scenarios/rachat-lumio.js?v=e39743c3"></script>
+<script src="scenarios/crise-varnie.js?v=e39743c3"></script>
+<script src="scenarios/directive-europa.js?v=e39743c3"></script>
+<script src="scenarios/deepfake-ministre.js?v=e39743c3"></script>
+<script src="scenarios/hopitaux-rancon.js?v=e39743c3"></script>
+<script src="scenarios/comptes-belcourt.js?v=e39743c3"></script>
+<script src="scenarios/rocade-montclair.js?v=e39743c3"></script>
+<script src="scenarios/cantine-ravel.js?v=e39743c3"></script>
+<script src="scenarios/incendie-port-sable.js?v=e39743c3"></script>
+<script src="scenarios/penurie-febrilex.js?v=e39743c3"></script>
 <!-- Générateur du bouton « Scénario aléatoire » -->
-<script src="js/generateur.js?v=f88348ad"></script>
+<script src="js/generateur.js?v=e39743c3"></script>
 <!-- Traduction FR / EN de l'interface -->
-<script src="js/i18n.js?v=f88348ad"></script>
+<script src="js/i18n.js?v=e39743c3"></script>
 <script>
 /* Réglages de test : 180 s de délibération en partie réelle. */
 const DELIB_SECONDS = 30;
@@ -742,6 +865,13 @@ function pageHeadHTML(sub) {
   const tr = T();
   return `<header class="pagehead">${logoHTML(sub)}<button type="button" class="homebtn" data-act="home" aria-label="${tr.homeAria}" title="${tr.homeAria}">${ICON_HOME}</button></header>`;
 }
+/* En-tête de partie (spec 04) : logo, au centre la manche en cours et le bouton Dossier, maison. */
+function gameHeadHTML() {
+  const tr = T();
+  return `<header class="pagehead gamehead">${logoHTML(tr.versionVirtual)}
+      <div class="roundbar"><span class="eyebrow">${tr.roundOf(S.round + 1, SCENARIO.rounds.length)} · ${SCENARIO.title}</span><button type="button" class="btn ghost" data-act="dossier" aria-expanded="${Boolean(S.drawer)}">${tr.dossierBtn}</button></div>
+      <button type="button" class="homebtn" data-act="home" aria-label="${tr.homeAria}" title="${tr.homeAria}">${ICON_HOME}</button></header>`;
+}
 function homeHTML() {
   const tr = T();
   const fmt = (id, title, lead) => `<button type="button" class="fmt" data-act="mode" data-id="${id}" aria-pressed="${S.mode === id}"><b>${title}</b>${toggleHTML(S.mode === id)}<i>${lead}</i></button>`;
@@ -793,32 +923,45 @@ function printHTML() {
       </section>
     </main>`;
 }
-function scenarioPickHTML() {
+/* Spec 04 : icônes blanches en trait (tuiles de pôle, pastille du module). */
+const LINE_ICON = d => `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const POLE_ICON = {
+  politique: LINE_ICON(`<circle cx="24" cy="9" r="4"/><path d="M16 21c0-4.6 3.6-7.6 8-7.6s8 3 8 7.6"/><path d="M9 21h30v5H9z"/><path d="M13 26h22v16H13z"/><path d="M18 30h12v7H18z"/><path d="M8 42h32"/>`),
+  media: LINE_ICON(`<rect x="5" y="13" width="30" height="22" rx="3"/><circle cx="20" cy="24" r="7"/><circle cx="20" cy="24" r="2.8"/><path d="M11 13l3-5h10l3 5"/><rect x="28" y="29" width="16" height="13" rx="2"/><path d="M31 33h10M31 37.5h6"/>`),
+  reseaux: `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 6h22a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H15l-6 6v-6H6a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3z" fill="currentColor"/><path d="M20 19h21a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3h-3v6l-6-6H20a3 3 0 0 1-3-3V22a3 3 0 0 1 3-3z" fill="currentColor" stroke="#2a4d63" stroke-width="2.4"/></svg>`,
+  association: LINE_ICON(`<path d="M24 25c-6-4.4-9-7.8-9-10.8a4.5 4.5 0 0 1 9-1.2 4.5 4.5 0 0 1 9 1.2c0 3-3 6.4-9 10.8z"/><path d="M4 35h7l8 4.5h10l13-7.5a2.5 2.5 0 0 0-2.6-4.2L30 32h-9"/><path d="M21 32h6a2.5 2.5 0 0 0 0-5h-9l-7 4"/>`),
+  etranger: LINE_ICON(`<circle cx="24" cy="24" r="18"/><ellipse cx="24" cy="24" rx="8" ry="18"/><path d="M6 24h36M9 15h30M9 33h30M24 6v36"/>`),
+  entreprises: LINE_ICON(`<path d="M12 42V8h18v34"/><path d="M30 18h8v24"/><path d="M16 13h3M23 13h3M16 19h3M23 19h3M16 25h3M23 25h3M16 31h3M23 31h3M33 23h2M33 29h2"/><path d="M19.5 42v-6h3v6M7 42h35"/>`)
+};
+const MODULE_ICON = {
+  democratie: LINE_ICON(`<path d="M24 4v9"/><path d="M24 4h8l-2 2.5 2 2.5h-8"/><circle cx="16" cy="19" r="3"/><circle cx="24" cy="17" r="3"/><circle cx="32" cy="19" r="3"/><circle cx="11" cy="27" r="3"/><circle cx="20" cy="26" r="3"/><circle cx="28" cy="26" r="3"/><circle cx="37" cy="27" r="3"/><path d="M5 38c0-3.5 2.6-6 6-6s6 2.5 6 6M14 38c0-3.5 2.6-7 6-7s6 3.5 6 7M22 38c0-3.5 2.6-7 6-7s6 3.5 6 7M31 38c0-3.5 2.6-6 6-6s6 2.5 6 6"/><path d="M4 38h40v5H4z"/>`),
+  souverainete: LINE_ICON(`<path d="M24 4l16 6v12c0 10-7 17-16 21C15 39 8 32 8 22V10z"/><path d="M24 14l2.6 5.4 5.9.8-4.3 4.1 1 5.8L24 27.4l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"/>`)
+};
+/* Écran unique de préparation (spec 04) : tuiles de pôle à gauche, liste déroulante des scénarios à droite. */
+function setupHTML() {
   const tr = T(), list = moduleScenarios(S.module), m = MODULES.find(x => x.id === S.module) || MODULES[0];
-  return `${pageHeadHTML(tr.versionVirtual)}
-    <main class="page">
-      <div class="pagetitle"><button type="button" class="backlink" data-act="back">← ${tr.back}</button><span class="eyebrow">${tr.modulePrefix} ${modInfo(m).name}</span><h1>${tr.chooseScenario}</h1></div>
-      ${tr.scenarioNote ? `<p class="lang-note">${tr.scenarioNote}</p>` : ""}
-      <div class="scen-grid">${list.map(sc => `<button type="button" class="scen" data-act="scen" data-id="${sc.id}" aria-pressed="${S.choice === sc.id}">
-        <span class="eyebrow">${themeName(sc.theme)}</span><b>${sc.title}</b><span class="d">${sc.resume || sc.pitch}</span></button>`).join("")}
-        <button type="button" class="scen random" data-act="scen" data-id="random" aria-pressed="${S.choice === "random"}">
-        <span class="eyebrow">${tr.randomEyebrow}</span><b>${tr.randomTitle}</b><span class="d">${tr.randomDesc}</span></button></div>
-    </main>`;
-}
-function poleHTML() {
-  const tr = T(), sc = S.choice && S.choice !== "random" ? findScenario(S.choice) : null;
-  const recap = sc ? `<span class="eyebrow">${themeName(sc.theme)}</span><b>${sc.title}</b><span>${sc.resume || ""}</span>`
-    : `<span class="eyebrow">${tr.randomEyebrow}</span><b>${tr.randomTitle}</b><span>${tr.randomDesc}</span>`;
-  return `${pageHeadHTML(tr.versionVirtual)}
-    <main class="page">
-      <div class="pagetitle"><button type="button" class="backlink" data-act="back">← ${tr.back}</button><span class="eyebrow">${tr.chosenCase}</span></div>
-      <div class="recap">${recap}</div>
-      <div class="pagetitle"><h1>${tr.choosePole}</h1></div>
-      <p class="lead">${tr.poleLead}</p>
-      <div class="reflex">${tr.reflexHome}</div>
-      <div class="pick-grid">${POLES.map(p => `<button type="button" class="pick" style="${pc(p.id)}" data-act="pole" data-id="${p.id}" aria-pressed="${S.player === p.id}">
-        ${avatar(p.id)}<span class="t"><b>${poleName(p.id)}</b><span>${poleRole(p.id)}</span></span>${toggleHTML(S.player === p.id, "xs")}</button>`).join("")}</div>
-      <div class="bigbtns"><button type="button" class="bigbtn go" data-act="start" ${S.player ? "" : "disabled"}>${tr.startGame}</button></div>
+  const ready = Boolean(S.player && S.choice);
+  const item = sc => `<button type="button" class="scen-item" data-act="scen" data-id="${sc.id}" aria-pressed="${S.choice === sc.id}" title="${escAttr(sc.resume || "")}">
+      <span class="t"><b>${sc.title}</b><small>${themeName(sc.theme)}</small><span class="d">${sc.resume || ""}</span></span>
+      ${sceneHTML(sc.rounds[0].scene, "thumb")}</button>`;
+  return `<header class="pagehead gamehead">${logoHTML(tr.versionVirtual)}
+      <button type="button" class="modpill" data-act="back" title="${tr.changeModule}" aria-label="${tr.changeModule} · ${modInfo(m).name}">${MODULE_ICON[m.id] || ""}<b>${modInfo(m).name}</b>${toggleHTML(true, "xs")}</button>
+      <button type="button" class="homebtn" data-act="home" aria-label="${tr.homeAria}" title="${tr.homeAria}">${ICON_HOME}</button></header>
+    <main class="setup">
+      <section class="who">
+        <h1>${tr.whoPlay}</h1>
+        <p>${tr.whoPlayLead}</p>
+        <div class="tiles">${POLES.map(p => `<button type="button" class="tile" data-act="pole" data-id="${p.id}" aria-pressed="${S.player === p.id}" title="${poleRole(p.id)}"><b>${poleName(p.id)}</b>${POLE_ICON[p.id]}</button>`).join("")}</div>
+      </section>
+      <section class="scen-frame" aria-label="${tr.chooseScenario}">
+        <div class="scen-scroll" data-keep-scroll="scen">${list.map(item).join("")}</div>
+        <button type="button" class="scen-item random" data-act="scen" data-id="random" aria-pressed="${S.choice === "random"}"><span class="t"><b>${tr.randomTitle}</b><span class="d">${tr.randomDesc}</span></span></button>
+      </section>
+      <div class="setup-go">
+        ${tr.scenarioNote ? `<p class="lang-note">${tr.scenarioNote}</p>` : ""}
+        <button type="button" class="gobtn" data-act="start" ${ready ? "" : "disabled"}>${tr.startGame}</button>
+        <p class="hint" role="status">${ready ? "" : tr.setupHint}</p>
+      </div>
     </main>`;
 }
 function chatHTML() {
@@ -832,40 +975,34 @@ function timerText() {
 }
 function gameHTML() {
   const tr = T(), r = cur(), D = desinfo(), iAmD = S.player === D;
-  const head = `<header class="masthead">
-      <div class="row between"><span class="eyebrow">${tr.roundOf(S.round + 1, SCENARIO.rounds.length)} · ${r.title}</span><button type="button" class="btn ghost" data-act="home">${tr.restartBtn}</button></div>
-      <h2>${SCENARIO.title}</h2>
-    </header>${boardHTML()}`;
-  const oracle = `<div class="oracle"><span class="tag">${tr.oracleTag} · ${r.title}</span><p class="news blink">${r.headline}</p></div>`;
+  /* Spec 04 : tableau des scores en haut ; la manche et le bouton Dossier sont dans l'en-tête (gameHeadHTML). */
+  const head = boardHTML();
+  const oracle = `<div class="oracle"><span class="tag">${tr.oracleTag} · ${r.title}</span><p class="news blink" data-type>${r.headline}</p></div>`;
   let body = "";
 
   if (S.phase === "news") {
-    body = `<div class="scene">${drawScene(r.scene)}</div>${oracle}
-      <section class="panel">
-        <h3>${tr.contextTitle}</h3>
-        <div class="brief">${r.brief.map(t => `<p>${t}</p>`).join("")}</div>
-      </section>
-      ${S.dossier.length ? `<section class="panel"><h3>${tr.caseFileSoFar}</h3><div class="dossier"><ul>${S.dossier.map(x => `<li><strong>${x.title}</strong> · ${x.headline}<br><span class="muted">${x.fake ? tr.fakeInfoOf(poleName(x.fake.owner), x.fake.unmasked, x.fake.text) : tr.noFakeSoFar(poleName(x.desinfo))}</span></li>`).join("")}</ul></div></section>` : ""}
-      <section class="panel">
-        <h3>${tr.actorsTitle}</h3>
-        <div class="actors">${POLES.map(p => `<div class="actor" style="${pc(p.id)}">${avatar(p.id)}<span><b>${poleName(p.id)}${p.id === S.player ? tr.youDot : ""}${S.scores[p.id].out ? tr.discreditedDot : ""}</b>${SCENARIO.actors[p.id]}<br><span class="muted">${tr.wantsPrefix} ${lcFirst(INTEREST[p.id])}</span></span></div>`).join("")}</div>
-        ${iAmD
-          ? `<div class="secret"><span class="eyebrow">${tr.secretDesinfoTitle}</span><p>${tr.secretDesinfoText(lcFirst(INTEREST[D]))}</p></div>`
-          : `<p class="muted">${tr.notDesinfoHint}</p>`}
-        <div class="row"><button type="button" class="btn" data-act="tohand">${tr.viewHandBtn}</button></div>
-      </section>`;
+    body = `<div class="ctx">
+        <div class="ctx-text">${oracle}
+          <section class="panel ctx-panel">
+            <h3>${tr.contextTitle}</h3>
+            <div class="brief">${r.brief.map(t => `<p>${t}</p>`).join("")}</div>
+          </section>
+        </div>
+        ${sceneHTML(r.scene, "scene comic")}
+      </div>
+      <div class="deck">
+        <div class="backs" aria-hidden="true">${[-2, -1, 0, 1, 2].map(k => `<span class="back" style="--k:${k}"><b>Déclic</b></span>`).join("")}</div>
+        <button type="button" class="gobtn" data-act="tohand">${tr.viewHandBtn}</button>
+      </div>`;
   }
 
   if (S.phase === "hand") {
-    body = `${oracle}
-      <section class="panel">
-        <h3>${tr.handTitle}</h3>
-        ${iAmD
-          ? `<div class="secret"><span class="eyebrow">${tr.yourInterestEyebrow}</span><p>${tr.handDesinfoHint(INTEREST[D])}</p></div>`
-          : `<p class="muted">${tr.handHonestHint}</p>`}
-        <div class="cards">${S.hand.map((c, i) => cardHTML(c, { button: true, act: "pick", i, sel: S.pick === i, showLevel: true, pts: iAmD && c.kind === "vrai" ? 1 : undefined })).join("")}</div>
-        <div class="row"><button type="button" class="btn" data-act="confirm" ${S.pick === null ? "disabled" : ""}>${tr.submitCardBtn}</button></div>
-      </section>`;
+    const pts = c => c.kind === "faux" ? CRED[c.cred][1] : iAmD ? 1 : LEVEL[c.level][1];
+    body = `<div class="banner"><span>${tr.yourInterestLabel}</span> ${INTEREST[S.player]}</div>
+      ${iAmD ? `<div class="banner red">${tr.youAreDesinfo}</div>` : ""}
+      <div class="hand" role="group" aria-label="${tr.handTitle}">${S.hand.map((c, i) => handCardHTML(c, i, pts(c))).join("")}</div>
+      <div class="hand-go"><button type="button" class="gobtn" data-act="confirm" ${S.pick === null ? "disabled" : ""}>${tr.submitHandBtn}</button></div>
+      <p class="hand-hint">${iAmD ? tr.handDesinfoShort : tr.handHonestHint}</p>`;
   }
 
   if (S.phase === "flux") {
@@ -972,7 +1109,39 @@ function gameHTML() {
         <div class="row"><button type="button" class="btn" data-act="next">${!active(S.player) ? tr.nextDiscredited : S.round >= SCENARIO.rounds.length - 1 ? tr.nextFinal : tr.nextRoundBtn}</button></div>
       </section>`;
   }
-  return head + body + rulesHTML();
+  return head + body;
+}
+/* Carte de la main (spec 04) : cadre vert et ✓ pour une vraie info, cadre rouge et tampon « FAKE ! » pour une fausse. */
+const ICON_CHECK = `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#2e7d32"/><path d="M11 20.5l6 6 12-13" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+function handCardHTML(c, i, pts) {
+  const tr = T(), fake = c.kind === "faux";
+  const tag = fake ? `${credName(c.cred)} · ${c.techs.map(techName).join(", ")}` : levelName(c.level);
+  return `<button type="button" class="hcard ${fake ? "fake" : "true"}" data-act="pick" data-i="${i}" aria-pressed="${S.pick === i}">
+      ${fake ? `<span class="hstamp">${tr.stampFakeHand}</span>` : `<span class="hcheck" title="${tr.trueLabel}">${ICON_CHECK}</span>`}
+      <span class="sr-only">${fake ? tr.fakeLabel : tr.trueLabel} ·</span>
+      <span class="htxt">${c.text}</span>
+      <span class="hmeta">${tag}</span>
+      <span class="hsrc">${tr.sourcePrefix} ${c.src}</span>
+      <span class="hpts">${tr.interestPill(pts)}</span>
+    </button>`;
+}
+/* Panneau « Dossier » : dossier des manches, acteurs et intérêts, rappel du rôle et règles. */
+function drawerHTML() {
+  if (!S.drawer || S.screen !== "game") return "";
+  const tr = T(), D = desinfo(), iAmD = S.player === D;
+  return `<div class="drawer-bg" data-act="dossier"></div>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-label="${tr.dossierBtn}">
+      <div class="row between"><h2>${tr.dossierBtn}</h2><button type="button" class="btn ghost" data-act="dossier">${tr.closeBtn}</button></div>
+      ${S.phase === "news" || S.phase === "hand" ? (iAmD
+        ? `<div class="secret"><span class="eyebrow">${tr.secretDesinfoTitle}</span><p>${tr.secretDesinfoText(lcFirst(INTEREST[D]))}</p></div>`
+        : `<p class="muted">${tr.notDesinfoHint}</p>`) : ""}
+      ${S.dossier.length ? `<section class="panel"><h3>${tr.caseFileSoFar}</h3><div class="dossier"><ul>${S.dossier.map(x => `<li><strong>${x.title}</strong> · ${x.headline}<br><span class="muted">${x.fake ? tr.fakeInfoOf(poleName(x.fake.owner), x.fake.unmasked, x.fake.text) : tr.noFakeSoFar(poleName(x.desinfo))}</span></li>`).join("")}</ul></div></section>` : ""}
+      <section class="panel">
+        <h3>${tr.actorsTitle}</h3>
+        <div class="actors">${POLES.map(p => `<div class="actor" style="${pc(p.id)}">${avatar(p.id)}<span><b>${poleName(p.id)}${p.id === S.player ? tr.youDot : ""}${S.scores[p.id].out ? tr.discreditedDot : ""}</b>${SCENARIO.actors[p.id]}<br><span class="muted">${tr.wantsPrefix} ${lcFirst(INTEREST[p.id])}</span></span></div>`).join("")}</div>
+      </section>
+      ${rulesHTML()}
+    </aside>`;
 }
 function endHTML() {
   const tr = T();
@@ -1010,10 +1179,47 @@ const drawScene = spec => {
   try { return typeof window.sceneSVG === "function" ? window.sceneSVG(spec) : ""; }
   catch (e) { console.warn("Illustration indisponible :", spec, e); return ""; }
 };
+/* Image comics de la manche (spec 04) : assets/scenes/<type>.webp, sans texte.
+   Si l'image n'existe pas encore, on affiche l'illustration SVG à la place (sceneFallback). */
+const escAttr = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+const sceneType = spec => String(spec || "").split(":")[0] || "ville";
+const NO_SCENE_IMG = new Set();
+const fillSVG = svg => svg.replace("<svg ", `<svg preserveAspectRatio="xMidYMid slice" `);
+function sceneHTML(spec, cls = "scene") {
+  const type = sceneType(spec);
+  if (NO_SCENE_IMG.has(type)) return `<div class="${cls}">${fillSVG(drawScene(spec))}</div>`;
+  return `<div class="${cls}" data-spec="${escAttr(spec || "")}"><img src="assets/scenes/${type}.webp" alt="" onerror="sceneFallback(this)"></div>`;
+}
+function sceneFallback(img) {
+  const box = img.parentNode;
+  if (!box) return;
+  NO_SCENE_IMG.add(sceneType(box.dataset.spec));
+  box.innerHTML = fillSVG(drawScene(box.dataset.spec));
+}
+/* Titre du bulletin ORACLE qui s'écrit lettre à lettre, une fois par manche. */
+let typedKey = "";
+function typeHeadline() {
+  const el = $app.querySelector("[data-type]");
+  if (!el) return;
+  const key = `${S.scen}-${S.round}`;
+  const calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (typedKey === key || calm) return;
+  typedKey = key;
+  const full = el.textContent;
+  let n = 0;
+  el.textContent = "";
+  const timer = setInterval(() => {
+    if (!el.isConnected) { clearInterval(timer); return; }
+    n += 1;
+    el.textContent = full.slice(0, n);
+    if (n >= full.length) clearInterval(timer);
+  }, 28);
+}
 const $app = document.getElementById("app");
 /* Écrans pleine largeur (spec 03) ; la partie et la fin gardent la colonne centrale, sous l'en-tête logo + maison. */
-const VIEWS = { home: homeHTML, modules: modulesHTML, scenarios: scenarioPickHTML, poles: poleHTML, print: printHTML };
-const BACK = { modules: "home", print: "home", scenarios: "modules", poles: "scenarios" };
+/* « poles » : ancien écran de choix du pôle (avant la spec 04), gardé pour reprendre une sauvegarde. */
+const VIEWS = { home: homeHTML, modules: modulesHTML, scenarios: setupHTML, poles: setupHTML, print: printHTML };
+const BACK = { modules: "home", print: "home", scenarios: "modules", poles: "modules" };
 let toastMsg = "", toastTimer = 0;
 function toast(msg) {
   toastMsg = msg; render();
@@ -1023,9 +1229,15 @@ function toast(msg) {
 function render() {
   document.body.classList.add("dk");
   const view = VIEWS[S.screen];
-  $app.className = view ? "wrap bleed" : "wrap";
-  $app.innerHTML = (view ? view() : pageHeadHTML(T().versionVirtual) + (S.screen === "end" ? endHTML() : gameHTML()))
+  const wide = S.screen === "game" && (S.phase === "news" || S.phase === "hand");
+  /* La liste des scénarios garde sa position de défilement d'un rendu à l'autre. */
+  const kept = {};
+  $app.querySelectorAll("[data-keep-scroll]").forEach(el => { kept[el.dataset.keepScroll] = el.scrollTop; });
+  $app.className = view ? "wrap bleed" : `wrap game${wide ? " wide" : ""}`;
+  $app.innerHTML = (view ? view() : S.screen === "end" ? pageHeadHTML(T().versionVirtual) + endHTML() : gameHeadHTML() + gameHTML() + drawerHTML())
     + (toastMsg ? `<div class="toast" role="status">${toastMsg}</div>` : "");
+  $app.querySelectorAll("[data-keep-scroll]").forEach(el => { if (kept[el.dataset.keepScroll]) el.scrollTop = kept[el.dataset.keepScroll]; });
+  typeHeadline();
 }
 $app.addEventListener("click", ev => {
   const b = ev.target.closest("[data-act]");
@@ -1070,11 +1282,14 @@ $app.addEventListener("click", ev => {
       S.hint = false; S.screen = "scenarios"; scroll = true; break;
     case "public": toast(T().publicSoon); return;
     case "soon": toast(T().soonPage(T().nav[id])); return;
-    case "scen": S.choice = id; S.screen = "poles"; scroll = true; break;
+    case "scen": S.choice = id; break;
+    case "dossier": S.drawer = !S.drawer; break;
   }
   render();
   if (scroll) window.scrollTo({ top: 0, behavior: "smooth" });
 });
+
+document.addEventListener("keydown", ev => { if (ev.key === "Escape" && S.drawer) { S.drawer = false; render(); } });
 
 /* Horloge de délibération */
 let shownMsgs = -1;
