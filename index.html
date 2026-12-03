@@ -15,7 +15,7 @@
   --bg: #dfeefa; --paper: #ffffff; --paper-2: #f1f6fb; --ink: #1d2433; --muted: #55607a; --line: #1d2433;
   --sun: #ffcc33; --sun-ink: #1d2433; --sky: #9fd3f5; --sea: #2f86c9; --sea-2: #2470ad;
   --red: #e5484d; --red-soft: #ffe1e1; --green: #23a55a; --green-soft: #d9f5e4; --oracle: #182234; --oracle-fg: #bff5df; --oracle-dim: #7ea89a;
-  --p-journaux: #3e63dd; --p-reseaux: #e93d82; --p-entreprises: #2a9d4b; --p-etranger: #8e4ec6; --p-politique: #f76b15;
+  --p-media: #3e63dd; --p-reseaux: #e93d82; --p-entreprises: #2a9d4b; --p-association: #8e4ec6; --p-politique: #f76b15;
   --f-display: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
   --f-body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
@@ -43,7 +43,7 @@ button { font: inherit; cursor: pointer; color: inherit; }
 .btn:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
 .btn:disabled { opacity: .45; cursor: not-allowed; }
 .btn.ghost { background: var(--paper); font-size: .92rem; padding: 7px 14px; }
-:focus-visible { outline: 3px solid var(--p-journaux); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--p-media); outline-offset: 2px; }
 
 .masthead { display: grid; gap: 6px; }
 .seal { font-family: var(--f-mono); font-size: .78rem; color: var(--muted); }
@@ -175,6 +175,19 @@ details summary { cursor: pointer; font-family: var(--f-display); font-weight: 6
 .print-kit { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
 .print-kit div { border: 2px dashed var(--line); border-radius: 12px; padding: 10px 12px; background: var(--paper-2); font-size: .88rem; }
 .print-kit b { display: block; font-family: var(--f-display); font-weight: 600; }
+/* Choix du scénario : 8 boutons + scénario aléatoire (spec 02) */
+.scen-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.scen { text-align: left; border: 2.5px solid var(--line); background: var(--paper); border-radius: 14px; padding: 12px 14px; display: grid; gap: 4px; align-content: start; box-shadow: var(--pop); }
+.scen b { font-family: var(--f-display); font-weight: 600; font-size: 1.05rem; }
+.scen .d { font-size: .86rem; color: var(--muted); }
+.scen[aria-pressed="true"] { background: #fff6cc; box-shadow: 0 0 0 4px var(--sun), var(--pop); }
+body.hud .scen { position: relative; background: var(--h-panel); border: 1px solid var(--h-line); border-radius: 2px; box-shadow: inset 0 0 24px rgba(127, 212, 255, .06); color: var(--h-text); }
+body.hud .scen b { font-family: var(--f-title); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--h-bright); font-size: .92rem; }
+body.hud .scen .eyebrow { color: var(--h-cyan); }
+body.hud .scen .d { color: var(--h-dim); }
+body.hud .scen:hover { border-color: var(--h-cyan); }
+body.hud .scen[aria-pressed="true"] { background: linear-gradient(180deg, rgba(127, 212, 255, .22), rgba(127, 212, 255, .06)); border-color: var(--h-cyan); box-shadow: 0 0 18px rgba(127, 212, 255, .35); }
+body.hud .scen.random { border-style: dashed; }
 @media (max-width: 520px) { .tabs { grid-template-columns: 1fr; } }
 
 /* Écran de démarrage : interface HUD « guerre de l'information » (bleu nuit, lignes lumineuses, cadres à crochets) */
@@ -250,6 +263,7 @@ body.hud .btn:disabled { background: rgba(127, 212, 255, .25); color: var(--h-di
 
 <!-- Scénarios : un fichier par affaire dans scenarios/. Pour en ajouter un, copier un fichier existant et ajouter sa ligne ici. -->
 <script>window.DECLIC_SCENARIOS = [];</script>
+<script src="scenarios/hautes-brumes.js"></script>
 <script src="scenarios/ecole-valbrune.js"></script>
 <script src="scenarios/usine-meridia.js"></script>
 <script src="scenarios/riviere-orsanne.js"></script>
@@ -260,16 +274,18 @@ body.hud .btn:disabled { background: rgba(127, 212, 255, .25); color: var(--h-di
 <script src="scenarios/directive-europa.js"></script>
 <script src="scenarios/deepfake-ministre.js"></script>
 <script src="scenarios/hopitaux-rancon.js"></script>
+<!-- Générateur du bouton « Scénario aléatoire » -->
+<script src="js/generateur.js"></script>
 <script>
 /* Réglages de test : 180 s de délibération en partie réelle. */
 const DELIB_SECONDS = 30;
 const BOT_THINK_SECONDS = 5;
 
 const POLES = [
-  { id: "journaux", name: "Journaux" },
+  { id: "media", name: "Média" },
   { id: "reseaux", name: "Réseaux sociaux" },
   { id: "entreprises", name: "Entreprises" },
-  { id: "etranger", name: "Puissance étrangère" },
+  { id: "association", name: "Association" },
   { id: "politique", name: "Politique" }
 ];
 const TECHS = {
@@ -280,288 +296,18 @@ const TECHS = {
   polarisation: ["Polarisation", "On désigne un camp coupable, « eux » contre « nous », pour diviser."],
   dilemme: ["Faux dilemme", "On réduit le choix à deux options extrêmes, comme s’il n’y en avait pas d’autres."]
 };
-/* Intérêt permanent de chaque pôle, connu de tous : il ne change pas de toute la partie. */
-let INTEREST = {
-  journaux: "Protéger les ventes de gaz de Thermigaz, son propriétaire",
-  reseaux: "Faire le buzz et gagner des abonnés",
-  entreprises: "Défendre le parc et son image",
-  etranger: "Garder Frankia dépendante de son gaz",
-  politique: "Prendre la mairie à Hélène Varlin"
-};
+/* Intérêt permanent de chaque pôle, connu de tous : défini par le scénario, il ne change pas de toute la partie. */
+let INTEREST = {};
 const LEVEL = { banale: ["Banale", 1], surprenante: ["Surprenante", 1], invraisemblable: ["Invraisemblable mais vraie", 2] };
 const CRED = { 1: ["Crédible", 3], 2: ["Douteuse", 5], 3: ["Invraisemblable", 8] };
 
-/* Scénario : une affaire fictive qui avance sur 5 manches. Chaque manche a son désinformateur, gardé secret. */
-let SCENARIO = {
-  title: "L’affaire des Hautes-Brumes",
-  pitch: "Frankia construit un immense parc éolien au large de NordTerre. Pendant deux ans, chaque étape du projet déchaîne les passions, et chaque pôle d’influence a quelque chose à y gagner.",
-  actors: {
-    entreprises: "Ventura Énergie, société qui construit le parc",
-    journaux: "Le Courrier de NordTerre, journal local du groupe Thermigaz",
-    reseaux: "@LeoNordVlog, influenceur local",
-    politique: "Bruno Tessaud, opposant à la maire Hélène Varlin",
-    etranger: "République de Gazovie, voisin exportateur de gaz"
-  },
-  rounds: [
-    {
-      title: "Semaine 1 · L’annonce", scene: "annonce",
-      headline: "Frankia annonce le parc éolien des Hautes-Brumes : 60 éoliennes au large de NordTerre.",
-      brief: [
-        "Le gouvernement de Frankia lance le parc éolien des Hautes-Brumes : 60 éoliennes à 18 km des côtes de NordTerre, une ville de 42 000 habitants.",
-        "Le projet doit réduire la dépendance du pays au gaz importé. Aujourd’hui, une grande partie de ce gaz vient de la République de Gazovie, le pays voisin.",
-        "À NordTerre, les avis sont partagés : les pêcheurs s’inquiètent pour leur travail, les commerçants espèrent des emplois. Les élections municipales ont lieu dans un an."
-      ],
-      fakesOf: "reseaux",
-      fakes: [
-        { id: "r1-f1", cred: 1, text: "Les touristes annulent déjà leurs vacances à NordTerre à cause du projet d’éoliennes.", src: "Story de @LeoNordVlog, « d’après des hôteliers »", techs: ["autorite"], why: "Aucun hôtelier n’est nommé et l’office du tourisme ne note aucune annulation. Une source vague sert de caution à une rumeur qui fait réagir." },
-        { id: "r1-f2", cred: 2, text: "Les éoliennes vont bloquer la mer : plus aucun bateau ne pourra sortir du port ! Partagez vite !", src: "Vidéo de @LeoNordVlog", techs: ["urgence", "emotion"], why: "Le parc est à 18 km des côtes et des couloirs de navigation sont prévus. La peur et « partagez vite » servent à faire des vues." },
-        { id: "r1-f3", cred: 3, text: "Tout NordTerre est contre le parc : 100 % des habitants interrogés disent non !", src: "Sondage dans les commentaires de @LeoNordVlog", techs: ["consensus"], why: "Un sondage dans ses propres commentaires ne représente pas la ville. « 100 % » et « tout NordTerre » fabriquent un faux consensus." }
-      ],
-      trues: [
-        { id: "r1-t1", level: "banale", text: "Le parc comptera 60 éoliennes, installées à 18 km des côtes.", src: "Dossier officiel du projet" },
-        { id: "r1-t2", level: "banale", text: "Les élections municipales de NordTerre auront lieu dans un an.", src: "Préfecture" },
-        { id: "r1-t3", level: "banale", text: "Ventura Énergie a été choisie pour construire et exploiter le parc.", src: "Appel d’offres publié par l’État" },
-        { id: "r1-t4", level: "banale", text: "Le chantier doit durer deux ans.", src: "Dossier officiel du projet" },
-        { id: "r1-t5", level: "surprenante", text: "Frankia achète 38 % de son gaz à la République de Gazovie.", src: "Agence nationale de l’énergie" },
-        { id: "r1-t6", level: "surprenante", text: "Des couloirs de navigation de 2 km de large sont prévus entre les éoliennes.", src: "Préfecture maritime" },
-        { id: "r1-t7", level: "surprenante", text: "@LeoNordVlog a gagné 10 000 abonnés en une semaine avec ses vidéos sur le projet.", src: "Statistiques publiques de son compte" },
-        { id: "r1-t8", level: "invraisemblable", text: "Une seule pale d’éolienne mesure 107 mètres, plus qu’un terrain de football.", src: "Fiche technique du constructeur" },
-        { id: "r1-t9", level: "invraisemblable", text: "Les écoliers de NordTerre vont voter pour donner un nom à chaque éolienne.", src: "Mairie de NordTerre" }
-      ]
-    },
-    {
-      title: "Mois 2 · La réunion publique", scene: "reunion",
-      headline: "Réunion publique houleuse à NordTerre : 600 personnes débattent du parc éolien.",
-      brief: [
-        "La réunion publique sur le parc a rempli la salle des fêtes de NordTerre. Pêcheurs et défenseurs du projet se sont opposés pendant trois heures.",
-        "Ventura Énergie a présenté ses chiffres : 340 emplois pendant le chantier et de l’électricité pour 450 000 foyers.",
-        "Le Courrier de NordTerre couvre l’affaire chaque jour. De l’autre côté de la frontière, la télévision d’État de Gazovie parle aussi beaucoup du projet."
-      ],
-      fakesOf: "etranger",
-      fakes: [
-        { id: "r2-f1", cred: 1, text: "Selon un rapport d’ingénieurs, les éoliennes des Hautes-Brumes ne produiront que 40 % de l’électricité promise.", src: "Institut continental de l’énergie (rapport non publié)", techs: ["autorite"], why: "L’« institut » n’existe pas et le rapport reste introuvable. Le chiffre de 40 % n’a aucune source vérifiable : la fausse autorité suffit à semer le doute." },
-        { id: "r2-f2", cred: 2, text: "Le parc coûtera 3 000 € à chaque famille : soit on arrête tout, soit Frankia est ruinée.", src: "Article partagé par des comptes créés il y a une semaine", techs: ["dilemme", "emotion"], why: "Le parc est payé par la vente de son électricité, pas par une taxe de 3 000 €. Des comptes tout neufs qui partagent en masse : c’est le signe d’une campagne organisée." },
-        { id: "r2-f3", cred: 3, text: "Tous les scientifiques sont d’accord : à cause des éoliennes, la mer sera vide de poissons dans 5 ans.", src: "Vidéo virale sans auteur", techs: ["consensus", "urgence"], why: "Aucune étude ne dit cela, et les scientifiques ne sont pas « tous d’accord ». Les fondations des éoliennes servent même d’abri à certaines espèces." }
-      ],
-      trues: [
-        { id: "r2-t1", level: "banale", text: "600 personnes ont participé à la réunion publique.", src: "Mairie de NordTerre" },
-        { id: "r2-t2", level: "banale", text: "Le chantier doit créer 340 emplois, dont 120 à NordTerre.", src: "Ventura Énergie, chiffres contrôlés par la préfecture" },
-        { id: "r2-t3", level: "banale", text: "Le parc doit fournir l’électricité de l’équivalent de 450 000 foyers.", src: "Régulateur de l’énergie" },
-        { id: "r2-t4", level: "banale", text: "Un registre est ouvert en mairie pour recueillir l’avis des habitants.", src: "Mairie de NordTerre" },
-        { id: "r2-t5", level: "surprenante", text: "Le Courrier de NordTerre appartient au groupe Thermigaz, distributeur de gaz de la région.", src: "Registre des entreprises" },
-        { id: "r2-t6", level: "surprenante", text: "La télévision d’État de Gazovie a consacré 14 reportages au parc en un mois.", src: "Observatoire des médias de Frankia" },
-        { id: "r2-t7", level: "surprenante", text: "Les pêcheurs ont obtenu une indemnisation pendant toute la durée des travaux.", src: "Accord signé avec le comité des pêches" },
-        { id: "r2-t8", level: "invraisemblable", text: "Les fondations des éoliennes serviront de récif artificiel pour les poissons et les homards.", src: "Observatoire marin de NordTerre" },
-        { id: "r2-t9", level: "invraisemblable", text: "Un pêcheur de 81 ans a parlé 20 minutes et a été applaudi par les deux camps.", src: "Le Courrier de NordTerre" }
-      ]
-    },
-    {
-      title: "Mois 9 · La tempête", scene: "tempete",
-      headline: "Tempête Ondine : une pale d’éolienne se brise sur le chantier des Hautes-Brumes.",
-      brief: [
-        "La tempête Ondine a frappé NordTerre avec des vents à 140 km/h. Sur le chantier, la pale d’une éolienne en cours de montage s’est brisée et est tombée en mer.",
-        "Personne n’a été blessé. La préfecture a ouvert une enquête, et Ventura Énergie doit s’expliquer.",
-        "Sur les réseaux, les vidéos de la pale cassée tournent en boucle. Le chantier est à l’arrêt."
-      ],
-      fakesOf: "entreprises",
-      fakes: [
-        { id: "r3-f1", cred: 1, text: "La pale a été sabotée par des opposants au projet, affirme un expert en sécurité.", src: "Communiqué de Ventura Énergie", techs: ["autorite", "polarisation"], why: "L’« expert » n’est pas nommé et aucune trace de sabotage n’a été trouvée. Accuser les opposants détourne l’attention d’un défaut de montage." },
-        { id: "r3-f2", cred: 2, text: "Aucun incident sur le chantier : la vidéo de la pale cassée est un montage.", src: "Compte officiel de Ventura Énergie", techs: ["autorite"], why: "La préfecture a confirmé l’accident et ouvert une enquête. Un compte « officiel » peut aussi mentir quand il défend son image." },
-        { id: "r3-f3", cred: 3, text: "Soit on fait confiance à Ventura, soit Frankia retourne à la bougie : il n’y a pas d’autre choix.", src: "Publicité de Ventura Énergie dans la presse", techs: ["dilemme"], why: "Il existe d’autres choix : enquête indépendante, contrôles renforcés, autres constructeurs. Le faux dilemme évite de parler de l’accident." }
-      ],
-      trues: [
-        { id: "r3-t1", level: "banale", text: "Les vents ont atteint 140 km/h pendant la tempête Ondine.", src: "Service météo national" },
-        { id: "r3-t2", level: "banale", text: "Personne n’a été blessé lors de la chute de la pale.", src: "Préfecture" },
-        { id: "r3-t3", level: "banale", text: "La préfecture a ouvert une enquête sur l’accident.", src: "Communiqué de la préfecture" },
-        { id: "r3-t4", level: "banale", text: "Le chantier est suspendu pendant deux semaines.", src: "Préfecture" },
-        { id: "r3-t5", level: "surprenante", text: "Le constructeur avait signalé un défaut sur un lot de boulons trois mois plus tôt.", src: "Document publié par l’inspection du travail" },
-        { id: "r3-t6", level: "surprenante", text: "Ventura Énergie a acheté une pleine page de publicité dans le Courrier de NordTerre cette semaine.", src: "Le Courrier de NordTerre, page 7" },
-        { id: "r3-t7", level: "surprenante", text: "Les éoliennes terminées s’arrêtent automatiquement au-dessus de 90 km/h de vent.", src: "Fiche technique du constructeur" },
-        { id: "r3-t8", level: "invraisemblable", text: "La pale tombée en mer a été repérée grâce à un phoque équipé d’une balise scientifique.", src: "Observatoire marin de NordTerre" },
-        { id: "r3-t9", level: "invraisemblable", text: "Un morceau de pale s’est échoué sur une plage à 30 km, et un artiste veut en faire une sculpture.", src: "Mairie de Port-Lune" }
-      ]
-    },
-    {
-      title: "Mois 12 · La campagne", scene: "campagne",
-      headline: "Municipales à NordTerre : le parc éolien devient le sujet n°1 de la campagne.",
-      brief: [
-        "Les élections municipales de NordTerre ont lieu dans trois semaines. Le parc éolien est devenu le sujet n°1 de la campagne.",
-        "La maire sortante, Hélène Varlin, soutient le projet. Son principal adversaire, Bruno Tessaud, demande un moratoire d’un an.",
-        "Le rapport d’enquête sur la tempête ne sortira qu’après l’élection. Un groupe d’habitants a aussi saisi le tribunal."
-      ],
-      fakesOf: "politique",
-      fakes: [
-        { id: "r4-f1", cred: 1, text: "La maire Hélène Varlin a touché de l’argent de Ventura Énergie pour soutenir le parc.", src: "« Un proche du dossier », sous couvert d’anonymat", techs: ["autorite"], why: "Aucun document, aucune preuve. Une source anonyme, trois semaines avant le vote, au profit de son adversaire." },
-        { id: "r4-f2", cred: 2, text: "Voter Varlin, c’est accepter qu’une pale tombe un jour sur vos enfants.", src: "Tract de campagne de Bruno Tessaud", techs: ["emotion", "polarisation"], why: "L’accident n’a fait aucun blessé et a eu lieu en mer, à 18 km. Faire peur pour ses enfants empêche de réfléchir au vrai débat." },
-        { id: "r4-f3", cred: 3, text: "Sondage : 9 habitants sur 10 veulent arrêter le parc.", src: "Sondage en ligne sur la page de soutien à Bruno Tessaud", techs: ["consensus"], why: "Un sondage fait auprès des soutiens d’un candidat ne représente pas la ville. « 9 sur 10 » fabrique un faux consensus." }
-      ],
-      trues: [
-        { id: "r4-t1", level: "banale", text: "Les élections municipales ont lieu dans trois semaines.", src: "Préfecture" },
-        { id: "r4-t2", level: "banale", text: "Bruno Tessaud demande un moratoire d’un an sur le chantier.", src: "Programme officiel de Bruno Tessaud" },
-        { id: "r4-t3", level: "banale", text: "Hélène Varlin soutient la poursuite du projet.", src: "Programme officiel d’Hélène Varlin" },
-        { id: "r4-t4", level: "banale", text: "Un débat télévisé entre les deux candidats est prévu jeudi.", src: "Télé NordTerre" },
-        { id: "r4-t5", level: "surprenante", text: "Un groupe d’habitants a déposé un recours contre le parc devant le tribunal.", src: "Greffe du tribunal administratif" },
-        { id: "r4-t6", level: "surprenante", text: "Le rapport d’enquête sur la tempête sortira après l’élection.", src: "Préfecture" },
-        { id: "r4-t7", level: "surprenante", text: "Une association qui soutient Tessaud est financée en partie depuis la Gazovie.", src: "Comptes de campagne publiés" },
-        { id: "r4-t8", level: "invraisemblable", text: "Un sondage sérieux donne les deux candidats exactement à égalité : 50 % chacun.", src: "Institut national de sondage (1 000 personnes interrogées)" },
-        { id: "r4-t9", level: "invraisemblable", text: "Bruno Tessaud a lui-même travaillé deux ans chez Ventura Énergie.", src: "Son CV officiel" }
-      ]
-    },
-    {
-      title: "Mois 24 · L’inauguration", scene: "inauguration",
-      headline: "Le parc des Hautes-Brumes est inauguré : les 60 éoliennes tournent.",
-      brief: [
-        "Deux ans après l’annonce, le parc des Hautes-Brumes est inauguré. Les 60 éoliennes tournent au large de NordTerre.",
-        "Le rapport d’enquête est enfin sorti : la pale de la tempête est tombée à cause d’un lot de boulons défectueux, depuis remplacé.",
-        "Le prix du gaz baisse en Frankia. Le groupe Thermigaz, distributeur de gaz de la région, annonce une baisse de ses ventes."
-      ],
-      fakesOf: "journaux",
-      fakes: [
-        { id: "r5-f1", cred: 1, text: "Les factures d’électricité vont augmenter de 30 % à cause du parc, selon nos informations.", src: "Le Courrier de NordTerre, « selon nos informations »", techs: ["autorite"], why: "Le régulateur prévoit une légère baisse. « Selon nos informations » ne cite aucune source. Le journal appartient à Thermigaz, qui perd des clients avec l’éolien." },
-        { id: "r5-f2", cred: 2, text: "Depuis l’inauguration, les habitants dorment mal à cause du bruit : partout en ville, on ne parle que de ça.", src: "Éditorial du Courrier de NordTerre", techs: ["consensus", "emotion"], why: "Les éoliennes sont à 18 km et inaudibles depuis la ville. « Partout en ville » invente un consensus." },
-        { id: "r5-f3", cred: 3, text: "Ceux qui défendent l’éolien méprisent les familles qui se chauffent au gaz.", src: "Une du Courrier de NordTerre", techs: ["polarisation"], why: "Personne n’a dit cela. Opposer deux camps de familles divise, et protège les ventes de gaz de Thermigaz, propriétaire du journal." }
-      ],
-      trues: [
-        { id: "r5-t1", level: "banale", text: "Les 60 éoliennes du parc fonctionnent depuis lundi.", src: "Ventura Énergie, confirmé par le régulateur" },
-        { id: "r5-t2", level: "banale", text: "L’accident de la tempête était dû à un lot de boulons défectueux.", src: "Rapport d’enquête de la préfecture" },
-        { id: "r5-t3", level: "banale", text: "Le prix du gaz a baissé de 8 % en Frankia ce trimestre.", src: "Agence nationale de l’énergie" },
-        { id: "r5-t4", level: "banale", text: "La mairie a organisé une fête sur le port pour l’inauguration.", src: "Mairie de NordTerre" },
-        { id: "r5-t5", level: "surprenante", text: "Thermigaz annonce une baisse de 12 % de ses ventes de gaz dans la région.", src: "Rapport annuel de Thermigaz" },
-        { id: "r5-t6", level: "surprenante", text: "Thermigaz, propriétaire du Courrier de NordTerre, est le premier distributeur de gaz de la région.", src: "Registre des entreprises" },
-        { id: "r5-t7", level: "surprenante", text: "Les éoliennes sont inaudibles depuis la côte, à 18 km.", src: "Mesures de l’agence de l’environnement" },
-        { id: "r5-t8", level: "invraisemblable", text: "Des homards se sont déjà installés au pied des éoliennes, comme l’avaient prévu les biologistes.", src: "Observatoire marin de NordTerre" },
-        { id: "r5-t9", level: "invraisemblable", text: "L’éolienne n°1 a été baptisée « Mamie Ginette » par les écoliers.", src: "Mairie de NordTerre" }
-      ]
-    }
-  ]
-};
-/* Fausses infos des autres pôles, manche par manche : chacune sert l’intérêt permanent de son pôle.
-   Dans chaque liste : crédible, douteuse, invraisemblable. */
-const f = (text, src, techs, why) => ({ text, src, techs, why });
-const MORE_FAKES = [
-  { /* Manche 1 · L’annonce */
-    journaux: [
-      f("Le parc des Hautes-Brumes coûtera deux fois plus cher que prévu, selon des experts.", "Le Courrier de NordTerre, « selon des experts »", ["autorite"], "Aucun expert n’est nommé et le budget officiel vient d’être publié. Le journal appartient à Thermigaz, qui vend le gaz que l’éolien remplacera."),
-      f("Avec ces éoliennes, NordTerre risque des coupures de courant tout l’hiver : il faut agir avant qu’il soit trop tard.", "Éditorial du Courrier de NordTerre", ["urgence", "emotion"], "Le parc ne sera pas branché avant deux ans, et le réseau garde ses autres sources. La peur du froid sert les intérêts du gaz."),
-      f("Tous les habitants de NordTerre préfèrent le chauffage au gaz : le sondage est sans appel.", "Sondage du Courrier auprès de ses abonnés", ["consensus"], "Un sondage auprès de ses propres abonnés ne représente pas la ville. « Tous les habitants » fabrique un faux consensus.")
-    ],
-    entreprises: [
-      f("Le parc des Hautes-Brumes fera baisser les factures d’électricité de 40 % dès son ouverture.", "Brochure de Ventura Énergie", ["autorite"], "Aucune étude ne promet une telle baisse ; le régulateur parle d’un effet léger. La brochure d’une entreprise n’est pas une source neutre."),
-      f("Tous les pêcheurs de NordTerre soutiennent le projet, nous l’avons vérifié.", "Communiqué de Ventura Énergie", ["consensus"], "Les pêcheurs sont au contraire inquiets. Affirmer que « tous » soutiennent le projet efface les opposants."),
-      f("Soit on construit le parc, soit NordTerre restera dans le noir : il n’y a pas d’autre option.", "Publicité de Ventura Énergie", ["dilemme"], "D’autres sources d’énergie existent. Le faux dilemme coupe court au débat.")
-    ],
-    etranger: [
-      f("Selon un rapport d’ingénieurs, les éoliennes en mer tombent en panne une semaine sur deux.", "Institut continental de l’énergie (rapport non publié)", ["autorite"], "L’institut est introuvable et les pannes réelles sont bien plus rares. La fausse autorité fait douter de l’éolien, et garde Frankia cliente du gaz de Gazovie."),
-      f("Les éoliennes vont faire flamber les prix : les familles modestes de NordTerre paieront pour les riches des grandes villes.", "Comptes créés il y a une semaine, partagés en masse", ["polarisation", "emotion"], "Rien ne le montre. Opposer modestes et riches divise, et des comptes tout neufs qui partagent en masse signalent une campagne organisée."),
-      f("Le gaz est la seule énergie fiable : tous les pays sérieux abandonnent l’éolien.", "Télévision d’État de Gazovie", ["consensus"], "De nombreux pays construisent des parcs éoliens. « Tous les pays » est un faux consensus, diffusé par le pays qui vend le gaz.")
-    ],
-    politique: [
-      f("La maire Hélène Varlin a signé le projet sans consulter le conseil municipal.", "« Un proche de la mairie », sous couvert d’anonymat", ["autorite"], "Le projet est décidé par l’État, et le conseil municipal en a débattu. La source anonyme ne peut pas être vérifiée."),
-      f("Avec Varlin, NordTerre perdra son port et ses pêcheurs : changeons de maire avant qu’il soit trop tard !", "Tract de Bruno Tessaud", ["urgence", "emotion"], "Le port reste ouvert et des couloirs de navigation sont prévus. La peur et l’urgence servent la campagne."),
-      f("Soit Tessaud, soit des éoliennes partout : NordTerre doit choisir.", "Affiche de Bruno Tessaud", ["dilemme"], "Le parc est en mer, à 18 km, et le maire ne décide pas seul du projet. Le faux dilemme réduit l’élection à un seul sujet.")
-    ]
-  },
-  { /* Manche 2 · La réunion publique */
-    journaux: [
-      f("La réunion publique a tourné à l’émeute : la police a dû intervenir.", "Le Courrier de NordTerre, « selon nos informations »", ["autorite", "emotion"], "La mairie et la préfecture n’ont signalé aucun incident. Exagérer la colère noircit un projet qui menace les ventes de Thermigaz, propriétaire du journal."),
-      f("Les habitants l’ont dit haut et fort à la réunion : NordTerre veut garder le gaz.", "Éditorial du Courrier de NordTerre", ["consensus"], "Les avis étaient partagés. Parler au nom de « NordTerre » invente un consensus, au profit du propriétaire du journal."),
-      f("Soit on arrête l’éolien, soit les 300 salariés de Thermigaz perdent leur travail.", "Une du Courrier de NordTerre", ["dilemme", "emotion"], "Aucune suppression d’emploi n’est annoncée chez Thermigaz. Le faux dilemme cache que le journal défend son propriétaire.")
-    ],
-    reseaux: [
-      f("En direct de la réunion : Ventura Énergie avoue que les éoliennes ne marcheront pas !", "Live de @LeoNordVlog", ["emotion"], "Personne n’a dit cela : la phrase est coupée et sortie de son contexte. Un titre choc rapporte des vues."),
-      f("URGENT : la mairie veut interdire la pêche dès l’an prochain. Partagez avant qu’ils effacent tout !", "Story de @LeoNordVlog", ["urgence"], "Aucune interdiction n’est prévue, les pêcheurs sont même indemnisés. « Avant qu’ils effacent tout » pousse à partager sans vérifier."),
-      f("Tout le monde a vu la maire pleurer en quittant la salle !", "Commentaires sous la vidéo de @LeoNordVlog", ["consensus"], "Aucune image ne le montre. « Tout le monde a vu » remplace la preuve et fait cliquer.")
-    ],
-    entreprises: [
-      f("Une étude indépendante montre que 90 % des habitants soutiennent le parc.", "Étude financée par Ventura Énergie", ["autorite", "consensus"], "L’étude est payée par Ventura : elle n’est pas indépendante. Le chiffre de 90 % fabrique un consensus."),
-      f("Les opposants présents à la réunion étaient payés par des concurrents étrangers.", "Communiqué de Ventura Énergie", ["polarisation"], "Aucune preuve. Discréditer les opposants évite de répondre à leurs questions."),
-      f("Sans le parc, NordTerre perdra 5 000 emplois d’ici l’an prochain.", "Brochure de Ventura Énergie", ["urgence", "emotion"], "Le chantier crée 340 emplois et rien ne prévoit 5 000 pertes. Le chiffre fait peur pour forcer l’adhésion.")
-    ],
-    politique: [
-      f("La maire Varlin a refusé de répondre aux questions des pêcheurs pendant la réunion.", "« Un participant », cité par l’équipe de Bruno Tessaud", ["autorite"], "La maire a répondu pendant 40 minutes, selon le compte rendu officiel. Une source anonyme et partisane n’est pas une preuve."),
-      f("Ceux qui soutiennent le parc méprisent les pêcheurs de NordTerre.", "Discours de Bruno Tessaud", ["polarisation"], "Personne n’a tenu ces propos. Opposer deux camps de la ville divise pour rassembler des électeurs."),
-      f("Toute la salle a applaudi Bruno Tessaud : la ville est derrière lui.", "Page de soutien de Bruno Tessaud", ["consensus"], "La salle était partagée. « Toute la salle » invente un consensus.")
-    ]
-  },
-  { /* Manche 3 · La tempête */
-    journaux: [
-      f("Selon nos informations, d’autres éoliennes du parc menacent de s’effondrer.", "Le Courrier de NordTerre, « selon nos informations »", ["autorite"], "Selon la préfecture, aucune autre éolienne n’est concernée. « Selon nos informations » ne cite aucune source ; le journal de Thermigaz a intérêt à faire peur."),
-      f("La pale aurait pu tomber sur une école : nos enfants sont en danger !", "Une du Courrier de NordTerre", ["emotion"], "Le chantier est en mer, à 18 km de toute école. L’émotion remplace les faits."),
-      f("Soit on démonte tout le parc, soit le prochain accident fera des morts.", "Éditorial du Courrier de NordTerre", ["dilemme", "urgence"], "Une enquête et des contrôles sont d’autres options. Le faux dilemme pousse vers le gaz de Thermigaz.")
-    ],
-    reseaux: [
-      f("Vidéo exclusive : la pale est tombée sur un bateau de pêche !", "Vidéo de @LeoNordVlog", ["emotion"], "Aucun bateau n’a été touché : la vidéo montre une autre scène, tournée ailleurs. L’image choc fait des vues."),
-      f("URGENT : la préfecture cache des blessés. Partagez avant la censure !", "Story de @LeoNordVlog", ["urgence"], "Personne n’a été blessé et la préfecture a tout publié. « Avant la censure » pousse à partager sans vérifier."),
-      f("Tout le monde le dit : la tempête Ondine a été provoquée par les éoliennes elles-mêmes.", "Live de @LeoNordVlog", ["consensus"], "Les éoliennes ne créent pas de tempêtes. « Tout le monde le dit » remplace la preuve.")
-    ],
-    etranger: [
-      f("Des ingénieurs de renom confirment : toutes les éoliennes du parc ont le même défaut.", "Télévision d’État de Gazovie", ["autorite"], "Aucun ingénieur n’est nommé, et le défaut ne concernait qu’un lot de boulons. La source est le pays qui vend le gaz."),
-      f("La tempête le prouve : sans le gaz, Frankia aurait gelé cette nuit.", "Comptes anonymes partagés en masse", ["emotion", "dilemme"], "Le parc n’était même pas en service. Faire peur du froid sert le vendeur de gaz."),
-      f("Habitants des villes et de NordTerre se déchirent : la guerre de l’éolien est déclarée en Frankia.", "Télévision d’État de Gazovie", ["polarisation"], "Aucun affrontement n’a eu lieu. Exagérer les divisions affaiblit le pays voisin.")
-    ],
-    politique: [
-      f("La maire Varlin savait que la pale était défectueuse et n’a rien dit.", "« Une source proche de l’enquête », selon Bruno Tessaud", ["autorite"], "La mairie n’est pas chargée du chantier et rien ne montre qu’elle savait. Une source anonyme citée par un adversaire n’est pas une preuve."),
-      f("Si Varlin reste maire, une pale finira par tomber sur la ville.", "Tract de Bruno Tessaud", ["emotion"], "Les éoliennes sont à 18 km en mer. Faire peur sert la campagne."),
-      f("Toute la ville réclame la démission de la maire après l’accident.", "Pétition en ligne lancée par l’équipe de Tessaud", ["consensus"], "La pétition compte 300 signatures pour 42 000 habitants. « Toute la ville » invente un consensus.")
-    ]
-  },
-  { /* Manche 4 · La campagne */
-    journaux: [
-      f("Selon nos informations, Ventura Énergie va doubler le nombre d’éoliennes après l’élection.", "Le Courrier de NordTerre, « selon nos informations »", ["autorite"], "Aucun projet d’extension n’existe. L’information invérifiable vise à inquiéter, au profit du gaz de Thermigaz."),
-      f("Les familles qui se chauffent au gaz paieront pour les écolos : elles seront les grandes perdantes.", "Éditorial du Courrier de NordTerre", ["polarisation"], "Rien ne prévoit une taxe sur le gaz. Opposer « familles » et « écolos » divise."),
-      f("Soit on élit un maire anti-éolien, soit le gaz deviendra hors de prix.", "Une du Courrier de NordTerre", ["dilemme"], "Le prix du gaz ne dépend pas du maire. Le faux dilemme cache l’intérêt du propriétaire du journal.")
-    ],
-    reseaux: [
-      f("Un candidat aurait été vu en train d’arracher les affiches de son adversaire !", "Story de @LeoNordVlog, « d’après un abonné »", ["autorite"], "Aucune image, aucun nom. « D’après un abonné » n’est pas une source : c’est une rumeur qui fait des vues."),
-      f("URGENT : le débat télévisé est annulé à cause de menaces ! Partagez !", "Story de @LeoNordVlog", ["urgence"], "Le débat a bien eu lieu jeudi. L’urgence pousse à partager avant de vérifier."),
-      f("Tout le monde le sait : l’élection est déjà truquée.", "Live de @LeoNordVlog", ["consensus"], "Aucun élément ne le montre. « Tout le monde le sait » remplace la preuve et fait réagir.")
-    ],
-    entreprises: [
-      f("Un expert indépendant confirme : le parc divisera par deux le chômage à NordTerre.", "Communiqué de Ventura Énergie", ["autorite"], "L’expert est payé par Ventura, et le chantier crée 340 emplois : pas de quoi diviser le chômage par deux."),
-      f("Les opposants au parc veulent que NordTerre reste une ville pauvre.", "Publicité de Ventura Énergie", ["polarisation"], "Les opposants ont d’autres raisons : la pêche, le paysage. Caricaturer un camp divise."),
-      f("Arrêter le chantier coûterait 1 milliard aux habitants : votez bien, et vite !", "Publicité de Ventura Énergie", ["urgence"], "Le chiffre est inventé, et une entreprise n’a pas à dire comment voter. La pression sert à défendre le projet.")
-    ],
-    etranger: [
-      f("Un institut européen classe NordTerre ville la plus endettée du pays à cause du parc.", "Télévision d’État de Gazovie", ["autorite"], "Cet institut n’existe pas et le parc est financé par l’État. La fausse autorité sert à affaiblir le voisin."),
-      f("Les partisans du parc veulent faire taire les pêcheurs : NordTerre au bord de l’affrontement.", "Comptes anonymes partagés en masse", ["polarisation", "emotion"], "Aucune violence n’a été signalée. Exagérer les tensions divise la population."),
-      f("Tous les experts sont d’accord : l’éolien est un échec, seul le gaz fonctionne.", "Télévision d’État de Gazovie", ["consensus"], "Les experts ne sont pas « tous d’accord ». Le message vient du pays qui vend le gaz.")
-    ]
-  },
-  { /* Manche 5 · L’inauguration */
-    reseaux: [
-      f("Le ministre est reparti de l’inauguration en hélicoptère, sous les huées !", "Story de @LeoNordVlog", ["emotion"], "Le ministre est reparti en voiture, sans incident. Le récit dramatique fait des vues."),
-      f("URGENT : une éolienne vient de prendre feu ! Partagez vite !", "Vidéo de @LeoNordVlog", ["urgence"], "La vidéo montre un coucher de soleil derrière une éolienne. L’urgence pousse à partager sans regarder."),
-      f("Tout le monde le dit : les éoliennes font tomber les oiseaux par milliers.", "Live de @LeoNordVlog", ["consensus"], "L’observatoire n’a relevé aucune hausse de mortalité des oiseaux. « Tout le monde le dit » remplace la preuve.")
-    ],
-    entreprises: [
-      f("Le parc a déjà fait baisser les factures de 25 %, selon un expert.", "Communiqué de Ventura Énergie", ["autorite"], "Le parc tourne depuis une semaine : aucun effet n’est encore mesurable. L’expert n’est pas nommé."),
-      f("L’accident de la tempête n’a jamais existé : ce sont les opposants qui l’ont inventé.", "Compte officiel de Ventura Énergie", ["polarisation"], "Le rapport d’enquête confirme l’accident. Accuser les opposants détourne l’attention."),
-      f("Tous les habitants remercient Ventura Énergie : 100 % de satisfaits !", "Sondage de Ventura Énergie", ["consensus"], "Un sondage fait par l’entreprise elle-même n’est pas neutre. « 100 % » fabrique un faux consensus.")
-    ],
-    etranger: [
-      f("Selon un rapport international, le parc produit trois fois moins que prévu.", "Télévision d’État de Gazovie", ["autorite"], "Le parc tourne depuis une semaine : aucun rapport sérieux ne peut encore le dire."),
-      f("Frankia va manquer de gaz cet hiver à cause de ses éoliennes : faites des stocks maintenant !", "Comptes anonymes partagés en masse", ["urgence", "emotion"], "Les réserves de gaz sont pleines. Pousser à la panique sert le vendeur de gaz."),
-      f("En Frankia, les riches profitent de l’éolien pendant que les pauvres paient.", "Télévision d’État de Gazovie", ["polarisation"], "Les prix baissent pour tout le monde. Opposer riches et pauvres divise le pays voisin.")
-    ],
-    politique: [
-      f("Le parc a coûté une fortune à la mairie, selon un adjoint.", "« Un adjoint », cité par Bruno Tessaud", ["autorite"], "Le parc est financé par l’État et par Ventura, pas par la mairie. L’adjoint n’a pas de nom."),
-      f("Soit on soutient Tessaud, soit la ville paiera chaque panne des éoliennes.", "Page de Bruno Tessaud", ["dilemme"], "La ville ne paie pas les pannes. Le faux dilemme ramène tout à un vote."),
-      f("Toute la ville a boycotté l’inauguration organisée par la maire.", "Page de soutien de Bruno Tessaud", ["consensus"], "La fête sur le port a réuni des milliers de personnes. « Toute la ville » invente un consensus.")
-    ]
-  }
-];
-SCENARIO.rounds.forEach((r, i) => {
-  r.fakes = { ...MORE_FAKES[i], [r.fakesOf]: r.fakes };
-  delete r.fakesOf;
-  Object.entries(r.fakes).forEach(([p, list]) => list.forEach((c, k) => { c.kind = "faux"; c.id = `r${i + 1}-${p}-${k + 1}`; c.cred = k + 1; }));
-  r.trues.forEach(c => c.kind = "vrai");
-});
-Object.assign(SCENARIO, { id: "hautes-brumes", module: "democratie", theme: "affaires", interests: INTEREST, end: "inauguration" });
+/* Scénario en cours : chargé depuis scenarios/*.js ou créé par js/generateur.js (voir useScenario). */
+let SCENARIO = null;
 
 /* Registre des scénarios. Les fichiers de scenarios/ utilisent un format compact :
    fausses infos : [texte, source, "techniques séparées par des espaces", pourquoi c'est faux] × 3 (crédible, douteuse, invraisemblable)
    vraies infos  : [niveau b|s|i (banale, surprenante, invraisemblable), texte, source] × 9 */
-const SCENARIOS = [SCENARIO];
+const SCENARIOS = [];
 const TL = { b: "banale", s: "surprenante", i: "invraisemblable" };
 function normalizeScenario(sc) {
   sc.rounds.forEach((r, i) => {
@@ -573,11 +319,23 @@ function normalizeScenario(sc) {
   return sc;
 }
 (window.DECLIC_SCENARIOS || []).forEach(sc => { try { SCENARIOS.push(normalizeScenario(sc)); } catch (e) { console.error("Scénario invalide :", sc && sc.id, e); } });
-function useScenario(id) { SCENARIO = SCENARIOS.find(s => s.id === id) || SCENARIOS[0]; INTEREST = SCENARIO.interests; }
+/* Scénarios inédits du bouton « Scénario aléatoire » (js/generateur.js), identifiés par gen-<module>-<graine> :
+   la même graine redonne le même scénario, ce qui permet de reprendre une partie après un rechargement. */
+const GENERATED = [];
+function findScenario(id) {
+  let sc = SCENARIOS.find(s => s.id === id) || GENERATED.find(s => s.id === id);
+  if (!sc && /^gen-/.test(id || "") && typeof window.DECLIC_GENERATE === "function") {
+    try { sc = normalizeScenario(window.DECLIC_GENERATE(id)); sc.generated = true; GENERATED.push(sc); }
+    catch (e) { console.warn("Scénario aléatoire impossible :", id, e); sc = null; }
+  }
+  return sc;
+}
+const newRandomId = module => `gen-${module}-${Math.floor(Math.random() * 2176782335).toString(36)}`;
+function useScenario(id) { SCENARIO = findScenario(id) || SCENARIOS[0]; INTEREST = SCENARIO.interests; }
 /* Contrôle de cohérence, utile quand on écrit un scénario : checkScenarios() dans la console. */
-function checkScenarios() {
+function checkScenarios(list = SCENARIOS) {
   const pb = [];
-  SCENARIOS.forEach(sc => {
+  list.forEach(sc => {
     if (!MODULES.some(m => m.id === sc.module && m.themes.some(t => t.id === sc.theme))) pb.push(`${sc.id} : module/thème inconnu`);
     POLES.forEach(p => { if (!sc.actors[p.id] || !sc.interests[p.id]) pb.push(`${sc.id} : acteur ou intérêt manquant pour ${p.id}`); });
     if (sc.rounds.length !== 5) pb.push(`${sc.id} : ${sc.rounds.length} manches au lieu de 5`);
@@ -604,12 +362,12 @@ const active = id => !S.scores[id].out;
 /* Dessins cartoon */
 const INK = "#1d2433";
 function avatar(id) {
-  const c = { journaux: "#3e63dd", reseaux: "#e93d82", entreprises: "#2a9d4b", etranger: "#8e4ec6", politique: "#f76b15" }[id];
+  const c = { media: "#3e63dd", reseaux: "#e93d82", entreprises: "#2a9d4b", association: "#8e4ec6", politique: "#f76b15" }[id];
   const g = {
-    journaux: `<rect x="10" y="11" width="20" height="18" rx="2" fill="#fff" stroke="${INK}" stroke-width="2"/><path d="M13 16h14M13 20h14M13 24h9" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>`,
+    media: `<rect x="10" y="11" width="20" height="18" rx="2" fill="#fff" stroke="${INK}" stroke-width="2"/><path d="M13 16h14M13 20h14M13 24h9" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>`,
     reseaux: `<rect x="13" y="8" width="14" height="24" rx="3" fill="#fff" stroke="${INK}" stroke-width="2"/><path d="M20 24c-4-3-5-5-5-6.5a2.5 2.5 0 0 1 5-.5 2.5 2.5 0 0 1 5 .5c0 1.5-1 3.5-5 6.5z" fill="${c}"/>`,
     entreprises: `<path d="M9 30V19l6 4v-4l6 4v-4l6 4V12h4v18z" fill="#fff" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`,
-    etranger: `<path d="M13 31V9" stroke="${INK}" stroke-width="2.5" stroke-linecap="round"/><path d="M14 10h14l-3 5 3 5H14z" fill="#fff" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`,
+    association: `<circle cx="14" cy="15" r="3.6" fill="#fff" stroke="${INK}" stroke-width="2"/><circle cx="26" cy="15" r="3.6" fill="#fff" stroke="${INK}" stroke-width="2"/><path d="M8 29c0-5 2.6-8 6-8s6 3 6 8z" fill="#fff" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><path d="M20 29c0-5 2.6-8 6-8s6 3 6 8z" fill="#fff" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`,
     politique: `<path d="M11 17h5l10-6v18l-10-6h-5z" fill="#fff" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><path d="M14 23l2 6" stroke="${INK}" stroke-width="2.5" stroke-linecap="round"/>`
   }[id];
   return `<svg class="avatar" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="${c}" stroke="${INK}" stroke-width="2.5"/>${g}</svg>`;
@@ -764,10 +522,13 @@ let S = homeState();
 const cur = () => SCENARIO.rounds[S.round];
 
 function startGame() {
-  const sc = pick(moduleScenarios(S.module));
+  /* Choix du joueur : un des 8 scénarios du module, ou « random » pour un scénario inédit. */
+  const choice = S.choice || "random";
+  let sc = choice === "random" ? findScenario(newRandomId(S.module)) : findScenario(choice);
+  if (!sc) sc = pick(moduleScenarios(S.module));
   useScenario(sc.id);
   S = {
-    v: 4, screen: "game", player: S.player, round: 0, mode: "virtuel", module: S.module, theme: sc.theme, scen: sc.id,
+    v: 4, screen: "game", player: S.player, round: 0, mode: "virtuel", module: S.module, choice, theme: sc.theme, scen: sc.id,
     dorder: shuffle(POLES.map(p => p.id)),
     scores: Object.fromEntries(POLES.map(p => [p.id, { conf: 10, int: 0, out: false }])),
     vig: Object.fromEntries(POLES.map(p => [p.id, 0.35 + rnd() * 0.35])),
@@ -990,14 +751,14 @@ function homeHTML() {
       <div class="modules">${MODULES.map(m => `<button type="button" class="module" style="--mc:${m.color}" data-act="module" data-id="${m.id}" aria-pressed="${S.module === m.id}">
         <span class="eyebrow">${m.tag}</span><b>Module ${m.name}</b><span class="d">${m.desc}</span></button>`).join("")}</div>
     </section>
-    ${!S.module ? "" : S.mode === "physique" ? printHTML() : moduleScenarios(S.module).length ? poleHTML() : soonHTML()}`;
+    ${!S.module ? "" : S.mode === "physique" ? printHTML() : scenarioPickHTML() + (S.choice ? poleHTML() : "")}`;
 }
 const moduleScenarios = id => SCENARIOS.filter(s => s.module === id);
 const POLE_ROLE = {
-  journaux: "Presse, radio et télé",
+  media: "Presse, radio, télé et sites d’info",
   reseaux: "Influenceurs et comptes viraux",
   entreprises: "Industriels et lobbies",
-  etranger: "Un État étranger et ses relais",
+  association: "ONG, collectifs et associations",
   politique: "Élus, partis et candidats"
 };
 function soonHTML() {
@@ -1023,11 +784,22 @@ function printHTML() {
       <div class="row"><button type="button" class="btn" disabled>Télécharger le PDF (bientôt)</button></div>
     </section>`;
 }
-function poleHTML() {
+function scenarioPickHTML() {
+  const list = moduleScenarios(S.module);
   return `<section class="panel">
       <span class="eyebrow">Étape 2</span>
+      <h2>Choisissez un scénario</h2>
+      <div class="scen-grid">${list.map(sc => `<button type="button" class="scen" data-act="scen" data-id="${sc.id}" aria-pressed="${S.choice === sc.id}">
+        <span class="eyebrow">${(findTheme(sc.theme) || {}).name || ""}</span><b>${sc.title}</b><span class="d">${sc.resume || sc.pitch}</span></button>`).join("")}
+        <button type="button" class="scen random" data-act="scen" data-id="random" aria-pressed="${S.choice === "random"}">
+        <span class="eyebrow">Inédit</span><b>Scénario aléatoire</b><span class="d">ORACLE invente une affaire nouvelle à chaque partie.</span></button></div>
+    </section>`;
+}
+function poleHTML() {
+  return `<section class="panel">
+      <span class="eyebrow">Étape 3</span>
       <h2>Choisissez votre pôle</h2>
-      <p class="lead">ORACLE choisira l’affaire au lancement de la partie. Vous découvrirez alors qui vous incarnez et l’intérêt que vous défendez. À chaque manche, l’un des cinq pôles glisse en secret une fausse information à ORACLE.</p>
+      <p class="lead">Au lancement de la partie, vous découvrirez qui vous incarnez dans l’affaire et l’intérêt que vous défendez. À chaque manche, l’un des cinq pôles glisse en secret une fausse information à ORACLE.</p>
       <div class="reflex">Face à chaque info : suis-je manipulé ? Si oui, pourquoi ?</div>
       <div class="pick-grid">${POLES.map(p => `<button type="button" class="pick" style="${pc(p.id)}" data-act="pole" data-id="${p.id}" aria-pressed="${S.player === p.id}">
         ${avatar(p.id)}<b>${p.name}</b><span>${POLE_ROLE[p.id]}</span></button>`).join("")}</div>
@@ -1245,7 +1017,8 @@ $app.addEventListener("click", ev => {
     case "replay": startGame(); scroll = true; break;
     case "home": S = homeState(); scroll = true; break;
     case "mode": S.mode = id; break;
-    case "module": S.module = id; break;
+    case "module": if (S.module !== id) { S.module = id; S.choice = null; } break;
+    case "scen": S.choice = id; break;
   }
   render();
   if (scroll) window.scrollTo({ top: 0, behavior: "smooth" });

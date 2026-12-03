@@ -4,19 +4,20 @@
 window.DECLIC_SCENARIOS.push({
   id: "hopitaux-rancon", module: "souverainete", theme: "cyber",
   title: "Le CHU en otage",
+  resume: "Des pirates bloquent un grand hôpital et réclament une rançon.",
   pitch: "Une nuit, des pirates bloquent tous les ordinateurs du CHU de Lorval et réclament une rançon. L’hôpital repasse au papier. Dehors, une autre bataille commence : celle des rumeurs.",
   actors: {
-    journaux: "La Gazette de Lorval, journal du groupe de cliniques privées Santéa",
+    media: "La Gazette de Lorval, journal du groupe de cliniques privées Santéa",
     reseaux: "@HackerMalin, compte qui prétend tout savoir sur les pirates",
     entreprises: "Cybergarde, vendeur de logiciels de sécurité",
-    etranger: "« Nuit Noire », groupe de pirates basé en Kord",
+    association: "Patients en colère, association de patients",
     politique: "Hervé Lacombe, élu régional opposant à la ministre de la Santé"
   },
   interests: {
-    journaux: "Faire passer les patients vers les cliniques privées de Santéa",
+    media: "Faire passer les patients vers les cliniques privées de Santéa",
     reseaux: "Faire le buzz et gagner des abonnés",
     entreprises: "Vendre ses logiciels de sécurité à tous les hôpitaux",
-    etranger: "Obtenir le paiement de la rançon",
+    association: "Obtenir de gros dédommagements pour les patients",
     politique: "Faire tomber la ministre de la Santé"
   },
   end: "hopital:CHU DE LORVAL",
@@ -30,7 +31,7 @@ window.DECLIC_SCENARIOS.push({
         "Les opérations urgentes continuent. L’Agence nationale de cybersécurité (ANCF) est sur place."
       ],
       fakes: {
-        journaux: [
+        media: [
           ["Selon un médecin, des patients seraient morts à cause de l’attaque.", "La Gazette de Lorval, « un médecin »", "autorite emotion", "L’hôpital et l’ARS ne signalent aucun décès lié à l’attaque. Le journal du groupe Santéa fait peur pour orienter les patients vers ses cliniques."],
           ["Ne vous faites pas soigner au CHU cette semaine : choisissez une clinique, vite !", "Une de La Gazette de Lorval", "urgence dilemme", "Les soins urgents continuent au CHU. Le conseil profite aux cliniques Santéa, propriétaires du journal."],
           ["Tous les patients fuient le CHU pour les cliniques privées.", "La Gazette de Lorval", "consensus", "Seules les urgences les moins graves sont réorientées. Le faux consensus sert Santéa."]
@@ -45,10 +46,10 @@ window.DECLIC_SCENARIOS.push({
           ["Équipez votre établissement avant ce soir, vous êtes le prochain !", "Publicité de Cybergarde", "urgence emotion", "Aucune menace précise ne vise « ce soir » d’autres établissements. La peur sert à vendre."],
           ["Tous les experts recommandent Cybergarde.", "Publicité de Cybergarde", "consensus", "Les experts recommandent surtout les sauvegardes et la formation. Le faux consensus sert la marque."]
         ],
-        etranger: [
-          ["Payez maintenant ou les patients en réanimation mourront.", "Message de Nuit Noire", "urgence emotion", "Les machines de réanimation fonctionnent sans le réseau. La menace vise à faire payer vite."],
-          ["Selon des experts, aucun hôpital n’a jamais récupéré ses données sans payer.", "Message de Nuit Noire", "autorite consensus", "De nombreux hôpitaux ont redémarré grâce à leurs sauvegardes. La fausse autorité pousse à payer."],
-          ["Soit le CHU paie, soit il restera bloqué pour toujours.", "Message de Nuit Noire", "dilemme", "Les sauvegardes et les experts permettent de redémarrer. Le faux dilemme est un chantage."]
+        association: [
+          ["Selon une infirmière, des patients auraient été oubliés dans les couloirs pendant des heures.", "Patients en colère, « selon une infirmière »", "autorite emotion", "Les soins urgents ont continué et aucun incident de ce type n’est signalé. Le témoin anonyme sert à réclamer des dédommagements."],
+          ["Inscrivez-vous vite à notre plainte collective avant qu’il soit trop tard !", "Appel de Patients en colère", "urgence", "Aucune date limite n’existe, et l’enquête commence à peine. L’urgence sert à faire grossir l’association."],
+          ["Tous les patients du CHU vont porter plainte.", "Communiqué de Patients en colère", "consensus", "Rien ne le montre. Le faux consensus gonfle le poids de l’association."]
         ],
         politique: [
           ["Selon nos informations, la ministre savait que le CHU était vulnérable.", "Hervé Lacombe, « selon nos informations »", "autorite", "Aucune preuve n’est apportée. L’accusation vise la ministre."],
@@ -77,7 +78,7 @@ window.DECLIC_SCENARIOS.push({
         "L’ANCF indique que les pirates sont entrés grâce à un faux e-mail ouvert par un employé, il y a trois semaines."
       ],
       fakes: {
-        journaux: [
+        media: [
           ["Selon un juriste, refuser de payer serait illégal.", "La Gazette de Lorval, « un juriste »", "autorite", "Aucune loi n’oblige à payer, et les autorités le déconseillent. Le journal entretient l’inquiétude."],
           ["Vos données vont être publiées : transférez votre dossier en clinique, vite !", "Une de La Gazette de Lorval", "urgence", "Transférer son dossier ne protège pas les données déjà volées. Le conseil sert Santéa."],
           ["Tous les patients exigent que l’État paie.", "La Gazette de Lorval", "consensus", "Aucune enquête ne le montre. Le faux consensus fait pression."]
@@ -92,10 +93,10 @@ window.DECLIC_SCENARIOS.push({
           ["Soit les hôpitaux achètent Cybergarde, soit ils paieront des rançons.", "Publicité de Cybergarde", "dilemme", "Les sauvegardes et la formation du personnel sont aussi efficaces. Le faux dilemme sert ses ventes."],
           ["Tous les hôpitaux du pays nous ont appelés cette semaine.", "Communiqué de Cybergarde", "consensus", "Rien ne le montre. Le faux consensus crée un effet de mode."]
         ],
-        etranger: [
-          ["Selon des spécialistes, les données seront revendues dans le monde entier si vous ne payez pas.", "Message de Nuit Noire", "autorite emotion", "Le chantage vise à faire payer. Payer ne garantit rien : les pirates peuvent revendre quand même."],
-          ["L’État préfère sacrifier vos secrets médicaux que payer.", "Message de Nuit Noire", "polarisation emotion", "Ne pas payer vise à ne pas financer de futures attaques. Le message dresse les patients contre l’État."],
-          ["Soit le paiement d’ici vendredi, soit 300 000 dossiers publiés.", "Message de Nuit Noire", "dilemme urgence", "Payer ne garantit pas que les données ne seront pas publiées. Le faux dilemme est un chantage."]
+        association: [
+          ["Selon un avocat, chaque patient toucherait 10 000 € de dédommagement.", "Patients en colère, « selon un avocat »", "autorite", "Aucun tribunal n’a décidé de dédommagement. L’avocat n’est pas nommé."],
+          ["Vos dossiers médicaux seront vendus demain matin : rejoignez-nous ce soir !", "Message de Patients en colère", "urgence emotion", "Personne ne sait ce que feront les pirates, et rejoindre l’association ne protège pas les données. L’urgence sert à recruter."],
+          ["Soit l’hôpital paie la rançon, soit il nous dédommage tous.", "Communiqué de Patients en colère", "dilemme", "Payer la rançon financerait d’autres attaques, et le dédommagement se décide en justice. Le faux dilemme met la pression."]
         ],
         politique: [
           ["Selon un rapport, le budget informatique du CHU aurait été divisé par deux par la ministre.", "Hervé Lacombe", "autorite", "Le budget a augmenté de 10 %, même s’il reste jugé insuffisant. Le chiffre faux vise la ministre."],
@@ -124,7 +125,7 @@ window.DECLIC_SCENARIOS.push({
         "L’ANCF relie Nuit Noire à un groupe basé en Kord."
       ],
       fakes: {
-        journaux: [
+        media: [
           ["Selon un expert, tous les dossiers médicaux seraient désormais en ligne.", "La Gazette de Lorval, « un expert »", "autorite", "Les données publiées sont des coordonnées, pas des dossiers médicaux complets. L’exagération pousse vers les cliniques."],
           ["Changez d’hôpital maintenant pour protéger votre famille !", "Une de La Gazette de Lorval", "urgence emotion", "Changer d’hôpital ne protège pas des données déjà volées. Le conseil sert Santéa."],
           ["Tous les habitants de Lorval ont été touchés.", "La Gazette de Lorval", "consensus", "10 000 patients sont concernés, pas toute la ville. Le faux consensus inquiète."]
@@ -139,10 +140,10 @@ window.DECLIC_SCENARIOS.push({
           ["Équipez vos ordinateurs personnels avant d’être la prochaine victime !", "Publicité de Cybergarde", "urgence", "La fuite concerne le CHU, pas les ordinateurs des patients. La peur sert à vendre."],
           ["Tous les patients touchés achètent désormais Cybergarde.", "Publicité de Cybergarde", "consensus", "Rien ne le montre. Le faux consensus crée un effet de mode."]
         ],
-        etranger: [
-          ["Selon des spécialistes, la prochaine fuite touchera les dossiers des enfants.", "Message de Nuit Noire", "autorite emotion", "La menace vise à faire payer en jouant sur la peur des parents."],
-          ["Les autorités de Frankia vous ont abandonnés : seuls les pirates disent la vérité.", "Message de Nuit Noire", "polarisation", "L’ANCF et le CHU informent les patients. Le message vise à détruire la confiance."],
-          ["Soit le paiement cette semaine, soit tout est publié.", "Message de Nuit Noire", "dilemme urgence", "Payer ne garantit pas que les données ne seront pas publiées. C’est un chantage."]
+        association: [
+          ["Selon nos informations, les dossiers médicaux complets seraient en ligne.", "Patients en colère, « selon nos informations »", "autorite", "Les pirates ont publié des coordonnées, pas des dossiers médicaux complets. L’association exagère pour grossir la plainte."],
+          ["Les dirigeants de l’hôpital se moquent de vos secrets médicaux.", "Tract de Patients en colère", "polarisation", "Le CHU a prévenu les patients le jour même. Accuser divise sans aider."],
+          ["Tous les patients touchés ont déjà été arnaqués par téléphone.", "Communiqué de Patients en colère", "consensus", "Quelques centaines de signalements ont été faits, pour 10 000 patients concernés. Le faux consensus dramatise."]
         ],
         politique: [
           ["Selon nos sources, le gouvernement aurait caché la fuite pendant une semaine.", "Hervé Lacombe", "autorite", "Le CHU a prévenu les patients le jour même. L’accusation est fausse."],
@@ -171,7 +172,7 @@ window.DECLIC_SCENARIOS.push({
         "La police d’Europa annonce la création d’une équipe commune pour traquer Nuit Noire."
       ],
       fakes: {
-        journaux: [
+        media: [
           ["Selon un médecin, le CHU ne serait pas sûr avant des années.", "La Gazette de Lorval, « un médecin »", "autorite", "Le CHU fonctionne à 80 % et les systèmes ont été vérifiés. Le journal pousse vers les cliniques Santéa."],
           ["Prenez rendez-vous en clinique en attendant, les places partent vite !", "La Gazette de Lorval", "urgence", "Le CHU reprend ses rendez-vous. L’urgence sert Santéa."],
           ["Tous les médecins quittent le CHU après l’attaque.", "La Gazette de Lorval", "consensus", "Aucun départ massif n’est signalé. Le faux consensus inquiète."]
@@ -186,10 +187,10 @@ window.DECLIC_SCENARIOS.push({
           ["Sans Cybergarde, le prochain hôpital ne s’en remettra pas.", "Publicité de Cybergarde", "emotion dilemme", "Les sauvegardes et la formation ont permis de s’en remettre. Le faux dilemme sert à vendre."],
           ["Tous les CHU du pays ont signé avec Cybergarde.", "Communiqué de Cybergarde", "consensus", "Aucun contrat de ce type n’est public. Le faux consensus crée un effet de mode."]
         ],
-        etranger: [
-          ["Selon des experts, les sauvegardes du CHU seraient elles aussi piégées.", "Message de Nuit Noire", "autorite", "L’ANCF a vérifié les sauvegardes avant de les utiliser. La menace vise à semer le doute."],
-          ["La prochaine fois, ce sera un hôpital pour enfants, et l’État ne paiera pas non plus.", "Message de Nuit Noire", "emotion polarisation", "La menace vise à faire peur pour obtenir des rançons à l’avenir."],
-          ["Tous les pays finissent par payer : Frankia paiera aussi.", "Message de Nuit Noire", "consensus", "Beaucoup d’hôpitaux redémarrent sans payer, comme le CHU de Lorval. Le faux consensus pousse à céder."]
+        association: [
+          ["Selon un informaticien, le CHU ne serait pas vraiment réparé.", "Patients en colère, « selon un informaticien »", "autorite", "L’ANCF a vérifié les systèmes avant le redémarrage. L’informaticien n’est pas nommé."],
+          ["Retourner au CHU aujourd’hui, c’est mettre votre vie en danger !", "Message de Patients en colère", "emotion", "Le CHU fonctionne à 80 % et soigne normalement. La peur sert la plainte de l’association."],
+          ["Soit on nous dédommage, soit on boycotte l’hôpital.", "Communiqué de Patients en colère", "dilemme", "Boycotter l’hôpital mettrait des patients en danger. Le faux dilemme sert la négociation."]
         ],
         politique: [
           ["Selon nos calculs, l’attaque aurait coûté 100 millions.", "Hervé Lacombe", "autorite", "Le coût estimé est de 12 millions. Gonfler le chiffre vise la ministre."],
@@ -218,7 +219,7 @@ window.DECLIC_SCENARIOS.push({
         "Tout le personnel du CHU suit une formation pour repérer les faux e-mails."
       ],
       fakes: {
-        journaux: [
+        media: [
           ["Selon un expert, le plan de 500 millions irait surtout aux bureaux du ministère.", "La Gazette de Lorval, « un expert »", "autorite", "Le plan détaille les dépenses par hôpital. L’accusation vise à faire douter de l’hôpital public."],
           ["Les cliniques privées, elles, n’ont jamais été attaquées : choisissez la sécurité !", "Une de La Gazette de Lorval", "dilemme", "Plusieurs cliniques privées ont été attaquées dans d’autres pays. Le faux dilemme sert Santéa."],
           ["Tous les experts jugent le plan inutile.", "La Gazette de Lorval", "consensus", "L’ANCF et les fédérations hospitalières le soutiennent. Le faux consensus est démenti."]
@@ -233,10 +234,10 @@ window.DECLIC_SCENARIOS.push({
           ["Les hôpitaux doivent signer avant la fin du mois pour toucher l’argent du plan !", "Lettre de Cybergarde aux hôpitaux", "urgence", "Le plan n’impose aucune date de ce type. L’urgence pousse à signer."],
           ["Tous les directeurs d’hôpitaux ont choisi Cybergarde.", "Communiqué de Cybergarde", "consensus", "Les achats passent par des appels d’offres publics. Le faux consensus est inventé."]
         ],
-        etranger: [
-          ["Selon des juristes, les arrestations seraient illégales et les suspects bientôt libres.", "Comptes liés à Nuit Noire", "autorite", "Les arrestations suivent une procédure judiciaire. Le message vise à décourager."],
-          ["Frankia dépense des millions pour la police pendant que ses hôpitaux manquent de lits.", "Comptes liés à Nuit Noire", "polarisation emotion", "Le plan est destiné aux hôpitaux eux-mêmes. Opposer sécurité et soins divise."],
-          ["Soit Frankia libère nos membres, soit tous ses hôpitaux tomberont.", "Message de Nuit Noire", "dilemme emotion", "La menace vise à faire peur. Les hôpitaux se renforcent justement."]
+        association: [
+          ["Selon nos juristes, le plan de 500 millions servirait à éviter de dédommager les patients.", "Patients en colère, « selon nos juristes »", "autorite", "Le plan finance la sécurité des hôpitaux ; les dédommagements sont une question séparée. Les juristes ne sont pas nommés."],
+          ["Sans notre plainte, personne n’aurait arrêté les pirates.", "Communiqué de Patients en colère", "emotion", "Les arrestations viennent de la police d’Europa. L’association exagère son rôle."],
+          ["Tous les hôpitaux de Frankia seront attaqués cet hiver, et rien n’est fait.", "Tract de Patients en colère", "consensus urgence", "Un plan de 500 millions vient d’être lancé. Le faux consensus dramatise pour garder la pression."]
         ],
         politique: [
           ["Selon nos informations, le plan aurait été copié sur le programme de l’opposition.", "Hervé Lacombe", "autorite", "Plusieurs mesures étaient recommandées par l’ANCF depuis longtemps. L’opposant s’attribue le mérite."],

@@ -4,19 +4,20 @@
 window.DECLIC_SCENARIOS.push({
   id: "riviere-orsanne", module: "democratie", theme: "faitsdivers",
   title: "Les poissons de l’Orsanne",
+  resume: "Des milliers de poissons morts dans la rivière : tout le monde a déjà son coupable.",
   pitch: "Un matin de juillet, des milliers de poissons morts flottent sur l’Orsanne, la rivière de Lorbec. Qui a pollué ? Pendant que l’enquête avance, tout le monde a déjà son coupable.",
   actors: {
-    journaux: "Le Petit Lorbécois, journal du groupe de campings Campéo",
+    media: "Le Petit Lorbécois, journal du groupe de campings Campéo",
     reseaux: "@PecheurDeLOrsanne, influenceur pêche",
     entreprises: "Chimiderm, usine de produits chimiques au bord de la rivière",
-    etranger: "Gazova, marque d’eau en bouteille de Gazovie",
+    association: "Orsanne Nature, association de protection de la rivière",
     politique: "Lucas Morand, candidat aux élections départementales"
   },
   interests: {
-    journaux: "Rassurer les touristes pour sauver l’été des campings",
+    media: "Rassurer les touristes pour sauver l’été des campings",
     reseaux: "Faire le buzz et gagner des abonnés",
     entreprises: "Prouver que la pollution ne vient pas de son usine",
-    etranger: "Vendre son eau en bouteille en faisant peur de l’eau du robinet",
+    association: "Faire interdire toute industrie au bord de l’Orsanne",
     politique: "Se faire élire en accusant l’équipe en place"
   },
   end: "riviere:L’ORSANNE REVIT",
@@ -30,7 +31,7 @@ window.DECLIC_SCENARIOS.push({
         "Il fait très chaud et la rivière est basse. Au bord de l’eau se trouvent des campings, des champs et l’usine chimique Chimiderm."
       ],
       fakes: {
-        journaux: [
+        media: [
           ["La mort des poissons serait uniquement due à la chaleur, selon un spécialiste.", "Le Petit Lorbécois, « selon un spécialiste »", "autorite", "Le spécialiste n’est pas nommé et les analyses ne sont pas encore connues. Le journal des campings rassure les touristes trop tôt."],
           ["Les campings de l’Orsanne n’ont jamais été aussi sûrs : réservez vite, il reste peu de places !", "Le Petit Lorbécois", "urgence", "La baignade est interdite et l’enquête commence. L’urgence de réserver sert les campings du propriétaire."],
           ["Tous les touristes interrogés trouvent la rivière parfaite et restent toute la saison.", "Micro-trottoir du Petit Lorbécois", "consensus", "Plusieurs campings ont déjà des annulations. Le faux consensus sert à rassurer."]
@@ -45,10 +46,10 @@ window.DECLIC_SCENARIOS.push({
           ["Tout le monde sait que ce sont les agriculteurs qui polluent la rivière.", "Communiqué de Chimiderm", "consensus polarisation", "Rien ne le montre encore. Désigner un autre coupable détourne l’attention de l’usine."],
           ["Soit on soutient Chimiderm, soit Lorbec perd 300 emplois.", "Lettre de Chimiderm aux habitants", "dilemme", "L’enquête ne menace pas les emplois. Ce faux dilemme décourage les questions sur l’usine."]
         ],
-        etranger: [
-          ["Selon un laboratoire, l’eau du robinet de toute la région serait contaminée.", "« Laboratoire » cité dans une publicité Gazova", "autorite", "Le laboratoire n’existe pas et les contrôles officiels sont bons. La peur fait vendre de l’eau en bouteille."],
-          ["Vos enfants boivent du poison pendant que les autorités se taisent !", "Comptes anonymes, partagés en masse", "emotion polarisation", "L’eau du robinet est contrôlée. Une campagne coordonnée attise la méfiance au profit de Gazova."],
-          ["Tous les médecins conseillent désormais l’eau Gazova aux familles de la région.", "Publicité Gazova", "consensus autorite", "Aucun médecin ne l’a dit. Le faux consensus sert la marque."]
+        association: [
+          ["Selon un biologiste, l’Orsanne est morte pour au moins vingt ans.", "Orsanne Nature, « selon un biologiste »", "autorite", "Les analyses ne sont pas encore connues et le biologiste n’est pas nommé. L’association dramatise pour faire interdire les industries."],
+          ["Les usines empoisonnent nos enfants : il faut toutes les fermer cette semaine !", "Tract d’Orsanne Nature", "emotion urgence", "La source de la pollution n’est pas encore connue. L’urgence vise toutes les usines, sans preuve."],
+          ["Tous les pêcheurs de la région accusent les usines.", "Communiqué d’Orsanne Nature", "consensus", "La fédération de pêche attend les analyses. Le faux consensus sert la cause de l’association."]
         ],
         politique: [
           ["La présidente du département savait depuis des mois et n’a rien fait.", "« Un agent du département », anonyme", "autorite", "Aucune alerte n’avait été donnée avant cette semaine. La source anonyme sert à accuser l’équipe en place."],
@@ -77,7 +78,7 @@ window.DECLIC_SCENARIOS.push({
         "Les campings ont perdu 20 % de leurs réservations. Les ventes d’eau en bouteille ont doublé à Lorbec."
       ],
       fakes: {
-        journaux: [
+        media: [
           ["Le solvant viendrait d’un camion accidenté il y a des années, selon des riverains.", "Le Petit Lorbécois, « selon des riverains »", "autorite", "Aucun accident n’est connu des pompiers. Le journal cherche une cause ancienne pour rassurer les touristes."],
           ["Les campings sont totalement épargnés : la pollution s’arrête comme par magie avant la zone de baignade.", "Une du Petit Lorbécois", "emotion", "La zone touchée passe justement devant deux campings. Le journal minimise pour sauver la saison."],
           ["Toute la presse s’accorde : l’affaire est déjà réglée.", "Éditorial du Petit Lorbécois", "consensus", "L’enquête vient de commencer. Le faux consensus pousse à tourner la page."]
@@ -92,10 +93,10 @@ window.DECLIC_SCENARIOS.push({
           ["Toutes les entreprises de la région utilisent ce solvant, impossible de savoir qui a pollué.", "Communiqué de Chimiderm", "consensus", "Seules quelques entreprises l’utilisent, et l’enquête peut remonter la source. Noyer la responsabilité protège l’usine."],
           ["Soit on arrête de chercher un coupable, soit on fait fermer toutes les usines de la région.", "Lettre de Chimiderm aux élus", "dilemme", "Chercher la source n’entraîne pas la fermeture des usines. Le faux dilemme freine l’enquête."]
         ],
-        etranger: [
-          ["Selon un rapport international, une rivière polluée contamine toujours l’eau du robinet.", "« Rapport » relayé par Gazova", "autorite", "Ce n’est pas vrai ici : l’eau vient d’une nappe profonde, contrôlée et conforme. La fausse autorité fait vendre de l’eau en bouteille."],
-          ["Les familles pauvres boivent l’eau polluée, les riches achètent de l’eau en bouteille.", "Comptes anonymes coordonnés", "polarisation emotion", "L’eau du robinet est conforme pour tous. Opposer riches et pauvres attise la colère au profit de Gazova."],
-          ["Soit vous passez à l’eau Gazova, soit vous mettez la santé de vos enfants en danger.", "Publicité Gazova", "dilemme emotion", "L’eau du robinet est sûre. Ce faux dilemme joue sur la peur des parents."]
+        association: [
+          ["Selon un hydrologue, le solvant aurait déjà atteint l’eau du robinet.", "Orsanne Nature, « selon un hydrologue »", "autorite", "L’eau du robinet vient d’une nappe profonde et elle est conforme. L’hydrologue n’est pas nommé."],
+          ["Ceux qui défendent les usines se moquent de la santé des familles.", "Discours d’un porte-parole d’Orsanne Nature", "polarisation", "On peut défendre l’emploi et la santé. Caricaturer l’autre camp divise."],
+          ["Soit on interdit toutes les usines au bord de l’eau, soit la rivière mourra.", "Pétition d’Orsanne Nature", "dilemme", "Contrôler et sanctionner sont d’autres options. Le faux dilemme sert le but de l’association."]
         ],
         politique: [
           ["Le département a raté trois contrôles de Chimiderm ces dernières années, selon une source interne.", "« Source interne », citée par Lucas Morand", "autorite", "Les contrôles relèvent de l’État, pas du département. La source anonyme sert à attaquer l’équipe en place."],
@@ -124,7 +125,7 @@ window.DECLIC_SCENARIOS.push({
         "La rivière commence à se rétablir. Les élections départementales ont lieu dans un mois."
       ],
       fakes: {
-        journaux: [
+        media: [
           ["Le tuyau ne rejetait presque rien, selon un ingénieur proche du dossier.", "Le Petit Lorbécois, « ingénieur proche du dossier »", "autorite", "Les analyses montrent une forte concentration près du tuyau. Le journal minimise pour que l’affaire se termine vite."],
           ["L’Orsanne est déjà redevenue parfaitement propre : revenez vite camper !", "Une du Petit Lorbécois", "urgence", "La baignade est toujours interdite. Le journal pousse les réservations des campings."],
           ["Tous les habitants veulent oublier cette histoire et passer à autre chose.", "Éditorial du Petit Lorbécois", "consensus", "Beaucoup d’habitants demandent au contraire des comptes. Le faux consensus sert à clore le sujet."]
@@ -139,10 +140,10 @@ window.DECLIC_SCENARIOS.push({
           ["Les experts sont unanimes : cette pollution n’a aucun effet durable.", "Communiqué de Chimiderm", "consensus autorite", "Les experts attendent encore les études. Le faux consensus minimise les dégâts."],
           ["Soit on pardonne Chimiderm, soit l’usine ferme et 300 familles souffriront.", "Lettre de Chimiderm aux habitants", "dilemme emotion", "Une sanction ne veut pas dire fermeture. Le faux dilemme fait pression sur les habitants."]
         ],
-        etranger: [
-          ["Selon des scientifiques, le solvant restera dans la région pendant cent ans.", "Publicité Gazova, « selon des scientifiques »", "autorite", "Aucun scientifique n’est cité, et le solvant se dégrade en quelques mois. La peur fait vendre de l’eau en bouteille."],
-          ["Les autorités protègent les industriels et laissent les familles boire de l’eau sale.", "Comptes anonymes coordonnés", "polarisation", "L’eau du robinet est conforme et l’enquête a trouvé la source. La campagne alimente la méfiance."],
-          ["Toutes les familles prudentes de Frankia sont passées à Gazova.", "Publicité Gazova", "consensus", "Rien ne le montre. Le faux consensus crée un effet de mode."]
+        association: [
+          ["Les enquêteurs auraient trouvé des dizaines d’autres tuyaux secrets, selon un gendarme.", "Orsanne Nature, « selon un gendarme »", "autorite", "L’enquête n’a trouvé qu’un seul tuyau. Le gendarme anonyme sert à grossir l’affaire."],
+          ["Chimiderm empoisonne la vallée depuis trente ans : fermez-la avant le prochain drame !", "Tract d’Orsanne Nature", "emotion urgence", "Le tuyau fuyait récemment, et l’enquête n’a rien montré sur trente ans. L’exagération vise la fermeture."],
+          ["Tous les habitants de Lorbec exigent la fermeture de Chimiderm.", "Communiqué d’Orsanne Nature", "consensus", "Les avis sont partagés, et l’usine emploie 300 personnes. Le faux consensus sert la cause."]
         ],
         politique: [
           ["Le département aurait autorisé ce tuyau en secret, selon un document.", "Page de Lucas Morand", "autorite", "Le document n’est pas montré, et le tuyau n’a jamais été autorisé. L’accusation sert la campagne."],
@@ -171,7 +172,7 @@ window.DECLIC_SCENARIOS.push({
         "Le vote a lieu dimanche."
       ],
       fakes: {
-        journaux: [
+        media: [
           ["Selon un sondage, 80 % des touristes reviendront l’an prochain.", "Le Petit Lorbécois, « sondage »", "autorite", "Le sondage n’a ni méthode ni institut. Le journal rassure pour la saison suivante."],
           ["Le candidat qui parle trop de pollution ruinera le tourisme : votez pour l’apaisement !", "Éditorial du Petit Lorbécois", "dilemme", "Parler de la pollution ne ruine pas le tourisme. Le faux dilemme veut faire taire le sujet."],
           ["Tout le monde a oublié l’Orsanne : les gens ne parlent que des vacances.", "Le Petit Lorbécois", "consensus", "L’Orsanne est au cœur de la campagne. Le faux consensus sert à tourner la page."]
@@ -186,10 +187,10 @@ window.DECLIC_SCENARIOS.push({
           ["Les habitants de Lorbec ont tous signé pour soutenir l’usine.", "Communiqué de Chimiderm", "consensus", "Une pétition de soutien a été signée par 400 salariés et proches. « Tous les habitants » exagère."],
           ["Soit le procès s’arrête, soit l’usine part et Lorbec meurt.", "Lettre de Chimiderm aux élus", "dilemme emotion", "Un procès ne fait pas partir une usine. Ce faux dilemme fait pression sur la justice."]
         ],
-        etranger: [
-          ["L’Organisation mondiale de l’eau classe Lorbec parmi les villes les plus polluées.", "Publicité Gazova", "autorite", "Cette organisation n’existe pas. La fausse autorité entretient la peur de l’eau."],
-          ["Les élus de Frankia se battent entre eux pendant que vos enfants boivent du poison.", "Comptes anonymes coordonnés", "polarisation emotion", "L’eau du robinet est conforme. Discréditer tous les élus alimente la méfiance générale."],
-          ["Bientôt, toutes les familles boiront de l’eau en bouteille : le robinet, c’est fini.", "Publicité Gazova", "consensus", "L’eau du robinet reste la plus contrôlée. Le faux consensus sert la marque."]
+        association: [
+          ["Selon une étude, la moitié des cancers de la vallée viendraient de l’Orsanne.", "Orsanne Nature, « selon une étude »", "autorite emotion", "Aucune étude de ce type n’existe. Le chiffre fait peur pour peser sur l’élection."],
+          ["Voter pour un candidat qui accepte les usines, c’est voter pour une rivière morte.", "Affiche d’Orsanne Nature", "dilemme polarisation", "Les candidats proposent des contrôles, pas une rivière morte. Le faux dilemme simplifie le vote."],
+          ["Tous les candidats ont signé notre charte « zéro usine ».", "Communiqué d’Orsanne Nature", "consensus", "Aucun candidat n’a signé une telle charte. L’association s’invente des soutiens."]
         ],
         politique: [
           ["Arnal aurait reçu de l’argent de Chimiderm pour sa campagne, selon un militant.", "Page de Lucas Morand", "autorite", "Les comptes de campagne publiés ne montrent aucun don de Chimiderm. L’accusation anonyme salit la rivale."],
@@ -218,7 +219,7 @@ window.DECLIC_SCENARIOS.push({
         "Les campings rouvrent. La fédération de pêche relâche 5 000 jeunes truites."
       ],
       fakes: {
-        journaux: [
+        media: [
           ["L’Orsanne serait désormais la rivière la plus propre de Frankia, selon un classement.", "Le Petit Lorbécois, « selon un classement »", "autorite", "Aucun classement officiel n’existe. Le journal fait la promotion des campings."],
           ["Plus aucune pollution ne pourra jamais toucher l’Orsanne : réservez sans crainte !", "Le Petit Lorbécois", "emotion", "Personne ne peut garantir cela. La promesse sert la saison des campings."],
           ["Tous les experts conseillent les campings de l’Orsanne cet été.", "Le Petit Lorbécois", "consensus", "Aucun expert ne l’a dit. Le faux consensus sert le propriétaire du journal."]
@@ -233,10 +234,10 @@ window.DECLIC_SCENARIOS.push({
           ["Chimiderm est devenue l’usine préférée des écologistes.", "Publicité de Chimiderm", "consensus", "Aucune association écologiste ne l’a dit. Le faux consensus soigne l’image."],
           ["Soit vous faites confiance à Chimiderm, soit vous êtes contre l’emploi à Lorbec.", "Publicité de Chimiderm", "dilemme polarisation", "On peut défendre l’emploi et rester vigilant. Le faux dilemme coupe la critique."]
         ],
-        etranger: [
-          ["Selon des chercheurs, l’eau de l’Orsanne restera dangereuse à boire pendant des années.", "Publicité Gazova, « selon des chercheurs »", "autorite", "Personne ne boit l’eau de la rivière, et les analyses sont bonnes. La peur fait vendre de l’eau en bouteille."],
-          ["Les autorités rouvrent la baignade pour sauver le tourisme, au mépris de votre santé.", "Comptes anonymes coordonnés", "polarisation emotion", "La réouverture se base sur des analyses publiques. La campagne entretient la méfiance."],
-          ["Tous les baigneurs prudents boivent de l’eau Gazova après la baignade.", "Publicité Gazova", "consensus", "Rien ne le justifie. Le faux consensus sert la marque."]
+        association: [
+          ["Selon un chercheur, les truites relâchées mourront avant l’automne.", "Orsanne Nature, « selon un chercheur »", "autorite", "Les truites ont été contrôlées et l’eau est redevenue bonne. Le chercheur n’est pas nommé."],
+          ["La baignade rouverte est un piège : vos enfants risquent leur vie !", "Message d’Orsanne Nature", "emotion", "Les analyses publiques autorisent la baignade. L’émotion sert à garder la mobilisation."],
+          ["Soit on interdit Chimiderm pour toujours, soit la rivière sera de nouveau empoisonnée cet été.", "Pétition d’Orsanne Nature", "dilemme urgence", "Le tuyau est fermé et l’usine est contrôlée. Le faux dilemme sert le but de l’association."]
         ],
         politique: [
           ["La présidente Arnal s’attribuerait le travail des pêcheurs bénévoles, selon des pêcheurs.", "Page de Lucas Morand", "autorite", "La présidente a remercié publiquement les bénévoles. L’accusation vague sert l’opposant."],

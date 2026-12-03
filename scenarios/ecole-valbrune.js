@@ -4,19 +4,20 @@
 window.DECLIC_SCENARIOS.push({
   id: "ecole-valbrune", module: "democratie", theme: "politique",
   title: "L’école de Valbrune",
+  resume: "L’État veut fermer l’école d’un village : parents, élus et entreprises s’affrontent.",
   pitch: "L’État veut fermer l’école de Valbrune, un village de 2 300 habitants, et envoyer les enfants à Sermoise, à 14 km. Pendant neuf mois, le village se déchire, et chacun y voit son intérêt.",
   actors: {
-    journaux: "L’Écho du Val, journal du groupe immobilier Immobel",
+    media: "L’Écho du Val, journal du groupe immobilier Immobel",
     reseaux: "@MamanDuVal, page de parents suivie par 12 000 personnes",
     entreprises: "Transvallée, compagnie de cars scolaires",
-    etranger: "Fondation Valoris, réseau d’écoles privées venu de Gazovie",
+    association: "Association des parents d’élèves du Val",
     politique: "Paul Ferrand, opposant à la maire Claire Dumesnil"
   },
   interests: {
-    journaux: "Faire vendre le bâtiment de l’école à Immobel",
+    media: "Faire vendre le bâtiment de l’école à Immobel",
     reseaux: "Faire grossir la page et vendre des pubs",
     entreprises: "Décrocher le contrat des cars vers Sermoise",
-    etranger: "Ouvrir son école privée payante dans le Val",
+    association: "Garder les deux classes ouvertes à tout prix",
     politique: "Prendre la mairie à Claire Dumesnil"
   },
   end: "ecole:FÊTE DE L’ÉCOLE",
@@ -30,7 +31,7 @@ window.DECLIC_SCENARIOS.push({
         "Le bâtiment, une ancienne ferme rénovée, est situé en plein centre du village. Les élections municipales ont lieu en mars."
       ],
       fakes: {
-        journaux: [
+        media: [
           ["Le bâtiment de l’école est vétuste : les réparations coûteraient plus d’un million à la commune.", "L’Écho du Val, « selon un expert du bâtiment »", "autorite", "Aucun expert n’est nommé et le dernier contrôle de sécurité est bon. Le journal appartient à Immobel, qui veut racheter le bâtiment."],
           ["Garder une école vide va ruiner le village : vos impôts vont exploser dès l’an prochain.", "Éditorial de L’Écho du Val", "emotion urgence", "L’école n’est pas vide et la commune n’a voté aucune hausse d’impôts. La peur pousse à accepter la vente du bâtiment."],
           ["Tous les parents de Valbrune rêvent de voir l’école transformée en appartements neufs.", "Micro-trottoir de L’Écho du Val", "consensus", "Trois personnes interrogées ne font pas « tous les parents », qui défendent au contraire l’école. Ce faux consensus sert le projet immobilier d’Immobel."]
@@ -45,10 +46,10 @@ window.DECLIC_SCENARIOS.push({
           ["Tous les parents trouvent le car plus sûr que la route de l’école à pied.", "Communiqué de Transvallée", "consensus", "Personne n’a interrogé les parents. « Tous les parents » sert à vendre le contrat de cars."],
           ["Soit les enfants prennent nos cars, soit ils n’iront plus du tout à l’école.", "Publicité de Transvallée", "dilemme", "D’autres solutions existent, comme garder une classe au village. Ce faux dilemme pousse vers le contrat de Transvallée."]
         ],
-        etranger: [
-          ["Selon une étude, les petites écoles de village ont les plus mauvais résultats du pays.", "Institut européen de l’éducation (introuvable)", "autorite", "L’institut n’existe pas, et les petites écoles ont des résultats proches de la moyenne. La fondation veut faire douter de l’école publique."],
-          ["L’école publique abandonne nos campagnes pendant que les villes sont choyées : nos enfants sont sacrifiés.", "Comptes créés il y a dix jours, partagés en masse", "polarisation emotion", "Opposer villes et campagnes divise. Des comptes tout neufs qui partagent en masse signalent une campagne organisée par la fondation Valoris."],
-          ["Soit une école privée Valoris, soit plus d’école du tout dans le Val.", "Prospectus de la fondation Valoris", "dilemme", "Ce choix est faux : l’école publique de Sermoise accueille les enfants. Ce faux dilemme prépare l’arrivée de l’école payante."]
+        association: [
+          ["Selon un pédiatre, 25 minutes de car par jour font chuter les notes de moitié.", "Association des parents d’élèves du Val, « selon un pédiatre »", "autorite", "Le pédiatre n’est pas nommé et aucune étude ne montre un tel effet. L’association grossit le risque pour sauver ses deux classes."],
+          ["Nos enfants vont se lever à 5 h du matin tout l’hiver : signez avant vendredi !", "Pétition de l’association des parents d’élèves", "urgence emotion", "Le trajet prévu dure 25 minutes : personne ne se lèvera à 5 h. L’urgence et l’émotion servent à remplir la pétition."],
+          ["Tous les villages qui ont perdu leur école sont devenus des villages fantômes.", "Tract de l’association des parents d’élèves", "consensus", "Beaucoup de villages ont gardé leurs habitants après une fermeture. « Tous les villages » est un faux consensus au service de la cause."]
         ],
         politique: [
           ["La maire Claire Dumesnil savait depuis un an et n’a rien dit.", "« Un conseiller municipal », sous couvert d’anonymat", "autorite", "Le rectorat a prévenu la mairie il y a trois semaines, courrier à l’appui. La source anonyme ne peut pas être vérifiée."],
@@ -77,7 +78,7 @@ window.DECLIC_SCENARIOS.push({
         "La maire demande un délai d’un an. Paul Ferrand prend la parole pour réclamer sa démission."
       ],
       fakes: {
-        journaux: [
+        media: [
           ["Le rectorat aurait déjà promis le bâtiment à un promoteur, selon nos informations.", "L’Écho du Val, « selon nos informations »", "autorite", "Le bâtiment appartient à la commune, pas au rectorat, et aucune vente n’est prévue. Le journal prépare le terrain pour Immobel."],
           ["La réunion a tourné à l’émeute : les familles ont peur pour leur sécurité.", "Une de L’Écho du Val", "emotion", "La réunion a été animée mais sans violence. Exagérer la peur détourne du vrai débat."],
           ["Tout le monde à la réunion voulait vendre l’école : seuls trois nostalgiques ont protesté.", "Compte-rendu de L’Écho du Val", "consensus polarisation", "La salle a voté une pétition pour garder l’école. Le journal inverse la réalité et ridiculise les opposants."]
@@ -92,10 +93,10 @@ window.DECLIC_SCENARIOS.push({
           ["Les parents présents ont tous signé pour le car Transvallée à la sortie.", "Communiqué de Transvallée", "consensus", "Les parents ont signé une pétition pour garder l’école, pas pour un car. L’entreprise détourne la mobilisation."],
           ["Soit le car Transvallée, soit vous ferez 56 km par jour en voiture.", "Affiche de Transvallée à l’entrée", "dilemme", "D’autres solutions existent, comme garder une classe ou organiser un covoiturage. Ce faux dilemme sert le contrat."]
         ],
-        etranger: [
-          ["Selon un pédagogue réputé, les classes de moins de 20 élèves rendent les enfants asociaux.", "Prospectus de la fondation Valoris", "autorite", "Aucune étude ne le montre, et le pédagogue n’est pas nommé. La fondation fait douter des petites classes publiques."],
-          ["Les élus de la ville se moquent bien de vos enfants : seuls les gens de la ville comptent pour eux.", "Faux comptes sur les réseaux, liés à Valoris", "polarisation", "Opposer ville et village divise. La campagne vient de comptes liés à la fondation, qui veut attirer des familles déçues."],
-          ["Tous les villages voisins ont déjà choisi les écoles Valoris.", "Site de la fondation Valoris", "consensus", "Aucun village voisin n’a d’école Valoris. « Tous les villages » est un faux consensus."]
+        association: [
+          ["Le rectorat aurait déjà décidé de fermer les deux classes, d’après un inspecteur.", "Association des parents d’élèves, « d’après un inspecteur »", "autorite", "Le rectorat propose au contraire de garder une classe. L’inspecteur anonyme sert à mobiliser."],
+          ["Ceux qui acceptent la fusion avec Sermoise trahissent les enfants du village.", "Discours d’une représentante des parents d’élèves", "polarisation", "On peut accepter un compromis sans trahir personne. Désigner des « traîtres » divise le village."],
+          ["Soit les deux classes restent, soit nous retirons tous nos enfants de l’école publique.", "Communiqué de l’association des parents d’élèves", "dilemme", "D’autres solutions existent, comme garder une classe. Le faux dilemme met la pression sur le rectorat."]
         ],
         politique: [
           ["La maire a quitté la réunion avant la fin pour ne pas répondre aux parents.", "Page de soutien de Paul Ferrand", "emotion", "La maire est restée jusqu’au bout, plusieurs vidéos le montrent. L’indignation sert la campagne de Ferrand."],
@@ -124,7 +125,7 @@ window.DECLIC_SCENARIOS.push({
         "Immobel avait fait une offre de rachat. Transvallée a remporté le contrat des cars, pour trois ans."
       ],
       fakes: {
-        journaux: [
+        media: [
           ["L’entretien du bâtiment coûtera 400 000 € par an à la commune, d’après des chiffres internes.", "L’Écho du Val, « chiffres internes »", "autorite", "Le budget voté prévoit 30 000 € par an. Des « chiffres internes » invérifiables servent à décrier le choix de garder l’école."],
           ["Valbrune refuse l’argent d’Immobel : le village va s’endetter pour des décennies !", "Une de L’Écho du Val", "emotion urgence", "La commune n’a pas emprunté pour garder le bâtiment. Le journal dramatise pour défendre l’offre de son propriétaire."],
           ["Les habitants ne veulent plus de cette école : ils réclament des logements neufs à la place.", "Éditorial de L’Écho du Val", "consensus", "La pétition et le vote du conseil disent le contraire. Le faux consensus sert le projet immobilier."]
@@ -139,10 +140,10 @@ window.DECLIC_SCENARIOS.push({
           ["Les parents réclament que tous les élèves prennent le car, même les petits.", "Brochure de Transvallée", "consensus", "Personne ne le demande. Étendre le service rapporterait plus à Transvallée."],
           ["Soit on supprime la dernière classe et tout le monde prend nos cars, soit le village paiera deux écoles.", "Lettre de Transvallée aux élus", "dilemme", "Valbrune ne paie pas l’école de Sermoise. Ce faux dilemme sert l’extension du contrat."]
         ],
-        etranger: [
-          ["Les classes à plusieurs niveaux font chuter les résultats de moitié, selon des chercheurs.", "Fondation Valoris, « selon des chercheurs »", "autorite", "Les études ne montrent pas une telle chute. Une fausse autorité fait douter de la classe restante."],
-          ["Pendant que les villages ferment leurs écoles, les élites paient des écoles privées à leurs enfants.", "Comptes anonymes, partagés en masse", "polarisation emotion", "Opposer élites et villages attise la colère. Cette campagne coordonnée prépare le terrain pour l’école payante de Valoris."],
-          ["Soit l’école Valoris s’installe dans le Val, soit vos enfants n’auront jamais de bon avenir.", "Prospectus de la fondation Valoris", "dilemme emotion", "L’avenir des enfants ne dépend pas d’une école payante. Ce faux dilemme joue sur la peur des parents."]
+        association: [
+          ["Une classe à trois niveaux, c’est un an de retard garanti pour chaque élève, selon une enseignante.", "Association des parents d’élèves, « selon une enseignante »", "autorite", "Les classes à plusieurs niveaux ont des résultats proches de la moyenne. Un témoignage anonyme n’est pas une étude."],
+          ["Les cars Transvallée roulent trop vite : un drame va arriver !", "Message de l’association aux parents", "emotion urgence", "Aucun excès de vitesse ni incident grave n’a été relevé. La peur sert à relancer la mobilisation."],
+          ["Tous les parents du Val refusent la classe unique.", "Pétition de l’association des parents d’élèves", "consensus", "Beaucoup de parents ont accepté le compromis. Le faux consensus gonfle le poids de l’association."]
         ],
         politique: [
           ["La maire a refusé l’offre d’Immobel sans même la lire.", "« Un élu du conseil », anonyme", "autorite", "L’offre a été étudiée en commission et débattue en séance. La source anonyme ne peut pas être vérifiée."],
@@ -171,7 +172,7 @@ window.DECLIC_SCENARIOS.push({
         "La participation s’annonce forte. Le vote a lieu dimanche."
       ],
       fakes: {
-        journaux: [
+        media: [
           ["Selon un sondage, Paul Ferrand serait largement en tête.", "L’Écho du Val, « selon un sondage »", "autorite", "Aucun institut ni aucune méthode ne sont cités. Le journal favorise le candidat ouvert à la vente du bâtiment."],
           ["Si Dumesnil est réélue, la commune devra vendre la mairie pour payer l’école !", "Une de L’Écho du Val", "emotion urgence", "Rien ne le prévoit dans le budget. La peur sert à faire basculer le vote."],
           ["Tout Valbrune veut tourner la page de l’école : place au logement.", "Éditorial de L’Écho du Val", "consensus", "Rien ne le montre, et la pétition dit le contraire. Le faux consensus prépare la vente à Immobel."]
@@ -186,10 +187,10 @@ window.DECLIC_SCENARIOS.push({
           ["Tous les chauffeurs de cars voteront contre la maire.", "Affiche dans les cars Transvallée", "consensus", "Personne ne sait pour qui votent les chauffeurs. L’entreprise fait campagne dans ses propres cars."],
           ["Soit plus de cars, soit les enfants marcheront 14 km sous la pluie.", "Publicité de Transvallée", "dilemme emotion", "Le contrat existant couvre déjà tous les élèves. Ce faux dilemme fait peur pour vendre plus de cars."]
         ],
-        etranger: [
-          ["Selon des observateurs internationaux, les petites communes de Frankia sont mal gérées.", "Rapport d’un « observatoire » lié à Valoris", "autorite", "Cet observatoire est financé par la fondation. Une fausse autorité fait douter des élus locaux."],
-          ["Les politiciens de Valbrune, qu’ils soient de droite ou de gauche, vous mentent tous.", "Réseau de comptes anonymes", "polarisation", "Mettre tous les élus dans le même sac décourage le vote. Une démocratie locale affaiblie laisse plus de place à l’école privée."],
-          ["Soit vous votez Ferrand, soit l’école Valoris ne viendra jamais, et vos enfants rateront leur vie.", "Faux comptes de parents", "dilemme emotion", "Valoris n’est pas candidate à l’élection, et l’avenir des enfants n’en dépend pas. Ce faux dilemme joue sur la peur."]
+        association: [
+          ["Selon nos calculs, la fermeture coûtera plus cher à la commune que garder deux classes.", "Association des parents d’élèves, « selon nos calculs »", "autorite", "Les calculs ne sont pas publiés, et c’est l’État qui paie les enseignants. Le chiffre invérifiable sert la cause de l’association."],
+          ["Voter Dumesnil, c’est voter pour la mort de l’école.", "Affiche de l’association des parents d’élèves", "polarisation dilemme", "La maire a gardé une classe et le bâtiment. Le slogan simplifie pour peser sur l’élection."],
+          ["Tous les candidats ont promis de rouvrir les deux classes.", "Tract de l’association des parents d’élèves", "consensus", "Seul Paul Ferrand l’a promis, et le maire ne décide pas des classes. Le faux consensus entretient l’espoir des parents."]
         ],
         politique: [
           ["La maire a utilisé le car scolaire pour sa campagne.", "« Un témoin », anonyme", "autorite", "La préfecture n’a reçu aucun signalement. Une accusation anonyme sert à salir la rivale."],
@@ -218,7 +219,7 @@ window.DECLIC_SCENARIOS.push({
         "Immobel a renoncé au bâtiment. La fondation Valoris annonce chercher un terrain dans la région."
       ],
       fakes: {
-        journaux: [
+        media: [
           ["La bibliothèque n’a reçu que trois visiteurs en un mois, selon une source à la mairie.", "L’Écho du Val, « source à la mairie »", "autorite", "La mairie a compté 240 visites. La source anonyme sert à prouver que le bâtiment serait inutile."],
           ["Le bâtiment s’effondre déjà : un drame est évité de justesse !", "Une de L’Écho du Val", "emotion", "Une gouttière est tombée, sans aucun danger. Le journal dramatise pour relancer la vente."],
           ["Tout le monde le reconnaît maintenant : il aurait fallu vendre à Immobel.", "Éditorial de L’Écho du Val", "consensus", "Personne ne le dit en dehors du journal. Le faux consensus défend son propriétaire."]
@@ -233,10 +234,10 @@ window.DECLIC_SCENARIOS.push({
           ["Sans nos cars, la moitié des élèves auraient décroché : nous avons sauvé leur scolarité.", "Communiqué de Transvallée", "emotion autorite", "Aucune donnée ne le montre. L’entreprise se donne un rôle héroïque pour renouveler son contrat."],
           ["Soit on renouvelle Transvallée, soit le transport s’arrête dès septembre.", "Lettre de Transvallée aux parents", "dilemme urgence", "Le contrat court encore deux ans. Ce faux dilemme met la pression sur le département."]
         ],
-        etranger: [
-          ["Selon un classement, l’école de Valbrune serait la pire du département.", "Classement publié par un site lié à Valoris", "autorite", "Ce classement n’a aucune méthode publique. La fondation veut faire douter de l’école publique avant son arrivée."],
-          ["Pendant que la mairie fait la fête, les parents qui travaillent sont oubliés.", "Faux comptes de parents", "polarisation", "Opposer les parents entre eux divise. La campagne prépare le terrain pour l’école privée."],
-          ["Tous les parents du Val sont déjà inscrits sur la liste d’attente de Valoris.", "Site de la fondation Valoris", "consensus", "Aucune liste n’est publique et l’école n’existe pas encore. Le faux consensus crée un effet de mode."]
+        association: [
+          ["Le rectorat aurait promis en secret de rouvrir la deuxième classe en septembre.", "Association des parents d’élèves, « d’après nos sources »", "autorite", "Le rectorat a seulement promis de revoir la situation si les naissances remontent. La source secrète entretient la mobilisation."],
+          ["Si on ne se mobilise pas cet été, la dernière classe fermera à la rentrée !", "Message de l’association aux parents", "urgence", "Aucune fermeture n’est annoncée pour la rentrée. L’urgence sert à garder les parents mobilisés."],
+          ["Grâce à nous, toutes les petites écoles du pays sont désormais protégées.", "Communiqué de l’association des parents d’élèves", "consensus emotion", "Aucune loi nationale n’a changé. L’association exagère sa victoire pour attirer des adhérents."]
         ],
         politique: [
           ["La réélection de la maire aurait été entachée d’irrégularités, selon un proche du dossier.", "Page de Paul Ferrand", "autorite", "La préfecture n’a relevé aucune irrégularité et aucun recours n’a été déposé. La source anonyme entretient le doute."],

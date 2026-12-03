@@ -4,19 +4,20 @@
 window.DECLIC_SCENARIOS.push({
   id: "faux-comptes", module: "souverainete", theme: "ingerence",
   title: "Les 4 000 faux comptes",
+  resume: "Avant la présidentielle, un réseau de faux comptes inonde les réseaux sociaux.",
   pitch: "À trois mois de la présidentielle, l’agence de cybersécurité de Frankia découvre un réseau de faux comptes qui inonde les réseaux. Qui tire les ficelles ? Et qui profite du chaos ?",
   actors: {
-    journaux: "Frankia Matin, quotidien national en difficulté",
+    media: "Frankia Matin, quotidien national en difficulté",
     reseaux: "Bzzt, le réseau social le plus utilisé du pays",
     entreprises: "Datalis, société de ciblage publicitaire politique",
-    etranger: "Gazovie, via son agence d’influence « Horizon »",
+    association: "Vigilance Démocratie, association contre la désinformation",
     politique: "Hugo Vernet, candidat face à la présidente Anne Leclerc"
   },
   interests: {
-    journaux: "Vendre des abonnements grâce aux scoops chocs",
+    media: "Vendre des abonnements grâce aux scoops chocs",
     reseaux: "Garder les utilisateurs connectés le plus longtemps possible",
     entreprises: "Vendre ses services de ciblage aux partis",
-    etranger: "Diviser Frankia et affaiblir sa démocratie",
+    association: "Obtenir des subventions en grossissant la menace",
     politique: "Faire gagner Hugo Vernet à la présidentielle"
   },
   end: "mairie:COMMISSION D’ENQUÊTE",
@@ -30,7 +31,7 @@ window.DECLIC_SCENARIOS.push({
         "La présidentielle oppose la présidente sortante, Anne Leclerc, à Hugo Vernet. Le vote a lieu dans trois mois."
       ],
       fakes: {
-        journaux: [
+        media: [
           ["Le réseau compterait en réalité 400 000 comptes, selon une source au sein de l’ANCF.", "Frankia Matin, « source au sein de l’ANCF »", "autorite", "L’ANCF a publié le chiffre de 4 000 comptes. Multiplier par cent fait vendre, mais trompe le lecteur."],
           ["L’élection est déjà truquée : il faut la reporter avant qu’il soit trop tard !", "Une de Frankia Matin", "urgence emotion", "Les faux comptes influencent le débat, pas le comptage des votes. Le titre choc fait vendre."],
           ["Tous les experts pensent que l’élection sera annulée.", "Frankia Matin", "consensus", "Aucun expert cité ne le dit. Le faux consensus crée l’affolement et des ventes."]
@@ -45,10 +46,10 @@ window.DECLIC_SCENARIOS.push({
           ["Face aux faux comptes, les candidats doivent s’équiper tout de suite ou disparaître.", "Lettre de Datalis aux partis", "urgence dilemme", "Il existe d’autres réponses, comme le signalement ou la transparence. L’urgence sert à vendre."],
           ["Tous les grands partis ont déjà signé avec Datalis.", "Communiqué de Datalis", "consensus", "Aucun parti ne l’a confirmé. Le faux consensus pousse les autres à signer."]
         ],
-        etranger: [
-          ["Les faux comptes viendraient d’un parti de Frankia, selon des hackers indépendants.", "Média en ligne financé par Horizon", "autorite", "Les « hackers » ne sont pas identifiés et l’ANCF n’a rien conclu de tel. Horizon détourne les soupçons."],
-          ["Les élites de Frankia méprisent le peuple et manipulent l’élection.", "Faux comptes du réseau", "polarisation", "Opposer peuple et élites divise. C’est justement le type de message que diffusent les faux comptes."],
-          ["Soit les citoyens boycottent l’élection, soit ils valident une mascarade.", "Faux comptes du réseau", "dilemme", "Voter reste le moyen de choisir. Pousser au boycott affaiblit la démocratie, ce que cherche Horizon."]
+        association: [
+          ["Selon nos analystes, 40 000 faux comptes seraient actifs, pas 4 000.", "Rapport de Vigilance Démocratie", "autorite", "L’ANCF a compté 4 000 comptes, et la méthode de l’association n’est pas publiée. Grossir la menace aide à obtenir des subventions."],
+          ["Sans un financement d’urgence de notre association, l’élection est perdue d’avance !", "Appel aux dons de Vigilance Démocratie", "urgence emotion", "L’ANCF et la justice travaillent déjà sur l’affaire. L’urgence sert à collecter de l’argent."],
+          ["Tous les experts disent que la moitié des électeurs ont déjà été manipulés.", "Communiqué de Vigilance Démocratie", "consensus", "Aucun expert ne donne ce chiffre. Le faux consensus dramatise pour attirer l’attention."]
         ],
         politique: [
           ["Les faux comptes travailleraient pour la présidente Leclerc, selon un proche de l’enquête.", "Équipe d’Hugo Vernet, « un proche de l’enquête »", "autorite", "L’ANCF n’a désigné aucun bénéficiaire. La source anonyme sert à salir la rivale."],
@@ -77,7 +78,7 @@ window.DECLIC_SCENARIOS.push({
         "Bzzt met une étiquette « contexte » sur le document, mais seulement au bout de deux jours."
       ],
       fakes: {
-        journaux: [
+        media: [
           ["Selon un graphologue, la signature du mémo serait bien celle de la présidente.", "Frankia Matin, « un graphologue »", "autorite", "Le mémo est un faux selon l’ANCF, et la signature est copiée d’un discours public. L’expert sert le scoop."],
           ["Mémo Leclerc : ce que le gouvernement vous cache, lisez vite avant la censure !", "Une de Frankia Matin", "urgence", "Le document est un faux démontré. L’urgence fait vendre."],
           ["Tout le pays ne parle que du mémo, et presque tout le monde le croit vrai.", "Frankia Matin", "consensus", "Rien ne le montre. Le faux consensus rend le mémo plus crédible."]
@@ -92,10 +93,10 @@ window.DECLIC_SCENARIOS.push({
           ["Tous les partis vont devoir payer pour se protéger des faux, c’est inévitable.", "Lettre de Datalis", "consensus", "Se protéger passe aussi par la vérification gratuite et l’ANCF. Le faux consensus sert à vendre."],
           ["Soit vous ciblez vos électeurs, soit les faux comptes les cibleront à votre place.", "Publicité de Datalis", "dilemme", "D’autres moyens existent pour informer les électeurs. Le faux dilemme sert à vendre."]
         ],
-        etranger: [
-          ["L’ANCF aurait elle-même fabriqué le mémo pour accuser Gazovie, selon un ancien agent.", "Télévision d’État de Gazovie", "autorite", "Aucune preuve, et l’« ancien agent » est inconnu. Gazovie retourne l’accusation pour semer le doute."],
-          ["Les gens de la capitale paieront moins d’impôts que ceux des campagnes, dit le mémo.", "Faux comptes du réseau", "polarisation", "Le mémo est faux. Opposer capitale et campagnes divise le pays."],
-          ["Tous les journalistes honnêtes confirment le mémo, seuls les vendus le contestent.", "Faux comptes du réseau", "consensus polarisation", "Les journalistes qui ont vérifié parlent d’un faux. Diviser entre « honnêtes » et « vendus » empêche le débat."]
+        association: [
+          ["Selon nos sources, le faux mémo aurait été vu par 30 millions de personnes.", "Vigilance Démocratie, « selon nos sources »", "autorite", "L’ANCF parle de 3 millions de vues. Multiplier par dix grossit la menace."],
+          ["Ceux qui ont partagé le mémo sont complices de l’ingérence.", "Message de Vigilance Démocratie", "polarisation", "La plupart l’ont partagé de bonne foi. Les traiter de complices divise au lieu d’éduquer."],
+          ["Soit l’État finance notre association, soit les faux documents gagneront l’élection.", "Lettre de Vigilance Démocratie aux députés", "dilemme", "D’autres acteurs luttent déjà contre les faux. Le faux dilemme sert à obtenir des subventions."]
         ],
         politique: [
           ["Selon nos informations, le mémo serait authentique.", "Porte-parole d’Hugo Vernet", "autorite", "L’ANCF a montré que c’est un faux. Relayer le mémo sert la campagne de Vernet."],
@@ -124,7 +125,7 @@ window.DECLIC_SCENARIOS.push({
         "Datalis reconnaît avoir travaillé pour un parti, sans dire lequel."
       ],
       fakes: {
-        journaux: [
+        media: [
           ["Selon un sondage express, Vernet aurait écrasé le débat à 75 %.", "Frankia Matin, « sondage express »", "autorite", "Le sondage n’a ni institut ni méthode. Un chiffre choc fait vendre."],
           ["Le débat a tourné au pugilat : les candidats ont failli en venir aux mains !", "Une de Frankia Matin", "emotion", "Le débat a été vif mais courtois. L’exagération fait vendre."],
           ["Tout le monde le dit : ce débat était le pire de l’histoire.", "Éditorial de Frankia Matin", "consensus", "Rien ne le montre. Le faux consensus crée du buzz."]
@@ -139,10 +140,10 @@ window.DECLIC_SCENARIOS.push({
           ["Le ciblage ne change jamais un vote : les électeurs sont bien trop malins.", "Directeur de Datalis", "consensus", "Le ciblage cherche justement à influencer. Minimiser protège l’entreprise."],
           ["Soit on autorise le ciblage, soit plus aucun parti ne pourra faire campagne.", "Lettre de Datalis aux députés", "dilemme", "Les partis faisaient campagne avant le ciblage. Le faux dilemme défend le business de Datalis."]
         ],
-        etranger: [
-          ["Horizon serait une invention des services de Frankia, selon des experts internationaux.", "Télévision d’État de Gazovie", "autorite", "Les experts ne sont pas nommés, et l’ANCF a publié ses preuves techniques. Gazovie sème le doute."],
-          ["Leclerc et Vernet sont tous les deux corrompus : aucun ne mérite votre voix.", "Faux comptes du réseau", "polarisation dilemme", "Rien ne le montre. Décourager de voter affaiblit la démocratie."],
-          ["Les Frankiens sont si divisés que le pays va éclater après l’élection.", "Faux comptes du réseau", "emotion", "Les désaccords sont normaux en démocratie. Annoncer un éclatement attise la peur."]
+        association: [
+          ["Selon nos experts, 80 % des messages pendant le débat venaient de faux comptes.", "Rapport express de Vigilance Démocratie", "autorite", "L’ANCF a repéré 9 000 messages identiques, une petite part du total. Le chiffre de 80 % n’a pas de méthode publiée."],
+          ["Le débat a été entièrement truqué par des robots : la démocratie est morte ce soir !", "Vidéo de Vigilance Démocratie", "emotion", "Des messages coordonnés ont circulé, mais le débat lui-même n’a pas été truqué. Le drame sert à faire parler de l’association."],
+          ["Tous les pays voisins ont déjà interdit les réseaux sociaux pendant les élections.", "Communiqué de Vigilance Démocratie", "consensus", "Aucun pays voisin n’a fait cela. Le faux consensus pousse vers des mesures extrêmes."]
         ],
         politique: [
           ["Les faux comptes auraient été payés par l’équipe de Leclerc, selon un ancien collaborateur.", "Équipe d’Hugo Vernet", "autorite", "L’ANCF a attribué le réseau à Horizon, liée à Gazovie. L’accusation sans preuve détourne l’attention."],
@@ -171,7 +172,7 @@ window.DECLIC_SCENARIOS.push({
         "Les sondages donnent les deux candidats au coude à coude."
       ],
       fakes: {
-        journaux: [
+        media: [
           ["Selon une source policière, des milliers de bureaux de vote seraient piratés.", "Frankia Matin, « source policière »", "autorite", "Les bureaux de vote utilisent des bulletins papier, sans connexion. Le scoop fait vendre mais inquiète à tort."],
           ["Chaos électoral : votez tôt avant que les bureaux ferment !", "Une de Frankia Matin", "urgence", "Les bureaux restent ouverts toute la journée. Le titre affolant fait vendre."],
           ["La moitié des Frankiens auraient reçu les faux messages.", "Frankia Matin", "consensus", "Aucun chiffre officiel ne le montre. L’exagération fait vendre."]
@@ -186,10 +187,10 @@ window.DECLIC_SCENARIOS.push({
           ["Sans ciblage, les vrais messages des partis ne passeront plus jamais.", "Directeur de Datalis", "dilemme emotion", "Les partis peuvent informer sans ciblage. Le faux dilemme défend le business."],
           ["Tous les partis ont fait appel à Datalis ce week-end.", "Communiqué de Datalis", "consensus", "Aucun parti ne le confirme. Le faux consensus sert l’image."]
         ],
-        etranger: [
-          ["Selon des observateurs internationaux, l’élection de Frankia sera truquée.", "Télévision d’État de Gazovie", "autorite", "Aucun observateur reconnu ne le dit. Gazovie sème le doute sur le résultat."],
-          ["Ne vous déplacez pas : le vote est reporté, vous pouvez voter par SMS.", "SMS diffusés par le réseau d’Horizon", "urgence", "Le vote a lieu dimanche, au bureau de vote. Ce faux message cherche à empêcher les gens de voter."],
-          ["Soit vous croyez le gouvernement, soit vous ouvrez les yeux : l’élection est une farce.", "Faux comptes du réseau", "dilemme polarisation", "On peut vérifier sur les sites officiels. Le faux dilemme pousse au rejet de la démocratie."]
+        association: [
+          ["Selon nos relevés, un Frankien sur deux aurait reçu un faux SMS de vote.", "Vigilance Démocratie, « selon nos relevés »", "autorite", "Aucun chiffre officiel ne le montre, et les relevés ne sont pas publiés."],
+          ["Faites un don avant dimanche, ou les pirates décideront à votre place !", "Appel aux dons de Vigilance Démocratie", "urgence", "Le vote se fait au bureau de vote, avec des bulletins papier. L’urgence sert à collecter des dons."],
+          ["Soit on reporte l’élection, soit elle sera volée.", "Communiqué de Vigilance Démocratie", "dilemme", "Le ministère a démenti les faux SMS et le vote est sécurisé. Le faux dilemme alimente la peur."]
         ],
         politique: [
           ["Selon un juriste, l’élection pourrait être annulée si Leclerc gagne.", "Équipe d’Hugo Vernet", "autorite", "Le juriste n’est pas nommé et rien ne le prévoit. Préparer la contestation sert le camp Vernet."],
@@ -218,7 +219,7 @@ window.DECLIC_SCENARIOS.push({
         "Datalis est sanctionnée pour avoir caché un contrat politique. Une loi sur la transparence des réseaux est en préparation."
       ],
       fakes: {
-        journaux: [
+        media: [
           ["Selon une source à la commission, le rapport cacherait le nom d’un ministre impliqué.", "Frankia Matin, « source à la commission »", "autorite", "Le rapport est public et ne cite aucun ministre. Le scoop invérifiable fait vendre."],
           ["Scandale : l’élection s’est jouée à quelques faux comptes près !", "Une de Frankia Matin", "emotion", "L’écart est de plus d’un million de voix. Le titre choc fait vendre."],
           ["Tous les spécialistes réclament une nouvelle élection.", "Frankia Matin", "consensus", "Le rapport ne conclut pas à une fraude du vote. Le faux consensus fait vendre."]
@@ -233,10 +234,10 @@ window.DECLIC_SCENARIOS.push({
           ["Sans Datalis, les partis ne pourront plus parler aux jeunes.", "Directeur de Datalis", "dilemme", "Les partis peuvent parler aux jeunes autrement. Le faux dilemme défend l’entreprise."],
           ["Tous les pays voisins utilisent le ciblage politique sans limite.", "Lettre de Datalis", "consensus", "Plusieurs pays l’encadrent. Le faux consensus pousse à ne rien réguler."]
         ],
-        etranger: [
-          ["Selon des diplomates, Frankia préparerait une ingérence en Gazovie.", "Télévision d’État de Gazovie", "autorite", "Aucune preuve. Gazovie retourne l’accusation pour se poser en victime."],
-          ["La présidente a été élue par les riches des villes contre le peuple.", "Comptes anonymes", "polarisation", "Le vote est réparti partout. Opposer les Frankiens continue à les diviser."],
-          ["Les élections ne servent à rien : tout est joué d’avance.", "Comptes anonymes", "emotion consensus", "La participation a augmenté et les votes ont décidé. Décourager le vote est l’objectif d’Horizon."]
+        association: [
+          ["Selon notre contre-rapport, l’ingérence aurait changé le résultat de l’élection.", "Contre-rapport de Vigilance Démocratie", "autorite", "L’écart dépasse un million de voix et la commission ne conclut pas à un vote faussé. Le contre-rapport n’a pas de méthode publique."],
+          ["Sans notre association, la démocratie de Frankia n’aurait pas survécu.", "Communiqué de Vigilance Démocratie", "emotion", "Le travail a été fait par l’ANCF, la justice et les citoyens. L’association exagère son rôle pour obtenir des fonds."],
+          ["Tous les députés soutiennent désormais notre demande de financement.", "Communiqué de Vigilance Démocratie", "consensus", "Aucun vote n’a eu lieu sur cette demande. Le faux consensus met la pression."]
         ],
         politique: [
           ["Selon nos juristes, le résultat devrait être annulé.", "Équipe d’Hugo Vernet", "autorite", "Le Conseil constitutionnel a validé le résultat. Contester sans base entretient le doute."],
