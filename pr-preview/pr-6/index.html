@@ -242,6 +242,32 @@ body.hud .btn { background: var(--h-cyan); color: #04182b; border: 0; border-rad
 body.hud .btn:hover:not(:disabled) { transform: none; background: #b5e9ff; box-shadow: 0 0 30px rgba(127, 212, 255, .7); }
 body.hud .btn:disabled { background: rgba(127, 212, 255, .25); color: var(--h-dim); box-shadow: none; }
 @media (max-width: 640px) { body.hud .globe { opacity: .45; right: -160px; } body.hud .reticle { display: none; } }
+/* Module mesure d'impact intégré (pré-test / post-test / export CSV & LaTeX) */
+.eval-meta { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); align-items: end; background: var(--paper-2); border: 2px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.eval-meta label, .eval-open-label { display: grid; gap: 6px; font-weight: 700; font-size: .92rem; }
+.eval-input, .eval-textarea { width: 100%; font: inherit; padding: 8px 10px; border: 2px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); }
+.eval-badge { font-size: .9rem; color: var(--muted); padding: 8px 10px; background: var(--paper); border: 2px dashed var(--line); border-radius: 10px; }
+.eval-legend { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: .85rem; color: var(--muted); background: var(--paper-2); padding: 10px 12px; border-radius: 10px; }
+.eval-progress { font-size: .95rem; }
+.eval-list { display: grid; gap: 12px; }
+.eval-item { border: 2px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--paper); display: grid; gap: 10px; }
+.eval-item.done { background: #f8fcff; }
+.eval-q { font-size: 1rem; line-height: 1.45; }
+.eval-code { display: inline-block; font-family: var(--f-mono); font-size: .82rem; font-weight: 600; background: var(--ink); color: #fff; border-radius: 6px; padding: 1px 6px; margin-right: 6px; }
+.eval-scale { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.eval-rate { display: grid; place-items: center; padding: 8px 4px; border: 2px solid var(--line); border-radius: 10px; background: var(--paper); transition: transform .08s, background .12s; }
+.eval-rate b { font-family: var(--f-display); font-size: 1.05rem; line-height: 1.1; }
+.eval-rate span { font-size: .7rem; color: var(--muted); min-height: .9em; }
+.eval-rate:hover { background: var(--paper-2); }
+.eval-rate[aria-pressed="true"] { background: var(--sun); box-shadow: 2px 2px 0 var(--ink); transform: translate(-1px, -1px); }
+.eval-rate[aria-pressed="true"] span { color: var(--ink); font-weight: 700; }
+.eval-wa { margin: 0; padding: 12px 14px; background: #e8f8ee; border: 2px solid var(--green); border-radius: 12px; font-style: italic; }
+.eval-cta { background: #fff9db; border-color: var(--ink); }
+.eval-download-box { background: #f4fbff; }
+.hud-eval-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 12px 16px; border: 1px dashed rgba(127, 212, 255, .35); background: rgba(127, 212, 255, .06); color: var(--h-text, var(--ink)); font-size: .92rem; }
+.hud-eval-bar a { color: var(--h-cyan, var(--sea)); font-weight: 700; }
+body.hud .btn.btn-eval { background: transparent; color: var(--h-cyan); border: 1.5px solid var(--h-cyan); box-shadow: none; }
+body.hud .btn.btn-eval:hover:not(:disabled) { background: rgba(127, 212, 255, .15); color: #fff; }
 </style>
 </head>
 <body>
@@ -260,6 +286,7 @@ body.hud .btn:disabled { background: rgba(127, 212, 255, .25); color: var(--h-di
 <script src="scenarios/directive-europa.js"></script>
 <script src="scenarios/deepfake-ministre.js"></script>
 <script src="scenarios/hopitaux-rancon.js"></script>
+<script src="js/evaluation.js"></script>
 <script>
 /* Réglages de test : 180 s de délibération en partie réelle. */
 const DELIB_SECONDS = 30;
@@ -763,7 +790,7 @@ const homeState = (keep = {}) => ({ v: 4, screen: "home", player: null, mode: ke
 let S = homeState();
 const cur = () => SCENARIO.rounds[S.round];
 
-function startGame() {
+function startGame(keepEval = false) {
   const sc = pick(moduleScenarios(S.module));
   useScenario(sc.id);
   S = {
@@ -771,7 +798,8 @@ function startGame() {
     dorder: shuffle(POLES.map(p => p.id)),
     scores: Object.fromEntries(POLES.map(p => [p.id, { conf: 10, int: 0, out: false }])),
     vig: Object.fromEntries(POLES.map(p => [p.id, 0.35 + rnd() * 0.35])),
-    dossier: []
+    dossier: [],
+    eval: keepEval ? S.eval : null
   };
   setupRound();
 }
@@ -990,7 +1018,11 @@ function homeHTML() {
       <div class="modules">${MODULES.map(m => `<button type="button" class="module" style="--mc:${m.color}" data-act="module" data-id="${m.id}" aria-pressed="${S.module === m.id}">
         <span class="eyebrow">${m.tag}</span><b>Module ${m.name}</b><span class="d">${m.desc}</span></button>`).join("")}</div>
     </section>
-    ${!S.module ? "" : S.mode === "physique" ? printHTML() : moduleScenarios(S.module).length ? poleHTML() : soonHTML()}`;
+    ${!S.module ? "" : S.mode === "physique" ? printHTML() : moduleScenarios(S.module).length ? poleHTML() : soonHTML()}
+    <footer class="hud-eval-bar">
+      <span>📊 <b>Mesure d’impact (V1)</b> — Espace Product Owner / Animateur (import CSV, statistiques &amp; export LaTeX sans Node.js)</span>
+      <a href="evaluation.html">Ouvrir le tableau de bord →</a>
+    </footer>`;
 }
 const moduleScenarios = id => SCENARIOS.filter(s => s.module === id);
 const POLE_ROLE = {
@@ -1031,7 +1063,10 @@ function poleHTML() {
       <div class="reflex">Face à chaque info : suis-je manipulé ? Si oui, pourquoi ?</div>
       <div class="pick-grid">${POLES.map(p => `<button type="button" class="pick" style="${pc(p.id)}" data-act="pole" data-id="${p.id}" aria-pressed="${S.player === p.id}">
         ${avatar(p.id)}<b>${p.name}</b><span>${POLE_ROLE[p.id]}</span></button>`).join("")}</div>
-      <div class="row"><button type="button" class="btn" data-act="start" ${S.player ? "" : "disabled"}>Lancer la partie</button></div>
+      <div class="row">
+        <button type="button" class="btn" data-act="start" ${S.player ? "" : "disabled"}>Lancer la partie</button>
+        <button type="button" class="btn btn-eval" data-act="start-eval" ${S.player ? "" : "disabled"}>Lancer avec mesure d’impact (quiz avant/après)</button>
+      </div>
     </section>`;
 }
 function chatHTML() {
@@ -1195,8 +1230,16 @@ function endHTML() {
   });
   const win = ranked[0], meOut = S.scores[S.player].out;
   const title = meOut ? "Vous êtes discrédité" : win.id === S.player ? "Vous gagnez" : `${win.name} gagne`;
+  const evalBanner = S.eval && S.eval.active && !S.eval.postDone ? `
+    <section class="panel eval-cta">
+      <span class="eyebrow">Mesure d’impact · Dernière étape (3 min)</span>
+      <h3>Complétez le post-test pour obtenir votre bilan et télécharger vos résultats</h3>
+      <p class="lead">Vous avez passé le pré-test avant la partie (participant <b>${S.eval.id}</b>). Passez maintenant la seconde version du quiz pour comparer votre discernement avant/après et télécharger votre fiche <code>.csv</code> ou <code>.tex</code>.</p>
+      <div class="row"><button type="button" class="btn" data-act="eval-go-post">Passer le quiz final et télécharger mes résultats</button></div>
+    </section>` : "";
   return `<header class="masthead"><span class="eyebrow">Fin de partie · ${SCENARIO.title}</span><h1>${title}</h1>
       <p class="seal">Le pôle encore en jeu avec le plus d’Intérêt l’emporte. Un pôle à 0 Confiance est éliminé.</p></header>
+    ${evalBanner}
     <div class="scene">${sceneSVG(SCENARIO.end || SCENARIO.rounds[SCENARIO.rounds.length - 1].scene)}</div>
     ${boardHTML()}
     <section class="panel">
@@ -1223,8 +1266,19 @@ function endHTML() {
 const $app = document.getElementById("app");
 function render() {
   document.body.classList.toggle("hud", S.screen === "home");
+  if (S.screen === "eval-pre" && window.DECLIC_EVAL) { $app.innerHTML = window.DECLIC_EVAL.renderQuizHTML(S.eval, "pre"); return; }
+  if (S.screen === "eval-post" && window.DECLIC_EVAL) { $app.innerHTML = window.DECLIC_EVAL.renderQuizHTML(S.eval, "post"); return; }
+  if (S.screen === "eval-done" && window.DECLIC_EVAL) { $app.innerHTML = window.DECLIC_EVAL.renderDoneHTML(S.eval, SCENARIO.title); return; }
   $app.innerHTML = S.screen === "home" ? homeHTML() : S.screen === "end" ? endHTML() : gameHTML();
 }
+$app.addEventListener("input", ev => {
+  const f = ev.target.dataset && ev.target.dataset.evalField;
+  if (f && S.eval) S.eval[f] = ev.target.value;
+});
+$app.addEventListener("change", ev => {
+  const f = ev.target.dataset && ev.target.dataset.evalField;
+  if (f && S.eval) S.eval[f] = ev.target.value;
+});
 $app.addEventListener("click", ev => {
   const b = ev.target.closest("[data-act]");
   if (!b || b.disabled) return;
@@ -1232,7 +1286,59 @@ $app.addEventListener("click", ev => {
   let scroll = false;
   switch (act) {
     case "pole": S.player = id; break;
-    case "start": startGame(); scroll = true; break;
+    case "start": startGame(false); scroll = true; break;
+    case "start-eval":
+      if (window.DECLIC_EVAL) { S.eval = window.DECLIC_EVAL.createEvalState(); S.screen = "eval-pre"; scroll = true; }
+      break;
+    case "eval-rate":
+      if (S.eval && i !== null) {
+        const arr = b.dataset.stage === "post" ? S.eval.post : S.eval.pre;
+        arr[i] = Number(b.dataset.v);
+      }
+      break;
+    case "eval-pre-done":
+      if (S.eval) { S.eval.preDone = true; startGame(true); scroll = true; }
+      break;
+    case "eval-go-post":
+      if (S.eval) { S.screen = "eval-post"; scroll = true; }
+      break;
+    case "eval-post-done":
+      if (S.eval && window.DECLIC_EVAL) {
+        S.eval.postDone = true;
+        if (!S.eval.saved) {
+          window.DECLIC_EVAL.saveSession({
+            id: S.eval.id, order: S.eval.order, audience: S.eval.audience,
+            pre: S.eval.pre.slice(), post: S.eval.post.slice(),
+            openPreC1: "", openPreC2: "", openPostC1: "", openPostC2: "",
+            openPreText: S.eval.openPreText || "", openPostText: S.eval.openPostText || ""
+          });
+          S.eval.saved = true;
+        }
+        S.screen = "eval-done";
+        scroll = true;
+      }
+      break;
+    case "eval-dl-csv":
+      if (S.eval && window.DECLIC_EVAL) {
+        const safeId = String(S.eval.id || "participant").replace(/[^a-zA-Z0-9_-]/g, "_");
+        const csv = window.DECLIC_EVAL.recordsToCSV([{
+          id: S.eval.id, order: S.eval.order, audience: S.eval.audience,
+          pre: S.eval.pre, post: S.eval.post,
+          openPreC1: "", openPreC2: "", openPostC1: "", openPostC2: "",
+          openPreText: S.eval.openPreText || "", openPostText: S.eval.openPostText || ""
+        }]);
+        window.DECLIC_EVAL.downloadFile(`declic-impact-${safeId}.csv`, csv, "text/csv;charset=utf-8");
+        return;
+      }
+      break;
+    case "eval-dl-tex":
+      if (S.eval && window.DECLIC_EVAL) {
+        const safeId = String(S.eval.id || "participant").replace(/[^a-zA-Z0-9_-]/g, "_");
+        const tex = window.DECLIC_EVAL.buildIndividualLatexDoc(S.eval, SCENARIO.title);
+        window.DECLIC_EVAL.downloadFile(`declic-impact-${safeId}.tex`, tex, "application/x-tex;charset=utf-8");
+        return;
+      }
+      break;
     case "tohand": S.phase = "hand"; scroll = true; break;
     case "pick": S.pick = i; break;
     case "confirm": confirmPick(); scroll = true; break;
@@ -1242,7 +1348,7 @@ $app.addEventListener("click", ev => {
     case "vpole": S.vote.pole = id; break;
     case "submit": resolveRound(); scroll = true; break;
     case "next": nextRound(); scroll = true; break;
-    case "replay": startGame(); scroll = true; break;
+    case "replay": startGame(false); scroll = true; break;
     case "home": S = homeState(); scroll = true; break;
     case "mode": S.mode = id; break;
     case "module": S.module = id; break;
