@@ -68,7 +68,7 @@ Dans le code :
 
 - `MODULES` liste les modules, les thématiques et les idées de scénarios.
 - `DELIB_SECONDS` est la durée de délibération : 30 s en test, 180 s en vraie partie.
-- `EXTRA_SCENES` contient les scènes illustrées réutilisables (mairie, école, usine, rivière, écrans, carte, parlement, champs, télé, hôpital, alerte, frontière).
+- `js/illustrations.js` dessine les illustrations de contexte (scènes SVG réutilisables, style dessin de presse). Règles du style : [docs/direction-artistique.md](docs/direction-artistique.md).
 
 ### Écrire un nouveau scénario
 
