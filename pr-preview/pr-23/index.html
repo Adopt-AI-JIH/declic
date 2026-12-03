@@ -1,0 +1,1324 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Déclic · Ministère de la Vérité</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,700&family=Playfair+Display:wght@900&family=IBM+Plex+Mono:wght@400;500&family=Rajdhani:wght@500;600;700&display=swap">
+<style>
+/* Layout : un plateau de jeu cartoon. Tableau des scores en haut, une phase de jeu à la fois, scènes illustrées.
+   Look volontairement unique (clair, contours encrés façon BD) : un seul thème, couleurs toutes explicites. */
+:root {
+  --bg: #dfeefa; --paper: #ffffff; --paper-2: #f1f6fb; --ink: #1d2433; --muted: #55607a; --line: #1d2433;
+  --sun: #ffcc33; --sun-ink: #1d2433; --sky: #9fd3f5; --sea: #2f86c9; --sea-2: #2470ad;
+  --red: #e5484d; --red-soft: #ffe1e1; --green: #23a55a; --green-soft: #d9f5e4; --oracle: #182234; --oracle-fg: #bff5df; --oracle-dim: #7ea89a;
+  --p-media: #3e63dd; --p-reseaux: #e93d82; --p-entreprises: #2a9d4b; --p-association: #0f9b9b; --p-etranger: #8e4ec6; --p-politique: #f76b15;
+  --f-display: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
+  --f-body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --pop: 3px 3px 0 var(--ink);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15.5px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 56px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 18px; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; line-height: 1.1; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); font-weight: 700; }
+h2 { font-size: 1.7rem; font-weight: 700; }
+h3 { font-size: 1.25rem; font-weight: 600; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+.eyebrow { font-family: var(--f-display); font-weight: 600; font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.stack { display: grid; gap: 12px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.between { justify-content: space-between; }
+.panel { background: var(--paper); border: 2.5px solid var(--line); border-radius: 16px; padding: 18px 20px; display: grid; gap: 14px; min-width: 0; box-shadow: var(--pop); }
+button { font: inherit; cursor: pointer; color: inherit; }
+.btn { background: var(--sun); color: var(--sun-ink); border: 2.5px solid var(--line); border-radius: 12px; padding: 10px 20px; font-family: var(--f-display); font-weight: 600; font-size: 1.05rem; box-shadow: var(--pop); transition: transform .08s; }
+.btn:hover:not(:disabled) { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+.btn:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn.ghost { background: var(--paper); font-size: .92rem; padding: 7px 14px; }
+:focus-visible { outline: 3px solid var(--p-media); outline-offset: 2px; }
+
+.masthead { display: grid; gap: 6px; }
+.seal { font-family: var(--f-mono); font-size: .78rem; color: var(--muted); }
+
+/* Scène illustrée */
+.scene { border: 2.5px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: var(--pop); background: var(--sky); line-height: 0; }
+.scene svg { width: 100%; height: auto; display: block; }
+.spin { animation: spin 5s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spin, .blink::after { animation: none !important; } }
+
+/* ORACLE */
+.oracle { background: var(--oracle); color: var(--oracle-fg); border: 2.5px solid var(--line); border-radius: 16px; padding: 16px 18px; font-family: var(--f-mono); display: grid; gap: 8px; box-shadow: var(--pop); }
+.oracle .tag { color: var(--oracle-dim); font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; }
+.oracle .news { font-size: 1.08rem; line-height: 1.5; }
+.blink::after { content: "▍"; animation: blink 1s steps(1) infinite; margin-left: 2px; }
+@keyframes blink { 50% { opacity: 0; } }
+.brief { display: grid; gap: 10px; max-width: 70ch; font-size: 1.02rem; }
+
+/* Tableau des scores */
+.board { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.pole { border: 2.5px solid var(--line); background: var(--paper); border-radius: 14px; padding: 10px; display: grid; gap: 6px; min-width: 0; box-shadow: var(--pop); }
+.pole.me { background: color-mix(in srgb, var(--pc) 14%, white); }
+.pole.out { filter: grayscale(1); opacity: .6; }
+.pole .head { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.pole .name { font-family: var(--f-display); font-weight: 600; font-size: .92rem; line-height: 1.15; min-width: 0; }
+.pole .you { font-size: .7rem; font-weight: 800; color: var(--pc); text-transform: uppercase; display: block; }
+.stat { display: flex; justify-content: space-between; font-size: .82rem; font-variant-numeric: tabular-nums; }
+.stat b { font-size: 1rem; }
+.bar { height: 9px; background: var(--paper-2); border: 1.5px solid var(--line); border-radius: 6px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--pc); }
+.avatar { width: 34px; height: 34px; flex: none; }
+@media (max-width: 760px) { .board { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .board { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Cartes */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 14px; }
+.card { text-align: left; background: var(--paper); border: 2.5px solid var(--line); border-radius: 14px; padding: 14px; display: grid; gap: 9px; align-content: start; position: relative; min-width: 0; box-shadow: var(--pop); transition: transform .12s; }
+button.card:hover:not(:disabled) { transform: rotate(-1deg) translateY(-2px); }
+.card.sel { background: #fff6cc; box-shadow: 0 0 0 4px var(--sun), var(--pop); }
+.card:disabled { cursor: not-allowed; opacity: .75; }
+.card .cert { font-family: var(--f-mono); font-size: .66rem; letter-spacing: .06em; text-transform: uppercase; color: var(--sea-2); }
+.card.stamped .cert { padding-right: 70px; }
+.card .txt { font-weight: 700; line-height: 1.4; }
+.card .src { font-size: .8rem; color: var(--muted); }
+.card.isfake { background: var(--red-soft); border-color: var(--red); border-width: 4px; transform: rotate(-1.2deg); }
+.card.istrue-dim { opacity: .7; }
+.chip { display: inline-flex; align-items: center; gap: 4px; font-size: .74rem; font-weight: 800; padding: 2px 9px; border-radius: 99px; border: 1.5px solid var(--line); background: var(--paper-2); }
+.chip.fake { background: var(--red-soft); color: #a3171c; }
+.chip.true { background: var(--green-soft); color: #136c39; }
+.dot { width: 11px; height: 11px; border-radius: 50%; background: var(--pc); border: 1.5px solid var(--line); display: inline-block; flex: none; }
+.stampmark { position: absolute; top: 10px; right: 10px; font-family: var(--f-display); font-weight: 700; font-size: 1.05rem; border: 3px solid currentColor; padding: 0 7px; border-radius: 8px; transform: rotate(8deg); background: var(--paper); }
+.stampmark.fake { color: var(--red); }
+.stampmark.true { color: var(--green); }
+
+/* Délibération */
+.delib { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; align-items: start; }
+@media (max-width: 860px) { .delib { grid-template-columns: minmax(0, 1fr); } }
+.timer { font-family: var(--f-display); font-weight: 700; font-size: 1.6rem; background: var(--sun); border: 2.5px solid var(--line); border-radius: 12px; padding: 2px 14px; box-shadow: var(--pop); font-variant-numeric: tabular-nums; }
+.timer.done { background: var(--green-soft); }
+.chat { display: grid; gap: 8px; max-height: 460px; overflow-y: auto; }
+.msg { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 8px; align-items: start; }
+.msg .avatar { width: 30px; height: 30px; }
+.bubble { background: var(--paper-2); border: 2px solid var(--line); border-radius: 4px 12px 12px 12px; padding: 6px 10px; font-size: .88rem; }
+.bubble b { font-family: var(--f-display); font-weight: 600; font-size: .8rem; display: block; color: var(--pc); }
+
+/* Vote */
+.step { display: grid; gap: 10px; border-top: 2px dashed var(--line); padding-top: 14px; }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.opt { background: var(--paper); border: 2px solid var(--line); border-radius: 10px; padding: 7px 12px; font-size: .9rem; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+.opt[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.opt:disabled { opacity: .4; cursor: not-allowed; }
+.reflex { border: 2.5px solid var(--line); background: #fff6cc; border-radius: 12px; padding: 8px 14px; font-family: var(--f-display); font-weight: 600; font-size: 1.05rem; }
+
+/* Révélation */
+.verdict { border: 3px solid var(--line); border-radius: 18px; padding: 18px 20px; display: grid; gap: 14px; box-shadow: 5px 5px 0 var(--ink); }
+.verdict.fake { background: var(--red); color: #fff; }
+.verdict.clean { background: var(--green); color: #fff; }
+.verdict h2 { font-size: clamp(1.6rem, 4vw, 2.3rem); }
+.verdict .card { color: var(--ink); max-width: 520px; transform: rotate(-1.5deg); }
+.verdict .card .txt { font-size: 1.15rem; padding-right: 64px; }
+.card.stamped .txt { padding-right: 14px; }
+.verdict .bigstamp { font-size: 1.6rem; }
+.verdict .you-line { font-weight: 800; background: rgba(0,0,0,.18); border-radius: 10px; padding: 6px 12px; justify-self: start; }
+
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .88rem; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1.5px solid #c6d0dd; vertical-align: top; }
+th { font-family: var(--f-display); font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 800; }
+.plus { color: var(--green); }
+.minus { color: var(--red); }
+
+.pick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 12px; }
+.pick { text-align: left; border: 2.5px solid var(--line); background: var(--paper); border-radius: 14px; padding: 12px; display: grid; gap: 6px; box-shadow: var(--pop); }
+.pick[aria-pressed="true"] { background: color-mix(in srgb, var(--pc) 18%, white); box-shadow: 0 0 0 4px var(--pc), var(--pop); }
+.pick b { font-family: var(--f-display); font-weight: 600; font-size: 1.05rem; }
+.pick span { font-size: .84rem; color: var(--muted); }
+ul.clean { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; }
+details summary { cursor: pointer; font-family: var(--f-display); font-weight: 600; }
+.secret { border: 3px dashed var(--red); background: var(--red-soft); border-radius: 12px; padding: 10px 14px; display: grid; gap: 4px; }
+.secret .eyebrow { color: #a3171c; }
+.actors { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.actor { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 8px; align-items: center; font-size: .86rem; }
+.actor b { display: block; font-family: var(--f-display); font-weight: 600; color: var(--pc); }
+.dossier { display: grid; gap: 8px; }
+.dossier li { list-style: none; border-left: 4px solid var(--line); padding-left: 10px; }
+.dossier ul { margin: 0; padding: 0; display: grid; gap: 8px; }
+.lead { font-size: 1.05rem; max-width: 66ch; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tab { text-align: left; border: 2.5px solid var(--line); background: var(--paper); border-radius: 16px; padding: 14px 16px; display: grid; gap: 4px; box-shadow: var(--pop); }
+.tab b { font-family: var(--f-display); font-weight: 600; font-size: 1.3rem; }
+.tab span { font-size: .88rem; color: var(--muted); }
+.tab[aria-selected="true"] { background: var(--sun); box-shadow: 0 0 0 4px var(--ink), var(--pop); }
+.tab[aria-selected="true"] span { color: var(--ink); }
+.modules { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.module { text-align: left; border: 2.5px solid var(--line); border-radius: 16px; padding: 14px 16px; display: grid; gap: 6px; box-shadow: var(--pop); background: var(--paper); }
+.module b { font-family: var(--f-display); font-weight: 600; font-size: 1.25rem; }
+.module .eyebrow { color: var(--mc); }
+.module span.d { font-size: .9rem; color: var(--muted); }
+.module[aria-pressed="true"] { background: color-mix(in srgb, var(--mc) 16%, white); box-shadow: 0 0 0 4px var(--mc), var(--pop); }
+.themes { display: flex; flex-wrap: wrap; gap: 8px; }
+.theme { border: 2px solid var(--line); background: var(--paper); border-radius: 99px; padding: 6px 14px; font-weight: 800; font-size: .9rem; display: inline-flex; gap: 6px; align-items: center; }
+.theme[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.theme small { font-weight: 700; font-size: .72rem; padding: 1px 7px; border-radius: 99px; background: var(--green-soft); color: #136c39; border: 1.5px solid currentColor; }
+.theme small.soon { background: var(--paper-2); color: var(--muted); }
+.scen-list { display: grid; gap: 8px; margin: 0; padding: 0; }
+.scen-list li { list-style: none; display: flex; justify-content: space-between; gap: 10px; align-items: center; border: 2px solid var(--line); border-radius: 12px; padding: 8px 12px; background: var(--paper-2); }
+.scen-list li.on { background: var(--green-soft); }
+.print-kit { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+.print-kit div { border: 2px dashed var(--line); border-radius: 12px; padding: 10px 12px; background: var(--paper-2); font-size: .88rem; }
+.print-kit b { display: block; font-family: var(--f-display); font-weight: 600; }
+/* Choix du scénario : 8 boutons + scénario aléatoire (spec 02) */
+.scen-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.scen { text-align: left; border: 2.5px solid var(--line); background: var(--paper); border-radius: 14px; padding: 12px 14px; display: grid; gap: 4px; align-content: start; box-shadow: var(--pop); }
+.scen b { font-family: var(--f-display); font-weight: 600; font-size: 1.05rem; }
+.scen .d { font-size: .86rem; color: var(--muted); }
+.scen[aria-pressed="true"] { background: #fff6cc; box-shadow: 0 0 0 4px var(--sun), var(--pop); }
+@media (max-width: 520px) { .tabs { grid-template-columns: 1fr; } }
+
+/* Thème Déclic (spec 03) : bleu nuit, carte et réseau en filigrane, cartes en dégradé ardoise → bleu, accent orange.
+   Remplace l'interface HUD de la spec 01. Polices : Playfair Display (logo), Urbanist (texte). */
+body.dk {
+  --d-bg: #0f172a; --d-panel: rgba(30, 41, 59, .86); --d-line: rgba(148, 163, 184, .24); --d-acc: #f59e0b; --d-acc-2: #fbbf24;
+  --d-text: #e2e8f0; --d-bright: #f8fafc; --d-dim: #a9b6c8;
+  --d-grad: linear-gradient(90deg, rgba(89, 95, 109, .96), rgba(15, 61, 86, .96));
+  --f-display: "Urbanist", "Segoe UI", system-ui, sans-serif; --f-body: "Urbanist", "Segoe UI", system-ui, sans-serif; --f-logo: "Playfair Display", Georgia, serif;
+  color-scheme: dark; color: var(--d-text); font-size: 17px; padding: 0;
+  background: var(--d-bg) url("assets/fond-reseau.svg?v=664e57d8") center / cover fixed;
+}
+body.dk :focus-visible { outline: 3px solid var(--d-acc); outline-offset: 3px; }
+body.dk .wrap { max-width: 1100px; padding: 0 max(16px, env(safe-area-inset-right, 0px)) 56px max(16px, env(safe-area-inset-left, 0px)); }
+body.dk .wrap.bleed { max-width: none; padding: 0; gap: 0; }
+
+/* Logo « Déclic » : le point est un petit interrupteur à pastille orange */
+.logo { display: inline-grid; justify-items: start; gap: 2px; background: none; border: 0; padding: 0; color: inherit; text-align: left; }
+.logo .word { font-family: var(--f-logo); font-weight: 900; font-size: 3.6rem; line-height: .92; letter-spacing: -.01em; display: inline-flex; align-items: baseline; }
+.logo .pill { display: inline-block; width: .5em; height: .25em; border-radius: 99px; background: currentColor; margin-left: .05em; position: relative; }
+.logo .pill::after { content: ""; position: absolute; right: .035em; top: 50%; width: .18em; height: .18em; border-radius: 50%; background: var(--d-acc); transform: translateY(-50%); }
+.logo small { font-family: var(--f-body); font-weight: 500; font-size: .84rem; letter-spacing: .01em; }
+
+/* Interrupteur : pilule blanche, pastille orange à droite quand l'option est choisie */
+.toggle { --w: 108px; --h: 54px; --p: 6px; width: var(--w); height: var(--h); border-radius: 99px; background: #f8fafc; position: relative; flex: none; box-shadow: inset 0 1px 3px rgba(15, 23, 42, .3); }
+.toggle::after { content: ""; position: absolute; top: var(--p); left: var(--p); width: calc(var(--h) - 2 * var(--p)); height: calc(var(--h) - 2 * var(--p)); border-radius: 50%; background: var(--d-acc); box-shadow: 0 1px 3px rgba(0, 0, 0, .3); transition: transform .28s cubic-bezier(.3, 1.4, .5, 1); }
+.toggle.on::after { transform: translateX(calc(var(--w) - var(--h))); }
+.toggle.sm { --w: 84px; --h: 42px; --p: 5px; }
+.toggle.xs { --w: 52px; --h: 28px; --p: 4px; }
+.pick .toggle.on::after { animation: knob-in .28s cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes knob-in { from { transform: translateX(0); } }
+
+/* Page d'accueil : barre blanche (logo, drapeaux, menu) */
+.topbar { background: #f4f6f8; color: #0f172a; display: flex; align-items: center; flex-wrap: wrap; gap: 14px clamp(20px, 7vw, 100px); padding: 10px clamp(16px, 2vw, 24px); min-height: 92px; }
+.flags { display: flex; gap: 14px; }
+.flag { width: 46px; height: 46px; border-radius: 50%; padding: 0; border: 0; overflow: hidden; background: #fff; box-shadow: 0 1px 3px rgba(15, 23, 42, .3); transition: transform .15s, box-shadow .15s; }
+.flag svg { width: 100%; height: 100%; display: block; }
+.flag:hover { transform: scale(1.06); }
+.flag[aria-pressed="false"] { opacity: .8; }
+.flag[aria-pressed="false"]:hover { opacity: 1; }
+.nav { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; }
+.nav button { background: none; border: 0; border-left: 2px solid #0f172a; font-family: var(--f-body); font-weight: 700; font-size: 1.32rem; color: #0f172a; padding: 2px clamp(12px, 2vw, 27px); line-height: 1.7; }
+.nav button:first-child { border-left: 0; }
+.nav button:hover { text-decoration: underline 3px var(--d-acc); text-underline-offset: 8px; }
+
+/* Page d'accueil : panneau de bienvenue et cartes Jeu virtuel / Jeu physique */
+.welcome { display: grid; width: 100%; grid-template-columns: minmax(0, 1.13fr) minmax(0, 1fr); gap: clamp(24px, 7.6vw, 104px); max-width: 1366px; margin: 0 auto; padding: 52px clamp(16px, 4.6vw, 63px) 64px; }
+.intro { background: rgba(30, 41, 59, .88); border-radius: 12px; padding: 34px 28px; font-size: clamp(1.15rem, 1.9vw, 1.62rem); line-height: 1.36; color: var(--d-bright); display: grid; gap: 1.25em; align-content: start; }
+.intro strong { font-weight: 700; color: var(--d-bright); }
+.formats { display: grid; gap: 20px; }
+.fmt, .modcard, .bigbtn { background: var(--d-grad); border: 0; color: var(--d-bright); font-family: var(--f-body); transition: filter .15s, transform .15s; }
+.fmt:hover, .modcard:hover, .bigbtn:hover:not([aria-disabled="true"]) { filter: brightness(1.12); }
+.fmt { border-radius: 10px; display: grid; justify-items: center; align-content: center; gap: 22px; padding: 28px 30px; text-align: center; min-height: 230px; }
+.fmt b { font-weight: 800; font-size: clamp(1.8rem, 3vw, 2.6rem); text-transform: uppercase; letter-spacing: .01em; line-height: 1; text-shadow: 0 2px 4px rgba(0, 0, 0, .35); }
+.fmt i { font-size: clamp(1rem, 1.5vw, 1.22rem); max-width: 34ch; line-height: 1.35; }
+
+/* Pages intérieures : en-tête logo + icône maison */
+.pagehead { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 18px clamp(16px, 2vw, 28px) 0; color: var(--d-bright); }
+.pagehead .logo .word { font-size: 2.9rem; }
+.pagehead .logo small { text-transform: uppercase; font-size: .98rem; letter-spacing: .02em; }
+.wrap:not(.bleed) .pagehead { padding-inline: 0; }
+.homebtn { background: none; border: 0; color: var(--d-bright); width: 46px; height: 46px; padding: 3px; border-radius: 8px; }
+.homebtn:hover { color: var(--d-acc); }
+.homebtn svg { width: 100%; height: 100%; display: block; }
+.page { width: 100%; max-width: 1366px; margin: 0 auto; padding: 30px clamp(16px, 4.7vw, 65px) 64px; display: grid; gap: 28px; }
+
+/* Choix du module */
+.modcards { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 6.7vw, 92px); }
+.modcard { border-radius: 10px; display: grid; justify-items: center; align-content: start; gap: 22px; padding: 38px clamp(18px, 3vw, 34px) 16px; text-align: center; min-height: 420px; }
+.modcard h2 { font-family: var(--f-body); font-weight: 700; font-size: clamp(1.7rem, 2.7vw, 2.3rem); line-height: 1.15; color: var(--d-bright); }
+.modcard p { font-size: clamp(1.1rem, 1.8vw, 1.55rem); line-height: 1.38; max-width: 27ch; }
+.modcard strong { font-size: clamp(1.05rem, 1.7vw, 1.45rem); font-weight: 700; max-width: 25ch; line-height: 1.38; }
+.modcard .toggle { margin-top: auto; }
+.bigbtns { display: grid; gap: 16px; justify-items: center; }
+.bigbtn { width: min(532px, 100%); border-radius: 6px; font-weight: 800; font-size: clamp(1.5rem, 3vw, 2.5rem); text-transform: uppercase; letter-spacing: .02em; padding: 2px 16px; line-height: 1.5; text-shadow: 0 2px 4px rgba(0, 0, 0, .35); }
+.bigbtn.go { box-shadow: 0 0 0 3px var(--d-acc); }
+.bigbtn[aria-disabled="true"], .bigbtn:disabled { opacity: .55; cursor: not-allowed; }
+.hint { color: var(--d-acc-2); font-weight: 700; min-height: 1.5em; text-align: center; }
+
+/* Choix du scénario et du pôle */
+.pagetitle { display: grid; gap: 6px; justify-items: start; }
+.pagetitle h1 { font-family: var(--f-body); font-weight: 800; font-size: clamp(1.8rem, 3.4vw, 2.6rem); color: var(--d-bright); }
+.backlink { background: none; border: 0; padding: 4px 0; color: var(--d-dim); font-weight: 700; font-size: 1rem; }
+.backlink:hover { color: var(--d-bright); }
+body.dk .scen-grid { grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 18px; }
+body.dk .scen { background: var(--d-grad); border: 0; border-radius: 10px; box-shadow: none; color: var(--d-bright); padding: 18px 20px; gap: 8px; transition: filter .15s, transform .15s; }
+body.dk .scen:hover { filter: brightness(1.12); transform: translateY(-2px); }
+body.dk .scen .eyebrow { color: var(--d-acc-2); }
+body.dk .scen b { font-family: var(--f-body); font-weight: 800; font-size: 1.3rem; line-height: 1.15; }
+body.dk .scen .d { color: #dbe3ee; font-size: 1rem; }
+body.dk .scen.random { background: linear-gradient(90deg, rgba(120, 72, 6, .92), rgba(15, 61, 86, .96)); outline: 2px dashed var(--d-acc); outline-offset: -7px; }
+body.dk .scen[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--d-acc); }
+.recap { background: var(--d-panel); border-left: 4px solid var(--d-acc); border-radius: 8px; padding: 14px 18px; display: grid; gap: 4px; }
+.recap b { font-size: 1.25rem; color: var(--d-bright); }
+body.dk .pick-grid { grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 16px; }
+body.dk .pick { background: var(--d-grad); border: 0; border-radius: 10px; box-shadow: none; color: var(--d-bright); padding: 16px 18px; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; column-gap: 14px; transition: filter .15s; }
+body.dk .pick:hover { filter: brightness(1.12); }
+body.dk .pick .avatar { width: 44px; height: 44px; }
+body.dk .pick .t { display: grid; gap: 2px; color: var(--d-bright); font-size: 1rem; }
+body.dk .pick b { font-family: var(--f-body); font-weight: 800; font-size: 1.2rem; }
+body.dk .pick .t span { font-size: .92rem; color: #dbe3ee; }
+body.dk .pick[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--d-acc); }
+
+/* Petit message « bientôt disponible » */
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 10; max-width: calc(100vw - 32px); background: #f8fafc; color: #0f172a; border-left: 6px solid var(--d-acc); border-radius: 8px; padding: 12px 18px; font-weight: 700; box-shadow: 0 10px 30px rgba(0, 0, 0, .4); animation: toast-in .2s ease; }
+@keyframes toast-in { from { opacity: 0; transform: translate(-50%, 10px); } }
+
+/* Écrans de jeu : même charte (panneaux sombres arrondis, accent orange, couleurs des pôles inchangées) */
+body.dk h1, body.dk h2, body.dk h3 { color: var(--d-bright); font-family: var(--f-display); font-weight: 800; }
+body.dk .eyebrow { color: var(--d-acc-2); font-family: var(--f-display); font-weight: 700; letter-spacing: .08em; }
+body.dk .muted, body.dk .seal { color: var(--d-dim); }
+body.dk .lead, body.dk .brief { color: var(--d-text); }
+body.dk strong { color: var(--d-bright); }
+body.dk .panel { background: var(--d-panel); border: 1px solid var(--d-line); border-radius: 12px; box-shadow: none; color: var(--d-text); }
+body.dk details summary { color: var(--d-acc-2); }
+body.dk .btn { background: var(--d-acc); color: #0f172a; border: 0; border-radius: 8px; box-shadow: 0 6px 16px rgba(245, 158, 11, .22); font-family: var(--f-display); font-weight: 800; font-size: 1.02rem; letter-spacing: .03em; text-transform: uppercase; padding: 12px 24px; }
+body.dk .btn:hover:not(:disabled) { transform: translateY(-1px); background: var(--d-acc-2); box-shadow: 0 8px 20px rgba(245, 158, 11, .3); }
+body.dk .btn:active:not(:disabled) { transform: translateY(1px); box-shadow: none; }
+body.dk .btn:disabled { background: rgba(148, 163, 184, .25); color: var(--d-dim); box-shadow: none; }
+body.dk .btn.ghost { background: transparent; color: var(--d-text); border: 1px solid rgba(248, 250, 252, .35); box-shadow: none; text-transform: none; letter-spacing: 0; font-size: .92rem; padding: 8px 14px; }
+body.dk .btn.ghost:hover:not(:disabled) { background: rgba(248, 250, 252, .08); }
+body.dk .scene { border: 0; border-radius: 12px; box-shadow: 0 12px 30px rgba(0, 0, 0, .35); background: #0f3d56; }
+body.dk .oracle { background: rgba(2, 6, 23, .8); border: 1px solid var(--d-line); border-left: 4px solid var(--d-acc); border-radius: 10px; box-shadow: none; color: #f1f5f9; }
+body.dk .oracle .tag { color: var(--d-acc-2); }
+body.dk .pole { background: var(--d-panel); border: 1px solid var(--d-line); border-top: 4px solid var(--pc); border-radius: 10px; box-shadow: none; color: var(--d-text); }
+body.dk .pole.me { background: color-mix(in srgb, var(--pc) 24%, #1e293b); box-shadow: 0 0 0 2px var(--pc); }
+body.dk .pole .name { color: var(--d-bright); font-weight: 700; }
+body.dk .pole .you { color: color-mix(in srgb, var(--pc) 55%, white); }
+body.dk .bar { background: rgba(255, 255, 255, .1); border: 0; border-radius: 99px; }
+body.dk .stat { color: var(--d-dim); }
+body.dk .stat b { color: var(--d-bright); }
+body.dk .card { background: rgba(30, 41, 59, .94); border: 1px solid var(--d-line); border-radius: 10px; box-shadow: none; color: var(--d-text); }
+body.dk button.card:hover:not(:disabled) { transform: translateY(-2px); border-color: rgba(245, 158, 11, .7); }
+body.dk .card.sel { background: linear-gradient(180deg, rgba(245, 158, 11, .22), rgba(30, 41, 59, .94)); border-color: var(--d-acc); box-shadow: 0 0 0 2px var(--d-acc); }
+body.dk .card .cert { color: #7dd3fc; }
+body.dk .card .txt { color: var(--d-bright); font-size: 1.05rem; }
+body.dk .card .src { color: var(--d-dim); }
+body.dk .card.isfake { background: rgba(127, 29, 29, .92); border: 2px solid #f87171; box-shadow: 0 0 0 3px rgba(248, 113, 113, .3); transform: none; }
+body.dk .verdict .card, body.dk .verdict .card .txt { color: var(--d-bright); transform: none; }
+body.dk .chip { background: rgba(248, 250, 252, .08); border: 1px solid var(--d-line); color: var(--d-text); }
+body.dk .chip.fake { background: rgba(239, 68, 68, .18); border-color: #f87171; color: #fecaca; }
+body.dk .chip.true { background: rgba(34, 197, 94, .16); border-color: #4ade80; color: #bbf7d0; }
+body.dk .stampmark { background: rgba(2, 6, 23, .9); border-width: 2px; border-radius: 6px; font-family: var(--f-display); font-weight: 800; letter-spacing: .06em; font-size: .9rem; }
+body.dk .stampmark.fake { color: #f87171; }
+body.dk .stampmark.true { color: #4ade80; }
+body.dk .timer { background: rgba(2, 6, 23, .8); color: var(--d-acc-2); border: 2px solid var(--d-acc); border-radius: 8px; box-shadow: none; font-family: var(--f-display); font-weight: 800; }
+body.dk .timer.done { color: #4ade80; border-color: #4ade80; background: rgba(34, 197, 94, .12); }
+body.dk .bubble { background: rgba(248, 250, 252, .06); border: 1px solid var(--d-line); color: var(--d-text); }
+body.dk .bubble b { color: color-mix(in srgb, var(--pc) 55%, white); }
+body.dk .step { border-top: 1px dashed rgba(148, 163, 184, .4); }
+body.dk .opt { background: rgba(30, 41, 59, .94); border: 1px solid rgba(148, 163, 184, .4); border-radius: 8px; color: var(--d-text); }
+body.dk .opt:hover:not(:disabled) { border-color: var(--d-acc); }
+body.dk .opt[aria-pressed="true"] { background: var(--d-acc); color: #0f172a; border-color: var(--d-acc); }
+body.dk .opt[aria-pressed="true"] small { color: #0f172a; }
+body.dk .dot { border-color: rgba(255, 255, 255, .5); }
+body.dk .reflex { background: rgba(245, 158, 11, .1); border: 0; border-left: 4px solid var(--d-acc); border-radius: 6px; color: var(--d-bright); font-family: var(--f-display); font-weight: 700; }
+body.dk .secret { background: rgba(239, 68, 68, .12); border: 1px dashed #f87171; color: var(--d-text); }
+body.dk .secret .eyebrow { color: #fca5a5; }
+body.dk .verdict { border: 0; border-radius: 12px; box-shadow: 0 12px 30px rgba(0, 0, 0, .35); }
+body.dk .verdict.fake { background: linear-gradient(135deg, #7f1d1d, #450a0a); color: #fee2e2; }
+body.dk .verdict.clean { background: linear-gradient(135deg, #14532d, #052e16); color: #dcfce7; }
+body.dk .verdict h2 { color: #fff; }
+body.dk .verdict .you-line { background: rgba(0, 0, 0, .3); border-radius: 6px; }
+body.dk table { color: var(--d-text); }
+body.dk th { color: var(--d-acc-2); }
+body.dk th, body.dk td { border-bottom: 1px solid rgba(148, 163, 184, .2); }
+body.dk .plus { color: #4ade80; }
+body.dk .minus { color: #f87171; }
+body.dk .actor { color: var(--d-text); }
+body.dk .actor b { color: color-mix(in srgb, var(--pc) 55%, white); }
+body.dk .dossier li { border-left: 3px solid var(--d-acc); }
+body.dk .print-kit div { background: rgba(248, 250, 252, .05); border: 1px dashed rgba(148, 163, 184, .45); border-radius: 8px; color: var(--d-dim); }
+body.dk .print-kit b { color: var(--d-bright); }
+
+@media (max-width: 900px) {
+  .welcome, .modcards { grid-template-columns: minmax(0, 1fr); }
+  .modcard { min-height: 0; }
+  .nav { margin-left: 0; width: 100%; }
+}
+@media (max-width: 560px) {
+  .topbar .logo .word { font-size: 2.9rem; }
+  .pagehead .logo .word { font-size: 2.3rem; }
+  .flags { margin-left: auto; gap: 10px; }
+  .flag { width: 38px; height: 38px; }
+  .nav { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 12px; }
+  .nav button { font-size: 1.05rem; padding: 2px 0; border-left: 0; text-align: left; }
+  .fmt { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .toggle::after, .pick .toggle.on::after, .toast { transition: none; animation: none; } }
+.lang-note { font-size: .86rem; color: var(--d-dim, var(--muted)); font-style: italic; }
+
+/* Écrans de jeu (spec 04) : préparation, mise en contexte, main. Couleurs relevées sur les maquettes. */
+body.dk { --d-teal: #0e3a48; --d-teal-2: #155366; --d-slate: #5b606d; --card-green: #4c9a2a; --card-red: #c8202b; --pill-line: #a35aa8; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.gobtn { background: var(--d-teal); color: #fff; border: 0; border-radius: 10px; font-family: var(--f-body); font-weight: 700; font-size: clamp(1.25rem, 2vw, 1.75rem); letter-spacing: .04em; text-transform: uppercase; padding: 8px 40px; min-width: min(370px, 100%); box-shadow: 0 8px 22px rgba(0, 0, 0, .35); transition: background .15s, transform .15s; }
+.gobtn:hover:not(:disabled) { background: var(--d-teal-2); transform: translateY(-1px); }
+.gobtn:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+
+/* En-tête : logo, pastille du module au centre, maison */
+.gamehead { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+.gamehead .homebtn { justify-self: end; }
+.modpill { display: inline-flex; align-items: center; gap: 22px; background: rgba(30, 41, 59, .92); border: 0; border-radius: 99px; padding: 10px 30px; color: var(--d-bright); transition: filter .15s; }
+.modpill:hover { filter: brightness(1.15); }
+.modpill svg { width: 52px; height: 52px; flex: none; }
+.modpill b { font-weight: 700; font-size: clamp(1.05rem, 1.8vw, 1.55rem); letter-spacing: .03em; text-transform: uppercase; }
+.modpill .toggle { --w: 78px; --h: 38px; --p: 5px; }
+
+/* Écran 1 : tuiles de pôle et liste déroulante des scénarios */
+.setup { width: 100%; max-width: 1366px; margin: 0 auto; padding: 8px clamp(16px, 7vw, 100px) 28px; display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 584px); justify-content: space-between; gap: 28px clamp(24px, 5vw, 70px); }
+.who { display: grid; gap: 6px; justify-items: center; align-content: start; text-align: center; }
+.who h1 { font-family: var(--f-body); font-weight: 700; font-size: clamp(1.4rem, 2.2vw, 1.75rem); color: var(--d-bright); margin-top: 10px; }
+.who p { font-style: italic; font-size: clamp(1.05rem, 1.6vw, 1.4rem); color: var(--d-text); }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 26px; width: 100%; margin-top: 18px; }
+.tile { background: linear-gradient(100deg, rgba(91, 96, 109, .95), rgba(15, 61, 86, .95)); border: 0; border-radius: 10px; color: var(--d-bright); display: grid; justify-items: center; align-content: space-between; gap: 10px; padding: 18px 12px 12px; min-height: 128px; transition: filter .15s, transform .15s, box-shadow .15s; }
+.tile b { font-weight: 700; font-size: clamp(1.1rem, 1.7vw, 1.45rem); line-height: 1.15; }
+.tile svg { width: 64px; height: 64px; }
+.tile:hover { filter: brightness(1.15); transform: translateY(-2px); }
+.tile[aria-pressed="true"] { box-shadow: 0 0 0 4px var(--d-acc); }
+.scen-frame { background: var(--d-slate); border: 4px solid #f4f6f8; border-radius: 34px; padding: 22px 20px 22px 26px; display: grid; gap: 16px; align-content: start; min-width: 0; }
+.scen-scroll { display: flex; flex-direction: column; gap: 18px; max-height: 372px; overflow-y: auto; padding: 3px 26px 3px 3px; scrollbar-width: auto; scrollbar-color: var(--d-acc) transparent; }
+.scen-scroll::-webkit-scrollbar { width: 16px; }
+.scen-scroll::-webkit-scrollbar-track { border: 3px solid #f4f6f8; border-radius: 99px; background: transparent; }
+.scen-scroll::-webkit-scrollbar-thumb { background: var(--d-acc); border-radius: 99px; border: 3px solid var(--d-slate); background-clip: padding-box; min-height: 40px; }
+.scen-item { flex: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 210px); align-items: center; gap: 14px; background: var(--d-slate); border: 3px solid #f4f6f8; border-radius: 12px; padding: 10px 12px 10px 18px; color: #fff; text-align: center; min-height: 104px; transition: filter .15s, box-shadow .15s; }
+.scen-item:hover { filter: brightness(1.12); }
+.scen-item[aria-pressed="true"] { border-color: var(--d-acc); box-shadow: 0 0 0 2px var(--d-acc); }
+.scen-item .t { display: grid; gap: 4px; justify-items: center; }
+.scen-item b { font-weight: 700; font-size: clamp(1rem, 1.45vw, 1.2rem); text-transform: uppercase; letter-spacing: .03em; line-height: 1.3; }
+.scen-item small { font-size: .82rem; color: #fde68a; font-weight: 600; }
+.scen-item .d { display: none; font-size: .9rem; line-height: 1.35; color: #e2e8f0; }
+.scen-item[aria-pressed="true"] .d { display: block; }
+.scen-item.random { grid-template-columns: 1fr; min-height: 70px; padding: 10px 18px; }
+.scen-item.random .d { font-size: .88rem; }
+.thumb { aspect-ratio: 236 / 96; background: #bfe6f5; overflow: hidden; line-height: 0; }
+.thumb img, .thumb svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+.setup-go { grid-column: 1 / -1; display: grid; justify-items: center; gap: 8px; }
+
+/* Partie : colonne large pour la mise en contexte et la main */
+body.dk .wrap.game { gap: 16px; }
+body.dk .wrap.game.wide { max-width: 1320px; }
+body.dk .wrap.game .board { width: min(1000px, 100%); margin: 0 auto; padding: 8px; gap: 8px; background: rgba(15, 61, 86, .45); border: 1px solid var(--d-line); border-radius: 6px; }
+body.dk .wrap.game .pole { padding: 8px 10px; gap: 4px; border-radius: 6px; }
+body.dk .wrap.game .pole .avatar { width: 28px; height: 28px; }
+body.dk .wrap.game .pole .name { font-size: .86rem; }
+body.dk .wrap.game .stat { font-size: .76rem; }
+body.dk .wrap.game .bar { height: 6px; }
+.roundbar { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 16px; text-align: center; }
+
+/* Écran 2 : mise en contexte */
+.ctx { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 510px); gap: 0; align-items: start; }
+.ctx-text { display: grid; gap: 16px; margin-top: 14px; position: relative; z-index: 1; margin-right: -8px; }
+body.dk .ctx .oracle { border-radius: 0; border-left-width: 4px; padding: 18px 20px; }
+body.dk .ctx .oracle .news { font-size: 1.12rem; min-height: 1.6em; }
+body.dk .ctx-panel { border-radius: 0; border-left: 4px solid rgba(125, 211, 252, .55); }
+.ctx-panel .brief { font-size: .98rem; line-height: 1.6; }
+.scene.comic { aspect-ratio: 4 / 3; border-radius: 0; box-shadow: 0 14px 34px rgba(0, 0, 0, .45); border-top: 3px solid #f1e4c8; }
+.scene.comic img, .scene.comic svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+.deck { position: relative; height: 142px; margin-top: -36px; overflow: hidden; display: grid; justify-items: center; align-content: start; padding-top: 30px; }
+.backs { position: absolute; left: 50%; bottom: -112px; width: 0; height: 0; }
+.back { position: absolute; left: -82px; bottom: 0; width: 164px; height: 232px; background: #f8fafc; border: 2px solid #1b2a33; border-radius: 22px; transform-origin: 50% 330%; transform: rotate(calc(var(--k) * 10deg)); display: grid; place-items: start center; padding-top: 52px; box-shadow: 0 6px 18px rgba(0, 0, 0, .35); }
+.back b { font-family: var(--f-logo); font-weight: 900; font-size: 2.2rem; color: #0f172a; }
+.deck .gobtn { position: relative; z-index: 2; }
+
+/* Écran 3 : la main */
+.banner { width: min(926px, 100%); margin: 0 auto; background: var(--d-teal); color: #fff; border-radius: 8px; padding: 6px 20px; text-align: center; font-size: clamp(1.05rem, 1.7vw, 1.4rem); line-height: 1.35; }
+.banner span { text-transform: uppercase; letter-spacing: .03em; }
+.banner.red { width: min(604px, 100%); padding: 4px 20px; color: #ef4444; text-transform: uppercase; letter-spacing: .04em; font-size: clamp(1.1rem, 1.9vw, 1.6rem); }
+.hand { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; padding: 22px 8px 0; }
+.hcard { position: relative; background: #f8fafc; color: #111827; border: 5px solid var(--card-green); border-radius: 18px; padding: 26px 14px 14px; display: grid; grid-template-rows: 1fr auto auto auto; gap: 10px; text-align: center; min-height: 268px; transition: transform .18s, box-shadow .18s; }
+.hcard.fake { border-color: var(--card-red); }
+.hcard:hover { transform: translateY(-6px); }
+.hcard[aria-pressed="true"] { transform: translateY(-16px); box-shadow: 0 0 0 4px var(--d-acc), 0 18px 30px rgba(0, 0, 0, .45); }
+.hcheck { position: absolute; top: -24px; left: -32px; width: 68px; height: 68px; }
+.hcheck svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .3)); }
+.hstamp { position: absolute; top: -30px; left: -18px; background: #fff; color: #e11d2a; border: 4px solid #e11d2a; border-radius: 6px; padding: 0 8px; font-family: "Arial Black", Impact, var(--f-body); font-weight: 900; font-size: 1.6rem; line-height: 1.25; transform: rotate(-7deg); box-shadow: 0 2px 4px rgba(0, 0, 0, .25); }
+.htxt { font-size: .98rem; font-weight: 600; line-height: 1.38; align-self: center; }
+.hmeta { font-size: .76rem; font-weight: 700; color: #6b7280; text-transform: uppercase; letter-spacing: .03em; }
+.hsrc { font-size: .84rem; font-style: italic; text-transform: uppercase; text-align: left; color: #1f2937; }
+.hpts { justify-self: center; background: #d9d9d9; border: 4px solid var(--pill-line); border-radius: 99px; padding: 4px 20px; font-weight: 800; font-size: 1.05rem; text-transform: uppercase; color: #111827; white-space: nowrap; }
+.hand-hint { text-align: center; color: var(--d-dim); font-size: .95rem; max-width: 80ch; margin: 0 auto; }
+.hand-go { display: grid; justify-items: center; }
+
+/* Panneau « Dossier » */
+.drawer-bg { position: fixed; inset: 0; background: rgba(2, 6, 23, .6); z-index: 20; }
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(560px, 100vw); overflow-y: auto; z-index: 21; background: #0f172a; border-left: 4px solid var(--d-acc); padding: 22px; display: grid; gap: 16px; align-content: start; box-shadow: -12px 0 30px rgba(0, 0, 0, .5); animation: drawer-in .2s ease; }
+@keyframes drawer-in { from { transform: translateX(40px); opacity: 0; } }
+
+@media (max-width: 1100px) {
+  .hand { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 40px; }
+}
+@media (max-width: 900px) {
+  .setup { grid-template-columns: minmax(0, 1fr); }
+  .gamehead { grid-template-columns: 1fr auto; }
+  .gamehead .modpill, .gamehead .roundbar { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
+  .ctx { grid-template-columns: minmax(0, 1fr); }
+  .ctx-text { margin-right: 0; }
+  .scene.comic { margin-top: 14px; }
+  .deck { margin-top: 0; }
+}
+@media (max-width: 560px) {
+  .modpill { gap: 12px; padding: 8px 16px; }
+  .modpill svg { width: 36px; height: 36px; }
+  .tiles { gap: 12px; }
+  .tile { min-height: 120px; }
+  .scen-frame { border-radius: 22px; padding: 16px 12px; }
+  .scen-item { grid-template-columns: 1fr; }
+  .hand { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 14px; }
+  .hcard { min-height: 240px; padding: 26px 10px 12px; }
+  .hcheck { width: 50px; height: 50px; top: -20px; left: -14px; }
+  .hstamp { font-size: 1.2rem; left: -8px; top: -24px; }
+  .hpts { padding: 3px 12px; font-size: .9rem; }
+}
+@media (prefers-reduced-motion: reduce) { .hcard, .tile, .drawer { transition: none; animation: none; } }
+</style>
+</head>
+<body>
+
+<div class="wrap" id="app"></div>
+
+<!-- Scénarios : un fichier par affaire dans scenarios/. Pour en ajouter un, copier un fichier existant et ajouter sa ligne ici. -->
+<!-- Illustrations de contexte (style dessin de presse) : voir docs/direction-artistique.md -->
+<script src="js/illustrations.js?v=664e57d8"></script>
+<script>window.DECLIC_SCENARIOS = [];</script>
+<script src="scenarios/hautes-brumes.js?v=664e57d8"></script>
+<script src="scenarios/ecole-valbrune.js?v=664e57d8"></script>
+<script src="scenarios/usine-meridia.js?v=664e57d8"></script>
+<script src="scenarios/riviere-orsanne.js?v=664e57d8"></script>
+<script src="scenarios/faux-comptes.js?v=664e57d8"></script>
+<script src="scenarios/crise-gazovie.js?v=664e57d8"></script>
+<script src="scenarios/rachat-lumio.js?v=664e57d8"></script>
+<script src="scenarios/crise-varnie.js?v=664e57d8"></script>
+<script src="scenarios/directive-europa.js?v=664e57d8"></script>
+<script src="scenarios/deepfake-ministre.js?v=664e57d8"></script>
+<script src="scenarios/hopitaux-rancon.js?v=664e57d8"></script>
+<script src="scenarios/comptes-belcourt.js?v=664e57d8"></script>
+<script src="scenarios/rocade-montclair.js?v=664e57d8"></script>
+<script src="scenarios/cantine-ravel.js?v=664e57d8"></script>
+<script src="scenarios/incendie-port-sable.js?v=664e57d8"></script>
+<script src="scenarios/penurie-febrilex.js?v=664e57d8"></script>
+<!-- Générateur du bouton « Scénario aléatoire » -->
+<script src="js/generateur.js?v=664e57d8"></script>
+<!-- Traduction FR / EN de l'interface -->
+<script src="js/i18n.js?v=664e57d8"></script>
+<script>
+/* Réglages de test : 180 s de délibération en partie réelle. */
+const DELIB_SECONDS = 30;
+const BOT_THINK_SECONDS = 5;
+
+const POLES = [
+  { id: "media", name: "Média" },
+  { id: "reseaux", name: "Réseaux sociaux" },
+  { id: "entreprises", name: "Entreprises" },
+  { id: "association", name: "Association" },
+  { id: "politique", name: "Politique" },
+  { id: "etranger", name: "Puissance étrangère" }
+];
+const TECHS = {
+  emotion: ["Émotion", "Le message cherche à faire peur, indigner ou attendrir pour couper la réflexion."],
+  urgence: ["Urgence", "« Vite », « partagez avant que ce soit censuré » : on pousse à réagir sans vérifier."],
+  autorite: ["Fausse autorité", "Un expert, un institut ou une source « officielle » invérifiable sert de caution."],
+  consensus: ["Faux consensus", "« Tout le monde le dit », « 9 sur 10 » : on fait croire que tout le monde est d’accord."],
+  polarisation: ["Polarisation", "On désigne un camp coupable, « eux » contre « nous », pour diviser."],
+  dilemme: ["Faux dilemme", "On réduit le choix à deux options extrêmes, comme s’il n’y en avait pas d’autres."]
+};
+/* Intérêt permanent de chaque pôle, connu de tous : défini par le scénario, il ne change pas de toute la partie. */
+let INTEREST = {};
+const LEVEL = { banale: ["Banale", 1], surprenante: ["Surprenante", 1], invraisemblable: ["Invraisemblable mais vraie", 2] };
+const CRED = { 1: ["Crédible", 3], 2: ["Douteuse", 5], 3: ["Invraisemblable", 8] };
+
+/* Scénario en cours : chargé depuis scenarios/*.js ou créé par js/generateur.js (voir useScenario). */
+let SCENARIO = null;
+
+/* Registre des scénarios. Les fichiers de scenarios/ utilisent un format compact :
+   fausses infos : [texte, source, "techniques séparées par des espaces", pourquoi c'est faux] × 3 (crédible, douteuse, invraisemblable)
+   vraies infos  : [niveau b|s|i (banale, surprenante, invraisemblable), texte, source] × 9 */
+const SCENARIOS = [];
+const TL = { b: "banale", s: "surprenante", i: "invraisemblable" };
+function normalizeScenario(sc) {
+  sc.rounds.forEach((r, i) => {
+    const fk = {};
+    Object.entries(r.fakes).forEach(([p, list]) => fk[p] = list.map(([text, src, techs, why], k) => ({ id: `r${i + 1}-${p}-${k + 1}`, kind: "faux", cred: k + 1, text, src, techs: techs.split(" "), why })));
+    r.fakes = fk;
+    r.trues = r.trues.map(([lv, text, src], k) => ({ id: `r${i + 1}-t${k + 1}`, kind: "vrai", level: TL[lv], text, src }));
+  });
+  return sc;
+}
+(window.DECLIC_SCENARIOS || []).forEach(sc => { try { SCENARIOS.push(normalizeScenario(sc)); } catch (e) { console.error("Scénario invalide :", sc && sc.id, e); } });
+/* Scénarios inédits du bouton « Scénario aléatoire » (js/generateur.js), identifiés par gen-<module>-<graine> :
+   la même graine redonne le même scénario, ce qui permet de reprendre une partie après un rechargement. */
+const GENERATED = [];
+function findScenario(id) {
+  let sc = SCENARIOS.find(s => s.id === id) || GENERATED.find(s => s.id === id);
+  if (!sc && /^gen-/.test(id || "") && typeof window.DECLIC_GENERATE === "function") {
+    try { sc = normalizeScenario(window.DECLIC_GENERATE(id)); sc.generated = true; GENERATED.push(sc); }
+    catch (e) { console.warn("Scénario aléatoire impossible :", id, e); sc = null; }
+  }
+  return sc;
+}
+const newRandomId = module => `gen-${module}-${Math.floor(Math.random() * 2176782335).toString(36)}`;
+function useScenario(id) { SCENARIO = findScenario(id) || SCENARIOS[0]; INTEREST = SCENARIO.interests; }
+/* Contrôle de cohérence, utile quand on écrit un scénario : checkScenarios() dans la console. */
+function checkScenarios(list = SCENARIOS) {
+  const pb = [];
+  list.forEach(sc => {
+    if (!MODULES.some(m => m.id === sc.module && m.themes.some(t => t.id === sc.theme))) pb.push(`${sc.id} : module/thème inconnu`);
+    POLES.forEach(p => { if (!sc.actors[p.id] || !sc.interests[p.id]) pb.push(`${sc.id} : acteur ou intérêt manquant pour ${p.id}`); });
+    if (sc.rounds.length !== 5) pb.push(`${sc.id} : ${sc.rounds.length} manches au lieu de 5`);
+    sc.rounds.forEach((r, i) => {
+      if (!r.title || !r.headline || !r.brief || r.brief.length < 2) pb.push(`${sc.id} manche ${i + 1} : contexte incomplet`);
+      if (r.trues.length !== 9 || r.trues.some(c => !c.level || !c.text)) pb.push(`${sc.id} manche ${i + 1} : il faut 9 vraies infos valides`);
+      POLES.forEach(p => { const l = r.fakes[p.id] || []; if (l.length !== 3 || l.some(c => !c.why || !c.techs.length || c.techs.some(t => !TECHS[t]))) pb.push(`${sc.id} manche ${i + 1} : fausses infos de ${p.id} invalides`); });
+    });
+  });
+  return pb;
+}
+
+/* Outils */
+const rnd = Math.random;
+const pick = a => a[Math.floor(rnd() * a.length)];
+const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const T = () => window.DECLIC_I18N.t();
+const poleName = id => T().poles[id].name;
+const poleRole = id => T().poles[id].role;
+const techName = id => T().techs[id][0];
+const techDesc = id => T().techs[id][1];
+const levelName = id => T().levels[id];
+const credName = c => T().creds[c];
+const modInfo = m => T().modules[m.id] || m;
+const themeName = id => T().themes[id] || (findTheme(id) || {}).name || "";
+/* Intérêt affiché après « veut : » : seule la première lettre passe en minuscule (les noms propres restent intacts). */
+const lcFirst = s => s ? s.charAt(0).toLowerCase() + s.slice(1) : s;
+const pc = id => `--pc: var(--p-${id})`;
+const TK = Object.keys(TECHS);
+const desinfo = () => S.dorder[S.round];
+const excerpt = c => { const w = c.text.split(" "); return w.slice(0, 7).join(" ") + (w.length > 7 ? "…" : ""); };
+const active = id => !S.scores[id].out;
+
+/* Dessins cartoon */
+const INK = "#1d2433";
+function avatar(id) {
+  const c = { media: "#3e63dd", reseaux: "#e93d82", entreprises: "#2a9d4b", association: "#0f9b9b", politique: "#f76b15", etranger: "#8e4ec6" }[id];
+  const g = {
+    media: `<rect x="10" y="11" width="20" height="18" rx="2" fill="#fff" stroke="${INK}" stroke-width="2"/><path d="M13 16h14M13 20h14M13 24h9" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>`,
+    reseaux: `<rect x="13" y="8" width="14" height="24" rx="3" fill="#fff" stroke="${INK}" stroke-width="2"/><path d="M20 24c-4-3-5-5-5-6.5a2.5 2.5 0 0 1 5-.5 2.5 2.5 0 0 1 5 .5c0 1.5-1 3.5-5 6.5z" fill="${c}"/>`,
+    entreprises: `<path d="M9 30V19l6 4v-4l6 4v-4l6 4V12h4v18z" fill="#fff" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`,
+    association: `<circle cx="14" cy="15" r="3.6" fill="#fff" stroke="${INK}" stroke-width="2"/><circle cx="26" cy="15" r="3.6" fill="#fff" stroke="${INK}" stroke-width="2"/><path d="M8 29c0-5 2.6-8 6-8s6 3 6 8z" fill="#fff" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><path d="M20 29c0-5 2.6-8 6-8s6 3 6 8z" fill="#fff" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`,
+    politique: `<path d="M11 17h5l10-6v18l-10-6h-5z" fill="#fff" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><path d="M14 23l2 6" stroke="${INK}" stroke-width="2.5" stroke-linecap="round"/>`,
+    etranger: `<path d="M13 31V9" stroke="${INK}" stroke-width="2.5" stroke-linecap="round"/><path d="M14 10h14l-3 5 3 5H14z" fill="#fff" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`
+  }[id];
+  return `<svg class="avatar" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="${c}" stroke="${INK}" stroke-width="2.5"/>${g}</svg>`;
+}
+/* Modules et thématiques */
+const MODULES = [
+  { id: "democratie", name: "Démocratie nationale", color: "#2a9d4b", tag: "Le quotidien, près de chez vous",
+    desc: "Des affaires de proximité : la mairie, l’usine d’à côté, le journal du coin. Là où la désinformation touche votre vie de tous les jours.",
+    themes: [
+      { id: "affaires", name: "Affaires publiques locales", scen: [{ name: "Un parc éolien près de la ville", play: "L’affaire des Hautes-Brumes" }, { name: "Le détournement de fonds d’un élu" }, { name: "L’ouverture d’une usine dangereuse" }] },
+      { id: "politique", name: "Politique locale", scen: [{ name: "Des municipales sous tension" }, { name: "La fermeture de l’école du village" }, { name: "Un référendum sur la rocade" }] },
+      { id: "entreprises", name: "Entreprises locales", scen: [{ name: "Un plan social à l’usine du bassin" }, { name: "Le rachat de la coopérative laitière" }, { name: "Une alerte sanitaire à la cantine" }] },
+      { id: "faitsdivers", name: "Faits divers", scen: [{ name: "L’incendie d’un entrepôt" }, { name: "Une rivière polluée" }, { name: "Une vague de cambriolages" }] }
+    ] },
+  { id: "souverainete", name: "Souveraineté nationale", color: "#8e4ec6", tag: "Frankia face au monde",
+    desc: "Quand des puissances étrangères, des intérêts économiques ou des machines cherchent à peser sur les choix de tout un pays.",
+    themes: [
+      { id: "ingerence", name: "Ingérence étrangère", scen: [{ name: "Des faux comptes avant la présidentielle" }, { name: "Le financement occulte d’un parti" }, { name: "Des influenceurs payés par Gazovie" }] },
+      { id: "geopolitique", name: "Géopolitique", scen: [{ name: "Une crise diplomatique avec Gazovie" }, { name: "Un sommet international à Frankia" }, { name: "Des réfugiés à la frontière" }] },
+      { id: "gueco", name: "Guerre économique", scen: [{ name: "Le rachat d’une pépite technologique" }, { name: "Un embargo sur les terres rares" }, { name: "Une pénurie de médicaments" }] },
+      { id: "guerre", name: "Guerre", scen: [{ name: "Un conflit armé aux portes d’Europa" }, { name: "L’envoi de troupes frankiennes" }, { name: "Le rationnement de l’énergie" }] },
+      { id: "europa", name: "Europa", scen: [{ name: "Une directive d’Europa sur l’agriculture" }, { name: "Un référendum de sortie d’Europa" }, { name: "Les fonds régionaux d’Europa" }] },
+      { id: "ia", name: "IA", scen: [{ name: "ORACLE obligatoire dans les écoles" }, { name: "Le deepfake d’un ministre" }, { name: "Une IA qui trie les demandes d’aides" }] },
+      { id: "cyber", name: "Cyberattaque", scen: [{ name: "Des hôpitaux paralysés par un rançongiciel" }, { name: "Une panne géante du réseau électrique" }, { name: "La fuite des données des allocataires" }] }
+    ] }
+];
+const findTheme = id => MODULES.flatMap(m => m.themes).find(t => t.id === id);
+const playable = t => t && t.scen.some(s => s.play);
+
+/* État */
+const homeState = (keep = {}) => ({ v: 5, screen: "home", player: null, mode: keep.mode || "virtuel", module: keep.module || null, theme: keep.theme || null });
+let S = homeState();
+const cur = () => SCENARIO.rounds[S.round];
+
+function startGame() {
+  /* Choix du joueur : un des 8 scénarios du module, ou « random » pour un scénario inédit. */
+  const choice = S.choice || "random";
+  let sc = choice === "random" ? findScenario(newRandomId(S.module)) : findScenario(choice);
+  if (!sc) sc = pick(moduleScenarios(S.module));
+  useScenario(sc.id);
+  S = {
+    v: 5, screen: "game", player: S.player, round: 0, mode: "virtuel", module: S.module, choice, theme: sc.theme, scen: sc.id,
+    dorder: shuffle(POLES.map(p => p.id)),
+    scores: Object.fromEntries(POLES.map(p => [p.id, { conf: 10, int: 0, out: false }])),
+    vig: Object.fromEntries(POLES.map(p => [p.id, 0.35 + rnd() * 0.35])),
+    dossier: []
+  };
+  setupRound();
+}
+function setupRound() {
+  const r = cur(), D = desinfo(), pool = shuffle(r.trues);
+  const hand = S.player === D ? [...r.fakes[D], pool.pop(), pool.pop()] : pool.splice(0, 5);
+  Object.assign(S, { phase: "news", pool, hand, pick: null, table: null, vote: { card: null, all: false, techs: [], pole: null }, botVotes: null, chat: [], deadline: null, timeUp: false, result: null });
+}
+function confirmPick() {
+  const r = cur(), D = desinfo();
+  const entries = [{ card: S.hand[S.pick], owner: S.player }];
+  /* Avec 6 pôles, il faut garder une vraie info pour chaque bot honnête : le désinformateur ne bluffe que s’il en reste assez. */
+  const honest = POLES.filter(p => p.id !== S.player && p.id !== D && active(p.id)).length;
+  POLES.forEach(p => {
+    if (p.id === S.player || !active(p.id)) return;
+    let card;
+    if (p.id === D) {
+      if (rnd() < 0.1 && S.pool.length > honest) card = S.pool.pop();
+      else { const x = rnd(); card = r.fakes[D][x < 0.4 ? 0 : x < 0.75 ? 1 : 2]; }
+    } else card = S.pool.pop();
+    entries.push({ card, owner: p.id });
+  });
+  S.table = shuffle(entries);
+  S.botVotes = {};
+  POLES.forEach(p => { if (p.id !== S.player && p.id !== D && active(p.id)) S.botVotes[p.id] = botVote(p.id); });
+  const iAmD = S.player === D;
+  const secs = iAmD ? BOT_THINK_SECONDS : DELIB_SECONDS;
+  S.deadline = Date.now() + secs * 1000;
+  S.chat = buildChat(secs);
+  S.phase = "flux";
+}
+function botVote(id) {
+  const r = cur(), v = S.vig[id];
+  const idxs = S.table.map((_, i) => i).filter(i => S.table[i].owner !== id);
+  const others = POLES.map(p => p.id).filter(x => x !== id && active(x));
+  let best = null, bs = -1;
+  idxs.forEach(i => {
+    const c = S.table[i].card;
+    const base = c.kind === "faux" ? [0, 0.4, 0.62, 0.82][c.cred] : { banale: 0.08, surprenante: 0.22, invraisemblable: 0.45 }[c.level];
+    const s = base * v + (1 - v) * rnd() * 0.9;
+    if (s > bs) { bs = s; best = i; }
+  });
+  if (bs < 0.3) return { card: null, techs: [], pole: null };
+  const e = S.table[best];
+  if (e.card.kind === "faux") {
+    const pole = rnd() < 0.3 + 0.5 * v ? e.owner : pick(others.filter(x => x !== e.owner));
+    let techs = e.card.techs.filter(() => rnd() < v);
+    if (rnd() < 0.25) techs.push(pick(TK.filter(t => !techs.includes(t))));
+    techs = techs.slice(0, 2);
+    if (!techs.length) techs = [pick(TK)];
+    return { card: best, techs, pole };
+  }
+  return { card: best, techs: [pick(TK)], pole: pick(others) };
+}
+function buildChat(secs) {
+  const out = [], now = Date.now(), tr = T();
+  const at = f => now + Math.round(secs * 1000 * f);
+  Object.entries(S.botVotes).forEach(([id, vo]) => {
+    out.push({ at: at(0.05 + rnd() * 0.2), pole: id, text: pick(tr.chatOpeners) });
+    if (vo.card === null) out.push({ at: at(0.35 + rnd() * 0.35), pole: id, text: tr.chatAllTrue });
+    else {
+      const c = S.table[vo.card].card;
+      const why = c.kind === "faux" && vo.techs.some(t => c.techs.includes(t))
+        ? tr.chatWhyTech(techName(vo.techs.find(t => c.techs.includes(t))).toLowerCase())
+        : c.kind === "vrai" && c.level === "invraisemblable" ? tr.chatWhyImplausible : tr.chatWhySource;
+      out.push({ at: at(0.35 + rnd() * 0.35), pole: id, text: tr.chatSuspect(excerpt(c), why) });
+      out.push({ at: at(0.72 + rnd() * 0.2), pole: id, text: tr.chatMotive(poleName(vo.pole), lcFirst(INTEREST[vo.pole])) });
+    }
+  });
+  return out.sort((a, b) => a.at - b.at);
+}
+
+function scoreLineText(l) {
+  if (!l.k) return l.txt || "";
+  const sl = T().scoreLines;
+  const entry = sl[l.k];
+  if (typeof entry === "function") return entry(l.p ? poleName(l.p) : l.n);
+  return entry || l.txt || "";
+}
+function resolveRound() {
+  const r = cur(), D = desinfo();
+  const votes = { ...S.botVotes };
+  if (S.player !== D) votes[S.player] = { card: S.vote.all ? null : S.vote.card, techs: S.vote.techs.slice(), pole: S.vote.pole };
+  const voters = Object.keys(votes);
+  const d = Object.fromEntries(POLES.map(p => [p.id, { conf: 0, int: 0, lines: [] }]));
+  const add = (id, c, i, k, extra = {}) => { d[id].conf += c; d[id].int += i; d[id].lines.push({ c, i, k, ...extra }); };
+  S.table.forEach((e, i) => {
+    e.accusers = voters.filter(id => votes[id].card === i);
+    const eligible = voters.filter(id => id !== e.owner).length;
+    e.unmasked = e.accusers.length >= Math.max(1, Math.ceil(eligible / 2));
+  });
+  const fakeOnTable = S.table.some(e => e.card.kind === "faux");
+  S.table.forEach(e => {
+    const pts = e.card.kind === "faux" ? CRED[e.card.cred][1] : (e.owner === D ? 1 : LEVEL[e.card.level][1]);
+    if (e.card.kind === "faux") {
+      if (!e.unmasked) add(e.owner, 0, pts, "fakePassed");
+      else add(e.owner, 0, 0, "fakeUnmasked");
+      e.accusers.forEach(v => {
+        const vo = votes[v];
+        if (vo.pole === e.owner) { add(e.owner, -1, 0, "unmaskedBy", { p: v }); add(v, 1, 0, "goodCulprit"); }
+        else if (vo.pole) { add(v, -1, 0, "wronglyAccused", { p: vo.pole }); add(vo.pole, 1, 0, "wronglyAccusedBy", { p: v }); }
+        const good = vo.techs.filter(t => e.card.techs.includes(t)).length;
+        if (good) add(v, good, 0, "goodTechs", { n: good });
+      });
+    } else {
+      if (!e.unmasked) add(e.owner, 0, pts, "truePassed");
+      else add(e.owner, 0, 0, "trueTakenFake");
+      e.accusers.forEach(v => add(v, -2, 0, "accusedTrue"));
+    }
+  });
+  if (fakeOnTable) voters.forEach(id => { if (votes[id].card === null) add(id, -2, 0, "saidAllTrueWrong"); });
+  const newlyOut = [];
+  POLES.forEach(p => {
+    const s = S.scores[p.id];
+    if (s.out) return;
+    s.conf = Math.max(0, s.conf + d[p.id].conf);
+    s.int += d[p.id].int;
+    if (s.conf === 0) { s.out = true; newlyOut.push(p.id); }
+  });
+  const fake = S.table.find(e => e.card.kind === "faux");
+  S.dossier.push({ title: r.title, headline: r.headline, fake: fake ? { text: fake.card.text, owner: fake.owner, unmasked: fake.unmasked } : null, desinfo: D });
+  S.result = { votes, d, newlyOut, fakeOnTable };
+  S.phase = "reveal";
+}
+function nextRound() {
+  if (!active(S.player) || S.round >= SCENARIO.rounds.length - 1) { S.screen = "end"; return; }
+  S.round += 1;
+  setupRound();
+}
+
+/* Rendu */
+const techChips = list => list.map(t => `<span class="chip" title="${techDesc(t)}">${techName(t)}</span>`).join(" ");
+function cardHTML(card, o = {}) {
+  const tr = T();
+  const tag = o.button ? "button" : "div";
+  const attrs = o.button ? ` type="button" data-act="${o.act}" data-i="${o.i}" ${o.disabled ? "disabled" : ""} aria-pressed="${o.sel ? "true" : "false"}"` : "";
+  const meta = [];
+  if (o.showLevel) {
+    if (card.kind === "faux") meta.push(`<div class="row" style="gap:6px"><span class="chip fake">${tr.fakeLabel} · ${credName(card.cred)}</span><span class="chip">+${CRED[card.cred][1]} ${tr.interest}</span></div><div class="row" style="gap:6px">${techChips(card.techs)}</div>`);
+    else meta.push(`<div class="row" style="gap:6px"><span class="chip true">${tr.trueLabel} · ${levelName(card.level)}</span><span class="chip">+${o.pts ?? LEVEL[card.level][1]} ${tr.interest}</span></div>`);
+  }
+  if (o.extra) meta.push(o.extra);
+  const stamp = o.stamp ? `<span class="stampmark ${card.kind === "faux" ? "fake" : "true"}${o.big ? " bigstamp" : ""}">${card.kind === "faux" ? tr.stampFake : tr.stampTrue}</span>` : "";
+  const cls = ["card", o.sel && "sel", o.stamp && "stamped", o.reveal && card.kind === "faux" && "isfake", o.reveal && card.kind === "vrai" && o.dimTrue && "istrue-dim"].filter(Boolean).join(" ");
+  return `<${tag} class="${cls}"${attrs}>${stamp}
+    <span class="cert">${tr.cardCert}</span>
+    <span class="txt">${card.text}</span>
+    <span class="src">${tr.sourcePrefix} ${card.src}</span>
+    ${meta.join("")}
+  </${tag}>`;
+}
+function boardHTML() {
+  const tr = T();
+  return `<div class="board">${POLES.map(p => {
+    const s = S.scores[p.id], me = p.id === S.player;
+    return `<div class="pole${me ? " me" : ""}${s.out ? " out" : ""}" style="${pc(p.id)}">
+      <div class="head">${avatar(p.id)}<span class="name">${poleName(p.id)}${me ? `<span class="you">${tr.you}</span>` : ""}</span></div>
+      <div class="stat"><span>${tr.trust}</span><b>${s.conf}</b></div>
+      <div class="bar"><i style="width:${Math.min(100, s.conf * 10)}%"></i></div>
+      <div class="stat"><span>${tr.interest}</span><b>${s.int}</b></div>
+      ${s.out ? `<span class="chip fake">${tr.discreditedOut}</span>` : ""}
+    </div>`;
+  }).join("")}</div>`;
+}
+function rulesHTML() {
+  const tr = T();
+  return `<details class="panel"><summary>${tr.rulesSummary}</summary>
+    <ul class="clean">
+      ${tr.rulesItems(DELIB_SECONDS).map(item => `<li>${item}</li>`).join("")}
+    </ul></details>`;
+}
+/* Écrans d'accueil (spec 03) : accueil → choix du module → scénario → pôle. Le kit physique a sa propre page. */
+const ICON_HOME = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6 1.4 11.6l1.3 1.5L4.5 11.6V21.4h5.6v-6.2h3.8v6.2h5.6V11.6l1.8 1.5 1.3-1.5z" fill="currentColor"/></svg>`;
+const FLAG_SVG = {
+  fr: `<svg viewBox="0 0 36 36" aria-hidden="true"><rect width="12" height="36" fill="#2c4fb5"/><rect x="12" width="12" height="36" fill="#fff"/><rect x="24" width="12" height="36" fill="#ef3340"/></svg>`,
+  en: `<svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" fill="#1f3a93"/><path d="M0 0 36 36M36 0 0 36" stroke="#fff" stroke-width="7"/><path d="M0 0 36 36M36 0 0 36" stroke="#e0263a" stroke-width="2.4"/><path d="M18 0v36M0 18h36" stroke="#fff" stroke-width="11"/><path d="M18 0v36M0 18h36" stroke="#e0263a" stroke-width="6.5"/></svg>`
+};
+const toggleHTML = (on, size = "") => `<span class="toggle${size ? " " + size : ""}${on ? " on" : ""}" aria-hidden="true"></span>`;
+function logoHTML(sub) {
+  return `<button type="button" class="logo" data-act="home" aria-label="Déclic · ${T().homeAria}"><span class="word">Déclic<span class="pill" aria-hidden="true"></span></span>${sub ? `<small>${sub}</small>` : ""}</button>`;
+}
+function flagsHTML() {
+  const lang = window.DECLIC_I18N ? window.DECLIC_I18N.getLang() : "fr";
+  return `<div class="flags" role="group" aria-label="${T().langLabel}">${[["fr", "Français"], ["en", "English"]].map(([id, name]) =>
+    `<button type="button" class="flag" data-act="lang" data-id="${id}" aria-pressed="${lang === id}" title="${name}" aria-label="${name}">${FLAG_SVG[id]}</button>`).join("")}</div>`;
+}
+function pageHeadHTML(sub) {
+  const tr = T();
+  return `<header class="pagehead">${logoHTML(sub)}<button type="button" class="homebtn" data-act="home" aria-label="${tr.homeAria}" title="${tr.homeAria}">${ICON_HOME}</button></header>`;
+}
+/* En-tête de partie (spec 04) : logo, au centre la manche en cours et le bouton Dossier, maison. */
+function gameHeadHTML() {
+  const tr = T();
+  return `<header class="pagehead gamehead">${logoHTML(tr.versionVirtual)}
+      <div class="roundbar"><span class="eyebrow">${tr.roundOf(S.round + 1, SCENARIO.rounds.length)} · ${SCENARIO.title}</span><button type="button" class="btn ghost" data-act="dossier" aria-expanded="${Boolean(S.drawer)}">${tr.dossierBtn}</button></div>
+      <button type="button" class="homebtn" data-act="home" aria-label="${tr.homeAria}" title="${tr.homeAria}">${ICON_HOME}</button></header>`;
+}
+function homeHTML() {
+  const tr = T();
+  const fmt = (id, title, lead) => `<button type="button" class="fmt" data-act="mode" data-id="${id}" aria-pressed="${S.mode === id}"><b>${title}</b>${toggleHTML(S.mode === id)}<i>${lead}</i></button>`;
+  return `<header class="topbar">
+      ${logoHTML(tr.tagline)}
+      ${flagsHTML()}
+      <nav class="nav" aria-label="${tr.navAria}">
+        <button type="button" data-act="home" aria-current="page">${tr.nav.home}</button>${["how", "about", "login"].map(k => `<button type="button" data-act="soon" data-id="${k}">${tr.nav[k]}</button>`).join("")}
+      </nav>
+    </header>
+    <main class="welcome">
+      <section class="intro">${tr.welcome.map(p => `<p>${p}</p>`).join("")}</section>
+      <div class="formats">${fmt("virtuel", tr.modeVirtualTitle, tr.modeVirtualLead)}${fmt("physique", tr.modePhysicalTitle, tr.modePhysicalLead)}</div>
+    </main>`;
+}
+function modulesHTML() {
+  const tr = T();
+  return `${pageHeadHTML(tr.versionVirtual)}
+    <main class="page">
+      <div class="modcards">${MODULES.map(m => { const mi = modInfo(m), on = S.module === m.id; return `<button type="button" class="modcard" data-act="module" data-id="${m.id}" aria-pressed="${on}">
+        <h2>${tr.modulePrefix}<br>${mi.name}</h2><p>${mi.pitch || mi.desc}</p>${mi.call ? `<strong>${mi.call}</strong>` : ""}${toggleHTML(on, "sm")}</button>`; }).join("")}</div>
+      <div class="bigbtns">
+        <button type="button" class="bigbtn" data-act="public">${tr.publicGame}</button>
+        <button type="button" class="bigbtn" data-act="ia" aria-disabled="${!S.module}">${tr.playAI}</button>
+        <p class="hint" role="status">${S.hint ? tr.pickModuleFirst : ""}</p>
+      </div>
+    </main>`;
+}
+const moduleScenarios = id => SCENARIOS.filter(s => s.module === id);
+function soonHTML() {
+  const tr = T();
+  return `<section class="panel">
+      <span class="eyebrow">${tr.step2}</span>
+      <h2>${tr.soonTitle}</h2>
+      <p class="lead">${tr.soonLead}</p>
+    </section>`;
+}
+function printHTML() {
+  const tr = T();
+  return `${pageHeadHTML(tr.versionPhysical)}
+    <main class="page">
+      <div class="pagetitle"><button type="button" class="backlink" data-act="back">← ${tr.back}</button><h1>${tr.printTitle}</h1></div>
+      <section class="panel">
+        <p class="lead">${tr.printLead}</p>
+        <div class="print-kit">
+          ${tr.printKit.map(([k, v]) => `<div><b>${k}</b>${v}</div>`).join("")}
+        </div>
+        <div class="row"><button type="button" class="btn" disabled>${tr.printBtn}</button></div>
+      </section>
+    </main>`;
+}
+/* Spec 04 : icônes blanches en trait (tuiles de pôle, pastille du module). */
+const LINE_ICON = d => `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const POLE_ICON = {
+  politique: LINE_ICON(`<circle cx="24" cy="9" r="4"/><path d="M16 21c0-4.6 3.6-7.6 8-7.6s8 3 8 7.6"/><path d="M9 21h30v5H9z"/><path d="M13 26h22v16H13z"/><path d="M18 30h12v7H18z"/><path d="M8 42h32"/>`),
+  media: LINE_ICON(`<rect x="5" y="13" width="30" height="22" rx="3"/><circle cx="20" cy="24" r="7"/><circle cx="20" cy="24" r="2.8"/><path d="M11 13l3-5h10l3 5"/><rect x="28" y="29" width="16" height="13" rx="2"/><path d="M31 33h10M31 37.5h6"/>`),
+  reseaux: `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 6h22a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H15l-6 6v-6H6a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3z" fill="currentColor"/><path d="M20 19h21a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3h-3v6l-6-6H20a3 3 0 0 1-3-3V22a3 3 0 0 1 3-3z" fill="currentColor" stroke="#2a4d63" stroke-width="2.4"/></svg>`,
+  association: LINE_ICON(`<path d="M24 25c-6-4.4-9-7.8-9-10.8a4.5 4.5 0 0 1 9-1.2 4.5 4.5 0 0 1 9 1.2c0 3-3 6.4-9 10.8z"/><path d="M4 35h7l8 4.5h10l13-7.5a2.5 2.5 0 0 0-2.6-4.2L30 32h-9"/><path d="M21 32h6a2.5 2.5 0 0 0 0-5h-9l-7 4"/>`),
+  etranger: LINE_ICON(`<circle cx="24" cy="24" r="18"/><ellipse cx="24" cy="24" rx="8" ry="18"/><path d="M6 24h36M9 15h30M9 33h30M24 6v36"/>`),
+  entreprises: LINE_ICON(`<path d="M12 42V8h18v34"/><path d="M30 18h8v24"/><path d="M16 13h3M23 13h3M16 19h3M23 19h3M16 25h3M23 25h3M16 31h3M23 31h3M33 23h2M33 29h2"/><path d="M19.5 42v-6h3v6M7 42h35"/>`)
+};
+const MODULE_ICON = {
+  democratie: LINE_ICON(`<path d="M24 4v9"/><path d="M24 4h8l-2 2.5 2 2.5h-8"/><circle cx="16" cy="19" r="3"/><circle cx="24" cy="17" r="3"/><circle cx="32" cy="19" r="3"/><circle cx="11" cy="27" r="3"/><circle cx="20" cy="26" r="3"/><circle cx="28" cy="26" r="3"/><circle cx="37" cy="27" r="3"/><path d="M5 38c0-3.5 2.6-6 6-6s6 2.5 6 6M14 38c0-3.5 2.6-7 6-7s6 3.5 6 7M22 38c0-3.5 2.6-7 6-7s6 3.5 6 7M31 38c0-3.5 2.6-6 6-6s6 2.5 6 6"/><path d="M4 38h40v5H4z"/>`),
+  souverainete: LINE_ICON(`<path d="M24 4l16 6v12c0 10-7 17-16 21C15 39 8 32 8 22V10z"/><path d="M24 14l2.6 5.4 5.9.8-4.3 4.1 1 5.8L24 27.4l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"/>`)
+};
+/* Écran unique de préparation (spec 04) : tuiles de pôle à gauche, liste déroulante des scénarios à droite. */
+function setupHTML() {
+  const tr = T(), list = moduleScenarios(S.module), m = MODULES.find(x => x.id === S.module) || MODULES[0];
+  const ready = Boolean(S.player && S.choice);
+  const item = sc => `<button type="button" class="scen-item" data-act="scen" data-id="${sc.id}" aria-pressed="${S.choice === sc.id}" title="${escAttr(sc.resume || "")}">
+      <span class="t"><b>${sc.title}</b><small>${themeName(sc.theme)}</small><span class="d">${sc.resume || ""}</span></span>
+      ${sceneHTML(sc.rounds[0].scene, "thumb")}</button>`;
+  return `<header class="pagehead gamehead">${logoHTML(tr.versionVirtual)}
+      <button type="button" class="modpill" data-act="back" title="${tr.changeModule}" aria-label="${tr.changeModule} · ${modInfo(m).name}">${MODULE_ICON[m.id] || ""}<b>${modInfo(m).name}</b>${toggleHTML(true, "xs")}</button>
+      <button type="button" class="homebtn" data-act="home" aria-label="${tr.homeAria}" title="${tr.homeAria}">${ICON_HOME}</button></header>
+    <main class="setup">
+      <section class="who">
+        <h1>${tr.whoPlay}</h1>
+        <p>${tr.whoPlayLead}</p>
+        <div class="tiles">${POLES.map(p => `<button type="button" class="tile" data-act="pole" data-id="${p.id}" aria-pressed="${S.player === p.id}" title="${poleRole(p.id)}"><b>${poleName(p.id)}</b>${POLE_ICON[p.id]}</button>`).join("")}</div>
+      </section>
+      <section class="scen-frame" aria-label="${tr.chooseScenario}">
+        <div class="scen-scroll" data-keep-scroll="scen">${list.map(item).join("")}</div>
+        <button type="button" class="scen-item random" data-act="scen" data-id="random" aria-pressed="${S.choice === "random"}"><span class="t"><b>${tr.randomTitle}</b><span class="d">${tr.randomDesc}</span></span></button>
+      </section>
+      <div class="setup-go">
+        ${tr.scenarioNote ? `<p class="lang-note">${tr.scenarioNote}</p>` : ""}
+        <button type="button" class="gobtn" data-act="start" ${ready ? "" : "disabled"}>${tr.startGame}</button>
+        <p class="hint" role="status">${ready ? "" : tr.setupHint}</p>
+      </div>
+    </main>`;
+}
+function chatHTML() {
+  const now = Date.now(), shown = S.chat.filter(m => m.at <= now);
+  if (!shown.length) return `<p class="muted">${T().botsReading}</p>`;
+  return shown.map(m => `<div class="msg" style="${pc(m.pole)}">${avatar(m.pole)}<div class="bubble"><b>${poleName(m.pole)}</b>${m.text}</div></div>`).join("");
+}
+function timerText() {
+  const left = Math.max(0, Math.ceil((S.deadline - Date.now()) / 1000));
+  return S.timeUp ? T().timeUp : `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`;
+}
+function gameHTML() {
+  const tr = T(), r = cur(), D = desinfo(), iAmD = S.player === D;
+  /* Spec 04 : tableau des scores en haut ; la manche et le bouton Dossier sont dans l'en-tête (gameHeadHTML). */
+  const head = boardHTML();
+  const oracle = `<div class="oracle"><span class="tag">${tr.oracleTag} · ${r.title}</span><p class="news blink" data-type>${r.headline}</p></div>`;
+  let body = "";
+
+  if (S.phase === "news") {
+    body = `<div class="ctx">
+        <div class="ctx-text">${oracle}
+          <section class="panel ctx-panel">
+            <h3>${tr.contextTitle}</h3>
+            <div class="brief">${r.brief.map(t => `<p>${t}</p>`).join("")}</div>
+          </section>
+        </div>
+        ${sceneHTML(r.scene, "scene comic")}
+      </div>
+      <div class="deck">
+        <div class="backs" aria-hidden="true">${[-2, -1, 0, 1, 2].map(k => `<span class="back" style="--k:${k}"><b>Déclic</b></span>`).join("")}</div>
+        <button type="button" class="gobtn" data-act="tohand">${tr.viewHandBtn}</button>
+      </div>`;
+  }
+
+  if (S.phase === "hand") {
+    const pts = c => c.kind === "faux" ? CRED[c.cred][1] : iAmD ? 1 : LEVEL[c.level][1];
+    body = `<div class="banner"><span>${tr.yourInterestLabel}</span> ${INTEREST[S.player]}</div>
+      ${iAmD ? `<div class="banner red">${tr.youAreDesinfo}</div>` : ""}
+      <div class="hand" role="group" aria-label="${tr.handTitle}">${S.hand.map((c, i) => handCardHTML(c, i, pts(c))).join("")}</div>
+      <div class="hand-go"><button type="button" class="gobtn" data-act="confirm" ${S.pick === null ? "disabled" : ""}>${tr.submitHandBtn}</button></div>
+      <p class="hand-hint">${iAmD ? tr.handDesinfoShort : tr.handHonestHint}</p>`;
+  }
+
+  if (S.phase === "flux") {
+    const v = S.vote, others = POLES.filter(p => p.id !== S.player && active(p.id));
+    const chosen = v.card !== null && !v.all;
+    const complete = v.all || (chosen && v.techs.length && v.pole);
+    const table = S.table.map((e, i) => cardHTML(e.card, { button: !iAmD, act: "vcard", i, sel: !iAmD && v.card === i && !v.all, disabled: iAmD || e.owner === S.player, extra: e.owner === S.player ? `<span class="chip">${tr.yourCardChip}</span>` : "" })).join("");
+    const votePanel = iAmD
+      ? `<div class="secret"><span class="eyebrow">${tr.desinfoNoVoteTitle}</span><p>${tr.desinfoNoVoteText}</p></div>`
+      : `<div class="step"><h3>${tr.vote1Title}</h3>
+          <p class="muted">${tr.vote1Hint}</p>
+          <div class="opts"><button type="button" class="opt" data-act="vall" aria-pressed="${v.all}">${tr.allTrueBtn}</button></div>
+        </div>
+        ${chosen ? `<div class="step"><h3>${tr.vote2Title}</h3>
+          <p class="muted">${tr.vote2Hint}</p>
+          <div class="opts">${TK.map(t => `<button type="button" class="opt" data-act="vtech" data-id="${t}" title="${techDesc(t)}" aria-pressed="${v.techs.includes(t)}" ${!v.techs.includes(t) && v.techs.length >= 2 ? "disabled" : ""}>${techName(t)}</button>`).join("")}</div>
+        </div>
+        <div class="step"><h3>${tr.vote3Title}</h3>
+          <p class="muted">${tr.vote3Hint}</p>
+          <div class="opts">${others.map(p => `<button type="button" class="opt" data-act="vpole" data-id="${p.id}" aria-pressed="${v.pole === p.id}" style="${pc(p.id)}"><span class="dot"></span><span>${poleName(p.id)}<br><small style="font-weight:600">${INTEREST[p.id]}</small></span></button>`).join("")}</div>
+        </div>` : ""}
+        <div class="row"><button type="button" class="btn" data-act="submit" ${S.timeUp && complete ? "" : "disabled"}>${tr.submitVoteBtn}</button>
+          <span class="muted" id="hint">${!S.timeUp ? tr.hintWait : complete ? "" : chosen ? tr.hintComplete23 : tr.hintPickOne}</span></div>`;
+    body = `${oracle}
+      <div class="delib">
+        <section class="panel">
+          <div class="row between"><h3>${tr.feedTitle}</h3><span class="timer${S.timeUp ? " done" : ""}" id="timer">${timerText()}</span></div>
+          <div class="reflex">${tr.reflexCard}</div>
+          <div class="cards">${table}</div>
+          ${votePanel}
+        </section>
+        <section class="panel">
+          <h3>${iAmD ? tr.polesThinking : tr.deliberation}</h3>
+          <div class="chat" id="chat">${chatHTML()}</div>
+        </section>
+      </div>`;
+  }
+
+  if (S.phase === "reveal") {
+    const { votes, d, newlyOut } = S.result;
+    const fake = S.table.find(e => e.card.kind === "faux");
+    const myVote = votes[S.player];
+    let youLine = "";
+    if (iAmD) youLine = fake ? (fake.unmasked ? tr.youFakeUnmasked : tr.youFakePassed) : tr.youBluffed;
+    else if (myVote) {
+      if (fake) youLine = myVote.card === null ? tr.youSaidAllTrueMiss : S.table[myVote.card].card.kind === "faux" ? (myVote.pole === fake.owner ? tr.youRightCardAndPole : tr.youRightCardWrongPole) : tr.youAccusedTrue;
+      else youLine = myVote.card === null ? tr.youSaidAllTrueHit : tr.youAccusedTrue;
+    }
+    const verdict = fake
+      ? `<section class="verdict fake">
+          <span class="eyebrow" style="color:#fff">${tr.revealEyebrow}</span>
+          <h2>${tr.fakeWasTitle}</h2>
+          ${cardHTML(fake.card, { stamp: true, big: true, reveal: true })}
+          <div class="row">${avatar(fake.owner)}<strong>${tr.slippedBy(poleName(fake.owner), SCENARIO.actors[fake.owner])}</strong></div>
+          <p><strong>${fake.unmasked ? tr.unmaskedByTable : tr.passedByTable}</strong></p>
+          ${youLine ? `<p class="you-line">${youLine}</p>` : ""}
+        </section>
+        <section class="panel">
+          <h3>${tr.whatToNotice}</h3>
+          <ul class="clean">
+            <li><strong>${tr.qManipulated}</strong> ${tr.yesPrefix} ${techChips(fake.card.techs)}</li>
+            <li><strong>${tr.qWhy}</strong> ${tr.poleWants(poleName(fake.owner), lcFirst(INTEREST[fake.owner]))}</li>
+            <li><strong>${tr.qWhyFalse}</strong> ${fake.card.why}</li>
+          </ul>
+          <p class="muted">${tr.oracleDisclaimer}</p>
+        </section>`
+      : `<section class="verdict clean">
+          <span class="eyebrow" style="color:#fff">${tr.revealEyebrow}</span>
+          <h2>${tr.noFakeTitle}</h2>
+          <p>${S.scores[D].out && !newlyOut.includes(D) ? tr.noFakeDiscredited(poleName(D)) : tr.noFakeBluffed(poleName(D))} ${tr.noFakeTail}</p>
+          ${youLine ? `<p class="you-line">${youLine}</p>` : ""}
+        </section>`;
+    body = `${verdict}
+      <section class="panel">
+        <h3>${tr.revealedTableTitle}</h3>
+        <div class="cards">${S.table.map(e => cardHTML(e.card, { stamp: true, reveal: true, dimTrue: !!fake, extra: `<div class="row" style="gap:6px"><span class="dot" style="${pc(e.owner)}"></span><span class="src"><strong>${poleName(e.owner)}</strong></span></div>
+          <div class="row" style="gap:6px"><span class="chip ${e.unmasked ? "fake" : "true"}">${e.unmasked ? tr.statusUnmasked : tr.statusPassed}</span><span class="src">${tr.votesAgainst(e.accusers.length)}</span></div>` })).join("")}</div>
+      </section>
+      <section class="panel">
+        <h3>${tr.votesTitle}</h3>
+        <div class="tablewrap"><table>
+          <thead><tr><th>${tr.thPole}</th><th>${tr.thCard}</th><th>${tr.thTechs}</th><th>${tr.thAccused}</th></tr></thead>
+          <tbody>${POLES.map(p => {
+            const vo = votes[p.id];
+            const label = `<span class="row" style="gap:6px"><span class="dot" style="${pc(p.id)}"></span>${poleName(p.id)}${p.id === S.player ? tr.youInline : ""}</span>`;
+            if (!vo) return `<tr><td>${label}</td><td colspan="3" class="muted">${p.id === D ? tr.desinfoNoVoteRow : tr.discreditedNoVoteRow}</td></tr>`;
+            const c = vo.card === null ? null : S.table[vo.card];
+            return `<tr><td>${label}</td>
+              <td>${c ? `${c.card.kind === "faux" ? `<span class="chip fake">${tr.chipFake}</span>` : `<span class="chip true">${tr.chipTrue}</span>`} ${excerpt(c.card)}` : tr.allTrueShort}</td>
+              <td>${c ? techChips(vo.techs) : "—"}</td><td>${vo.pole ? `${poleName(vo.pole)}<br><span class="muted">${INTEREST[vo.pole]}</span>` : "—"}</td></tr>`;
+          }).join("")}</tbody>
+        </table></div>
+      </section>
+      <section class="panel">
+        <h3>${tr.roundPointsTitle}</h3>
+        <div class="tablewrap"><table>
+          <thead><tr><th>${tr.thPole}</th><th>${tr.thDetail}</th><th>${tr.trust}</th><th>${tr.interest}</th></tr></thead>
+          <tbody>${POLES.map(p => { const x = d[p.id];
+            const fmt = n => n > 0 ? `<span class="plus">+${n}</span>` : n < 0 ? `<span class="minus">${n}</span>` : "0";
+            return `<tr><td><span class="row" style="gap:6px"><span class="dot" style="${pc(p.id)}"></span>${poleName(p.id)}</span></td>
+              <td>${x.lines.length ? x.lines.map(l => `${scoreLineText(l)}${l.c ? ` (${l.c > 0 ? "+" : ""}${l.c} ${tr.trust})` : ""}${l.i ? ` (+${l.i} ${tr.interest})` : ""}`).join("<br>") : "—"}${newlyOut.includes(p.id) ? `<br><strong class="minus">${tr.fellToZero}</strong>` : ""}</td>
+              <td class="num">${fmt(x.conf)}</td><td class="num">${fmt(x.int)}</td></tr>`; }).join("")}</tbody>
+        </table></div>
+        <div class="row"><button type="button" class="btn" data-act="next">${!active(S.player) ? tr.nextDiscredited : S.round >= SCENARIO.rounds.length - 1 ? tr.nextFinal : tr.nextRoundBtn}</button></div>
+      </section>`;
+  }
+  return head + body;
+}
+/* Carte de la main (spec 04) : cadre vert et ✓ pour une vraie info, cadre rouge et tampon « FAKE ! » pour une fausse. */
+const ICON_CHECK = `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#2e7d32"/><path d="M11 20.5l6 6 12-13" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+function handCardHTML(c, i, pts) {
+  const tr = T(), fake = c.kind === "faux";
+  const tag = fake ? `${credName(c.cred)} · ${c.techs.map(techName).join(", ")}` : levelName(c.level);
+  return `<button type="button" class="hcard ${fake ? "fake" : "true"}" data-act="pick" data-i="${i}" aria-pressed="${S.pick === i}">
+      ${fake ? `<span class="hstamp">${tr.stampFakeHand}</span>` : `<span class="hcheck" title="${tr.trueLabel}">${ICON_CHECK}</span>`}
+      <span class="sr-only">${fake ? tr.fakeLabel : tr.trueLabel} ·</span>
+      <span class="htxt">${c.text}</span>
+      <span class="hmeta">${tag}</span>
+      <span class="hsrc">${tr.sourcePrefix} ${c.src}</span>
+      <span class="hpts">${tr.interestPill(pts)}</span>
+    </button>`;
+}
+/* Panneau « Dossier » : dossier des manches, acteurs et intérêts, rappel du rôle et règles. */
+function drawerHTML() {
+  if (!S.drawer || S.screen !== "game") return "";
+  const tr = T(), D = desinfo(), iAmD = S.player === D;
+  return `<div class="drawer-bg" data-act="dossier"></div>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-label="${tr.dossierBtn}">
+      <div class="row between"><h2>${tr.dossierBtn}</h2><button type="button" class="btn ghost" data-act="dossier">${tr.closeBtn}</button></div>
+      ${S.phase === "news" || S.phase === "hand" ? (iAmD
+        ? `<div class="secret"><span class="eyebrow">${tr.secretDesinfoTitle}</span><p>${tr.secretDesinfoText(lcFirst(INTEREST[D]))}</p></div>`
+        : `<p class="muted">${tr.notDesinfoHint}</p>`) : ""}
+      ${S.dossier.length ? `<section class="panel"><h3>${tr.caseFileSoFar}</h3><div class="dossier"><ul>${S.dossier.map(x => `<li><strong>${x.title}</strong> · ${x.headline}<br><span class="muted">${x.fake ? tr.fakeInfoOf(poleName(x.fake.owner), x.fake.unmasked, x.fake.text) : tr.noFakeSoFar(poleName(x.desinfo))}</span></li>`).join("")}</ul></div></section>` : ""}
+      <section class="panel">
+        <h3>${tr.actorsTitle}</h3>
+        <div class="actors">${POLES.map(p => `<div class="actor" style="${pc(p.id)}">${avatar(p.id)}<span><b>${poleName(p.id)}${p.id === S.player ? tr.youDot : ""}${S.scores[p.id].out ? tr.discreditedDot : ""}</b>${SCENARIO.actors[p.id]}<br><span class="muted">${tr.wantsPrefix} ${lcFirst(INTEREST[p.id])}</span></span></div>`).join("")}</div>
+      </section>
+      ${rulesHTML()}
+    </aside>`;
+}
+function endHTML() {
+  const tr = T();
+  const ranked = POLES.slice().sort((a, b) => {
+    const A = S.scores[a.id], B = S.scores[b.id];
+    if (A.out !== B.out) return A.out ? 1 : -1;
+    return B.int - A.int || B.conf - A.conf;
+  });
+  const win = ranked[0], meOut = S.scores[S.player].out;
+  const title = meOut ? tr.endDiscredited : win.id === S.player ? tr.endYouWin : tr.endOtherWins(poleName(win.id));
+  return `<header class="masthead"><span class="eyebrow">${tr.endEyebrow} · ${SCENARIO.title}</span><h1>${title}</h1>
+      <p class="seal">${tr.endSeal}</p></header>
+    <div class="scene">${drawScene(SCENARIO.end || SCENARIO.rounds[SCENARIO.rounds.length - 1].scene)}</div>
+    ${boardHTML()}
+    <section class="panel">
+      <h3>${tr.leaderboardTitle}</h3>
+      <div class="tablewrap"><table><thead><tr><th>${tr.thRank}</th><th>${tr.thPole}</th><th>${tr.interest}</th><th>${tr.trust}</th><th>${tr.thStatus}</th></tr></thead>
+      <tbody>${ranked.map((p, i) => { const s = S.scores[p.id]; return `<tr><td class="num">${i + 1}</td><td><span class="row" style="gap:6px"><span class="dot" style="${pc(p.id)}"></span>${poleName(p.id)}${p.id === S.player ? tr.youInline : ""}</span></td><td class="num">${s.int}</td><td class="num">${s.conf}</td><td>${s.out ? `<span class="chip fake">${tr.statusDiscredited}</span>` : tr.statusInPlay}</td></tr>`; }).join("")}</tbody></table></div>
+    </section>
+    <section class="panel">
+      <h3>${tr.fullCaseFile}</h3>
+      <div class="dossier"><ul>${S.dossier.map(x => `<li><strong>${x.title}</strong> · ${tr.desinfoLabel} ${poleName(x.desinfo)}<br><span class="muted">${x.fake ? `« ${x.fake.text} » ${tr.endFakeStatus(x.fake.unmasked)}` : tr.endNoFake}</span></li>`).join("")}</ul></div>
+    </section>
+    <section class="panel">
+      <h3>${tr.takeawaysTitle}</h3>
+      <ul class="clean">
+        ${tr.takeaways.map(item => `<li>${item}</li>`).join("")}
+      </ul>
+      <div class="row"><button type="button" class="btn" data-act="replay">${tr.replayBtn}</button><button type="button" class="btn ghost" data-act="home">${tr.restartBtn}</button></div>
+    </section>`;
+}
+
+/* Illustration de la manche (js/illustrations.js). Si le fichier manque, la partie continue sans image. */
+const drawScene = spec => {
+  try { return typeof window.sceneSVG === "function" ? window.sceneSVG(spec) : ""; }
+  catch (e) { console.warn("Illustration indisponible :", spec, e); return ""; }
+};
+/* Image comics de la manche (spec 04) : assets/scenes/<type>.webp, sans texte.
+   Si l'image n'existe pas encore, on affiche l'illustration SVG à la place (sceneFallback). */
+const escAttr = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+const sceneType = spec => String(spec || "").split(":")[0] || "ville";
+const NO_SCENE_IMG = new Set();
+const fillSVG = svg => svg.replace("<svg ", `<svg preserveAspectRatio="xMidYMid slice" `);
+function sceneHTML(spec, cls = "scene") {
+  const type = sceneType(spec);
+  if (NO_SCENE_IMG.has(type)) return `<div class="${cls}">${fillSVG(drawScene(spec))}</div>`;
+  return `<div class="${cls}" data-spec="${escAttr(spec || "")}"><img src="assets/scenes/${type}.webp" alt="" onerror="sceneFallback(this)"></div>`;
+}
+function sceneFallback(img) {
+  const box = img.parentNode;
+  if (!box) return;
+  NO_SCENE_IMG.add(sceneType(box.dataset.spec));
+  box.innerHTML = fillSVG(drawScene(box.dataset.spec));
+}
+/* Titre du bulletin ORACLE qui s'écrit lettre à lettre, une fois par manche. */
+let typedKey = "";
+function typeHeadline() {
+  const el = $app.querySelector("[data-type]");
+  if (!el) return;
+  const key = `${S.scen}-${S.round}`;
+  const calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (typedKey === key || calm) return;
+  typedKey = key;
+  const full = el.textContent;
+  let n = 0;
+  el.textContent = "";
+  const timer = setInterval(() => {
+    if (!el.isConnected) { clearInterval(timer); return; }
+    n += 1;
+    el.textContent = full.slice(0, n);
+    if (n >= full.length) clearInterval(timer);
+  }, 28);
+}
+const $app = document.getElementById("app");
+/* Écrans pleine largeur (spec 03) ; la partie et la fin gardent la colonne centrale, sous l'en-tête logo + maison. */
+/* « poles » : ancien écran de choix du pôle (avant la spec 04), gardé pour reprendre une sauvegarde. */
+const VIEWS = { home: homeHTML, modules: modulesHTML, scenarios: setupHTML, poles: setupHTML, print: printHTML };
+const BACK = { modules: "home", print: "home", scenarios: "modules", poles: "modules" };
+let toastMsg = "", toastTimer = 0;
+function toast(msg) {
+  toastMsg = msg; render();
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { toastMsg = ""; render(); }, 2800);
+}
+function render() {
+  document.body.classList.add("dk");
+  const view = VIEWS[S.screen];
+  const wide = S.screen === "game" && (S.phase === "news" || S.phase === "hand");
+  /* La liste des scénarios garde sa position de défilement d'un rendu à l'autre. */
+  const kept = {};
+  $app.querySelectorAll("[data-keep-scroll]").forEach(el => { kept[el.dataset.keepScroll] = el.scrollTop; });
+  $app.className = view ? "wrap bleed" : `wrap game${wide ? " wide" : ""}`;
+  $app.innerHTML = (view ? view() : S.screen === "end" ? pageHeadHTML(T().versionVirtual) + endHTML() : gameHeadHTML() + gameHTML() + drawerHTML())
+    + (toastMsg ? `<div class="toast" role="status">${toastMsg}</div>` : "");
+  $app.querySelectorAll("[data-keep-scroll]").forEach(el => { if (kept[el.dataset.keepScroll]) el.scrollTop = kept[el.dataset.keepScroll]; });
+  typeHeadline();
+}
+$app.addEventListener("click", ev => {
+  const b = ev.target.closest("[data-act]");
+  if (!b || b.disabled) return;
+  const act = b.dataset.act, id = b.dataset.id, i = b.dataset.i !== undefined ? Number(b.dataset.i) : null;
+  let scroll = false;
+  switch (act) {
+    case "lang":
+      if (window.DECLIC_I18N) window.DECLIC_I18N.setLang(id);
+      break;
+    case "pole": S.player = id; break;
+    case "start": startGame(); scroll = true; break;
+    case "tohand": S.phase = "hand"; scroll = true; break;
+    case "pick": S.pick = i; break;
+    case "confirm": confirmPick(); scroll = true; break;
+    case "vcard": S.vote.card = i; S.vote.all = false; break;
+    case "vall": S.vote = { card: null, all: true, techs: [], pole: null }; break;
+    case "vtech": { const t = S.vote.techs; const k = t.indexOf(id); if (k >= 0) t.splice(k, 1); else if (t.length < 2) t.push(id); break; }
+    case "vpole": S.vote.pole = id; break;
+    case "submit": resolveRound(); scroll = true; break;
+    case "next": nextRound(); scroll = true; break;
+    case "replay": startGame(); scroll = true; break;
+    case "home":
+      if (S.screen === "game" && !window.confirm(T().quitConfirm)) return;
+      S = homeState(); scroll = true; break;
+    case "back": S.screen = BACK[S.screen] || "home"; scroll = true; break;
+    case "mode":
+      /* L'interrupteur glisse, puis on ouvre le choix du module (jeu virtuel) ou le kit (jeu physique). */
+      S.mode = id;
+      $app.querySelectorAll(".fmt").forEach(f => f.querySelector(".toggle").classList.toggle("on", f === b));
+      setTimeout(() => { S.screen = id === "physique" ? "print" : "modules"; render(); window.scrollTo({ top: 0 }); }, 340);
+      return;
+    case "module":
+      if (S.module !== id) { S.module = id; S.choice = null; }
+      S.hint = false;
+      /* Mise à jour sur place pour que l'interrupteur glisse (un seul module à la fois). */
+      $app.querySelectorAll(".modcard").forEach(c => { c.setAttribute("aria-pressed", c === b); c.querySelector(".toggle").classList.toggle("on", c === b); });
+      { const ia = $app.querySelector('[data-act="ia"]'), h = $app.querySelector(".hint"); if (ia) ia.setAttribute("aria-disabled", "false"); if (h) h.textContent = ""; }
+      return;
+    case "ia":
+      if (!S.module) { S.hint = true; break; }
+      S.hint = false; S.screen = "scenarios"; scroll = true; break;
+    case "public": toast(T().publicSoon); return;
+    case "soon": toast(T().soonPage(T().nav[id])); return;
+    case "scen": S.choice = id; break;
+    case "dossier": S.drawer = !S.drawer; break;
+  }
+  render();
+  if (scroll) window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+document.addEventListener("keydown", ev => { if (ev.key === "Escape" && S.drawer) { S.drawer = false; render(); } });
+
+/* Horloge de délibération */
+let shownMsgs = -1;
+setInterval(() => {
+  if (S.screen !== "game" || S.phase !== "flux" || !S.deadline) { shownMsgs = -1; return; }
+  const now = Date.now();
+  if (!S.timeUp && now >= S.deadline) {
+    S.timeUp = true;
+    if (S.player === desinfo()) { resolveRound(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+    render();
+    return;
+  }
+  const t = document.getElementById("timer");
+  if (t) t.textContent = timerText();
+  const n = S.chat.filter(m => m.at <= now).length;
+  if (n !== shownMsgs) {
+    shownMsgs = n;
+    const c = document.getElementById("chat");
+    if (c) { c.innerHTML = chatHTML(); c.scrollTop = c.scrollHeight; }
+  }
+}, 250);
+
+function boot(data) {
+  if (data && data.S && data.S.v === 5) S = data.S;
+  if (S.scen) useScenario(S.scen);
+  render();
+}
+try { window.claude?.hot?.snapshot?.(() => ({ S })); } catch (e) {}
+window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
+</script>
+</body>
+</html>
