@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Déclic · Espace PO / Animateur — Mesure d’impact V1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #dfeefa; --paper: #ffffff; --paper-2: #f1f6fb; --ink: #1d2433; --muted: #55607a; --line: #1d2433;
+  --sun: #ffcc33; --sun-ink: #1d2433; --sea: #2f86c9; --green: #23a55a; --green-soft: #d9f5e4;
+  --red: #e5484d; --red-soft: #ffe1e1;
+  --f-display: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
+  --f-body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --pop: 3px 3px 0 var(--ink);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15.5px; line-height: 1.5; padding: 20px 16px 56px; }
+.wrap { max-width: 1080px; margin: 0 auto; display: grid; gap: 18px; }
+h1, h2, h3 { font-family: var(--f-display); margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(1.8rem, 4.5vw, 2.7rem); }
+h2 { font-size: 1.45rem; }
+h3 { font-size: 1.15rem; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+.eyebrow { font-family: var(--f-display); font-weight: 600; font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.between { justify-content: space-between; }
+.panel { background: var(--paper); border: 2.5px solid var(--line); border-radius: 16px; padding: 18px 20px; display: grid; gap: 14px; box-shadow: var(--pop); }
+.btn { display: inline-flex; align-items: center; gap: 6px; background: var(--sun); color: var(--sun-ink); border: 2.5px solid var(--line); border-radius: 12px; padding: 9px 18px; font-family: var(--f-display); font-weight: 600; font-size: .98rem; box-shadow: var(--pop); cursor: pointer; text-decoration: none; transition: transform .08s; }
+.btn:hover:not(:disabled) { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn.ghost { background: var(--paper); font-size: .9rem; padding: 7px 14px; }
+.btn.danger { background: var(--red-soft); color: #8c1d22; font-size: .88rem; padding: 7px 14px; }
+.dropzone { border: 2.5px dashed var(--sea); border-radius: 14px; padding: 20px; background: var(--paper-2); text-align: center; display: grid; gap: 10px; justify-items: center; }
+.dropzone.over { background: #d6ecff; border-color: var(--ink); }
+.kpis { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); }
+.kpi { background: var(--paper-2); border: 2px solid var(--line); border-radius: 12px; padding: 12px 14px; display: grid; gap: 4px; }
+.kpi b { font-family: var(--f-display); font-size: 1.55rem; }
+.kpi small { color: var(--muted); font-size: .82rem; }
+.tablewrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1.5px solid #dbe4ef; vertical-align: top; }
+th { font-family: var(--f-display); font-size: .86rem; background: var(--paper-2); }
+.num { font-family: var(--f-mono); text-align: right; white-space: nowrap; }
+.plus { color: var(--green); font-weight: 700; }
+.minus { color: var(--red); font-weight: 700; }
+pre.code { margin: 0; padding: 14px; background: #182234; color: #e2f1ff; border-radius: 12px; overflow-x: auto; font-family: var(--f-mono); font-size: .82rem; line-height: 1.45; }
+.score-in { width: 58px; font: inherit; font-family: var(--f-mono); padding: 4px 6px; border: 1.5px solid var(--line); border-radius: 8px; text-align: center; }
+.pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: .78rem; font-weight: 700; background: var(--paper-2); border: 1.5px solid var(--line); }
+.pill.ok { background: var(--green-soft); }
+.notice { padding: 10px 14px; border-radius: 10px; background: #fff9db; border: 2px solid var(--line); font-size: .92rem; }
+.rubric { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); font-size: .88rem; }
+.rubric div { background: var(--paper-2); border: 1.5px solid #cbd7e6; border-radius: 10px; padding: 10px 12px; }
+</style>
+</head>
+<body>
+<div class="wrap" id="dash"></div>
+
+<script src="js/evaluation.js"></script>
+<script>
+(function () {
+  "use strict";
+  const E = window.DECLIC_EVAL;
+  const $dash = document.getElementById("dash");
+
+  // État local de la page PO (chargé depuis localStorage au démarrage)
+  let records = E.loadSavedSessions();
+  let statusMsg = "";
+
+  function mergeRecords(incoming) {
+    const byId = new Map(records.map((r) => [r.id, r]));
+    let added = 0;
+    for (const r of incoming) {
+      byId.set(r.id, r);
+      added++;
+    }
+    records = Array.from(byId.values());
+    statusMsg = `${added} fiche${added > 1 ? "s" : ""} importée${added > 1 ? "s" : ""} (${records.length} au total).`;
+    render();
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function handleFiles(fileList) {
+    const files = Array.from(fileList || []);
+    if (!files.length) return;
+    Promise.all(files.map((f) => f.text())).then((texts) => {
+      const all = [];
+      for (const txt of texts) all.push(...E.parseCSVText(txt));
+      if (!all.length) {
+        statusMsg = "Aucune ligne complète trouvée dans les fichiers CSV sélectionnés.";
+        render();
+        return;
+      }
+      mergeRecords(all);
+    });
+  }
+
+  function render() {
+    const analysis = E.analyzeCohort(records);
+    const savedCount = E.loadSavedSessions().length;
+    const latexTable = analysis.n > 0 ? E.buildCohortLatexTable(analysis) : "";
+
+    const kpisHTML = analysis.n === 0 ? "" : (() => {
+      const m = Object.fromEntries(analysis.metrics.map((x) => [x.key, x.stats]));
+      return `
+        <div class="kpis">
+          <div class="kpi"><small>Participants appariés</small><b>N = ${analysis.n}</b><small>Plan croisé A/B</small></div>
+          <div class="kpi"><small>Discernement d’ (Δ)</small><b class="${m.dPrime.mDiff >= 0 ? "plus" : "minus"}">${E.fmtSigned(m.dPrime.mDiff, 2)}</b><small>Pré ${E.fmt(m.dPrime.mPre, 2)} → Post ${E.fmt(m.dPrime.mPost, 2)}</small></div>
+          <div class="kpi"><small>AUC ROC (Post-test)</small><b>${E.fmt(m.auc.mPost, 3)}</b><small>Δ ${E.fmtSigned(m.auc.mDiff, 3)} · dz = ${E.fmt(m.auc.dz, 2)}</small></div>
+          <div class="kpi"><small>Faux démasqués</small><b class="${m.fakeRate.mDiff >= 0 ? "plus" : "minus"}">${E.fmt(m.fakeRate.mPost, 1)} %</b><small>Pré ${E.fmt(m.fakeRate.mPre, 1)} % (Δ ${E.fmtSigned(m.fakeRate.mDiff, 1)})</small></div>
+          <div class="kpi"><small>Vrais reconnus vrais</small><b>${E.fmt(m.trueRate.mPost, 1)} %</b><small>Pré ${E.fmt(m.trueRate.mPre, 1)} % · Biais c = ${E.fmt(m.biasC.mPost, 2)}</small></div>
+        </div>`;
+    })();
+
+    const resultsPanel = analysis.n === 0 ? `
+      <section class="panel">
+        <h2>Aucune donnée chargée pour l’instant</h2>
+        <p class="muted">Importez un ou plusieurs fichiers <code>.csv</code> téléchargés par les joueurs à la fin d’une partie, ou cliquez sur <b>« Charger le jeu d’exemple (16 participants) »</b> pour tester immédiatement tous les calculs et l’export LaTeX.</p>
+      </section>` : `
+      <section class="panel">
+        <div class="row between">
+          <div>
+            <span class="eyebrow">Résultats calculés dans le navigateur (zéro Node.js)</span>
+            <h2>Synthèse statistique Pré-test vs Post-test (N = ${analysis.n})</h2>
+          </div>
+          <div class="row">
+            <button type="button" class="btn" id="btn-dl-tex">Télécharger le rapport LaTeX (.tex)</button>
+            <button type="button" class="btn ghost" id="btn-copy-tex">Copier le tableau LaTeX</button>
+            <button type="button" class="btn ghost" id="btn-dl-csv">Télécharger CSV consolidé</button>
+          </div>
+        </div>
+        ${kpisHTML}
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Indicateur</th>
+                <th class="num">Pré-test (M ± ET)</th>
+                <th class="num">Post-test (M ± ET)</th>
+                <th class="num">Δ (Post − Pré)</th>
+                <th class="num">t apparié / p</th>
+                <th class="num">Wilcoxon p</th>
+                <th class="num">Taille d’effet dz</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${analysis.metrics.map((r) => {
+                const s = r.stats;
+                return `<tr>
+                  <td><b>${r.label}</b></td>
+                  <td class="num">${E.fmt(s.mPre, r.digits)} ± ${E.fmt(s.sdPre, r.digits)}</td>
+                  <td class="num">${E.fmt(s.mPost, r.digits)} ± ${E.fmt(s.sdPost, r.digits)}</td>
+                  <td class="num ${s.mDiff >= 0 ? "plus" : "minus"}">${E.fmtSigned(s.mDiff, r.digits)}</td>
+                  <td class="num">t=${E.fmt(s.tStat, 2)} · p ${E.fmtPEq(s.pT)}</td>
+                  <td class="num">p ${E.fmtPEq(s.pWilcoxon)}</td>
+                  <td class="num">${E.fmt(s.dz, 2)}</td>
+                </tr>`;
+              }).join("")}
+              ${analysis.openStats.n >= 1 ? `<tr>
+                <td><b>Score réflexe question ouverte (/8)</b></td>
+                <td class="num">${E.fmt(analysis.openStats.mPre, 2)} ± ${E.fmt(analysis.openStats.sdPre, 2)}</td>
+                <td class="num">${E.fmt(analysis.openStats.mPost, 2)} ± ${E.fmt(analysis.openStats.sdPost, 2)}</td>
+                <td class="num ${analysis.openStats.mDiff >= 0 ? "plus" : "minus"}">${E.fmtSigned(analysis.openStats.mDiff, 2)}</td>
+                <td class="num">t=${E.fmt(analysis.openStats.tStat, 2)} · p ${E.fmtPEq(analysis.openStats.pT)}</td>
+                <td class="num">p ${E.fmtPEq(analysis.openStats.pWilcoxon)}</td>
+                <td class="num">${E.fmt(analysis.openStats.dz, 2)}</td>
+              </tr>` : ""}
+            </tbody>
+          </table>
+        </div>
+        <div class="notice">
+          <b>Contrôles méthodologiques :</b><br>
+          • <b>Équivalence A vs B au pré-test (d’) :</b> ${analysis.eqAB
+            ? `A = ${E.fmt(analysis.eqAB.mx, 2)} (n=${analysis.eqAB.nx}) vs B = ${E.fmt(analysis.eqAB.my, 2)} (n=${analysis.eqAB.ny}) · Δ = ${E.fmtSigned(analysis.eqAB.diff, 2)}, Welch p ${E.fmtPEq(analysis.eqAB.p)}`
+            : "Effectif insuffisant dans AB ou BA (au moins 2 participants par ordre requis)."}<br>
+          • <b>Accord inter-codeurs (question ouverte) :</b> ${analysis.rater
+            ? `Exact = ${E.fmt(analysis.rater.exactPct, 1)} %, écart ≤ 1 pt = ${E.fmt(analysis.rater.withinOnePct, 1)} %, κ pondéré = ${E.fmt(analysis.rater.kappaW, 2)} (n = ${analysis.rater.n} doubles codages)`
+            : "Renseignez les colonnes Codeur 1 & Codeur 2 ci-dessous pour calculer le κ de Cohen."}
+        </div>
+        <h3>Tableau LaTeX prêt à coller (Overleaf / dossier jury)</h3>
+        <pre class="code" id="latex-preview">${esc(latexTable)}</pre>
+      </section>
+
+      <section class="panel">
+        <span class="eyebrow">Double codage question ouverte (/8)</span>
+        <h2>Fiches chargées & codage des réponses WhatsApp</h2>
+        <div class="rubric">
+          <div><b>C1. Suspension / non-partage (0–2)</b><br>0 = partage · 1 = hésite · 2 = refuse de partager avant vérif.</div>
+          <div><b>C2. « Suis-je manipulé ? » (0–2)</b><br>0 = aucun indice · 1 = doute vague · 2 = repère urgence/peur/source anonyme.</div>
+          <div><b>C3. « Qui y gagne ? » (0–2)</b><br>0 = absent · 1 = demande l’origine · 2 = questionne l’intérêt / intention.</div>
+          <div><b>C4. Vérification croisée (0–2)</b><br>0 = absent · 1 = « Google » vague · 2 = source officielle ou croisement.</div>
+        </div>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Code</th><th>Ordre</th><th>Public</th>
+                <th class="num">d’ Pré → Post</th>
+                <th>Réponse ouverte Pré / Post</th>
+                <th class="num">Pré C1</th><th class="num">Pré C2</th>
+                <th class="num">Post C1</th><th class="num">Post C2</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${records.map((rec, idx) => {
+                const p = analysis.participants[idx];
+                return `<tr>
+                  <td><b>${esc(rec.id)}</b></td>
+                  <td><span class="pill">${esc(rec.order)}</span></td>
+                  <td>${esc(rec.audience)}</td>
+                  <td class="num">${p ? `${E.fmt(p.pre.dPrime, 2)} → ${E.fmt(p.post.dPrime, 2)}` : "—"}</td>
+                  <td style="max-width:300px;font-size:.84rem">
+                    ${rec.openPreText || rec.openPostText
+                      ? `<div><b>Pré :</b> ${esc(rec.openPreText || "—")}</div><div><b>Post :</b> ${esc(rec.openPostText || "—")}</div>`
+                      : `<span class="muted">(saisie CSV numérique)</span>`}
+                  </td>
+                  <td class="num"><input class="score-in" type="number" min="0" max="8" step="1" data-idx="${idx}" data-field="openPreC1" value="${esc(rec.openPreC1)}"></td>
+                  <td class="num"><input class="score-in" type="number" min="0" max="8" step="1" data-idx="${idx}" data-field="openPreC2" value="${esc(rec.openPreC2)}"></td>
+                  <td class="num"><input class="score-in" type="number" min="0" max="8" step="1" data-idx="${idx}" data-field="openPostC1" value="${esc(rec.openPostC1)}"></td>
+                  <td class="num"><input class="score-in" type="number" min="0" max="8" step="1" data-idx="${idx}" data-field="openPostC2" value="${esc(rec.openPostC2)}"></td>
+                </tr>`;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
+      </section>`;
+
+    $dash.innerHTML = `
+      <header class="panel">
+        <div class="row between">
+          <div>
+            <span class="eyebrow">Déclic · Mesure d’impact V1 · 100 % navigateur</span>
+            <h1>Espace Product Owner & Animateur</h1>
+          </div>
+          <a class="btn ghost" href="index.html">← Retour au jeu Déclic</a>
+        </div>
+        <p class="muted">Aucun outil à installer (zéro Node.js, zéro terminal). Importez les fiches <code>.csv</code> téléchargées par les joueurs à la fin de leur partie, codez les questions ouvertes, et exportez le rapport statistique en <b>LaTeX (.tex)</b> ou en <b>CSV Excel</b>.</p>
+      </header>
+
+      <section class="panel">
+        <div class="dropzone" id="dropzone">
+          <p><b>Glissez-déposez ici un ou plusieurs fichiers CSV de joueurs</b> (ou cliquez ci-dessous)</p>
+          <input type="file" id="file-input" accept=".csv,text/csv" multiple style="display:none">
+          <div class="row">
+            <button type="button" class="btn" id="btn-pick-files">Importer des fichiers CSV</button>
+            <button type="button" class="btn ghost" id="btn-load-sample">Charger le jeu d’exemple (16 participants)</button>
+            ${savedCount > 0 ? `<button type="button" class="btn ghost" id="btn-load-local">Charger les fiches de cet appareil (${savedCount})</button>` : ""}
+            ${records.length > 0 ? `<button type="button" class="btn danger" id="btn-clear">Vider la vue</button>` : ""}
+          </div>
+          ${statusMsg ? `<span class="pill ok">${esc(statusMsg)}</span>` : ""}
+        </div>
+      </section>
+
+      ${resultsPanel}
+    `;
+
+    // Bind events
+    const dz = document.getElementById("dropzone");
+    const fi = document.getElementById("file-input");
+    document.getElementById("btn-pick-files")?.addEventListener("click", () => fi.click());
+    fi?.addEventListener("change", (ev) => handleFiles(ev.target.files));
+    dz?.addEventListener("dragover", (ev) => { ev.preventDefault(); dz.classList.add("over"); });
+    dz?.addEventListener("dragleave", () => dz.classList.remove("over"));
+    dz?.addEventListener("drop", (ev) => { ev.preventDefault(); dz.classList.remove("over"); handleFiles(ev.dataTransfer.files); });
+
+    document.getElementById("btn-load-sample")?.addEventListener("click", () => {
+      records = E.parseCSVText(E.SAMPLE_CSV);
+      statusMsg = "Jeu d’exemple (16 participants synthétiques) chargé.";
+      render();
+    });
+    document.getElementById("btn-load-local")?.addEventListener("click", () => {
+      records = E.loadSavedSessions();
+      statusMsg = `${records.length} fiche(s) chargée(s) depuis cet appareil.`;
+      render();
+    });
+    document.getElementById("btn-clear")?.addEventListener("click", () => {
+      records = [];
+      statusMsg = "Vue vidée.";
+      render();
+    });
+    document.getElementById("btn-dl-tex")?.addEventListener("click", () => {
+      E.downloadFile(`declic-impact-cohorte-N${analysis.n}.tex`, E.buildCohortLatexDoc(analysis), "application/x-tex;charset=utf-8");
+    });
+    document.getElementById("btn-copy-tex")?.addEventListener("click", () => {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(latexTable).then(() => {
+          statusMsg = "Tableau LaTeX copié dans le presse-papiers !";
+          render();
+        });
+      }
+    });
+    document.getElementById("btn-dl-csv")?.addEventListener("click", () => {
+      E.downloadFile(`declic-impact-cohorte-N${analysis.n}.csv`, E.recordsToCSV(records), "text/csv;charset=utf-8");
+    });
+
+    $dash.querySelectorAll(".score-in").forEach((inp) => {
+      inp.addEventListener("change", (ev) => {
+        const idx = Number(ev.target.dataset.idx);
+        const field = ev.target.dataset.field;
+        records[idx][field] = ev.target.value;
+        E.saveSession(records[idx]);
+        render();
+      });
+    });
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>

@@ -30,7 +30,7 @@ jobs:
       - name: Préparer les fichiers statiques du jeu
         run: |
           mkdir -p _site
-          cp index.html _site/
+          cp *.html _site/
           cp -r scenarios _site/
           for dir in assets css js img; do
             if [ -d "$dir" ]; then cp -r "$dir" _site/; fi
@@ -62,7 +62,7 @@ jobs:
         run: |
           mkdir -p _site
           if [ "${{ github.event.action }}" != "closed" ]; then
-            cp index.html _site/
+            cp *.html _site/
             cp -r scenarios _site/
             for dir in assets css js img; do
               if [ -d "$dir" ]; then cp -r "$dir" _site/; fi
