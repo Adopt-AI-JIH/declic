@@ -11,6 +11,7 @@ window.DECLIC_SCENARIOS.push({
     reseaux: "@TotoSorvelle, influenceur local aux vidéos virales",
     entreprises: "Méridia, l’usine de batteries",
     association: "Les Amis de la Vallée, association écologiste",
+    etranger: "Gazovia Industrie, conglomérat d’État de Gazovie",
     politique: "Marc Delaunay, député de la circonscription"
   },
   interests: {
@@ -18,6 +19,7 @@ window.DECLIC_SCENARIOS.push({
     reseaux: "Faire le buzz et gagner des abonnés",
     entreprises: "Faire accepter le plan social sans abîmer son image",
     association: "Faire fermer l’usine, jugée polluante",
+    etranger: "Attirer la production de Méridia en Gazovie",
     politique: "Se faire réélire en jouant les sauveurs"
   },
   end: "usine:NOUVELLE LIGNE MÉRIDIA",
@@ -50,6 +52,11 @@ window.DECLIC_SCENARIOS.push({
           ["Selon un chimiste, les batteries Méridia polluent la nappe d’eau de toute la vallée.", "Les Amis de la Vallée, « selon un chimiste »", "autorite", "Le chimiste n’est pas nommé et les contrôles de l’eau sont bons. L’association profite du plan social pour pousser sa cause."],
           ["Les enfants de Sorvelle respirent des métaux lourds chaque jour : il faut fermer l’usine maintenant !", "Tract des Amis de la Vallée", "emotion urgence", "Les mesures de l’air ne montrent pas de pollution de ce type. La peur pour les enfants sert à réclamer la fermeture."],
           ["Tous les habitants de Sorvelle veulent que l’usine ferme.", "Pétition des Amis de la Vallée", "consensus", "La pétition compte quelques centaines de signatures, et beaucoup d’habitants vivent de l’usine. Le faux consensus sert la cause."]
+        ],
+        etranger: [
+          ["Selon une étude, fabriquer des batteries en Frankia coûte trois fois plus cher qu’en Gazovie.", "Rapport d’un cabinet lié à Gazovia Industrie", "autorite", "Le cabinet est financé par Gazovia Industrie et l’écart réel est bien moindre. L’étude pousse à délocaliser."],
+          ["Les syndicats de Frankia tuent l’industrie : chez nous, on travaille au lieu de faire grève.", "Comptes anonymes, partagés en masse", "polarisation", "Opposer les travailleurs des deux pays divise. Une campagne coordonnée prépare une délocalisation."],
+          ["Soit Méridia part en Gazovie, soit elle disparaît : il n’y a pas d’autre chemin.", "Télévision d’État de Gazovie", "dilemme", "D’autres pistes existent, comme une reprise ou une nouvelle production. Le faux dilemme sert Gazovia Industrie."]
         ],
         politique: [
           ["Le député Delaunay a obtenu un rendez-vous d’urgence avec le ministre, selon son entourage.", "Entourage de Marc Delaunay", "autorite", "Le ministère n’a aucun rendez-vous prévu. Le député s’attribue une action pour paraître indispensable."],
@@ -98,6 +105,11 @@ window.DECLIC_SCENARIOS.push({
           ["Les ouvriers défendent leur salaire, nous défendons la vie : choisissez votre camp.", "Banderole des Amis de la Vallée", "polarisation dilemme", "On peut défendre l’emploi et l’environnement. Opposer ouvriers et écologistes divise la ville."],
           ["La grève prouve que l’usine est finie : fermons-la pour de bon.", "Communiqué des Amis de la Vallée", "dilemme", "Une grève n’annonce pas la fin d’une usine. Le raisonnement saute aux conclusions pour servir la cause."]
         ],
+        etranger: [
+          ["Un rapport montre que les grèves font fuir tous les investisseurs étrangers de Frankia.", "« Observatoire de l’investissement » lié à Gazovie", "autorite", "Cet observatoire est financé par Gazovia Industrie et ne publie pas ses méthodes. Il prépare le terrain à une délocalisation."],
+          ["En Frankia, les ouvriers font grève ; en Gazovie, ils travaillent. Les clients ont choisi.", "Comptes anonymes coordonnés", "polarisation", "Opposer les ouvriers des deux pays divise. La campagne vante la Gazovie comme lieu de production."],
+          ["Soit Frankia accepte de produire en Gazovie, soit elle n’aura plus jamais de batteries.", "Télévision d’État de Gazovie", "dilemme", "D’autres pays et entreprises produisent des batteries. Le faux dilemme sert Gazovia Industrie."]
+        ],
         politique: [
           ["Le député Delaunay a dormi avec les grévistes devant l’usine.", "Page de Marc Delaunay", "emotion", "Il est passé une heure, photo à l’appui, puis est reparti. Le récit héroïque sert sa réélection."],
           ["Si le gouvernement ne bouge pas cette semaine, ce sera trop tard pour Sorvelle !", "Discours de Marc Delaunay", "urgence", "Aucune échéance n’existe cette semaine. L’urgence le place au centre du jeu."],
@@ -144,6 +156,11 @@ window.DECLIC_SCENARIOS.push({
           ["Kalto aurait déjà été condamné pour pollution dans trois pays, selon un rapport.", "Les Amis de la Vallée, « selon un rapport »", "autorite", "Le rapport n’est pas cité et aucune condamnation n’est connue. L’accusation vise à faire capoter la reprise."],
           ["Si un repreneur arrive, la vallée sera polluée pour cinquante ans !", "Tract des Amis de la Vallée", "emotion urgence", "Une reprise ne change pas les règles environnementales, contrôlées par l’État. La peur sert la cause de l’association."],
           ["Tous les scientifiques disent que les usines de batteries sont des bombes chimiques.", "Vidéo des Amis de la Vallée", "consensus emotion", "Les usines de batteries sont encadrées et contrôlées. « Tous les scientifiques » est un faux consensus."]
+        ],
+        etranger: [
+          ["Les experts sont unanimes : l’offre de Gazovia est la seule réaliste.", "Communiqué de Gazovia Industrie", "consensus autorite", "Aucun expert indépendant n’est cité. Le faux consensus sert l’offre de Gazovie."],
+          ["Refuser Gazovia, ce serait insulter tout un peuple ami de Frankia.", "Ambassade de Gazovie", "emotion polarisation", "Un choix industriel n’est pas une insulte à un peuple. L’émotion sert à faire pression sur le gouvernement."],
+          ["Sans Gazovia, Frankia sera privée de batteries pendant dix ans.", "Télévision d’État de Gazovie", "dilemme emotion", "Kalto et d’autres fabricants existent. Ce faux dilemme exagère la dépendance."]
         ],
         politique: [
           ["Le député Delaunay a personnellement fait venir les deux repreneurs.", "Page de Marc Delaunay", "autorite", "Les offres ont été trouvées par une banque mandatée par Méridia. Le député s’attribue le mérite."],
@@ -192,6 +209,11 @@ window.DECLIC_SCENARIOS.push({
           ["Chaque emploi sauvé à Méridia, c’est un enfant malade de plus.", "Affiche des Amis de la Vallée", "emotion polarisation", "Rien ne relie les emplois de l’usine à des maladies d’enfants. Le slogan choque pour diviser."],
           ["Toute la région exige la fermeture plutôt que cet accord.", "Communiqué des Amis de la Vallée", "consensus", "L’accord a été accueilli avec soulagement par une majorité d’habitants. Le faux consensus gonfle l’opposition."]
         ],
+        etranger: [
+          ["Selon une agence de notation, l’usine Kalto fera faillite d’ici deux ans.", "« Agence » liée à Gazovia Industrie", "autorite", "Cette agence n’est pas reconnue. Elle veut faire douter de la reprise par Kalto."],
+          ["Le gouvernement a préféré ses amis de Kalto au détriment des ouvriers.", "Comptes anonymes coordonnés", "polarisation", "L’offre de Kalto gardait plus d’emplois. Dénigrer la décision sert la prochaine offre de Gazovie."],
+          ["Soit Frankia revient vers Gazovia, soit Sorvelle fermera à la prochaine crise.", "Télévision d’État de Gazovie", "dilemme", "Rien ne lie l’avenir de Sorvelle à Gazovia. Le faux dilemme garde la porte ouverte à la délocalisation."]
+        ],
         politique: [
           ["C’est Delaunay qui a obtenu les 8 millions de la région, selon son équipe.", "Équipe de Marc Delaunay", "autorite", "L’aide a été votée par le conseil régional, où Delaunay ne siège pas. Il s’attribue le mérite."],
           ["Sans Delaunay réélu, l’accord sera déchiré dès septembre !", "Tract de Marc Delaunay", "urgence dilemme", "L’accord est signé et ne dépend pas de l’élection. La peur sert sa campagne."],
@@ -238,6 +260,11 @@ window.DECLIC_SCENARIOS.push({
           ["Le recyclage des batteries rejetterait des gaz toxiques, selon un ingénieur.", "Les Amis de la Vallée, « selon un ingénieur »", "autorite", "La ligne de recyclage suit des normes contrôlées, et l’ingénieur n’est pas nommé. L’association s’oppose par principe à l’usine."],
           ["La nouvelle ligne va transformer Sorvelle en décharge géante : réagissez avant Noël !", "Pétition des Amis de la Vallée", "urgence emotion", "La ligne recycle de vieilles batteries, elle ne stocke pas de déchets. L’urgence sert à remplir la pétition."],
           ["Soit on ferme l’usine, soit on accepte d’empoisonner nos enfants.", "Tract des Amis de la Vallée", "dilemme emotion", "D’autres choix existent : contrôles, normes, transparence. Le faux dilemme réduit le débat à la peur."]
+        ],
+        etranger: [
+          ["Selon une étude, les batteries recyclées durent deux fois moins longtemps.", "Institut lié à Gazovia Industrie", "autorite", "Les tests publiés montrent des durées proches. L’étude dénigre le concurrent de la future usine de Gazovie."],
+          ["Frankia jette l’argent public dans une usine condamnée pendant que ses habitants ont froid.", "Comptes anonymes coordonnés", "polarisation emotion", "L’aide est régionale et l’usine embauche. Opposer usine et habitants divise."],
+          ["Bientôt, tout le monde achètera des batteries de Gazovie : c’est inévitable.", "Télévision d’État de Gazovie", "consensus", "Rien n’est inévitable sur un marché ouvert. Le faux consensus décourage la production locale."]
         ],
         politique: [
           ["Delaunay a été réélu grâce aux voix de tous les salariés de Méridia.", "Page de Marc Delaunay", "consensus", "Le vote est secret et personne ne peut le savoir. Le faux consensus renforce son image."],

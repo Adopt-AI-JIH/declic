@@ -11,6 +11,7 @@ window.DECLIC_SCENARIOS.push({
     reseaux: "@PecheurDeLOrsanne, influenceur pêche",
     entreprises: "Chimiderm, usine de produits chimiques au bord de la rivière",
     association: "Orsanne Nature, association de protection de la rivière",
+    etranger: "Gazova, marque d’eau en bouteille de Gazovie",
     politique: "Lucas Morand, candidat aux élections départementales"
   },
   interests: {
@@ -18,6 +19,7 @@ window.DECLIC_SCENARIOS.push({
     reseaux: "Faire le buzz et gagner des abonnés",
     entreprises: "Prouver que la pollution ne vient pas de son usine",
     association: "Faire interdire toute industrie au bord de l’Orsanne",
+    etranger: "Vendre son eau en bouteille en faisant peur de l’eau du robinet",
     politique: "Se faire élire en accusant l’équipe en place"
   },
   end: "riviere:L’ORSANNE REVIT",
@@ -50,6 +52,11 @@ window.DECLIC_SCENARIOS.push({
           ["Selon un biologiste, l’Orsanne est morte pour au moins vingt ans.", "Orsanne Nature, « selon un biologiste »", "autorite", "Les analyses ne sont pas encore connues et le biologiste n’est pas nommé. L’association dramatise pour faire interdire les industries."],
           ["Les usines empoisonnent nos enfants : il faut toutes les fermer cette semaine !", "Tract d’Orsanne Nature", "emotion urgence", "La source de la pollution n’est pas encore connue. L’urgence vise toutes les usines, sans preuve."],
           ["Tous les pêcheurs de la région accusent les usines.", "Communiqué d’Orsanne Nature", "consensus", "La fédération de pêche attend les analyses. Le faux consensus sert la cause de l’association."]
+        ],
+        etranger: [
+          ["Selon un laboratoire, l’eau du robinet de toute la région serait contaminée.", "« Laboratoire » cité dans une publicité Gazova", "autorite", "Le laboratoire n’existe pas et les contrôles officiels sont bons. La peur fait vendre de l’eau en bouteille."],
+          ["Vos enfants boivent du poison pendant que les autorités se taisent !", "Comptes anonymes, partagés en masse", "emotion polarisation", "L’eau du robinet est contrôlée. Une campagne coordonnée attise la méfiance au profit de Gazova."],
+          ["Tous les médecins conseillent désormais l’eau Gazova aux familles de la région.", "Publicité Gazova", "consensus autorite", "Aucun médecin ne l’a dit. Le faux consensus sert la marque."]
         ],
         politique: [
           ["La présidente du département savait depuis des mois et n’a rien fait.", "« Un agent du département », anonyme", "autorite", "Aucune alerte n’avait été donnée avant cette semaine. La source anonyme sert à accuser l’équipe en place."],
@@ -98,6 +105,11 @@ window.DECLIC_SCENARIOS.push({
           ["Ceux qui défendent les usines se moquent de la santé des familles.", "Discours d’un porte-parole d’Orsanne Nature", "polarisation", "On peut défendre l’emploi et la santé. Caricaturer l’autre camp divise."],
           ["Soit on interdit toutes les usines au bord de l’eau, soit la rivière mourra.", "Pétition d’Orsanne Nature", "dilemme", "Contrôler et sanctionner sont d’autres options. Le faux dilemme sert le but de l’association."]
         ],
+        etranger: [
+          ["Selon un rapport international, une rivière polluée contamine toujours l’eau du robinet.", "« Rapport » relayé par Gazova", "autorite", "Ce n’est pas vrai ici : l’eau vient d’une nappe profonde, contrôlée et conforme. La fausse autorité fait vendre de l’eau en bouteille."],
+          ["Les familles pauvres boivent l’eau polluée, les riches achètent de l’eau en bouteille.", "Comptes anonymes coordonnés", "polarisation emotion", "L’eau du robinet est conforme pour tous. Opposer riches et pauvres attise la colère au profit de Gazova."],
+          ["Soit vous passez à l’eau Gazova, soit vous mettez la santé de vos enfants en danger.", "Publicité Gazova", "dilemme emotion", "L’eau du robinet est sûre. Ce faux dilemme joue sur la peur des parents."]
+        ],
         politique: [
           ["Le département a raté trois contrôles de Chimiderm ces dernières années, selon une source interne.", "« Source interne », citée par Lucas Morand", "autorite", "Les contrôles relèvent de l’État, pas du département. La source anonyme sert à attaquer l’équipe en place."],
           ["Chaque jour sans Morand au département, l’Orsanne meurt un peu plus !", "Tract de Lucas Morand", "urgence emotion", "L’élection n’a rien à voir avec l’enquête en cours. La peur sert la campagne."],
@@ -144,6 +156,11 @@ window.DECLIC_SCENARIOS.push({
           ["Les enquêteurs auraient trouvé des dizaines d’autres tuyaux secrets, selon un gendarme.", "Orsanne Nature, « selon un gendarme »", "autorite", "L’enquête n’a trouvé qu’un seul tuyau. Le gendarme anonyme sert à grossir l’affaire."],
           ["Chimiderm empoisonne la vallée depuis trente ans : fermez-la avant le prochain drame !", "Tract d’Orsanne Nature", "emotion urgence", "Le tuyau fuyait récemment, et l’enquête n’a rien montré sur trente ans. L’exagération vise la fermeture."],
           ["Tous les habitants de Lorbec exigent la fermeture de Chimiderm.", "Communiqué d’Orsanne Nature", "consensus", "Les avis sont partagés, et l’usine emploie 300 personnes. Le faux consensus sert la cause."]
+        ],
+        etranger: [
+          ["Selon des scientifiques, le solvant restera dans la région pendant cent ans.", "Publicité Gazova, « selon des scientifiques »", "autorite", "Aucun scientifique n’est cité, et le solvant se dégrade en quelques mois. La peur fait vendre de l’eau en bouteille."],
+          ["Les autorités protègent les industriels et laissent les familles boire de l’eau sale.", "Comptes anonymes coordonnés", "polarisation", "L’eau du robinet est conforme et l’enquête a trouvé la source. La campagne alimente la méfiance."],
+          ["Toutes les familles prudentes de Frankia sont passées à Gazova.", "Publicité Gazova", "consensus", "Rien ne le montre. Le faux consensus crée un effet de mode."]
         ],
         politique: [
           ["Le département aurait autorisé ce tuyau en secret, selon un document.", "Page de Lucas Morand", "autorite", "Le document n’est pas montré, et le tuyau n’a jamais été autorisé. L’accusation sert la campagne."],
@@ -192,6 +209,11 @@ window.DECLIC_SCENARIOS.push({
           ["Voter pour un candidat qui accepte les usines, c’est voter pour une rivière morte.", "Affiche d’Orsanne Nature", "dilemme polarisation", "Les candidats proposent des contrôles, pas une rivière morte. Le faux dilemme simplifie le vote."],
           ["Tous les candidats ont signé notre charte « zéro usine ».", "Communiqué d’Orsanne Nature", "consensus", "Aucun candidat n’a signé une telle charte. L’association s’invente des soutiens."]
         ],
+        etranger: [
+          ["L’Organisation mondiale de l’eau classe Lorbec parmi les villes les plus polluées.", "Publicité Gazova", "autorite", "Cette organisation n’existe pas. La fausse autorité entretient la peur de l’eau."],
+          ["Les élus de Frankia se battent entre eux pendant que vos enfants boivent du poison.", "Comptes anonymes coordonnés", "polarisation emotion", "L’eau du robinet est conforme. Discréditer tous les élus alimente la méfiance générale."],
+          ["Bientôt, toutes les familles boiront de l’eau en bouteille : le robinet, c’est fini.", "Publicité Gazova", "consensus", "L’eau du robinet reste la plus contrôlée. Le faux consensus sert la marque."]
+        ],
         politique: [
           ["Arnal aurait reçu de l’argent de Chimiderm pour sa campagne, selon un militant.", "Page de Lucas Morand", "autorite", "Les comptes de campagne publiés ne montrent aucun don de Chimiderm. L’accusation anonyme salit la rivale."],
           ["Avec Arnal, d’autres rivières mourront dès l’an prochain !", "Tract de Lucas Morand", "urgence emotion", "Rien ne le montre. La peur sert la campagne."],
@@ -238,6 +260,11 @@ window.DECLIC_SCENARIOS.push({
           ["Selon un chercheur, les truites relâchées mourront avant l’automne.", "Orsanne Nature, « selon un chercheur »", "autorite", "Les truites ont été contrôlées et l’eau est redevenue bonne. Le chercheur n’est pas nommé."],
           ["La baignade rouverte est un piège : vos enfants risquent leur vie !", "Message d’Orsanne Nature", "emotion", "Les analyses publiques autorisent la baignade. L’émotion sert à garder la mobilisation."],
           ["Soit on interdit Chimiderm pour toujours, soit la rivière sera de nouveau empoisonnée cet été.", "Pétition d’Orsanne Nature", "dilemme urgence", "Le tuyau est fermé et l’usine est contrôlée. Le faux dilemme sert le but de l’association."]
+        ],
+        etranger: [
+          ["Selon des chercheurs, l’eau de l’Orsanne restera dangereuse à boire pendant des années.", "Publicité Gazova, « selon des chercheurs »", "autorite", "Personne ne boit l’eau de la rivière, et les analyses sont bonnes. La peur fait vendre de l’eau en bouteille."],
+          ["Les autorités rouvrent la baignade pour sauver le tourisme, au mépris de votre santé.", "Comptes anonymes coordonnés", "polarisation emotion", "La réouverture se base sur des analyses publiques. La campagne entretient la méfiance."],
+          ["Tous les baigneurs prudents boivent de l’eau Gazova après la baignade.", "Publicité Gazova", "consensus", "Rien ne le justifie. Le faux consensus sert la marque."]
         ],
         politique: [
           ["La présidente Arnal s’attribuerait le travail des pêcheurs bénévoles, selon des pêcheurs.", "Page de Lucas Morand", "autorite", "La présidente a remercié publiquement les bénévoles. L’accusation vague sert l’opposant."],

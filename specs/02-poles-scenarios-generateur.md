@@ -8,7 +8,7 @@
 
 Trois changements de fond demandés par Tristan :
 
-1. **Les 5 pôles changent** : Média, Réseaux sociaux, Entreprises, Association, Politique. Le pôle « Puissance étrangère » disparaît, le pôle « Journaux » devient « Média ».
+1. **Le jeu passe à 6 pôles** : Média, Réseaux sociaux, Entreprises, Association, Politique, Puissance étrangère. Le pôle « Journaux » devient « Média », et le pôle « Association » est nouveau.
 2. **Chaque module propose 8 scénarios prédéfinis.** Le joueur les voit sous forme de 8 boutons, chacun avec son titre et un court descriptif, et choisit celui qu'il veut jouer.
 3. **Un bouton « Scénario aléatoire »** crée un scénario inédit à chaque clic.
 
@@ -21,11 +21,12 @@ Trois changements de fond demandés par Tristan :
 | `media` | Média | Presse, radio, télé et sites d'info | `journaux` (Journaux) |
 | `reseaux` | Réseaux sociaux | Influenceurs et comptes viraux | — |
 | `entreprises` | Entreprises | Industriels et lobbies | — |
-| `association` | Association | ONG, collectifs, associations de citoyens | `etranger` (Puissance étrangère) |
+| `association` | Association | ONG, collectifs, associations de citoyens | — (nouveau) |
 | `politique` | Politique | Élus, partis et candidats | — |
+| `etranger` | Puissance étrangère | Un État étranger et ses relais | — |
 
 - Dans chaque scénario, l'Association est un acteur concret : collectif de riverains, association écologiste, parents d'élèves, association de patients, etc. Elle défend une cause, et ses fausses infos exagèrent pour servir cette cause. Le jeu montre ainsi que même un acteur « bien intentionné » peut manipuler.
-- Dans le module Souveraineté nationale, les puissances étrangères (Gazovie, Kord, Oriana) restent présentes dans le contexte et les vraies infos, mais ne sont plus un pôle joueur.
+- **Conséquences de 6 pôles sur 5 manches :** le désinformateur reste tiré au sort et secret à chaque manche, mais un pôle ne le sera pas de la partie. Le tableau des scores passe à 6 colonnes (3 sur tablette, 2 sur téléphone). Le désinformateur joué par un bot ne « bluffe » avec une vraie info que s'il en reste assez pour les autres bots.
 
 ### Choix du scénario
 
@@ -55,13 +56,13 @@ Trois changements de fond demandés par Tristan :
 ## 4. Fichiers impactés
 
 - `index.html` : pôles, couleurs et icônes, écran de choix du scénario, branchement du générateur, conversion du scénario des Hautes-Brumes en fichier.
-- `scenarios/*.js` : pôles `media` et `association` dans les 11 scénarios existants, 5 nouveaux scénarios (8 par module), champ `resume` (descriptif court).
+- `scenarios/*.js` : pôles `media`, `association` et `etranger` dans les 11 scénarios existants, 5 nouveaux scénarios (8 par module), champ `resume` (descriptif court).
 - `js/generateur.js` (nouveau) : générateur de scénarios aléatoires.
 - `specs/00-invariants.md`, `README.md`, `AGENTS.md`, `docs/fiche-synthese.md` : nouveaux pôles et nouveaux fichiers.
 
 ## 5. Critères d'acceptation (testables dans la preview PR)
 
-- [ ] Les 5 pôles affichés sont Média, Réseaux sociaux, Entreprises, Association, Politique, partout dans le jeu.
+- [ ] Les 6 pôles affichés sont Média, Réseaux sociaux, Entreprises, Association, Politique, Puissance étrangère, partout dans le jeu.
 - [ ] Chaque module affiche 8 boutons de scénario avec titre et descriptif, plus le bouton « Scénario aléatoire ».
 - [ ] Chacun des 16 scénarios se joue jusqu'à la fin sans erreur.
 - [ ] Le bouton « Scénario aléatoire » produit à chaque clic une affaire différente, jouable jusqu'à la fin.

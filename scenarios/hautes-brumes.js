@@ -11,6 +11,7 @@ window.DECLIC_SCENARIOS.push({
     reseaux: "@LeoNordVlog, influenceur local",
     entreprises: "Ventura Énergie, société qui construit le parc",
     association: "Collectif Mer Vivante, association de pêcheurs et de riverains",
+    etranger: "République de Gazovie, voisin exportateur de gaz",
     politique: "Bruno Tessaud, opposant à la maire Hélène Varlin"
   },
   interests: {
@@ -18,6 +19,7 @@ window.DECLIC_SCENARIOS.push({
     reseaux: "Faire le buzz et gagner des abonnés",
     entreprises: "Défendre le parc et son image",
     association: "Faire annuler le parc pour protéger la pêche",
+    etranger: "Garder Frankia dépendante de son gaz",
     politique: "Prendre la mairie à Hélène Varlin"
   },
   end: "inauguration",
@@ -50,6 +52,11 @@ window.DECLIC_SCENARIOS.push({
           ["Selon un biologiste, le bruit des éoliennes fera fuir tous les poissons du golfe.", "Communiqué du collectif Mer Vivante, « selon un biologiste »", "autorite", "Le biologiste n’est pas nommé, et les études publiées montrent un effet limité et temporaire. Le collectif grossit le danger pour faire annuler le parc."],
           ["Signez vite : dans un an, il n’y aura plus un seul pêcheur à NordTerre !", "Pétition du collectif Mer Vivante", "urgence emotion", "Les pêcheurs sont indemnisés pendant les travaux et la pêche reste autorisée. L’urgence et la peur servent à remplir la pétition."],
           ["Tous les scientifiques du monde s’opposent aux éoliennes en mer.", "Tract du collectif Mer Vivante", "consensus", "De nombreux scientifiques étudient et soutiennent l’éolien en mer. « Tous les scientifiques » est un faux consensus au service de la cause du collectif."]
+        ],
+        etranger: [
+          ["Selon un rapport d’ingénieurs, les éoliennes en mer tombent en panne une semaine sur deux.", "Institut continental de l’énergie (rapport non publié)", "autorite", "L’institut est introuvable et les pannes réelles sont bien plus rares. La fausse autorité fait douter de l’éolien, et garde Frankia cliente du gaz de Gazovie."],
+          ["Les éoliennes vont faire flamber les prix : les familles modestes de NordTerre paieront pour les riches des grandes villes.", "Comptes créés il y a une semaine, partagés en masse", "polarisation emotion", "Rien ne le montre. Opposer modestes et riches divise, et des comptes tout neufs qui partagent en masse signalent une campagne organisée."],
+          ["Le gaz est la seule énergie fiable : tous les pays sérieux abandonnent l’éolien.", "Télévision d’État de Gazovie", "consensus", "De nombreux pays construisent des parcs éoliens. « Tous les pays » est un faux consensus, diffusé par le pays qui vend le gaz."]
         ],
         politique: [
           ["La maire Hélène Varlin a signé le projet sans consulter le conseil municipal.", "« Un proche de la mairie », sous couvert d’anonymat", "autorite", "Le projet est décidé par l’État, et le conseil municipal en a débattu. La source anonyme ne peut pas être vérifiée."],
@@ -98,6 +105,11 @@ window.DECLIC_SCENARIOS.push({
           ["Les partisans du parc sont des citadins qui n’ont jamais vu la mer.", "Discours d’un porte-parole de Mer Vivante", "polarisation", "Les partisans du projet vivent aussi à NordTerre. Caricaturer l’autre camp divise au lieu de débattre."],
           ["Soit on arrête le parc, soit NordTerre perd son âme de port de pêche pour toujours.", "Banderole du collectif Mer Vivante", "dilemme emotion", "Le port reste ouvert et la pêche continue. Le faux dilemme simplifie un débat plus nuancé."]
         ],
+        etranger: [
+          ["Selon un rapport d’ingénieurs, les éoliennes des Hautes-Brumes ne produiront que 40 % de l’électricité promise.", "Institut continental de l’énergie (rapport non publié)", "autorite", "L’« institut » n’existe pas et le rapport reste introuvable. Le chiffre de 40 % n’a aucune source vérifiable : la fausse autorité suffit à semer le doute."],
+          ["Le parc coûtera 3 000 € à chaque famille : soit on arrête tout, soit Frankia est ruinée.", "Article partagé par des comptes créés il y a une semaine", "dilemme emotion", "Le parc est payé par la vente de son électricité, pas par une taxe de 3 000 €. Des comptes tout neufs qui partagent en masse : c’est le signe d’une campagne organisée."],
+          ["Tous les scientifiques sont d’accord : à cause des éoliennes, la mer sera vide de poissons dans 5 ans.", "Vidéo virale sans auteur", "consensus urgence", "Aucune étude ne dit cela, et les scientifiques ne sont pas « tous d’accord ». Les fondations des éoliennes servent même d’abri à certaines espèces."]
+        ],
         politique: [
           ["La maire Varlin a refusé de répondre aux questions des pêcheurs pendant la réunion.", "« Un participant », cité par l’équipe de Bruno Tessaud", "autorite", "La maire a répondu pendant 40 minutes, selon le compte rendu officiel. Une source anonyme et partisane n’est pas une preuve."],
           ["Ceux qui soutiennent le parc méprisent les pêcheurs de NordTerre.", "Discours de Bruno Tessaud", "polarisation", "Personne n’a tenu ces propos. Opposer deux camps de la ville divise pour rassembler des électeurs."],
@@ -144,6 +156,11 @@ window.DECLIC_SCENARIOS.push({
           ["Selon un ingénieur, toutes les pales du parc casseront à la prochaine tempête.", "Collectif Mer Vivante, « selon un ingénieur »", "autorite", "L’enquête porte sur un seul lot de boulons, et aucune autre éolienne n’est concernée. L’ingénieur anonyme sert à faire peur."],
           ["Des milliers de poissons morts après la chute de la pale : regardez !", "Photo partagée par le collectif Mer Vivante", "emotion", "La photo date d’une autre année et vient d’un autre port. L’image choquante sert la cause du collectif."],
           ["Il faut tout arrêter cette nuit, avant la catastrophe !", "Appel du collectif Mer Vivante", "urgence", "Le chantier est déjà suspendu et une enquête est en cours. L’urgence pousse à agir sans réfléchir."]
+        ],
+        etranger: [
+          ["Des ingénieurs de renom confirment : toutes les éoliennes du parc ont le même défaut.", "Télévision d’État de Gazovie", "autorite", "Aucun ingénieur n’est nommé, et le défaut ne concernait qu’un lot de boulons. La source est le pays qui vend le gaz."],
+          ["La tempête le prouve : sans le gaz, Frankia aurait gelé cette nuit.", "Comptes anonymes partagés en masse", "emotion dilemme", "Le parc n’était même pas en service. Faire peur du froid sert le vendeur de gaz."],
+          ["Habitants des villes et de NordTerre se déchirent : la guerre de l’éolien est déclarée en Frankia.", "Télévision d’État de Gazovie", "polarisation", "Aucun affrontement n’a eu lieu. Exagérer les divisions affaiblit le pays voisin."]
         ],
         politique: [
           ["La maire Varlin savait que la pale était défectueuse et n’a rien dit.", "« Une source proche de l’enquête », selon Bruno Tessaud", "autorite", "La mairie n’est pas chargée du chantier et rien ne montre qu’elle savait. Une source anonyme citée par un adversaire n’est pas une preuve."],
@@ -192,6 +209,11 @@ window.DECLIC_SCENARIOS.push({
           ["Tous les pêcheurs voteront contre le parc et contre la maire.", "Tract du collectif Mer Vivante", "consensus", "Le vote est secret et les pêcheurs sont partagés. Le faux consensus sert la cause du collectif."],
           ["Voter pour le parc, c’est voter contre la mer.", "Affiche du collectif Mer Vivante", "polarisation dilemme", "On peut soutenir l’énergie éolienne et protéger la mer. Le slogan réduit un choix complexe à deux camps."]
         ],
+        etranger: [
+          ["Un institut européen classe NordTerre ville la plus endettée du pays à cause du parc.", "Télévision d’État de Gazovie", "autorite", "Cet institut n’existe pas et le parc est financé par l’État. La fausse autorité sert à affaiblir le voisin."],
+          ["Les partisans du parc veulent faire taire les pêcheurs : NordTerre au bord de l’affrontement.", "Comptes anonymes partagés en masse", "polarisation emotion", "Aucune violence n’a été signalée. Exagérer les tensions divise la population."],
+          ["Tous les experts sont d’accord : l’éolien est un échec, seul le gaz fonctionne.", "Télévision d’État de Gazovie", "consensus", "Les experts ne sont pas « tous d’accord ». Le message vient du pays qui vend le gaz."]
+        ],
         politique: [
           ["La maire Hélène Varlin a touché de l’argent de Ventura Énergie pour soutenir le parc.", "« Un proche du dossier », sous couvert d’anonymat", "autorite", "Aucun document, aucune preuve. Une source anonyme, trois semaines avant le vote, au profit de son adversaire."],
           ["Voter Varlin, c’est accepter qu’une pale tombe un jour sur vos enfants.", "Tract de campagne de Bruno Tessaud", "emotion polarisation", "L’accident n’a fait aucun blessé et a eu lieu en mer, à 18 km. Faire peur pour ses enfants empêche de réfléchir au vrai débat."],
@@ -238,6 +260,11 @@ window.DECLIC_SCENARIOS.push({
           ["Selon des plongeurs, plus aucun poisson ne vit autour des éoliennes.", "Collectif Mer Vivante, « selon des plongeurs »", "autorite", "L’observatoire marin constate au contraire l’arrivée de poissons et de homards. Les plongeurs ne sont pas nommés."],
           ["Les éoliennes ont déjà tué des centaines de dauphins depuis lundi !", "Story relayée par le collectif Mer Vivante", "emotion", "Aucun dauphin mort n’a été signalé. L’émotion sert à garder la mobilisation."],
           ["Toute la côte rejoint notre recours : le parc sera démonté avant l’été.", "Communiqué du collectif Mer Vivante", "consensus urgence", "Le recours concerne quelques habitants et rien ne prévoit de démonter le parc. Le faux consensus entretient la mobilisation."]
+        ],
+        etranger: [
+          ["Selon un rapport international, le parc produit trois fois moins que prévu.", "Télévision d’État de Gazovie", "autorite", "Le parc tourne depuis une semaine : aucun rapport sérieux ne peut encore le dire."],
+          ["Frankia va manquer de gaz cet hiver à cause de ses éoliennes : faites des stocks maintenant !", "Comptes anonymes partagés en masse", "urgence emotion", "Les réserves de gaz sont pleines. Pousser à la panique sert le vendeur de gaz."],
+          ["En Frankia, les riches profitent de l’éolien pendant que les pauvres paient.", "Télévision d’État de Gazovie", "polarisation", "Les prix baissent pour tout le monde. Opposer riches et pauvres divise le pays voisin."]
         ],
         politique: [
           ["Le parc a coûté une fortune à la mairie, selon un adjoint.", "« Un adjoint », cité par Bruno Tessaud", "autorite", "Le parc est financé par l’État et par Ventura, pas par la mairie. L’adjoint n’a pas de nom."],

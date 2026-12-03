@@ -11,6 +11,7 @@ window.DECLIC_SCENARIOS.push({
     reseaux: "@HackerMalin, compte qui prétend tout savoir sur les pirates",
     entreprises: "Cybergarde, vendeur de logiciels de sécurité",
     association: "Patients en colère, association de patients",
+    etranger: "« Nuit Noire », groupe de pirates basé en Kord",
     politique: "Hervé Lacombe, élu régional opposant à la ministre de la Santé"
   },
   interests: {
@@ -18,6 +19,7 @@ window.DECLIC_SCENARIOS.push({
     reseaux: "Faire le buzz et gagner des abonnés",
     entreprises: "Vendre ses logiciels de sécurité à tous les hôpitaux",
     association: "Obtenir de gros dédommagements pour les patients",
+    etranger: "Obtenir le paiement de la rançon",
     politique: "Faire tomber la ministre de la Santé"
   },
   end: "hopital:CHU DE LORVAL",
@@ -50,6 +52,11 @@ window.DECLIC_SCENARIOS.push({
           ["Selon une infirmière, des patients auraient été oubliés dans les couloirs pendant des heures.", "Patients en colère, « selon une infirmière »", "autorite emotion", "Les soins urgents ont continué et aucun incident de ce type n’est signalé. Le témoin anonyme sert à réclamer des dédommagements."],
           ["Inscrivez-vous vite à notre plainte collective avant qu’il soit trop tard !", "Appel de Patients en colère", "urgence", "Aucune date limite n’existe, et l’enquête commence à peine. L’urgence sert à faire grossir l’association."],
           ["Tous les patients du CHU vont porter plainte.", "Communiqué de Patients en colère", "consensus", "Rien ne le montre. Le faux consensus gonfle le poids de l’association."]
+        ],
+        etranger: [
+          ["Payez maintenant ou les patients en réanimation mourront.", "Message de Nuit Noire", "urgence emotion", "Les machines de réanimation fonctionnent sans le réseau. La menace vise à faire payer vite."],
+          ["Selon des experts, aucun hôpital n’a jamais récupéré ses données sans payer.", "Message de Nuit Noire", "autorite consensus", "De nombreux hôpitaux ont redémarré grâce à leurs sauvegardes. La fausse autorité pousse à payer."],
+          ["Soit le CHU paie, soit il restera bloqué pour toujours.", "Message de Nuit Noire", "dilemme", "Les sauvegardes et les experts permettent de redémarrer. Le faux dilemme est un chantage."]
         ],
         politique: [
           ["Selon nos informations, la ministre savait que le CHU était vulnérable.", "Hervé Lacombe, « selon nos informations »", "autorite", "Aucune preuve n’est apportée. L’accusation vise la ministre."],
@@ -98,6 +105,11 @@ window.DECLIC_SCENARIOS.push({
           ["Vos dossiers médicaux seront vendus demain matin : rejoignez-nous ce soir !", "Message de Patients en colère", "urgence emotion", "Personne ne sait ce que feront les pirates, et rejoindre l’association ne protège pas les données. L’urgence sert à recruter."],
           ["Soit l’hôpital paie la rançon, soit il nous dédommage tous.", "Communiqué de Patients en colère", "dilemme", "Payer la rançon financerait d’autres attaques, et le dédommagement se décide en justice. Le faux dilemme met la pression."]
         ],
+        etranger: [
+          ["Selon des spécialistes, les données seront revendues dans le monde entier si vous ne payez pas.", "Message de Nuit Noire", "autorite emotion", "Le chantage vise à faire payer. Payer ne garantit rien : les pirates peuvent revendre quand même."],
+          ["L’État préfère sacrifier vos secrets médicaux que payer.", "Message de Nuit Noire", "polarisation emotion", "Ne pas payer vise à ne pas financer de futures attaques. Le message dresse les patients contre l’État."],
+          ["Soit le paiement d’ici vendredi, soit 300 000 dossiers publiés.", "Message de Nuit Noire", "dilemme urgence", "Payer ne garantit pas que les données ne seront pas publiées. Le faux dilemme est un chantage."]
+        ],
         politique: [
           ["Selon un rapport, le budget informatique du CHU aurait été divisé par deux par la ministre.", "Hervé Lacombe", "autorite", "Le budget a augmenté de 10 %, même s’il reste jugé insuffisant. Le chiffre faux vise la ministre."],
           ["Il faut payer maintenant pour protéger les patients !", "Message d’Hervé Lacombe", "urgence emotion", "Payer ne garantit pas la protection des données et finance d’autres attaques. L’émotion sert l’opposant."],
@@ -144,6 +156,11 @@ window.DECLIC_SCENARIOS.push({
           ["Selon nos informations, les dossiers médicaux complets seraient en ligne.", "Patients en colère, « selon nos informations »", "autorite", "Les pirates ont publié des coordonnées, pas des dossiers médicaux complets. L’association exagère pour grossir la plainte."],
           ["Les dirigeants de l’hôpital se moquent de vos secrets médicaux.", "Tract de Patients en colère", "polarisation", "Le CHU a prévenu les patients le jour même. Accuser divise sans aider."],
           ["Tous les patients touchés ont déjà été arnaqués par téléphone.", "Communiqué de Patients en colère", "consensus", "Quelques centaines de signalements ont été faits, pour 10 000 patients concernés. Le faux consensus dramatise."]
+        ],
+        etranger: [
+          ["Selon des spécialistes, la prochaine fuite touchera les dossiers des enfants.", "Message de Nuit Noire", "autorite emotion", "La menace vise à faire payer en jouant sur la peur des parents."],
+          ["Les autorités de Frankia vous ont abandonnés : seuls les pirates disent la vérité.", "Message de Nuit Noire", "polarisation", "L’ANCF et le CHU informent les patients. Le message vise à détruire la confiance."],
+          ["Soit le paiement cette semaine, soit tout est publié.", "Message de Nuit Noire", "dilemme urgence", "Payer ne garantit pas que les données ne seront pas publiées. C’est un chantage."]
         ],
         politique: [
           ["Selon nos sources, le gouvernement aurait caché la fuite pendant une semaine.", "Hervé Lacombe", "autorite", "Le CHU a prévenu les patients le jour même. L’accusation est fausse."],
@@ -192,6 +209,11 @@ window.DECLIC_SCENARIOS.push({
           ["Retourner au CHU aujourd’hui, c’est mettre votre vie en danger !", "Message de Patients en colère", "emotion", "Le CHU fonctionne à 80 % et soigne normalement. La peur sert la plainte de l’association."],
           ["Soit on nous dédommage, soit on boycotte l’hôpital.", "Communiqué de Patients en colère", "dilemme", "Boycotter l’hôpital mettrait des patients en danger. Le faux dilemme sert la négociation."]
         ],
+        etranger: [
+          ["Selon des experts, les sauvegardes du CHU seraient elles aussi piégées.", "Message de Nuit Noire", "autorite", "L’ANCF a vérifié les sauvegardes avant de les utiliser. La menace vise à semer le doute."],
+          ["La prochaine fois, ce sera un hôpital pour enfants, et l’État ne paiera pas non plus.", "Message de Nuit Noire", "emotion polarisation", "La menace vise à faire peur pour obtenir des rançons à l’avenir."],
+          ["Tous les pays finissent par payer : Frankia paiera aussi.", "Message de Nuit Noire", "consensus", "Beaucoup d’hôpitaux redémarrent sans payer, comme le CHU de Lorval. Le faux consensus pousse à céder."]
+        ],
         politique: [
           ["Selon nos calculs, l’attaque aurait coûté 100 millions.", "Hervé Lacombe", "autorite", "Le coût estimé est de 12 millions. Gonfler le chiffre vise la ministre."],
           ["Il faut un ministre de la cybersécurité nommé dès demain !", "Message d’Hervé Lacombe", "urgence", "L’ANCF existe déjà. L’urgence sert l’opposant."],
@@ -238,6 +260,11 @@ window.DECLIC_SCENARIOS.push({
           ["Selon nos juristes, le plan de 500 millions servirait à éviter de dédommager les patients.", "Patients en colère, « selon nos juristes »", "autorite", "Le plan finance la sécurité des hôpitaux ; les dédommagements sont une question séparée. Les juristes ne sont pas nommés."],
           ["Sans notre plainte, personne n’aurait arrêté les pirates.", "Communiqué de Patients en colère", "emotion", "Les arrestations viennent de la police d’Europa. L’association exagère son rôle."],
           ["Tous les hôpitaux de Frankia seront attaqués cet hiver, et rien n’est fait.", "Tract de Patients en colère", "consensus urgence", "Un plan de 500 millions vient d’être lancé. Le faux consensus dramatise pour garder la pression."]
+        ],
+        etranger: [
+          ["Selon des juristes, les arrestations seraient illégales et les suspects bientôt libres.", "Comptes liés à Nuit Noire", "autorite", "Les arrestations suivent une procédure judiciaire. Le message vise à décourager."],
+          ["Frankia dépense des millions pour la police pendant que ses hôpitaux manquent de lits.", "Comptes liés à Nuit Noire", "polarisation emotion", "Le plan est destiné aux hôpitaux eux-mêmes. Opposer sécurité et soins divise."],
+          ["Soit Frankia libère nos membres, soit tous ses hôpitaux tomberont.", "Message de Nuit Noire", "dilemme emotion", "La menace vise à faire peur. Les hôpitaux se renforcent justement."]
         ],
         politique: [
           ["Selon nos informations, le plan aurait été copié sur le programme de l’opposition.", "Hervé Lacombe", "autorite", "Plusieurs mesures étaient recommandées par l’ANCF depuis longtemps. L’opposant s’attribue le mérite."],

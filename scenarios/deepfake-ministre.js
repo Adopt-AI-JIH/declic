@@ -11,6 +11,7 @@ window.DECLIC_SCENARIOS.push({
     reseaux: "@NeoTech, influenceur tech",
     entreprises: "Synthia, start-up qui crée des voix et des visages artificiels",
     association: "Liberté Numérique, association de défense des libertés en ligne",
+    etranger: "Kord, via un groupe de pirates informatiques",
     politique: "Claire Vasseur, cheffe de l’opposition"
   },
   interests: {
@@ -18,6 +19,7 @@ window.DECLIC_SCENARIOS.push({
     reseaux: "Vendre sa formation payante « détecter les deepfakes »",
     entreprises: "Éviter une loi qui encadrerait ses outils",
     association: "Empêcher toute loi qui encadre Internet",
+    etranger: "Faire perdre confiance dans les banques et l’État de Frankia",
     politique: "Faire tomber le ministre des Finances"
   },
   end: "ecole:ATELIER ANTI-DEEPFAKE",
@@ -50,6 +52,11 @@ window.DECLIC_SCENARIOS.push({
           ["Selon un expert, aucune vidéo truquée ne peut tromper plus de quelques minutes.", "Liberté Numérique, « selon un expert »", "autorite", "La vidéo a été vue 2 millions de fois avant d’être démentie. L’association minimise le danger pour éviter une loi."],
           ["Attention : le gouvernement va profiter de cette vidéo pour couper Internet cette semaine !", "Message de Liberté Numérique", "urgence emotion", "Aucune mesure de ce type n’est prévue. La peur sert à mobiliser contre une future loi."],
           ["Tout le monde sait que les deepfakes ne trompent personne.", "Communiqué de Liberté Numérique", "consensus", "Des files se sont formées devant les distributeurs à cause de la vidéo. Le faux consensus minimise le problème."]
+        ],
+        etranger: [
+          ["Selon des économistes, les banques de Frankia seraient déjà en faillite.", "Comptes liés à Kord", "autorite", "La banque centrale affirme que les banques sont solides. La fausse autorité aggrave la panique."],
+          ["Les riches ont été prévenus la veille, vous non.", "Comptes liés à Kord", "polarisation emotion", "Rien ne le montre, la vidéo est fausse. Opposer riches et pauvres attise la colère."],
+          ["Soit vous retirez tout maintenant, soit vous perdez tout demain.", "Comptes liés à Kord", "dilemme urgence", "Les comptes ne sont pas bloqués. Le faux dilemme provoque la ruée sur les banques."]
         ],
         politique: [
           ["Selon nos informations, le gouvernement préparait bien une mesure de ce type.", "Claire Vasseur, « selon nos informations »", "autorite", "Aucune mesure n’est prévue. L’ambiguïté sert à attaquer le ministre."],
@@ -98,6 +105,11 @@ window.DECLIC_SCENARIOS.push({
           ["Ceux qui veulent encadrer l’IA veulent surtout faire taire les citoyens.", "Message de Liberté Numérique", "polarisation", "Encadrer les deepfakes ne vise pas les opinions. Prêter de mauvaises intentions divise."],
           ["Soit Internet reste totalement libre, soit c’est la censure.", "Affiche de Liberté Numérique", "dilemme", "Entre liberté totale et censure, il y a l’étiquetage et la transparence. Le faux dilemme vise la future loi."]
         ],
+        etranger: [
+          ["Selon des analystes, la banque centrale cacherait de grosses pertes.", "Comptes liés à Kord", "autorite", "La banque centrale publie ses comptes. La fausse autorité entretient la méfiance."],
+          ["L’État ment toujours : s’il dément, c’est que c’est vrai.", "Comptes liés à Kord", "polarisation", "Ce raisonnement rend toute vérification impossible. Il vise à détruire la confiance."],
+          ["Tout le monde sait que les banques vont bloquer les comptes un jour.", "Comptes liés à Kord", "consensus", "Rien ne le montre. Le faux consensus nourrit la peur."]
+        ],
         politique: [
           ["Selon nos sources, le ministère aurait réagi trois heures trop tard volontairement.", "Claire Vasseur, « nos sources »", "autorite", "Le ministre était en avion. L’accusation sans preuve sert l’opposition."],
           ["Le gouvernement est incapable de nous protéger : il faut des élections tout de suite !", "Discours de Claire Vasseur", "urgence", "Un deepfake ne justifie pas des élections anticipées. L’urgence sert l’opposition."],
@@ -144,6 +156,11 @@ window.DECLIC_SCENARIOS.push({
           ["Selon nos experts, l’enquête de l’ANCF serait truquée pour justifier une loi.", "Liberté Numérique, « selon nos experts »", "autorite", "L’ANCF a publié ses preuves techniques. Les experts de l’association ne sont pas nommés."],
           ["Une loi arrive : demain, vos photos de vacances seront interdites !", "Vidéo de Liberté Numérique", "emotion urgence", "Aucune loi n’interdit les photos de vacances. L’exagération sert à mobiliser contre la loi."],
           ["Tous les informaticiens refusent qu’on touche aux outils d’IA.", "Communiqué de Liberté Numérique", "consensus", "Beaucoup d’informaticiens soutiennent la marque invisible. Le faux consensus sert la cause."]
+        ],
+        etranger: [
+          ["Selon des experts internationaux, le deepfake aurait été fabriqué par Frankia elle-même.", "Télévision d’État de Kord", "autorite", "Les traces techniques mènent à des comptes liés à Kord. L’accusation retournée sème le doute."],
+          ["Votre gouvernement accuse les étrangers pour cacher son incompétence.", "Comptes liés à Kord", "polarisation", "L’enquête publie ses preuves techniques. Le message vise à discréditer l’État."],
+          ["Soit vous croyez votre gouvernement, soit vous croyez les faits.", "Comptes liés à Kord", "dilemme", "Les faits publiés par l’ANCF sont vérifiables. Le faux dilemme oppose à tort État et vérité."]
         ],
         politique: [
           ["Selon nos sources, le ministre connaissait Synthia et l’aurait protégée.", "Claire Vasseur, « nos sources »", "autorite", "Aucune preuve n’est apportée. L’accusation vise le ministre."],
@@ -192,6 +209,11 @@ window.DECLIC_SCENARIOS.push({
           ["Si cette loi passe, plus personne n’osera rien publier !", "Appel de Liberté Numérique", "emotion", "La loi vise les deepfakes trompeurs, pas les publications ordinaires. La peur sert la cause."],
           ["Tous les pays libres ont refusé ce type de loi.", "Communiqué de Liberté Numérique", "consensus", "Europa prépare la même règle et d’autres pays l’appliquent déjà. Le faux consensus est démenti."]
         ],
+        etranger: [
+          ["Selon des experts, la loi servirait à censurer l’opposition.", "Comptes liés à Kord", "autorite polarisation", "La loi vise les contenus trompeurs créés par IA, pas les opinions. L’accusation vise à diviser."],
+          ["Bientôt, l’État décidera ce qui est vrai ou faux pour vous.", "Comptes liés à Kord", "emotion", "C’est un juge qui décide en cas de délit, pas le gouvernement. La peur décourage la régulation."],
+          ["Soit la liberté totale, soit la dictature numérique.", "Comptes liés à Kord", "dilemme", "Une règle d’étiquetage n’est pas une dictature. Le faux dilemme caricature."]
+        ],
         politique: [
           ["Selon nos calculs, la loi arriverait trop tard pour le prochain deepfake.", "Claire Vasseur", "autorite", "Le calcul n’est pas publié. L’argument sert à critiquer le gouvernement."],
           ["Il faut voter la loi cette nuit, sans débat !", "Discours de Claire Vasseur", "urgence", "Une loi sur les libertés mérite un débat. L’urgence sert l’opposition."],
@@ -238,6 +260,11 @@ window.DECLIC_SCENARIOS.push({
           ["Selon nos relevés, la loi aurait déjà fait supprimer des milliers de vidéos innocentes.", "Liberté Numérique, « selon nos relevés »", "autorite", "Aucun chiffre officiel ne le montre, et les relevés ne sont pas publiés. L’association veut faire abroger la loi."],
           ["Les ateliers dans les écoles apprennent aux enfants à obéir à l’État.", "Message de Liberté Numérique", "polarisation", "Les ateliers apprennent à vérifier toutes les sources, y compris officielles. L’accusation divise."],
           ["Soit on abroge la loi, soit Frankia devient une dictature numérique.", "Affiche de Liberté Numérique", "dilemme", "Une règle d’étiquetage n’est pas une dictature. Le faux dilemme sert la cause."]
+        ],
+        etranger: [
+          ["Selon des observateurs, la loi aurait déjà servi à faire taire des journalistes.", "Comptes liés à Kord", "autorite", "Aucun journaliste n’a été poursuivi. L’accusation vise à discréditer la loi."],
+          ["Les écoles apprennent aux enfants à obéir à l’État.", "Comptes liés à Kord", "polarisation emotion", "Les ateliers apprennent à vérifier, y compris les messages officiels. La campagne vise à semer la méfiance."],
+          ["Soit vous croyez tout ce que dit l’État, soit vous ne croyez plus rien.", "Comptes liés à Kord", "dilemme", "L’esprit critique, c’est vérifier, pas tout croire ni tout rejeter. Le faux dilemme pousse à l’abandon."]
         ],
         politique: [
           ["Selon nos sources, le ministre Marceau serait encore visé par une enquête.", "Claire Vasseur", "autorite", "Aucune enquête ne vise le ministre, il est la victime du deepfake. L’insinuation vise à le salir."],

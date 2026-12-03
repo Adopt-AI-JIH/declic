@@ -11,6 +11,7 @@ window.DECLIC_SCENARIOS.push({
     reseaux: "@MamanDuVal, page de parents suivie par 12 000 personnes",
     entreprises: "Transvallée, compagnie de cars scolaires",
     association: "Association des parents d’élèves du Val",
+    etranger: "Fondation Valoris, réseau d’écoles privées venu de Gazovie",
     politique: "Paul Ferrand, opposant à la maire Claire Dumesnil"
   },
   interests: {
@@ -18,6 +19,7 @@ window.DECLIC_SCENARIOS.push({
     reseaux: "Faire grossir la page et vendre des pubs",
     entreprises: "Décrocher le contrat des cars vers Sermoise",
     association: "Garder les deux classes ouvertes à tout prix",
+    etranger: "Ouvrir son école privée payante dans le Val",
     politique: "Prendre la mairie à Claire Dumesnil"
   },
   end: "ecole:FÊTE DE L’ÉCOLE",
@@ -50,6 +52,11 @@ window.DECLIC_SCENARIOS.push({
           ["Selon un pédiatre, 25 minutes de car par jour font chuter les notes de moitié.", "Association des parents d’élèves du Val, « selon un pédiatre »", "autorite", "Le pédiatre n’est pas nommé et aucune étude ne montre un tel effet. L’association grossit le risque pour sauver ses deux classes."],
           ["Nos enfants vont se lever à 5 h du matin tout l’hiver : signez avant vendredi !", "Pétition de l’association des parents d’élèves", "urgence emotion", "Le trajet prévu dure 25 minutes : personne ne se lèvera à 5 h. L’urgence et l’émotion servent à remplir la pétition."],
           ["Tous les villages qui ont perdu leur école sont devenus des villages fantômes.", "Tract de l’association des parents d’élèves", "consensus", "Beaucoup de villages ont gardé leurs habitants après une fermeture. « Tous les villages » est un faux consensus au service de la cause."]
+        ],
+        etranger: [
+          ["Selon une étude, les petites écoles de village ont les plus mauvais résultats du pays.", "Institut européen de l’éducation (introuvable)", "autorite", "L’institut n’existe pas, et les petites écoles ont des résultats proches de la moyenne. La fondation veut faire douter de l’école publique."],
+          ["L’école publique abandonne nos campagnes pendant que les villes sont choyées : nos enfants sont sacrifiés.", "Comptes créés il y a dix jours, partagés en masse", "polarisation emotion", "Opposer villes et campagnes divise. Des comptes tout neufs qui partagent en masse signalent une campagne organisée par la fondation Valoris."],
+          ["Soit une école privée Valoris, soit plus d’école du tout dans le Val.", "Prospectus de la fondation Valoris", "dilemme", "Ce choix est faux : l’école publique de Sermoise accueille les enfants. Ce faux dilemme prépare l’arrivée de l’école payante."]
         ],
         politique: [
           ["La maire Claire Dumesnil savait depuis un an et n’a rien dit.", "« Un conseiller municipal », sous couvert d’anonymat", "autorite", "Le rectorat a prévenu la mairie il y a trois semaines, courrier à l’appui. La source anonyme ne peut pas être vérifiée."],
@@ -98,6 +105,11 @@ window.DECLIC_SCENARIOS.push({
           ["Ceux qui acceptent la fusion avec Sermoise trahissent les enfants du village.", "Discours d’une représentante des parents d’élèves", "polarisation", "On peut accepter un compromis sans trahir personne. Désigner des « traîtres » divise le village."],
           ["Soit les deux classes restent, soit nous retirons tous nos enfants de l’école publique.", "Communiqué de l’association des parents d’élèves", "dilemme", "D’autres solutions existent, comme garder une classe. Le faux dilemme met la pression sur le rectorat."]
         ],
+        etranger: [
+          ["Selon un pédagogue réputé, les classes de moins de 20 élèves rendent les enfants asociaux.", "Prospectus de la fondation Valoris", "autorite", "Aucune étude ne le montre, et le pédagogue n’est pas nommé. La fondation fait douter des petites classes publiques."],
+          ["Les élus de la ville se moquent bien de vos enfants : seuls les gens de la ville comptent pour eux.", "Faux comptes sur les réseaux, liés à Valoris", "polarisation", "Opposer ville et village divise. La campagne vient de comptes liés à la fondation, qui veut attirer des familles déçues."],
+          ["Tous les villages voisins ont déjà choisi les écoles Valoris.", "Site de la fondation Valoris", "consensus", "Aucun village voisin n’a d’école Valoris. « Tous les villages » est un faux consensus."]
+        ],
         politique: [
           ["La maire a quitté la réunion avant la fin pour ne pas répondre aux parents.", "Page de soutien de Paul Ferrand", "emotion", "La maire est restée jusqu’au bout, plusieurs vidéos le montrent. L’indignation sert la campagne de Ferrand."],
           ["Dumesnil veut garder l’école uniquement pour sauver sa réélection : elle se moque des enfants.", "Tract de Paul Ferrand", "polarisation", "Prêter des intentions sans preuve divise le village. Ferrand cherche à discréditer sa rivale."],
@@ -144,6 +156,11 @@ window.DECLIC_SCENARIOS.push({
           ["Une classe à trois niveaux, c’est un an de retard garanti pour chaque élève, selon une enseignante.", "Association des parents d’élèves, « selon une enseignante »", "autorite", "Les classes à plusieurs niveaux ont des résultats proches de la moyenne. Un témoignage anonyme n’est pas une étude."],
           ["Les cars Transvallée roulent trop vite : un drame va arriver !", "Message de l’association aux parents", "emotion urgence", "Aucun excès de vitesse ni incident grave n’a été relevé. La peur sert à relancer la mobilisation."],
           ["Tous les parents du Val refusent la classe unique.", "Pétition de l’association des parents d’élèves", "consensus", "Beaucoup de parents ont accepté le compromis. Le faux consensus gonfle le poids de l’association."]
+        ],
+        etranger: [
+          ["Les classes à plusieurs niveaux font chuter les résultats de moitié, selon des chercheurs.", "Fondation Valoris, « selon des chercheurs »", "autorite", "Les études ne montrent pas une telle chute. Une fausse autorité fait douter de la classe restante."],
+          ["Pendant que les villages ferment leurs écoles, les élites paient des écoles privées à leurs enfants.", "Comptes anonymes, partagés en masse", "polarisation emotion", "Opposer élites et villages attise la colère. Cette campagne coordonnée prépare le terrain pour l’école payante de Valoris."],
+          ["Soit l’école Valoris s’installe dans le Val, soit vos enfants n’auront jamais de bon avenir.", "Prospectus de la fondation Valoris", "dilemme emotion", "L’avenir des enfants ne dépend pas d’une école payante. Ce faux dilemme joue sur la peur des parents."]
         ],
         politique: [
           ["La maire a refusé l’offre d’Immobel sans même la lire.", "« Un élu du conseil », anonyme", "autorite", "L’offre a été étudiée en commission et débattue en séance. La source anonyme ne peut pas être vérifiée."],
@@ -192,6 +209,11 @@ window.DECLIC_SCENARIOS.push({
           ["Voter Dumesnil, c’est voter pour la mort de l’école.", "Affiche de l’association des parents d’élèves", "polarisation dilemme", "La maire a gardé une classe et le bâtiment. Le slogan simplifie pour peser sur l’élection."],
           ["Tous les candidats ont promis de rouvrir les deux classes.", "Tract de l’association des parents d’élèves", "consensus", "Seul Paul Ferrand l’a promis, et le maire ne décide pas des classes. Le faux consensus entretient l’espoir des parents."]
         ],
+        etranger: [
+          ["Selon des observateurs internationaux, les petites communes de Frankia sont mal gérées.", "Rapport d’un « observatoire » lié à Valoris", "autorite", "Cet observatoire est financé par la fondation. Une fausse autorité fait douter des élus locaux."],
+          ["Les politiciens de Valbrune, qu’ils soient de droite ou de gauche, vous mentent tous.", "Réseau de comptes anonymes", "polarisation", "Mettre tous les élus dans le même sac décourage le vote. Une démocratie locale affaiblie laisse plus de place à l’école privée."],
+          ["Soit vous votez Ferrand, soit l’école Valoris ne viendra jamais, et vos enfants rateront leur vie.", "Faux comptes de parents", "dilemme emotion", "Valoris n’est pas candidate à l’élection, et l’avenir des enfants n’en dépend pas. Ce faux dilemme joue sur la peur."]
+        ],
         politique: [
           ["La maire a utilisé le car scolaire pour sa campagne.", "« Un témoin », anonyme", "autorite", "La préfecture n’a reçu aucun signalement. Une accusation anonyme sert à salir la rivale."],
           ["Dernière chance pour sauver Valbrune : demain, il sera trop tard !", "Message de Paul Ferrand", "urgence emotion", "Rien de grave n’arrivera le lendemain du vote. L’urgence pousse à voter sous le coup de l’émotion."],
@@ -238,6 +260,11 @@ window.DECLIC_SCENARIOS.push({
           ["Le rectorat aurait promis en secret de rouvrir la deuxième classe en septembre.", "Association des parents d’élèves, « d’après nos sources »", "autorite", "Le rectorat a seulement promis de revoir la situation si les naissances remontent. La source secrète entretient la mobilisation."],
           ["Si on ne se mobilise pas cet été, la dernière classe fermera à la rentrée !", "Message de l’association aux parents", "urgence", "Aucune fermeture n’est annoncée pour la rentrée. L’urgence sert à garder les parents mobilisés."],
           ["Grâce à nous, toutes les petites écoles du pays sont désormais protégées.", "Communiqué de l’association des parents d’élèves", "consensus emotion", "Aucune loi nationale n’a changé. L’association exagère sa victoire pour attirer des adhérents."]
+        ],
+        etranger: [
+          ["Selon un classement, l’école de Valbrune serait la pire du département.", "Classement publié par un site lié à Valoris", "autorite", "Ce classement n’a aucune méthode publique. La fondation veut faire douter de l’école publique avant son arrivée."],
+          ["Pendant que la mairie fait la fête, les parents qui travaillent sont oubliés.", "Faux comptes de parents", "polarisation", "Opposer les parents entre eux divise. La campagne prépare le terrain pour l’école privée."],
+          ["Tous les parents du Val sont déjà inscrits sur la liste d’attente de Valoris.", "Site de la fondation Valoris", "consensus", "Aucune liste n’est publique et l’école n’existe pas encore. Le faux consensus crée un effet de mode."]
         ],
         politique: [
           ["La réélection de la maire aurait été entachée d’irrégularités, selon un proche du dossier.", "Page de Paul Ferrand", "autorite", "La préfecture n’a relevé aucune irrégularité et aucun recours n’a été déposé. La source anonyme entretient le doute."],

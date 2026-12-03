@@ -11,6 +11,7 @@ window.DECLIC_SCENARIOS.push({
     reseaux: "Bzzt, le réseau social le plus utilisé du pays",
     entreprises: "Datalis, société de ciblage publicitaire politique",
     association: "Vigilance Démocratie, association contre la désinformation",
+    etranger: "Gazovie, via son agence d’influence « Horizon »",
     politique: "Hugo Vernet, candidat face à la présidente Anne Leclerc"
   },
   interests: {
@@ -18,6 +19,7 @@ window.DECLIC_SCENARIOS.push({
     reseaux: "Garder les utilisateurs connectés le plus longtemps possible",
     entreprises: "Vendre ses services de ciblage aux partis",
     association: "Obtenir des subventions en grossissant la menace",
+    etranger: "Diviser Frankia et affaiblir sa démocratie",
     politique: "Faire gagner Hugo Vernet à la présidentielle"
   },
   end: "mairie:COMMISSION D’ENQUÊTE",
@@ -50,6 +52,11 @@ window.DECLIC_SCENARIOS.push({
           ["Selon nos analystes, 40 000 faux comptes seraient actifs, pas 4 000.", "Rapport de Vigilance Démocratie", "autorite", "L’ANCF a compté 4 000 comptes, et la méthode de l’association n’est pas publiée. Grossir la menace aide à obtenir des subventions."],
           ["Sans un financement d’urgence de notre association, l’élection est perdue d’avance !", "Appel aux dons de Vigilance Démocratie", "urgence emotion", "L’ANCF et la justice travaillent déjà sur l’affaire. L’urgence sert à collecter de l’argent."],
           ["Tous les experts disent que la moitié des électeurs ont déjà été manipulés.", "Communiqué de Vigilance Démocratie", "consensus", "Aucun expert ne donne ce chiffre. Le faux consensus dramatise pour attirer l’attention."]
+        ],
+        etranger: [
+          ["Les faux comptes viendraient d’un parti de Frankia, selon des hackers indépendants.", "Média en ligne financé par Horizon", "autorite", "Les « hackers » ne sont pas identifiés et l’ANCF n’a rien conclu de tel. Horizon détourne les soupçons."],
+          ["Les élites de Frankia méprisent le peuple et manipulent l’élection.", "Faux comptes du réseau", "polarisation", "Opposer peuple et élites divise. C’est justement le type de message que diffusent les faux comptes."],
+          ["Soit les citoyens boycottent l’élection, soit ils valident une mascarade.", "Faux comptes du réseau", "dilemme", "Voter reste le moyen de choisir. Pousser au boycott affaiblit la démocratie, ce que cherche Horizon."]
         ],
         politique: [
           ["Les faux comptes travailleraient pour la présidente Leclerc, selon un proche de l’enquête.", "Équipe d’Hugo Vernet, « un proche de l’enquête »", "autorite", "L’ANCF n’a désigné aucun bénéficiaire. La source anonyme sert à salir la rivale."],
@@ -98,6 +105,11 @@ window.DECLIC_SCENARIOS.push({
           ["Ceux qui ont partagé le mémo sont complices de l’ingérence.", "Message de Vigilance Démocratie", "polarisation", "La plupart l’ont partagé de bonne foi. Les traiter de complices divise au lieu d’éduquer."],
           ["Soit l’État finance notre association, soit les faux documents gagneront l’élection.", "Lettre de Vigilance Démocratie aux députés", "dilemme", "D’autres acteurs luttent déjà contre les faux. Le faux dilemme sert à obtenir des subventions."]
         ],
+        etranger: [
+          ["L’ANCF aurait elle-même fabriqué le mémo pour accuser Gazovie, selon un ancien agent.", "Télévision d’État de Gazovie", "autorite", "Aucune preuve, et l’« ancien agent » est inconnu. Gazovie retourne l’accusation pour semer le doute."],
+          ["Les gens de la capitale paieront moins d’impôts que ceux des campagnes, dit le mémo.", "Faux comptes du réseau", "polarisation", "Le mémo est faux. Opposer capitale et campagnes divise le pays."],
+          ["Tous les journalistes honnêtes confirment le mémo, seuls les vendus le contestent.", "Faux comptes du réseau", "consensus polarisation", "Les journalistes qui ont vérifié parlent d’un faux. Diviser entre « honnêtes » et « vendus » empêche le débat."]
+        ],
         politique: [
           ["Selon nos informations, le mémo serait authentique.", "Porte-parole d’Hugo Vernet", "autorite", "L’ANCF a montré que c’est un faux. Relayer le mémo sert la campagne de Vernet."],
           ["Il faut réagir maintenant : les impôts exploseront dès le lendemain du vote !", "Tract d’Hugo Vernet", "urgence emotion", "Aucune hausse n’est prévue, le mémo est faux. La peur mobilise."],
@@ -144,6 +156,11 @@ window.DECLIC_SCENARIOS.push({
           ["Selon nos experts, 80 % des messages pendant le débat venaient de faux comptes.", "Rapport express de Vigilance Démocratie", "autorite", "L’ANCF a repéré 9 000 messages identiques, une petite part du total. Le chiffre de 80 % n’a pas de méthode publiée."],
           ["Le débat a été entièrement truqué par des robots : la démocratie est morte ce soir !", "Vidéo de Vigilance Démocratie", "emotion", "Des messages coordonnés ont circulé, mais le débat lui-même n’a pas été truqué. Le drame sert à faire parler de l’association."],
           ["Tous les pays voisins ont déjà interdit les réseaux sociaux pendant les élections.", "Communiqué de Vigilance Démocratie", "consensus", "Aucun pays voisin n’a fait cela. Le faux consensus pousse vers des mesures extrêmes."]
+        ],
+        etranger: [
+          ["Horizon serait une invention des services de Frankia, selon des experts internationaux.", "Télévision d’État de Gazovie", "autorite", "Les experts ne sont pas nommés, et l’ANCF a publié ses preuves techniques. Gazovie sème le doute."],
+          ["Leclerc et Vernet sont tous les deux corrompus : aucun ne mérite votre voix.", "Faux comptes du réseau", "polarisation dilemme", "Rien ne le montre. Décourager de voter affaiblit la démocratie."],
+          ["Les Frankiens sont si divisés que le pays va éclater après l’élection.", "Faux comptes du réseau", "emotion", "Les désaccords sont normaux en démocratie. Annoncer un éclatement attise la peur."]
         ],
         politique: [
           ["Les faux comptes auraient été payés par l’équipe de Leclerc, selon un ancien collaborateur.", "Équipe d’Hugo Vernet", "autorite", "L’ANCF a attribué le réseau à Horizon, liée à Gazovie. L’accusation sans preuve détourne l’attention."],
@@ -192,6 +209,11 @@ window.DECLIC_SCENARIOS.push({
           ["Faites un don avant dimanche, ou les pirates décideront à votre place !", "Appel aux dons de Vigilance Démocratie", "urgence", "Le vote se fait au bureau de vote, avec des bulletins papier. L’urgence sert à collecter des dons."],
           ["Soit on reporte l’élection, soit elle sera volée.", "Communiqué de Vigilance Démocratie", "dilemme", "Le ministère a démenti les faux SMS et le vote est sécurisé. Le faux dilemme alimente la peur."]
         ],
+        etranger: [
+          ["Selon des observateurs internationaux, l’élection de Frankia sera truquée.", "Télévision d’État de Gazovie", "autorite", "Aucun observateur reconnu ne le dit. Gazovie sème le doute sur le résultat."],
+          ["Ne vous déplacez pas : le vote est reporté, vous pouvez voter par SMS.", "SMS diffusés par le réseau d’Horizon", "urgence", "Le vote a lieu dimanche, au bureau de vote. Ce faux message cherche à empêcher les gens de voter."],
+          ["Soit vous croyez le gouvernement, soit vous ouvrez les yeux : l’élection est une farce.", "Faux comptes du réseau", "dilemme polarisation", "On peut vérifier sur les sites officiels. Le faux dilemme pousse au rejet de la démocratie."]
+        ],
         politique: [
           ["Selon un juriste, l’élection pourrait être annulée si Leclerc gagne.", "Équipe d’Hugo Vernet", "autorite", "Le juriste n’est pas nommé et rien ne le prévoit. Préparer la contestation sert le camp Vernet."],
           ["Dernière chance avant la catastrophe : votez Vernet !", "Message d’Hugo Vernet", "urgence emotion", "Aucune catastrophe n’est annoncée. La peur mobilise les électeurs."],
@@ -238,6 +260,11 @@ window.DECLIC_SCENARIOS.push({
           ["Selon notre contre-rapport, l’ingérence aurait changé le résultat de l’élection.", "Contre-rapport de Vigilance Démocratie", "autorite", "L’écart dépasse un million de voix et la commission ne conclut pas à un vote faussé. Le contre-rapport n’a pas de méthode publique."],
           ["Sans notre association, la démocratie de Frankia n’aurait pas survécu.", "Communiqué de Vigilance Démocratie", "emotion", "Le travail a été fait par l’ANCF, la justice et les citoyens. L’association exagère son rôle pour obtenir des fonds."],
           ["Tous les députés soutiennent désormais notre demande de financement.", "Communiqué de Vigilance Démocratie", "consensus", "Aucun vote n’a eu lieu sur cette demande. Le faux consensus met la pression."]
+        ],
+        etranger: [
+          ["Selon des diplomates, Frankia préparerait une ingérence en Gazovie.", "Télévision d’État de Gazovie", "autorite", "Aucune preuve. Gazovie retourne l’accusation pour se poser en victime."],
+          ["La présidente a été élue par les riches des villes contre le peuple.", "Comptes anonymes", "polarisation", "Le vote est réparti partout. Opposer les Frankiens continue à les diviser."],
+          ["Les élections ne servent à rien : tout est joué d’avance.", "Comptes anonymes", "emotion consensus", "La participation a augmenté et les votes ont décidé. Décourager le vote est l’objectif d’Horizon."]
         ],
         politique: [
           ["Selon nos juristes, le résultat devrait être annulé.", "Équipe d’Hugo Vernet", "autorite", "Le Conseil constitutionnel a validé le résultat. Contester sans base entretient le doute."],

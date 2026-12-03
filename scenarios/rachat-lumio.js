@@ -11,6 +11,7 @@ window.DECLIC_SCENARIOS.push({
     reseaux: "@StartupMaster, influenceur business",
     entreprises: "Lumio et ses fondateurs",
     association: "Souveraineté Tech, association de défense de l’industrie nationale",
+    etranger: "Oriana, via son fonds d’État Orifund",
     politique: "Inès Garnier, sénatrice qui vise la présidence du Sénat"
   },
   interests: {
@@ -18,6 +19,7 @@ window.DECLIC_SCENARIOS.push({
     reseaux: "Faire le buzz et gagner des abonnés",
     entreprises: "Vendre l’entreprise au prix le plus élevé",
     association: "Faire bloquer toute vente d’entreprise à l’étranger",
+    etranger: "Racheter Lumio pour récupérer sa technologie",
     politique: "Se faire un nom en défendant la souveraineté"
   },
   end: "usine:LUMIO RESTE EN FRANKIA",
@@ -50,6 +52,11 @@ window.DECLIC_SCENARIOS.push({
           ["Selon un ingénieur, Oriana pourrait espionner nos satellites grâce aux puces Lumio dès demain.", "Souveraineté Tech, « selon un ingénieur »", "autorite", "Le rachat n’est pas fait et l’État contrôle déjà la sécurité des satellites. L’ingénieur anonyme sert à faire peur."],
           ["Si Lumio est vendue, plus aucune entreprise ne restera en Frankia : agissons maintenant !", "Pétition de Souveraineté Tech", "urgence emotion", "Un rachat ne fait pas partir toutes les entreprises. L’urgence sert la cause de l’association."],
           ["Tous les économistes demandent d’interdire les rachats étrangers.", "Communiqué de Souveraineté Tech", "consensus", "Les économistes sont partagés, et beaucoup d’investissements étrangers sont utiles. Le faux consensus sert la cause."]
+        ],
+        etranger: [
+          ["Orifund est un fonds totalement indépendant de l’État d’Oriana.", "Communiqué d’Orifund", "autorite", "Orifund appartient à l’État d’Oriana, ses statuts le disent. Cacher ce lien rassure."],
+          ["Frankia refuse les investisseurs étrangers par racisme économique.", "Comptes liés à Oriana", "polarisation emotion", "Frankia accueille beaucoup d’investisseurs étrangers. Accuser de racisme fait pression sur l’opinion."],
+          ["Soit Lumio accepte Orifund, soit elle restera une petite entreprise sans avenir.", "Médias d’État d’Oriana", "dilemme", "D’autres voies de croissance existent. Le faux dilemme sert le rachat."]
         ],
         politique: [
           ["Selon nos informations, l’armée aurait déjà perdu ses secrets à cause de Lumio.", "Inès Garnier, « selon nos informations »", "autorite emotion", "Aucune fuite n’est connue. L’alarme sert à faire parler de la sénatrice."],
@@ -98,6 +105,11 @@ window.DECLIC_SCENARIOS.push({
           ["Les patrons qui vendent à l’étranger sont des traîtres à la nation.", "Tract de Souveraineté Tech", "polarisation", "Vendre son entreprise est légal ; c’est à l’État de contrôler les secteurs stratégiques. Le mot « traîtres » divise."],
           ["Soit on interdit tous les rachats étrangers, soit Frankia devient une colonie.", "Affiche de Souveraineté Tech", "dilemme", "L’État peut examiner au cas par cas, ce qu’il fait déjà. Le faux dilemme sert la cause."]
         ],
+        etranger: [
+          ["Selon une étude internationale, les rachats par Orifund créent toujours des emplois.", "Rapport financé par Orifund", "autorite", "L’étude est payée par Orifund, et deux usines rachetées ont été déplacées. Elle n’est pas neutre."],
+          ["Frankia trahit ses propres entrepreneurs pour plaire à ses militaires.", "Comptes liés à Oriana", "polarisation", "Opposer entrepreneurs et État divise. La campagne fait pression sur la décision."],
+          ["Tous les pays modernes accueillent Orifund : Frankia sera la seule à dire non.", "Médias d’État d’Oriana", "consensus", "Plusieurs pays ont déjà bloqué des rachats d’Orifund. Le faux consensus isole Frankia."]
+        ],
         politique: [
           ["Le ministre aurait caché un rapport secret sur Lumio, selon nos informations.", "Inès Garnier", "autorite", "Le rapport des services est confidentiel par nature, pas caché. L’accusation sert la sénatrice."],
           ["Si la décision n’est pas prise cette semaine, Oriana aura nos secrets !", "Discours d’Inès Garnier", "urgence emotion", "Aucune donnée n’est transmise pendant l’examen. La peur sert sa visibilité."],
@@ -144,6 +156,11 @@ window.DECLIC_SCENARIOS.push({
           ["Selon nos calculs, Lumio vaudrait 5 milliards, et non 1.", "Souveraineté Tech, « selon nos calculs »", "autorite", "Les calculs ne sont pas publiés, et l’offre la plus haute est d’un milliard. Le chiffre sert à dénoncer toute vente."],
           ["Les salariés de Lumio pleurent à l’idée de partir en Oriana !", "Vidéo de Souveraineté Tech", "emotion", "Aucun départ de salariés n’est prévu dans les offres. L’émotion sert la mobilisation."],
           ["Tout le pays a signé notre pétition contre Orifund.", "Communiqué de Souveraineté Tech", "consensus", "La pétition compte quelques milliers de signatures. Le faux consensus gonfle l’association."]
+        ],
+        etranger: [
+          ["Selon des experts, la technologie de Lumio serait déjà dépassée.", "Médias d’État d’Oriana", "autorite", "Pourquoi payer 1 milliard pour une technologie dépassée ? L’argument se contredit et sert à dénigrer la défense de Lumio."],
+          ["Les salariés sont manipulés par des politiciens nationalistes.", "Comptes liés à Oriana", "polarisation", "Les salariés ont signé librement. Les dénigrer divise et affaiblit la pétition."],
+          ["Tous les investisseurs du monde boycotteront Frankia si elle refuse.", "Comptes liés à Oriana", "consensus emotion", "Rien ne le montre. La menace vise à faire peur."]
         ],
         politique: [
           ["C’est la sénatrice Garnier qui a trouvé l’offre de Valtek.", "Équipe d’Inès Garnier", "autorite", "Valtek a annoncé son offre seule, avec Frankia Tech. La sénatrice s’attribue le mérite."],
@@ -192,6 +209,11 @@ window.DECLIC_SCENARIOS.push({
           ["Le chantage d’Oriana prouve qu’il faut couper tout commerce avec elle aujourd’hui !", "Appel de Souveraineté Tech", "urgence", "Couper tout commerce d’un coup ferait du tort à Frankia. L’urgence pousse à une décision extrême."],
           ["Soit on bloque Lumio, soit on accepte de vivre à genoux devant Oriana.", "Tract de Souveraineté Tech", "dilemme emotion", "La décision se prend sur des critères de sécurité, pas d’orgueil. Le faux dilemme simplifie."]
         ],
+        etranger: [
+          ["La suspension des terres rares n’a rien à voir avec Lumio, assure un expert en commerce.", "Médias d’État d’Oriana", "autorite", "L’annonce arrive au moment même de la décision sur Lumio. Nier le lien sert à ne pas être accusé de chantage."],
+          ["Le gouvernement de Frankia sacrifie vos emplois pour une petite start-up.", "Comptes liés à Oriana", "polarisation emotion", "Ce n’est pas le gouvernement qui menace les emplois. La campagne retourne la faute."],
+          ["Soit Frankia vend Lumio, soit elle n’aura plus jamais de terres rares.", "Comptes liés à Oriana", "dilemme", "D’autres pays produisent des terres rares. Le faux dilemme est une forme de chantage."]
+        ],
         politique: [
           ["Oriana serait prête à couper aussi les médicaments, selon nos informations.", "Inès Garnier", "autorite emotion", "Aucune menace de ce type n’existe. L’exagération sert la sénatrice."],
           ["Il faut riposter maintenant : interdisons tous les produits d’Oriana !", "Discours d’Inès Garnier", "urgence", "Une interdiction totale ferait plus de mal à Frankia. L’urgence sert sa visibilité."],
@@ -238,6 +260,11 @@ window.DECLIC_SCENARIOS.push({
           ["Selon nos juristes, la vente à Valtek serait elle aussi illégale.", "Souveraineté Tech, « selon nos juristes »", "autorite", "Valtek est une entreprise de Frankia et la vente a été autorisée. Les juristes ne sont pas nommés."],
           ["Grâce à notre association, Frankia a échappé au pire.", "Communiqué de Souveraineté Tech", "emotion", "La décision vient de l’examen prévu par la loi. L’association exagère son rôle pour attirer des adhérents."],
           ["Tous les pays d’Europa vont maintenant interdire les rachats étrangers.", "Communiqué de Souveraineté Tech", "consensus", "Rien ne l’annonce. Le faux consensus sert la cause de l’association."]
+        ],
+        etranger: [
+          ["L’Organisation mondiale du commerce aurait déjà condamné Frankia.", "Médias d’État d’Oriana", "autorite", "La plainte vient d’être déposée et l’examen prendra des mois. Annoncer une condamnation fausse fait pression."],
+          ["Frankia ferme ses portes au monde : ses jeunes n’auront plus d’emplois.", "Comptes liés à Oriana", "emotion polarisation", "Frankia accueille toujours des investisseurs. La campagne vise à décourager."],
+          ["Soit Frankia s’excuse, soit plus aucun pays ne commercera avec elle.", "Comptes liés à Oriana", "dilemme", "Le commerce avec les autres pays continue. Le faux dilemme est une menace."]
         ],
         politique: [
           ["C’est grâce à la sénatrice Garnier que l’État a bloqué la vente.", "Équipe d’Inès Garnier", "autorite", "La décision vient de l’examen du ministère, prévu par la loi. La sénatrice s’en attribue le mérite."],

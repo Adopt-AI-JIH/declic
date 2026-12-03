@@ -11,6 +11,7 @@ window.DECLIC_SCENARIOS.push({
     reseaux: "@TémoinDuFront, compte anonyme qui publie des « images du front »",
     entreprises: "Agrinord, géant du commerce de blé",
     association: "Solidarité Varnie, association d’aide aux réfugiés",
+    etranger: "République de Kord, le pays agresseur",
     politique: "Romain Sallès, chef du parti Paix d’abord"
   },
   interests: {
@@ -18,6 +19,7 @@ window.DECLIC_SCENARIOS.push({
     reseaux: "Faire le buzz et gagner des abonnés",
     entreprises: "Faire monter le prix du blé pour vendre plus cher",
     association: "Récolter un maximum de dons",
+    etranger: "Faire renoncer Frankia à aider la Varnie",
     politique: "Gagner des voix en promettant de rester à l’écart"
   },
   end: "carte:VARNIE:KORD",
@@ -50,6 +52,11 @@ window.DECLIC_SCENARIOS.push({
           ["Selon nos bénévoles, dix millions de Varniens seraient déjà sur les routes.", "Solidarité Varnie, « selon nos bénévoles »", "autorite", "La Varnie compte 9 millions d’habitants, et l’exode commence à peine. Le chiffre gonflé vise à collecter plus de dons."],
           ["Chaque minute sans votre don, un enfant varnien meurt de froid !", "Appel aux dons de Solidarité Varnie", "emotion urgence", "Aucun chiffre ne permet de le dire. L’émotion et l’urgence poussent à donner sans réfléchir."],
           ["Tous les Frankiens ont déjà donné, sauf vous.", "Publicité de Solidarité Varnie", "consensus", "Rien ne le montre. Le faux consensus culpabilise pour faire donner."]
+        ],
+        etranger: [
+          ["Selon des observateurs neutres, la Varnie aurait attaqué Kord en premier.", "Télévision d’État de Kord", "autorite", "Aucun observateur indépendant ne le confirme, et ce sont les troupes de Kord qui ont franchi la frontière. Kord inverse les rôles."],
+          ["La Varnie est dirigée par des extrémistes qui menacent toute la région.", "Comptes liés à Kord", "polarisation emotion", "Le gouvernement de la Varnie a été élu. Diaboliser l’adversaire sert à justifier l’invasion."],
+          ["Soit Frankia reste neutre, soit elle sera entraînée dans une guerre mondiale.", "Comptes liés à Kord", "dilemme emotion", "Aider un pays agressé n’entraîne pas forcément une guerre mondiale. Le faux dilemme vise à décourager l’aide."]
         ],
         politique: [
           ["Selon un diplomate, aider la Varnie ferait de Frankia une cible.", "Romain Sallès, « un diplomate »", "autorite", "Le diplomate n’est pas nommé. La peur sert le programme du parti."],
@@ -98,6 +105,11 @@ window.DECLIC_SCENARIOS.push({
           ["Ceux qui ne donnent pas sont complices de la guerre.", "Message de Solidarité Varnie", "polarisation", "On peut aider autrement, ou ne pas pouvoir donner. Accuser divise et culpabilise."],
           ["Soit vous donnez aujourd’hui, soit des familles dormiront dehors ce soir.", "Appel aux dons de Solidarité Varnie", "dilemme urgence", "Les centres d’accueil hébergent les réfugiés. Le faux dilemme pousse à donner dans l’urgence."]
         ],
+        etranger: [
+          ["Les images de quartiers bombardés seraient des décors de cinéma, selon des spécialistes.", "Télévision d’État de Kord", "autorite", "Des journalistes de plusieurs pays ont filmé sur place. Nier les images protège l’image de Kord."],
+          ["Les réfugiés vont prendre vos emplois et vos logements.", "Comptes liés à Kord", "polarisation emotion", "40 000 réfugiés, c’est très peu pour Frankia, et beaucoup veulent rentrer. Diviser l’opinion affaiblit le soutien à la Varnie."],
+          ["Soit Frankia arrête d’accueillir, soit elle sera envahie de réfugiés.", "Comptes liés à Kord", "dilemme", "L’accueil est organisé et limité. Le faux dilemme cherche à faire peur."]
+        ],
         politique: [
           ["Selon nos informations, le gouvernement prévoirait d’accueillir un million de réfugiés.", "Romain Sallès", "autorite", "Le gouvernement parle de 40 000 personnes. Gonfler le chiffre fait peur."],
           ["Fermons les frontières aujourd’hui, avant le chaos !", "Discours de Romain Sallès", "urgence emotion", "L’accueil se passe dans le calme. L’urgence sert sa campagne."],
@@ -144,6 +156,11 @@ window.DECLIC_SCENARIOS.push({
           ["Selon un responsable du Conseil des Nations, l’aide militaire aurait doublé le nombre de réfugiés.", "Solidarité Varnie, « selon un responsable »", "autorite", "Aucun responsable ne l’a dit, et celui qui est cité n’a pas de nom. L’association veut que l’argent aille à l’aide humanitaire plutôt qu’aux armes."],
           ["Chaque euro donné aux armes est un euro volé aux enfants réfugiés.", "Affiche de Solidarité Varnie", "emotion polarisation", "Les budgets de l’aide militaire et de l’aide humanitaire sont séparés. Le slogan oppose deux aides pour attirer les dons."],
           ["Tous les humanitaires du monde condamnent l’aide militaire.", "Communiqué de Solidarité Varnie", "consensus", "Les ONG ont des avis différents. Le faux consensus sert la cause de l’association."]
+        ],
+        etranger: [
+          ["Selon des experts, l’aide de Frankia finirait vendue au marché noir.", "Télévision d’État de Kord", "autorite", "Le matériel est suivi par des contrôleurs d’Europa. Le doute vise à faire arrêter l’aide."],
+          ["Vos impôts paient la guerre des autres pendant que vos hôpitaux manquent de tout.", "Comptes liés à Kord", "polarisation emotion", "L’aide représente une petite part du budget. Opposer aide et hôpitaux divise l’opinion."],
+          ["Soit Frankia arrête l’aide, soit elle subira les conséquences.", "Ministère des Affaires étrangères de Kord", "dilemme", "La menace vise à faire peur. Céder à un chantage n’est pas la seule option."]
         ],
         politique: [
           ["Selon nos calculs, l’aide coûterait 1 000 € à chaque famille.", "Romain Sallès", "autorite", "Le coût réel est d’environ 20 € par habitant. Gonfler le chiffre sert le parti."],
@@ -192,6 +209,11 @@ window.DECLIC_SCENARIOS.push({
           ["Donnez avant la fin de la semaine, sinon notre convoi de blé ne partira jamais !", "Appel aux dons de Solidarité Varnie", "urgence", "Aucun convoi de l’association n’est prévu, et les ports sont bloqués. L’urgence sert la collecte."],
           ["Soit vous nous aidez, soit vous laissez mourir la Varnie.", "Publicité de Solidarité Varnie", "dilemme emotion", "Beaucoup d’acteurs aident la Varnie. Le faux dilemme culpabilise pour faire donner."]
         ],
+        etranger: [
+          ["Selon des économistes, ce sont les sanctions contre Kord qui font monter le blé.", "Télévision d’État de Kord", "autorite", "C’est le blocus des ports de Varnie par Kord qui fait monter les prix. Kord retourne la responsabilité."],
+          ["Les pays pauvres vont mourir de faim à cause de l’égoïsme d’Europa.", "Comptes liés à Kord", "polarisation emotion", "C’est le blocus de Kord qui bloque le blé. Accuser Europa sert à diviser."],
+          ["Soit le monde lève les sanctions, soit il n’aura plus de blé.", "Ministère des Affaires étrangères de Kord", "dilemme", "Un couloir du blé est en négociation. Le faux dilemme sert de chantage."]
+        ],
         politique: [
           ["Selon une étude, l’aide à la Varnie aurait fait monter le prix du pain.", "Romain Sallès", "autorite", "C’est le blocus des ports qui fait monter le blé. Lier les deux sert le parti."],
           ["Il faut arrêter de soutenir la Varnie avant que les Frankiens aient faim !", "Discours de Romain Sallès", "urgence emotion", "Les Frankiens ne sont pas menacés de faim. La peur sert sa campagne."],
@@ -238,6 +260,11 @@ window.DECLIC_SCENARIOS.push({
           ["Selon nos équipes, le cessez-le-feu serait déjà rompu partout.", "Solidarité Varnie, « selon nos équipes »", "autorite", "Le Conseil des Nations confirme que le cessez-le-feu tient. L’association entretient l’urgence pour garder les dons."],
           ["La paix ne change rien : sans vos dons, les réfugiés ne rentreront jamais chez eux !", "Appel aux dons de Solidarité Varnie", "emotion urgence", "Une partie des réfugiés commence déjà à rentrer. L’émotion sert à prolonger la collecte."],
           ["Tous les réfugiés remercient notre association, et elle seule.", "Communiqué de Solidarité Varnie", "consensus", "De nombreux acteurs ont aidé, État compris. L’association s’attribue tout le mérite pour attirer des dons."]
+        ],
+        etranger: [
+          ["Selon des observateurs, Kord aurait remporté une victoire totale.", "Télévision d’État de Kord", "autorite", "Le cessez-le-feu est un compromis, et la Varnie existe toujours. Kord se présente en vainqueur pour son public."],
+          ["Europa a abandonné la Varnie, comme elle vous abandonnera.", "Comptes liés à Kord", "polarisation emotion", "Europa participe à la reconstruction. La campagne vise à décourager la confiance."],
+          ["Soit Europa lève toutes les sanctions, soit la guerre reprendra.", "Ministère des Affaires étrangères de Kord", "dilemme", "Les sanctions se négocient avec la paix. Le faux dilemme reste du chantage."]
         ],
         politique: [
           ["Selon nos informations, la paix a été obtenue malgré Frankia, pas grâce à elle.", "Romain Sallès", "autorite", "L’aide défensive a fait partie du rapport de forces. L’affirmation sert le parti."],

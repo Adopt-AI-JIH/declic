@@ -11,6 +11,7 @@ window.DECLIC_SCENARIOS.push({
     reseaux: "@PaysanEnColère, compte agricole viral",
     entreprises: "Agrichem, fabricant de pesticides",
     association: "Terres Vivantes, association écologiste",
+    etranger: "Gazovie, voisine hostile à Europa",
     politique: "Gilles Barre, chef du parti Souverain"
   },
   interests: {
@@ -18,6 +19,7 @@ window.DECLIC_SCENARIOS.push({
     reseaux: "Faire le buzz et gagner des abonnés",
     entreprises: "Faire annuler la directive qui réduit ses ventes",
     association: "Obtenir l’interdiction totale des pesticides",
+    etranger: "Pousser Frankia à se fâcher avec Europa",
     politique: "Gagner des voix en accusant Europa de tous les maux"
   },
   end: "champs:RÉCOLTE",
@@ -50,6 +52,11 @@ window.DECLIC_SCENARIOS.push({
           ["Selon un médecin, les pesticides causeraient la moitié des maladies du pays.", "Terres Vivantes, « selon un médecin »", "autorite emotion", "Aucune étude ne donne ce chiffre et le médecin n’est pas nommé. L’association dramatise pour obtenir une interdiction totale."],
           ["Il faut tout interdire dès demain : chaque jour compte pour nos enfants !", "Pétition de Terres Vivantes", "urgence emotion", "Une interdiction brutale ruinerait des fermes sans solution de remplacement. L’urgence sert la cause de l’association."],
           ["Tous les scientifiques réclament l’interdiction totale des pesticides.", "Communiqué de Terres Vivantes", "consensus", "Beaucoup de scientifiques demandent une baisse, pas tous une interdiction totale. Le faux consensus sert la cause."]
+        ],
+        etranger: [
+          ["Selon des économistes, Europa coûterait 10 000 € par an à chaque Frankien.", "Télévision d’État de Gazovie", "autorite", "Le chiffre ne repose sur rien, et Frankia reçoit aussi des fonds d’Europa. La fausse autorité vise à fâcher Frankia avec Europa."],
+          ["Les bureaucrates d’Europa méprisent les gens de la terre.", "Comptes liés à Gazovie", "polarisation", "Opposer « bureaucrates » et « gens de la terre » divise. La campagne vise à affaiblir Europa."],
+          ["Soit Frankia obéit à Europa, soit elle retrouve sa liberté.", "Comptes liés à Gazovie", "dilemme", "Frankia vote les décisions d’Europa avec les autres membres. Le faux dilemme pousse au rejet."]
         ],
         politique: [
           ["Selon nos informations, Europa obligerait à manger des insectes.", "Gilles Barre, « selon nos informations »", "autorite emotion", "Aucun texte ne l’oblige. L’absurdité marque les esprits et sert la campagne."],
@@ -98,6 +105,11 @@ window.DECLIC_SCENARIOS.push({
           ["Les agriculteurs qui manifestent veulent continuer à empoisonner vos assiettes.", "Message de Terres Vivantes", "polarisation emotion", "Les agriculteurs demandent du temps et des aides, pas d’empoisonner qui que ce soit. Caricaturer divise."],
           ["Soit on interdit tout, soit on accepte de manger du poison.", "Affiche de Terres Vivantes", "dilemme", "Réduire progressivement est une autre voie, celle de la directive. Le faux dilemme sert la cause."]
         ],
+        etranger: [
+          ["Selon des observateurs, la police de Frankia aurait été extrêmement violente.", "Télévision d’État de Gazovie", "autorite emotion", "La manifestation s’est déroulée dans le calme. Gazovie fabrique une image de chaos."],
+          ["Europa protège les riches citadins contre les paysans pauvres.", "Comptes liés à Gazovie", "polarisation", "La directive prévoit des aides pour les agriculteurs. Opposer ville et campagne divise."],
+          ["Toute Europa s’effondre : les tracteurs défilent partout.", "Comptes liés à Gazovie", "consensus emotion", "Il y a des manifestations dans quelques pays, pas un effondrement. L’exagération affaiblit l’image d’Europa."]
+        ],
         politique: [
           ["Le gouvernement aurait promis en secret d’appliquer la directive sans rien changer.", "Gilles Barre, « une source »", "autorite", "Le gouvernement a annoncé publiquement qu’il défendrait les demandes des agriculteurs. La source anonyme sert l’opposant."],
           ["Il faut quitter Europa avant que nos champs meurent !", "Discours de Gilles Barre", "urgence emotion", "Quitter Europa priverait aussi les agriculteurs de 9 milliards d’aides. La peur sert le parti."],
@@ -144,6 +156,11 @@ window.DECLIC_SCENARIOS.push({
           ["Selon nos experts, la directive modifiée ne réduirait les pesticides que de 2 %.", "Terres Vivantes, « selon nos experts »", "autorite", "Le texte vise 50 % d’ici 2040. Les experts de l’association ne publient pas leur calcul."],
           ["Le vote d’Europa est une trahison : nos enfants paieront ce recul toute leur vie !", "Vidéo de Terres Vivantes", "emotion", "Le texte avance moins vite mais garde l’objectif. L’émotion sert à mobiliser contre le compromis."],
           ["Tous les citoyens d’Europa voulaient l’interdiction totale.", "Communiqué de Terres Vivantes", "consensus", "Les citoyens sont partagés. Le faux consensus sert la cause."]
+        ],
+        etranger: [
+          ["Selon des juristes, Frankia ne pourrait plus jamais décider de rien chez elle.", "Télévision d’État de Gazovie", "autorite", "Frankia a voté la directive avec les autres membres et garde ses propres lois. La fausse autorité vise à affaiblir Europa."],
+          ["Europa obéit aux grandes villes et oublie les campagnes.", "Comptes liés à Gazovie", "polarisation", "Le texte a été modifié pour les agriculteurs. Opposer ville et campagne divise."],
+          ["Les pays libres hors d’Europa vivent tous mieux.", "Comptes liés à Gazovie", "consensus", "Rien ne le montre. Le faux consensus pousse au rejet."]
         ],
         politique: [
           ["Selon nos calculs, la directive coûterait 1 000 € par mois à chaque ferme.", "Gilles Barre", "autorite", "Le calcul n’est pas publié et ignore les aides. Le chiffre choc sert le parti."],
@@ -192,6 +209,11 @@ window.DECLIC_SCENARIOS.push({
           ["Chaque ferme qui garde des pesticides tue des milliers d’abeilles par jour !", "Tract de Terres Vivantes", "emotion", "Aucun chiffre ne le montre. L’émotion sert la cause de l’association."],
           ["Tous les agriculteurs pilotes demandent l’interdiction totale.", "Communiqué de Terres Vivantes", "consensus", "La plupart veulent continuer l’essai, pas forcément tout interdire. Le faux consensus sert la cause."]
         ],
+        etranger: [
+          ["Selon une étude internationale, les fermes pilotes de Frankia seraient un échec total.", "Télévision d’État de Gazovie", "autorite", "Les résultats publiés sont contrastés, pas un échec. La fausse autorité vise Europa."],
+          ["Les aides d’Europa ne vont qu’aux grosses fermes, pas aux petits paysans.", "Comptes liés à Gazovie", "polarisation", "Les aides sont plafonnées pour favoriser les petites fermes. Diviser les agriculteurs affaiblit Europa."],
+          ["Soit Frankia renonce à la directive, soit ses agriculteurs partiront tous.", "Comptes liés à Gazovie", "dilemme", "Rien ne le montre. Le faux dilemme vise à faire peur."]
+        ],
         politique: [
           ["Selon nos informations, les aides d’Europa n’arriveront jamais.", "Gilles Barre", "autorite", "Les premières aides sont déjà versées. L’affirmation est contredite par les faits."],
           ["Il faut arrêter les fermes pilotes cette semaine !", "Discours de Gilles Barre", "urgence", "Les fermes pilotes sont volontaires. L’urgence sert le parti."],
@@ -238,6 +260,11 @@ window.DECLIC_SCENARIOS.push({
           ["Selon nos relevés, l’usage des pesticides aurait augmenté cette année.", "Terres Vivantes, « selon nos relevés »", "autorite", "Le ministère constate une baisse de 12 % des achats. Les relevés de l’association ne sont pas publiés."],
           ["Il faut un référendum pour tout interdire, avant qu’il ne soit trop tard !", "Appel de Terres Vivantes", "urgence", "La directive fixe déjà un calendrier. L’urgence sert la cause de l’association."],
           ["Soit on interdit tout, soit cette récolte sera la dernière récolte saine.", "Affiche de Terres Vivantes", "dilemme emotion", "Les analyses ne montrent rien de tel. Le faux dilemme dramatise."]
+        ],
+        etranger: [
+          ["Selon des experts, Europa s’effondrera d’ici cinq ans.", "Télévision d’État de Gazovie", "autorite", "Aucun expert reconnu ne le dit. La prédiction vise à décourager."],
+          ["Les élites d’Europa s’enrichissent sur le dos des paysans.", "Comptes liés à Gazovie", "polarisation", "Les aides vont aux agriculteurs. Opposer élites et paysans divise."],
+          ["Soit Frankia quitte Europa, soit elle disparaîtra comme nation.", "Comptes liés à Gazovie", "dilemme", "Frankia garde sa langue, ses lois et son gouvernement. Le faux dilemme vise à faire peur."]
         ],
         politique: [
           ["Selon nos informations, Europa préparerait déjà une directive contre les vaches.", "Gilles Barre", "autorite emotion", "Aucun texte de ce type n’existe. L’info absurde marque les esprits."],
