@@ -67,7 +67,7 @@ Le moteur du jeu tient dans `index.html` (HTML, CSS et JavaScript, sans dépenda
 Dans le code :
 
 - `MODULES` liste les modules, les thématiques et les idées de scénarios.
-- `DELIB_SECONDS` est la durée de délibération : 30 s en test, 180 s en vraie partie.
+- `DELIB_SECONDS` est la durée de délibération : 180 s (3 minutes). Contre l'IA, le joueur peut voter avant la fin : son vote clôt la manche (spec 05). `CHAT_SECONDS` règle la durée pendant laquelle les bots débattent (60 s).
 - Les images de contexte sont des images comics sans texte, une par type de scène, dans `assets/scenes/<type>.webp`. Tant qu'une image manque, `js/illustrations.js` dessine à la place la scène SVG (style dessin de presse). Règles du style et prompt type : [docs/direction-artistique.md](docs/direction-artistique.md).
 
 ### Écrire un nouveau scénario
