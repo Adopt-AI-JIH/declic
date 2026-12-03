@@ -68,7 +68,7 @@ Dans le code :
 
 - `MODULES` liste les modules, les thématiques et les idées de scénarios.
 - `DELIB_SECONDS` est la durée de délibération : 30 s en test, 180 s en vraie partie.
-- `js/illustrations.js` dessine les illustrations de contexte (scènes SVG réutilisables, style dessin de presse). Règles du style : [docs/direction-artistique.md](docs/direction-artistique.md).
+- Les images de contexte sont des images comics sans texte, une par type de scène, dans `assets/scenes/<type>.webp`. Tant qu'une image manque, `js/illustrations.js` dessine à la place la scène SVG (style dessin de presse). Règles du style et prompt type : [docs/direction-artistique.md](docs/direction-artistique.md).
 
 ### Écrire un nouveau scénario
 

@@ -1,5 +1,7 @@
 # Direction artistique des illustrations de contexte
 
+> **Depuis la spec 04**, l'image de chaque manche est une **image comics** (voir la section 9). Le jeu l'affiche si le fichier `assets/scenes/<type>.webp` existe. Sinon, il affiche l'illustration SVG décrite ci-dessous, qui sert donc de secours.
+
 Les illustrations qui ouvrent chaque manche sont générées en SVG par `js/illustrations.js`, sans aucune image externe. Elles suivent un style d'**illustration éditoriale en ligne claire** : celui des dessins de presse et des couvertures de magazine, avec des aplats, un trait fin, peu de couleurs et une lumière très travaillée.
 
 Ce document fixe les règles du style. Toute nouvelle scène, ou toute retouche, doit les respecter.
@@ -96,3 +98,49 @@ Un type inconnu affiche une rue de ville par défaut (`ville`).
 3. Pour vérifier une scène, ouvrez le jeu puis tapez dans la console du navigateur :
    `document.getElementById("app").innerHTML = '<div class="scene">' + sceneSVG("usine:TEST") + '</div>'`
 4. Relisez-la en la comparant aux règles ci-dessus (trait, palette, accent unique, grain, composition), puis lancez `node scripts/validate.mjs`.
+
+## 9. Images comics (spec 04)
+
+La direction artistique des écrans de jeu remplace l'illustration SVG par une **image comics** : une seule image par type de scène, réutilisée par toutes les manches de ce type. Le scénario aléatoire est couvert lui aussi.
+
+### Fichiers attendus
+
+Chaque image se dépose dans `assets/scenes/`, avec pour nom exact le type de scène suivi de `.webp`. Il n'y a rien d'autre à modifier : le jeu la trouve tout seul.
+
+| Fichier | Scène à dessiner |
+| --- | --- |
+| `annonce.webp` | promenade en bord de mer, projet d'éoliennes au large |
+| `inauguration.webp` | éoliennes qui tournent, fanions, foule de dos |
+| `tempete.webp` | mer déchaînée, pluie, pale d'éolienne arrachée, témoin sur le quai |
+| `reunion.webp` | salle municipale au crépuscule, estrade, public agité |
+| `campagne.webp` | mur d'affiches électorales (sans texte lisible), bureau de vote |
+| `mairie.webp` | place, façade d'hôtel de ville, platanes |
+| `ecole.webp` | école en brique, grille, parents et enfants |
+| `usine.webp` | usine à toits en dents de scie, cheminées, grillage, ouvriers |
+| `riviere.webp` | berge, roseaux, poissons morts, pêcheur |
+| `ecrans.webp` | salon de nuit, ville allumée, téléphone qui brille |
+| `carte.webp` | salle de crise, grande carte murale de deux pays |
+| `parlement.webp` | colonnade, coupole, drapeaux |
+| `champs.webp` | champs en perspective, tracteurs |
+| `tv.webp` | salon du soir, journal télévisé à l'écran |
+| `hopital.webp` | façade d'hôpital, ambulance |
+| `alerte.webp` | salle informatique sombre, écran géant rouge, cadenas |
+| `frontiere.webp` | route, poste-frontière, familles avec valises |
+| `ville.webp` | rue de ville (scène par défaut) |
+
+### Règles du style
+
+- **Comics encré :** contours noirs épais, trame de points (benday), couleurs saturées.
+- **Lumière dramatique :** contre-jours, flammes, néons, gyrophares.
+- **Aucun texte dans l'image :** ni enseigne lisible, ni bulle, ni bandeau, ni logo. Le jeu affiche déjà le titre et le contexte à côté.
+- **Personnages crédibles et variés** en âge, en couleur de peau et en style. Pas de visage de personne réelle, pas de marque réelle.
+- **Format :**
+  - paysage 4:3, environ 1200 × 900 px ;
+  - WebP de moins de 250 Ko ;
+  - le sujet principal au centre, car l'image peut être recadrée légèrement.
+
+### Prompt type (générateur d'images)
+
+> Illustration de bande dessinée style comics américain moderne, encrage noir épais, trame de points visible, couleurs saturées, éclairage dramatique. Scène : *[description de la ligne du tableau]*, dans un pays européen fictif. Plan large cinématographique, personnages vus de trois quarts. **Aucun texte, aucune lettre, aucun panneau lisible, aucune bulle.** Format paysage 4:3.
+
+Avant de déposer une image, vérifiez qu'aucune lettre n'y apparaît : les générateurs en ajoutent souvent sur les panneaux. Ouvrez ensuite le jeu et lancez une manche de cette scène.
