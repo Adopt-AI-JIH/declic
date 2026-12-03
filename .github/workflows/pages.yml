@@ -36,6 +36,8 @@ jobs:
             if [ -d "$dir" ]; then cp -r "$dir" _site/; fi
           done
           touch _site/.nojekyll
+          # Version dans les adresses des scripts et images : évite qu'un navigateur garde un ancien fichier en cache
+          bash scripts/versionner-fichiers.sh _site/index.html "${GITHUB_SHA::8}"
 
       - name: Publier sur la branche gh-pages (en préservant pr-preview/)
         uses: JamesIves/github-pages-deploy-action@v4
@@ -68,6 +70,8 @@ jobs:
               if [ -d "$dir" ]; then cp -r "$dir" _site/; fi
             done
             touch _site/.nojekyll
+            # Version dans les adresses des scripts et images (voir scripts/versionner-fichiers.sh)
+            bash scripts/versionner-fichiers.sh _site/index.html "${GITHUB_SHA::8}"
           fi
 
       - name: Déployer ou nettoyer la preview sur gh-pages/pr-preview/

@@ -40,6 +40,7 @@ Avant d'écrire ou de modifier du code :
 
 - **Zéro dépendance externe / zéro étape de build** : le jeu doit rester ouvrable directement dans un navigateur (`index.html`) et déployable tel quel sur GitHub Pages.
 - **Chemins relatifs obligatoires** : ne jamais utiliser de chemin commençant par `/` (ex. écrire `scenarios/mon-scenario.js`, jamais `/scenarios/mon-scenario.js`) pour garantir le fonctionnement des previews PR dans `/declic/pr-preview/pr-<N>/`.
+- **Pas de numéro de version à la main dans les liens** : au déploiement, `scripts/versionner-fichiers.sh` ajoute automatiquement `?v=<commit>` aux scripts de `js/` et `scenarios/` et aux images de `assets/` (pour éviter qu'un navigateur garde un ancien fichier en cache). Dans `index.html`, écrire simplement `<script src="js/mon-fichier.js"></script>`.
 - **Modifications chirurgicales dans `index.html`** : `index.html` est un fichier central partagé par toute l'équipe. Ne jamais le réécrire intégralement ni reformater des sections non concernées par la tâche.
 - **Scénarios (`scenarios/*.js`)** :
   - Respecter exactement le format décrit dans `specs/00-invariants.md` et `README.md`.
