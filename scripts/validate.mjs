@@ -226,6 +226,7 @@ if (errors.length === 0) {
             try {
               useScenario(sc.id);
               S.module = sc.module;
+              S.choice = sc.id;
               startGame();
               render();
               if (!document.getElementById("app").innerHTML.trim()) {
@@ -236,8 +237,32 @@ if (errors.length === 0) {
             }
           }
         }
+        // Bouton « Scénario aléatoire » : chaque module doit produire des affaires valides et jouables
+        const genProblems = [];
+        if (typeof window.DECLIC_GENERATE === "function" && typeof findScenario === "function") {
+          for (const m of MODULES) {
+            for (let k = 0; k < 25; k++) {
+              const id = "gen-" + m.id + "-test" + k;
+              try {
+                const sc = findScenario(id);
+                if (!sc) { genProblems.push(id + " : scénario non généré"); continue; }
+                for (const p of checkScenarios([sc])) genProblems.push(p);
+                if (/undefined|NaN|\\{\\w+\\}/.test(JSON.stringify(sc))) {
+                  genProblems.push(id + " : texte incomplet (undefined, NaN ou {balise} restante)");
+                }
+                S.module = m.id;
+                S.choice = id;
+                startGame();
+                render();
+              } catch (e) {
+                genProblems.push(id + " : " + e.message);
+              }
+            }
+          }
+        }
         return {
           count: SCENARIOS.length,
+          genProblems,
           problems,
           dupes,
           badScenes,
@@ -252,9 +277,12 @@ if (errors.length === 0) {
       fail(checkResult.fatal);
     } else {
       scenariosCount = checkResult.count;
-      const expectedCount = diskScenarios.length + 1; // +1 pour le scénario intégré dans index.html
+      const expectedCount = diskScenarios.length; // tous les scénarios vivent dans scenarios/*.js (spec 02)
       if (scenariosCount !== expectedCount) {
-        fail(`Nombre de scénarios chargés (${scenariosCount}) différent du nombre attendu (${expectedCount} = 1 intégré + ${diskScenarios.length} fichiers).`);
+        fail(`Nombre de scénarios chargés (${scenariosCount}) différent du nombre de fichiers scenarios/*.js (${expectedCount}).`);
+      }
+      for (const g of checkResult.genProblems) {
+        fail(`Scénario aléatoire — ${g}`);
       }
       for (const p of checkResult.problems) {
         fail(`checkScenarios() : ${p}`);
