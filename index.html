@@ -7,7 +7,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Rajdhani:wght@500;600;700&family=Orbitron:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,700&family=Playfair+Display:wght@900&family=IBM+Plex+Mono:wght@400;500&family=Rajdhani:wght@500;600;700&display=swap">
 <style>
 /* Layout : un plateau de jeu cartoon. Tableau des scores en haut, une phase de jeu à la fois, scènes illustrées.
    Look volontairement unique (clair, contours encrés façon BD) : un seul thème, couleurs toutes explicites. */
@@ -182,166 +182,196 @@ details summary { cursor: pointer; font-family: var(--f-display); font-weight: 6
 .scen b { font-family: var(--f-display); font-weight: 600; font-size: 1.05rem; }
 .scen .d { font-size: .86rem; color: var(--muted); }
 .scen[aria-pressed="true"] { background: #fff6cc; box-shadow: 0 0 0 4px var(--sun), var(--pop); }
-body.hud .scen { position: relative; background: var(--h-panel); border: 1px solid var(--h-line); border-radius: 2px; box-shadow: inset 0 0 24px rgba(127, 212, 255, .06); color: var(--h-text); }
-body.hud .scen b { font-family: var(--f-title); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--h-bright); font-size: .92rem; }
-body.hud .scen .eyebrow { color: var(--h-cyan); }
-body.hud .scen .d { color: var(--h-dim); }
-body.hud .scen:hover { border-color: var(--h-cyan); }
-body.hud .scen[aria-pressed="true"] { background: linear-gradient(180deg, rgba(127, 212, 255, .22), rgba(127, 212, 255, .06)); border-color: var(--h-cyan); box-shadow: 0 0 18px rgba(127, 212, 255, .35); }
-body.hud .scen.random { border-style: dashed; }
 @media (max-width: 520px) { .tabs { grid-template-columns: 1fr; } }
 
-/* Écran de démarrage : interface HUD « guerre de l'information » (bleu nuit, lignes lumineuses, cadres à crochets) */
-body.hud {
-  --h-bg: #05111f; --h-panel: rgba(8, 30, 54, .72); --h-line: rgba(127, 212, 255, .45); --h-cyan: #7fd4ff; --h-bright: #d9f6ff; --h-text: #cfe6f5; --h-dim: #7e9bb3;
-  --f-hud: "Rajdhani", "Segoe UI", system-ui, sans-serif; --f-title: "Orbitron", "Rajdhani", sans-serif;
-  color-scheme: dark; color: var(--h-text); font-family: var(--f-hud); font-size: 16.5px;
-  background:
-    radial-gradient(ellipse 90% 60% at 60% 10%, rgba(46, 120, 190, .35), transparent 70%),
-    repeating-linear-gradient(0deg, rgba(127, 212, 255, .045) 0 1px, transparent 1px 40px),
-    repeating-linear-gradient(90deg, rgba(127, 212, 255, .045) 0 1px, transparent 1px 40px),
-    linear-gradient(180deg, #0a2340, var(--h-bg) 60%);
-  background-attachment: fixed;
+/* Thème Déclic (spec 03) : bleu nuit, carte et réseau en filigrane, cartes en dégradé ardoise → bleu, accent orange.
+   Remplace l'interface HUD de la spec 01. Polices : Playfair Display (logo), Urbanist (texte). */
+body.dk {
+  --d-bg: #0f172a; --d-panel: rgba(30, 41, 59, .86); --d-line: rgba(148, 163, 184, .24); --d-acc: #f59e0b; --d-acc-2: #fbbf24;
+  --d-text: #e2e8f0; --d-bright: #f8fafc; --d-dim: #a9b6c8;
+  --d-grad: linear-gradient(90deg, rgba(89, 95, 109, .96), rgba(15, 61, 86, .96));
+  --f-display: "Urbanist", "Segoe UI", system-ui, sans-serif; --f-body: "Urbanist", "Segoe UI", system-ui, sans-serif; --f-logo: "Playfair Display", Georgia, serif;
+  color-scheme: dark; color: var(--d-text); font-size: 17px; padding: 0;
+  background: var(--d-bg) url("assets/fond-reseau.svg") center / cover fixed;
 }
-body.hud::after { content: ""; position: fixed; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .12) 0 1px, transparent 1px 3px); }
-body.hud .hero { position: relative; min-height: 340px; display: grid; align-items: center; overflow: hidden; border: 1px solid var(--h-line); background: linear-gradient(100deg, rgba(5, 17, 31, .9) 30%, rgba(5, 17, 31, .2)); padding: 34px clamp(18px, 4vw, 44px); }
-body.hud .globe { position: absolute; right: -40px; top: -20px; width: min(760px, 110%); height: auto; opacity: .95; }
-body.hud .hero-txt { position: relative; display: grid; gap: 10px; justify-items: start; max-width: 600px; }
-body.hud .hud-tag { background: #0b0f14; color: #fff; font-family: var(--f-title); font-weight: 700; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; padding: 4px 10px; border-left: 3px solid var(--h-cyan); }
-body.hud .hero h1 { display: grid; gap: 6px; justify-items: start; font-family: var(--f-title); text-transform: uppercase; letter-spacing: .04em; line-height: 1; }
-body.hud .hero h1 span { background: #fff; color: #0b1a2b; padding: 8px 14px 6px; }
-body.hud .hero .t1 { font-weight: 800; font-size: clamp(2rem, 6vw, 3.4rem); }
-body.hud .hero .t2 { font-weight: 500; font-size: clamp(1.4rem, 4vw, 2.3rem); background: rgba(255, 255, 255, .92); }
-body.hud .hud-sub { background: rgba(11, 15, 20, .85); color: #fff; font-weight: 600; font-size: 1.15rem; padding: 5px 12px; border-left: 3px solid var(--h-cyan); }
-body.hud .seal { font-family: var(--f-mono); color: var(--h-dim); font-size: .74rem; }
-body.hud .reticle { position: absolute; right: clamp(12px, 3vw, 34px); bottom: 18px; width: clamp(96px, 16vw, 150px); }
-body.hud .hud-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; display: flex; gap: 6px; }
-body.hud .hud-bar span { flex: 1; background: linear-gradient(90deg, transparent, var(--h-cyan), transparent); opacity: .6; animation: hudscan 3.5s linear infinite; }
-body.hud .hud-bar span:nth-child(2) { animation-delay: -1.2s; } body.hud .hud-bar span:nth-child(3) { animation-delay: -2.4s; }
-@keyframes hudscan { 0%, 100% { opacity: .15; } 50% { opacity: .8; } }
-body.hud .spin { transform-origin: 80px 80px; animation: hudspin 14s linear infinite; }
-@keyframes hudspin { to { transform: rotate(360deg); } }
-body.hud .pulse, body.hud .nd { animation: hudpulse 2.6s ease-in-out infinite; }
-body.hud .lk { animation: hudlink 3s ease-in-out infinite; }
-@keyframes hudpulse { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
-@keyframes hudlink { 0%, 100% { stroke-opacity: .25; } 50% { stroke-opacity: .85; } }
-@media (prefers-reduced-motion: reduce) { body.hud .spin, body.hud .pulse, body.hud .nd, body.hud .lk, body.hud .hud-bar span { animation: none; } }
+body.dk :focus-visible { outline: 3px solid var(--d-acc); outline-offset: 3px; }
+body.dk .wrap { max-width: 1100px; padding: 0 max(16px, env(safe-area-inset-right, 0px)) 56px max(16px, env(safe-area-inset-left, 0px)); }
+body.dk .wrap.bleed { max-width: none; padding: 0; gap: 0; }
 
-/* Cadres HUD : fond translucide, filet cyan, crochets aux 4 coins */
-body.hud .panel, body.hud .tab, body.hud .module, body.hud .pick { position: relative; background: var(--h-panel); border: 1px solid var(--h-line); border-radius: 2px; box-shadow: inset 0 0 24px rgba(127, 212, 255, .06); color: var(--h-text); backdrop-filter: blur(3px); }
-body.hud .panel::before, body.hud .tab::before, body.hud .module::before, body.hud .pick::before {
-  content: ""; position: absolute; inset: -3px; pointer-events: none; --k: var(--h-cyan);
-  background:
-    linear-gradient(var(--k), var(--k)) top left / 16px 2px no-repeat, linear-gradient(var(--k), var(--k)) top left / 2px 16px no-repeat,
-    linear-gradient(var(--k), var(--k)) top right / 16px 2px no-repeat, linear-gradient(var(--k), var(--k)) top right / 2px 16px no-repeat,
-    linear-gradient(var(--k), var(--k)) bottom left / 16px 2px no-repeat, linear-gradient(var(--k), var(--k)) bottom left / 2px 16px no-repeat,
-    linear-gradient(var(--k), var(--k)) bottom right / 16px 2px no-repeat, linear-gradient(var(--k), var(--k)) bottom right / 2px 16px no-repeat;
+/* Logo « Déclic » : le point est un petit interrupteur à pastille orange */
+.logo { display: inline-grid; justify-items: start; gap: 2px; background: none; border: 0; padding: 0; color: inherit; text-align: left; }
+.logo .word { font-family: var(--f-logo); font-weight: 900; font-size: 3.6rem; line-height: .92; letter-spacing: -.01em; display: inline-flex; align-items: baseline; }
+.logo .pill { display: inline-block; width: .5em; height: .25em; border-radius: 99px; background: currentColor; margin-left: .05em; position: relative; }
+.logo .pill::after { content: ""; position: absolute; right: .035em; top: 50%; width: .18em; height: .18em; border-radius: 50%; background: var(--d-acc); transform: translateY(-50%); }
+.logo small { font-family: var(--f-body); font-weight: 500; font-size: .84rem; letter-spacing: .01em; }
+
+/* Interrupteur : pilule blanche, pastille orange à droite quand l'option est choisie */
+.toggle { --w: 108px; --h: 54px; --p: 6px; width: var(--w); height: var(--h); border-radius: 99px; background: #f8fafc; position: relative; flex: none; box-shadow: inset 0 1px 3px rgba(15, 23, 42, .3); }
+.toggle::after { content: ""; position: absolute; top: var(--p); left: var(--p); width: calc(var(--h) - 2 * var(--p)); height: calc(var(--h) - 2 * var(--p)); border-radius: 50%; background: var(--d-acc); box-shadow: 0 1px 3px rgba(0, 0, 0, .3); transition: transform .28s cubic-bezier(.3, 1.4, .5, 1); }
+.toggle.on::after { transform: translateX(calc(var(--w) - var(--h))); }
+.toggle.sm { --w: 84px; --h: 42px; --p: 5px; }
+.toggle.xs { --w: 52px; --h: 28px; --p: 4px; }
+.pick .toggle.on::after { animation: knob-in .28s cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes knob-in { from { transform: translateX(0); } }
+
+/* Page d'accueil : barre blanche (logo, drapeaux, menu) */
+.topbar { background: #f4f6f8; color: #0f172a; display: flex; align-items: center; flex-wrap: wrap; gap: 14px clamp(20px, 7vw, 100px); padding: 10px clamp(16px, 2vw, 24px); min-height: 92px; }
+.flags { display: flex; gap: 14px; }
+.flag { width: 46px; height: 46px; border-radius: 50%; padding: 0; border: 0; overflow: hidden; background: #fff; box-shadow: 0 1px 3px rgba(15, 23, 42, .3); transition: transform .15s, box-shadow .15s; }
+.flag svg { width: 100%; height: 100%; display: block; }
+.flag:hover { transform: scale(1.06); }
+.flag[aria-pressed="false"] { opacity: .8; }
+.flag[aria-pressed="false"]:hover { opacity: 1; }
+.nav { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; }
+.nav button { background: none; border: 0; border-left: 2px solid #0f172a; font-family: var(--f-body); font-weight: 700; font-size: 1.32rem; color: #0f172a; padding: 2px clamp(12px, 2vw, 27px); line-height: 1.7; }
+.nav button:first-child { border-left: 0; }
+.nav button:hover { text-decoration: underline 3px var(--d-acc); text-underline-offset: 8px; }
+
+/* Page d'accueil : panneau de bienvenue et cartes Jeu virtuel / Jeu physique */
+.welcome { display: grid; width: 100%; grid-template-columns: minmax(0, 1.13fr) minmax(0, 1fr); gap: clamp(24px, 7.6vw, 104px); max-width: 1366px; margin: 0 auto; padding: 52px clamp(16px, 4.6vw, 63px) 64px; }
+.intro { background: rgba(30, 41, 59, .88); border-radius: 12px; padding: 34px 28px; font-size: clamp(1.15rem, 1.9vw, 1.62rem); line-height: 1.36; color: var(--d-bright); display: grid; gap: 1.25em; align-content: start; }
+.intro strong { font-weight: 700; color: var(--d-bright); }
+.formats { display: grid; gap: 20px; }
+.fmt, .modcard, .bigbtn { background: var(--d-grad); border: 0; color: var(--d-bright); font-family: var(--f-body); transition: filter .15s, transform .15s; }
+.fmt:hover, .modcard:hover, .bigbtn:hover:not([aria-disabled="true"]) { filter: brightness(1.12); }
+.fmt { border-radius: 10px; display: grid; justify-items: center; align-content: center; gap: 22px; padding: 28px 30px; text-align: center; min-height: 230px; }
+.fmt b { font-weight: 800; font-size: clamp(1.8rem, 3vw, 2.6rem); text-transform: uppercase; letter-spacing: .01em; line-height: 1; text-shadow: 0 2px 4px rgba(0, 0, 0, .35); }
+.fmt i { font-size: clamp(1rem, 1.5vw, 1.22rem); max-width: 34ch; line-height: 1.35; }
+
+/* Pages intérieures : en-tête logo + icône maison */
+.pagehead { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 18px clamp(16px, 2vw, 28px) 0; color: var(--d-bright); }
+.pagehead .logo .word { font-size: 2.9rem; }
+.pagehead .logo small { text-transform: uppercase; font-size: .98rem; letter-spacing: .02em; }
+.wrap:not(.bleed) .pagehead { padding-inline: 0; }
+.homebtn { background: none; border: 0; color: var(--d-bright); width: 46px; height: 46px; padding: 3px; border-radius: 8px; }
+.homebtn:hover { color: var(--d-acc); }
+.homebtn svg { width: 100%; height: 100%; display: block; }
+.page { width: 100%; max-width: 1366px; margin: 0 auto; padding: 30px clamp(16px, 4.7vw, 65px) 64px; display: grid; gap: 28px; }
+
+/* Choix du module */
+.modcards { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 6.7vw, 92px); }
+.modcard { border-radius: 10px; display: grid; justify-items: center; align-content: start; gap: 22px; padding: 38px clamp(18px, 3vw, 34px) 16px; text-align: center; min-height: 420px; }
+.modcard h2 { font-family: var(--f-body); font-weight: 700; font-size: clamp(1.7rem, 2.7vw, 2.3rem); line-height: 1.15; color: var(--d-bright); }
+.modcard p { font-size: clamp(1.1rem, 1.8vw, 1.55rem); line-height: 1.38; max-width: 27ch; }
+.modcard strong { font-size: clamp(1.05rem, 1.7vw, 1.45rem); font-weight: 700; max-width: 25ch; line-height: 1.38; }
+.modcard .toggle { margin-top: auto; }
+.bigbtns { display: grid; gap: 16px; justify-items: center; }
+.bigbtn { width: min(532px, 100%); border-radius: 6px; font-weight: 800; font-size: clamp(1.5rem, 3vw, 2.5rem); text-transform: uppercase; letter-spacing: .02em; padding: 2px 16px; line-height: 1.5; text-shadow: 0 2px 4px rgba(0, 0, 0, .35); }
+.bigbtn.go { box-shadow: 0 0 0 3px var(--d-acc); }
+.bigbtn[aria-disabled="true"], .bigbtn:disabled { opacity: .55; cursor: not-allowed; }
+.hint { color: var(--d-acc-2); font-weight: 700; min-height: 1.5em; text-align: center; }
+
+/* Choix du scénario et du pôle */
+.pagetitle { display: grid; gap: 6px; justify-items: start; }
+.pagetitle h1 { font-family: var(--f-body); font-weight: 800; font-size: clamp(1.8rem, 3.4vw, 2.6rem); color: var(--d-bright); }
+.backlink { background: none; border: 0; padding: 4px 0; color: var(--d-dim); font-weight: 700; font-size: 1rem; }
+.backlink:hover { color: var(--d-bright); }
+body.dk .scen-grid { grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 18px; }
+body.dk .scen { background: var(--d-grad); border: 0; border-radius: 10px; box-shadow: none; color: var(--d-bright); padding: 18px 20px; gap: 8px; transition: filter .15s, transform .15s; }
+body.dk .scen:hover { filter: brightness(1.12); transform: translateY(-2px); }
+body.dk .scen .eyebrow { color: var(--d-acc-2); }
+body.dk .scen b { font-family: var(--f-body); font-weight: 800; font-size: 1.3rem; line-height: 1.15; }
+body.dk .scen .d { color: #dbe3ee; font-size: 1rem; }
+body.dk .scen.random { background: linear-gradient(90deg, rgba(120, 72, 6, .92), rgba(15, 61, 86, .96)); outline: 2px dashed var(--d-acc); outline-offset: -7px; }
+body.dk .scen[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--d-acc); }
+.recap { background: var(--d-panel); border-left: 4px solid var(--d-acc); border-radius: 8px; padding: 14px 18px; display: grid; gap: 4px; }
+.recap b { font-size: 1.25rem; color: var(--d-bright); }
+body.dk .pick-grid { grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 16px; }
+body.dk .pick { background: var(--d-grad); border: 0; border-radius: 10px; box-shadow: none; color: var(--d-bright); padding: 16px 18px; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; column-gap: 14px; transition: filter .15s; }
+body.dk .pick:hover { filter: brightness(1.12); }
+body.dk .pick .avatar { width: 44px; height: 44px; }
+body.dk .pick .t { display: grid; gap: 2px; color: var(--d-bright); font-size: 1rem; }
+body.dk .pick b { font-family: var(--f-body); font-weight: 800; font-size: 1.2rem; }
+body.dk .pick .t span { font-size: .92rem; color: #dbe3ee; }
+body.dk .pick[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--d-acc); }
+
+/* Petit message « bientôt disponible » */
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 10; max-width: calc(100vw - 32px); background: #f8fafc; color: #0f172a; border-left: 6px solid var(--d-acc); border-radius: 8px; padding: 12px 18px; font-weight: 700; box-shadow: 0 10px 30px rgba(0, 0, 0, .4); animation: toast-in .2s ease; }
+@keyframes toast-in { from { opacity: 0; transform: translate(-50%, 10px); } }
+
+/* Écrans de jeu : même charte (panneaux sombres arrondis, accent orange, couleurs des pôles inchangées) */
+body.dk h1, body.dk h2, body.dk h3 { color: var(--d-bright); font-family: var(--f-display); font-weight: 800; }
+body.dk .eyebrow { color: var(--d-acc-2); font-family: var(--f-display); font-weight: 700; letter-spacing: .08em; }
+body.dk .muted, body.dk .seal { color: var(--d-dim); }
+body.dk .lead, body.dk .brief { color: var(--d-text); }
+body.dk strong { color: var(--d-bright); }
+body.dk .panel { background: var(--d-panel); border: 1px solid var(--d-line); border-radius: 12px; box-shadow: none; color: var(--d-text); }
+body.dk details summary { color: var(--d-acc-2); }
+body.dk .btn { background: var(--d-acc); color: #0f172a; border: 0; border-radius: 8px; box-shadow: 0 6px 16px rgba(245, 158, 11, .22); font-family: var(--f-display); font-weight: 800; font-size: 1.02rem; letter-spacing: .03em; text-transform: uppercase; padding: 12px 24px; }
+body.dk .btn:hover:not(:disabled) { transform: translateY(-1px); background: var(--d-acc-2); box-shadow: 0 8px 20px rgba(245, 158, 11, .3); }
+body.dk .btn:active:not(:disabled) { transform: translateY(1px); box-shadow: none; }
+body.dk .btn:disabled { background: rgba(148, 163, 184, .25); color: var(--d-dim); box-shadow: none; }
+body.dk .btn.ghost { background: transparent; color: var(--d-text); border: 1px solid rgba(248, 250, 252, .35); box-shadow: none; text-transform: none; letter-spacing: 0; font-size: .92rem; padding: 8px 14px; }
+body.dk .btn.ghost:hover:not(:disabled) { background: rgba(248, 250, 252, .08); }
+body.dk .scene { border: 0; border-radius: 12px; box-shadow: 0 12px 30px rgba(0, 0, 0, .35); background: #0f3d56; }
+body.dk .oracle { background: rgba(2, 6, 23, .8); border: 1px solid var(--d-line); border-left: 4px solid var(--d-acc); border-radius: 10px; box-shadow: none; color: #f1f5f9; }
+body.dk .oracle .tag { color: var(--d-acc-2); }
+body.dk .pole { background: var(--d-panel); border: 1px solid var(--d-line); border-top: 4px solid var(--pc); border-radius: 10px; box-shadow: none; color: var(--d-text); }
+body.dk .pole.me { background: color-mix(in srgb, var(--pc) 24%, #1e293b); box-shadow: 0 0 0 2px var(--pc); }
+body.dk .pole .name { color: var(--d-bright); font-weight: 700; }
+body.dk .pole .you { color: color-mix(in srgb, var(--pc) 55%, white); }
+body.dk .bar { background: rgba(255, 255, 255, .1); border: 0; border-radius: 99px; }
+body.dk .stat { color: var(--d-dim); }
+body.dk .stat b { color: var(--d-bright); }
+body.dk .card { background: rgba(30, 41, 59, .94); border: 1px solid var(--d-line); border-radius: 10px; box-shadow: none; color: var(--d-text); }
+body.dk button.card:hover:not(:disabled) { transform: translateY(-2px); border-color: rgba(245, 158, 11, .7); }
+body.dk .card.sel { background: linear-gradient(180deg, rgba(245, 158, 11, .22), rgba(30, 41, 59, .94)); border-color: var(--d-acc); box-shadow: 0 0 0 2px var(--d-acc); }
+body.dk .card .cert { color: #7dd3fc; }
+body.dk .card .txt { color: var(--d-bright); font-size: 1.05rem; }
+body.dk .card .src { color: var(--d-dim); }
+body.dk .card.isfake { background: rgba(127, 29, 29, .92); border: 2px solid #f87171; box-shadow: 0 0 0 3px rgba(248, 113, 113, .3); transform: none; }
+body.dk .verdict .card, body.dk .verdict .card .txt { color: var(--d-bright); transform: none; }
+body.dk .chip { background: rgba(248, 250, 252, .08); border: 1px solid var(--d-line); color: var(--d-text); }
+body.dk .chip.fake { background: rgba(239, 68, 68, .18); border-color: #f87171; color: #fecaca; }
+body.dk .chip.true { background: rgba(34, 197, 94, .16); border-color: #4ade80; color: #bbf7d0; }
+body.dk .stampmark { background: rgba(2, 6, 23, .9); border-width: 2px; border-radius: 6px; font-family: var(--f-display); font-weight: 800; letter-spacing: .06em; font-size: .9rem; }
+body.dk .stampmark.fake { color: #f87171; }
+body.dk .stampmark.true { color: #4ade80; }
+body.dk .timer { background: rgba(2, 6, 23, .8); color: var(--d-acc-2); border: 2px solid var(--d-acc); border-radius: 8px; box-shadow: none; font-family: var(--f-display); font-weight: 800; }
+body.dk .timer.done { color: #4ade80; border-color: #4ade80; background: rgba(34, 197, 94, .12); }
+body.dk .bubble { background: rgba(248, 250, 252, .06); border: 1px solid var(--d-line); color: var(--d-text); }
+body.dk .bubble b { color: color-mix(in srgb, var(--pc) 55%, white); }
+body.dk .step { border-top: 1px dashed rgba(148, 163, 184, .4); }
+body.dk .opt { background: rgba(30, 41, 59, .94); border: 1px solid rgba(148, 163, 184, .4); border-radius: 8px; color: var(--d-text); }
+body.dk .opt:hover:not(:disabled) { border-color: var(--d-acc); }
+body.dk .opt[aria-pressed="true"] { background: var(--d-acc); color: #0f172a; border-color: var(--d-acc); }
+body.dk .opt[aria-pressed="true"] small { color: #0f172a; }
+body.dk .dot { border-color: rgba(255, 255, 255, .5); }
+body.dk .reflex { background: rgba(245, 158, 11, .1); border: 0; border-left: 4px solid var(--d-acc); border-radius: 6px; color: var(--d-bright); font-family: var(--f-display); font-weight: 700; }
+body.dk .secret { background: rgba(239, 68, 68, .12); border: 1px dashed #f87171; color: var(--d-text); }
+body.dk .secret .eyebrow { color: #fca5a5; }
+body.dk .verdict { border: 0; border-radius: 12px; box-shadow: 0 12px 30px rgba(0, 0, 0, .35); }
+body.dk .verdict.fake { background: linear-gradient(135deg, #7f1d1d, #450a0a); color: #fee2e2; }
+body.dk .verdict.clean { background: linear-gradient(135deg, #14532d, #052e16); color: #dcfce7; }
+body.dk .verdict h2 { color: #fff; }
+body.dk .verdict .you-line { background: rgba(0, 0, 0, .3); border-radius: 6px; }
+body.dk table { color: var(--d-text); }
+body.dk th { color: var(--d-acc-2); }
+body.dk th, body.dk td { border-bottom: 1px solid rgba(148, 163, 184, .2); }
+body.dk .plus { color: #4ade80; }
+body.dk .minus { color: #f87171; }
+body.dk .actor { color: var(--d-text); }
+body.dk .actor b { color: color-mix(in srgb, var(--pc) 55%, white); }
+body.dk .dossier li { border-left: 3px solid var(--d-acc); }
+body.dk .print-kit div { background: rgba(248, 250, 252, .05); border: 1px dashed rgba(148, 163, 184, .45); border-radius: 8px; color: var(--d-dim); }
+body.dk .print-kit b { color: var(--d-bright); }
+
+@media (max-width: 900px) {
+  .welcome, .modcards { grid-template-columns: minmax(0, 1fr); }
+  .modcard { min-height: 0; }
+  .nav { margin-left: 0; width: 100%; }
 }
-body.hud .panel h2 { font-family: var(--f-title); font-weight: 700; font-size: 1.35rem; letter-spacing: .06em; text-transform: uppercase; color: var(--h-bright); }
-body.hud .eyebrow { font-family: var(--f-title); font-size: .7rem; letter-spacing: .18em; color: var(--h-cyan); }
-body.hud .lead { color: var(--h-text); }
-body.hud .muted, body.hud .pick span, body.hud .module span.d, body.hud .tab span { color: var(--h-dim); }
-body.hud .tab b, body.hud .module b, body.hud .pick b { font-family: var(--f-title); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--h-bright); font-size: 1.05rem; }
-body.hud .tab:hover, body.hud .module:hover, body.hud .pick:hover { border-color: var(--h-cyan); }
-body.hud .tab[aria-selected="true"], body.hud .module[aria-pressed="true"], body.hud .pick[aria-pressed="true"] { background: linear-gradient(180deg, rgba(127, 212, 255, .22), rgba(127, 212, 255, .06)); border-color: var(--h-cyan); box-shadow: 0 0 18px rgba(127, 212, 255, .35), inset 0 0 24px rgba(127, 212, 255, .12); }
-body.hud .tab[aria-selected="true"] span { color: var(--h-text); }
-body.hud .module .eyebrow { color: color-mix(in srgb, var(--mc) 45%, white); }
-body.hud .module[aria-pressed="true"]::before { --k: color-mix(in srgb, var(--mc) 40%, white); }
-body.hud .pick[aria-pressed="true"]::before { --k: color-mix(in srgb, var(--pc) 45%, white); }
-body.hud .pick .avatar, body.hud .pick svg { filter: drop-shadow(0 0 6px rgba(127, 212, 255, .35)); }
-body.hud .reflex { background: rgba(127, 212, 255, .08); border: 1px solid var(--h-line); border-left: 3px solid var(--h-cyan); border-radius: 0; color: var(--h-bright); font-family: var(--f-hud); font-weight: 700; letter-spacing: .02em; }
-body.hud .print-kit div { background: rgba(127, 212, 255, .05); border: 1px dashed var(--h-line); border-radius: 0; color: var(--h-dim); }
-body.hud .print-kit b { font-family: var(--f-hud); color: var(--h-bright); font-weight: 700; }
-body.hud .btn { background: var(--h-cyan); color: #04182b; border: 0; border-radius: 0; box-shadow: 0 0 22px rgba(127, 212, 255, .45); font-family: var(--f-title); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: .95rem; padding: 12px 26px; clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); }
-body.hud .btn:hover:not(:disabled) { transform: none; background: #b5e9ff; box-shadow: 0 0 30px rgba(127, 212, 255, .7); }
-body.hud .btn:disabled { background: rgba(127, 212, 255, .25); color: var(--h-dim); box-shadow: none; }
-
-/* Écrans de jeu en HUD : même univers que l'accueil (spec 01). */
-body.hud h1, body.hud h2, body.hud h3 { color: var(--h-bright); font-family: var(--f-title); letter-spacing: .03em; }
-body.hud .masthead h1 { font-family: var(--f-title); text-transform: uppercase; letter-spacing: .04em; }
-body.hud .masthead .eyebrow, body.hud .row .eyebrow { color: var(--h-cyan); }
-body.hud .btn.ghost { background: transparent; color: var(--h-cyan); border: 1px solid var(--h-line); box-shadow: none; font-size: .78rem; padding: 8px 14px; }
-body.hud .btn.ghost:hover:not(:disabled) { background: rgba(127, 212, 255, .12); box-shadow: 0 0 14px rgba(127, 212, 255, .35); }
-body.hud details summary { color: var(--h-cyan); font-family: var(--f-hud); letter-spacing: .04em; }
-body.hud strong { color: var(--h-bright); }
-
-/* Scène : cadre HUD autour de l'illustration */
-body.hud .scene { position: relative; z-index: 1; border: 1px solid var(--h-line); border-radius: 2px; box-shadow: 0 0 24px rgba(127, 212, 255, .12); background: #0a2340; }
-body.hud .scene::before { content: ""; position: absolute; inset: -3px; pointer-events: none; z-index: 1; --k: var(--h-cyan);
-  background: linear-gradient(var(--k), var(--k)) top left / 16px 2px no-repeat, linear-gradient(var(--k), var(--k)) top left / 2px 16px no-repeat,
-    linear-gradient(var(--k), var(--k)) top right / 16px 2px no-repeat, linear-gradient(var(--k), var(--k)) top right / 2px 16px no-repeat,
-    linear-gradient(var(--k), var(--k)) bottom left / 16px 2px no-repeat, linear-gradient(var(--k), var(--k)) bottom left / 2px 16px no-repeat,
-    linear-gradient(var(--k), var(--k)) bottom right / 16px 2px no-repeat, linear-gradient(var(--k), var(--k)) bottom right / 2px 16px no-repeat; }
-
-/* Bulletin d'ORACLE */
-body.hud .oracle { background: rgba(3, 12, 22, .85); border: 1px solid var(--h-line); border-left: 3px solid var(--h-cyan); border-radius: 0; box-shadow: inset 0 0 30px rgba(127, 212, 255, .08); color: #bff5df; }
-body.hud .brief { color: var(--h-text); }
-
-/* Tableau des scores */
-body.hud .pole { background: var(--h-panel); border: 1px solid var(--h-line); border-top: 3px solid var(--pc); border-radius: 2px; box-shadow: none; color: var(--h-text); }
-body.hud .pole.me { background: color-mix(in srgb, var(--pc) 22%, #08182c); box-shadow: 0 0 16px color-mix(in srgb, var(--pc) 45%, transparent); }
-body.hud .pole .name { font-family: var(--f-hud); font-weight: 700; color: var(--h-bright); letter-spacing: .02em; }
-body.hud .pole .you { color: color-mix(in srgb, var(--pc) 55%, white); }
-body.hud .bar { background: rgba(255, 255, 255, .08); border: 1px solid var(--h-line); border-radius: 0; }
-body.hud .stat { color: var(--h-dim); } body.hud .stat b { color: var(--h-bright); }
-
-/* Cartes */
-body.hud .card { background: rgba(10, 34, 60, .82); border: 1px solid var(--h-line); border-radius: 2px; box-shadow: inset 0 0 20px rgba(127, 212, 255, .05); color: var(--h-text); }
-body.hud button.card:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--h-cyan); box-shadow: 0 0 16px rgba(127, 212, 255, .3); }
-body.hud .card.sel { background: linear-gradient(180deg, rgba(127, 212, 255, .24), rgba(127, 212, 255, .08)); border-color: var(--h-cyan); box-shadow: 0 0 22px rgba(127, 212, 255, .45); }
-body.hud .card .cert { color: var(--h-cyan); }
-body.hud .card .txt { color: var(--h-bright); font-weight: 600; font-size: 1.05rem; }
-body.hud .card .src { color: var(--h-dim); }
-body.hud .card.isfake { background: rgba(80, 14, 22, .9); border: 2px solid #ff5d6c; box-shadow: 0 0 26px rgba(255, 93, 108, .55); transform: none; }
-body.hud .verdict .card, body.hud .verdict .card .txt { color: var(--h-bright); transform: none; }
-body.hud .chip { background: rgba(127, 212, 255, .1); border: 1px solid var(--h-line); color: var(--h-text); }
-body.hud .chip.fake { background: rgba(255, 93, 108, .16); border-color: #ff5d6c; color: #ffb3ba; }
-body.hud .chip.true { background: rgba(61, 220, 132, .14); border-color: #3ddc84; color: #a8f0c6; }
-body.hud .stampmark { background: rgba(3, 12, 22, .9); font-family: var(--f-title); font-size: .85rem; letter-spacing: .08em; border-width: 2px; border-radius: 0; }
-body.hud .stampmark.fake { color: #ff5d6c; } body.hud .stampmark.true { color: #3ddc84; }
-
-/* Délibération et vote */
-body.hud .timer { background: rgba(3, 12, 22, .85); color: var(--h-cyan); border: 1px solid var(--h-cyan); border-radius: 0; box-shadow: 0 0 18px rgba(127, 212, 255, .35); font-family: var(--f-title); }
-body.hud .timer.done { color: #3ddc84; border-color: #3ddc84; background: rgba(61, 220, 132, .1); }
-body.hud .bubble { background: rgba(127, 212, 255, .08); border: 1px solid var(--h-line); border-radius: 0 10px 10px 10px; color: var(--h-text); }
-body.hud .bubble b { color: color-mix(in srgb, var(--pc) 55%, white); font-family: var(--f-hud); font-weight: 700; }
-body.hud .step { border-top: 1px dashed var(--h-line); }
-body.hud .opt { background: rgba(10, 34, 60, .82); border: 1px solid var(--h-line); border-radius: 0; color: var(--h-text); }
-body.hud .opt:hover:not(:disabled) { border-color: var(--h-cyan); }
-body.hud .opt[aria-pressed="true"] { background: var(--h-cyan); color: #04182b; border-color: var(--h-cyan); box-shadow: 0 0 16px rgba(127, 212, 255, .45); }
-body.hud .opt[aria-pressed="true"] small { color: #04182b; }
-body.hud .dot { border-color: rgba(255, 255, 255, .5); }
-body.hud .secret { background: rgba(255, 93, 108, .1); border: 1px dashed #ff5d6c; border-radius: 0; color: var(--h-text); }
-body.hud .secret .eyebrow { color: #ff8a95; }
-
-/* Révélation */
-body.hud .verdict { border: 1px solid currentColor; border-radius: 2px; box-shadow: 0 0 30px rgba(0, 0, 0, .35); color: var(--h-bright); }
-body.hud .verdict.fake { background: linear-gradient(160deg, rgba(120, 18, 30, .92), rgba(40, 8, 16, .92)); color: #ffd6da; border-color: #ff5d6c; box-shadow: 0 0 36px rgba(255, 93, 108, .4); }
-body.hud .verdict.clean { background: linear-gradient(160deg, rgba(16, 92, 58, .92), rgba(6, 36, 24, .92)); color: #d4f8e4; border-color: #3ddc84; box-shadow: 0 0 36px rgba(61, 220, 132, .35); }
-body.hud .verdict h2 { font-family: var(--f-title); text-transform: uppercase; letter-spacing: .04em; color: #fff; }
-body.hud .verdict .you-line { background: rgba(0, 0, 0, .35); border-radius: 0; border-left: 3px solid currentColor; }
-
-/* Tableaux, acteurs, dossier */
-body.hud table { color: var(--h-text); }
-body.hud th { color: var(--h-cyan); font-family: var(--f-title); font-size: .68rem; letter-spacing: .12em; }
-body.hud th, body.hud td { border-bottom: 1px solid rgba(127, 212, 255, .18); }
-body.hud .plus { color: #3ddc84; } body.hud .minus { color: #ff5d6c; }
-body.hud .actor { color: var(--h-text); }
-body.hud .actor b { color: color-mix(in srgb, var(--pc) 55%, white); font-family: var(--f-hud); font-weight: 700; }
-body.hud .dossier li { border-left: 2px solid var(--h-cyan); }
-@media (max-width: 640px) { body.hud .globe { opacity: .45; right: -160px; } body.hud .reticle { display: none; } }
-/* Sélecteur de langue FR / EN (drapeaux emoji en haut à droite) */
-.lang-bar { display: flex; justify-content: flex-end; align-items: center; }
-.lang-switch { display: inline-flex; gap: 4px; padding: 3px; border: 2px solid var(--line); border-radius: 999px; background: var(--paper); box-shadow: var(--pop); }
-.lang-btn { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border: 0; border-radius: 999px; background: transparent; font-family: var(--f-display); font-weight: 700; font-size: .82rem; letter-spacing: .04em; color: var(--muted); transition: background .12s, color .12s, box-shadow .12s; }
-.lang-btn .flag { font-size: 1.1rem; line-height: 1; }
-.lang-btn:hover { color: var(--ink); background: var(--paper-2); }
-.lang-btn[aria-pressed="true"] { background: var(--sun); color: var(--sun-ink); }
-body.hud .lang-switch { background: var(--h-panel); border: 1px solid var(--h-line); border-radius: 2px; box-shadow: 0 0 16px rgba(127, 212, 255, .15); backdrop-filter: blur(4px); }
-body.hud .lang-btn { font-family: var(--f-title); font-size: .74rem; letter-spacing: .08em; border-radius: 1px; color: var(--h-dim); padding: 5px 11px; }
-body.hud .lang-btn:hover { color: var(--h-bright); background: rgba(127, 212, 255, .12); }
-body.hud .lang-btn[aria-pressed="true"] { background: var(--h-cyan); color: #04182b; box-shadow: 0 0 14px rgba(127, 212, 255, .45); }
-.lang-note { font-size: .86rem; color: var(--h-dim, var(--muted)); font-style: italic; }
+@media (max-width: 560px) {
+  .topbar .logo .word { font-size: 2.9rem; }
+  .pagehead .logo .word { font-size: 2.3rem; }
+  .flags { margin-left: auto; gap: 10px; }
+  .flag { width: 38px; height: 38px; }
+  .nav { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 12px; }
+  .nav button { font-size: 1.05rem; padding: 2px 0; border-left: 0; text-align: left; }
+  .fmt { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .toggle::after, .pick .toggle.on::after, .toast { transition: none; animation: none; } }
+.lang-note { font-size: .86rem; color: var(--d-dim, var(--muted)); font-style: italic; }
 </style>
 </head>
 <body>
@@ -506,7 +536,7 @@ const findTheme = id => MODULES.flatMap(m => m.themes).find(t => t.id === id);
 const playable = t => t && t.scen.some(s => s.play);
 
 /* État */
-const homeState = (keep = {}) => ({ v: 4, screen: "home", player: null, mode: keep.mode || "virtuel", module: keep.module || null, theme: keep.theme || null });
+const homeState = (keep = {}) => ({ v: 5, screen: "home", player: null, mode: keep.mode || "virtuel", module: keep.module || null, theme: keep.theme || null });
 let S = homeState();
 const cur = () => SCENARIO.rounds[S.round];
 
@@ -517,7 +547,7 @@ function startGame() {
   if (!sc) sc = pick(moduleScenarios(S.module));
   useScenario(sc.id);
   S = {
-    v: 4, screen: "game", player: S.player, round: 0, mode: "virtuel", module: S.module, choice, theme: sc.theme, scen: sc.id,
+    v: 5, screen: "game", player: S.player, round: 0, mode: "virtuel", module: S.module, choice, theme: sc.theme, scen: sc.id,
     dorder: shuffle(POLES.map(p => p.id)),
     scores: Object.fromEntries(POLES.map(p => [p.id, { conf: 10, int: 0, out: false }])),
     vig: Object.fromEntries(POLES.map(p => [p.id, 0.35 + rnd() * 0.35])),
@@ -693,61 +723,52 @@ function rulesHTML() {
       ${tr.rulesItems(DELIB_SECONDS).map(item => `<li>${item}</li>`).join("")}
     </ul></details>`;
 }
-function heroGlobe() {
-  const nodes = [[250, 120], [330, 95], [410, 150], [300, 210], [380, 250], [460, 225], [215, 270], [330, 320], [430, 330], [520, 160], [170, 180]];
-  const links = [[0, 1], [1, 2], [0, 3], [3, 4], [4, 5], [2, 5], [3, 6], [6, 7], [7, 8], [4, 8], [2, 9], [5, 9], [0, 10], [10, 6], [1, 4], [3, 7]];
-  return `<svg class="globe" viewBox="0 0 640 420" aria-hidden="true">
-    <defs>
-      <radialGradient id="gl" cx="45%" cy="35%" r="65%"><stop offset="0" stop-color="#3e7fb8" stop-opacity=".55"/><stop offset=".6" stop-color="#14375c" stop-opacity=".45"/><stop offset="1" stop-color="#071a2e" stop-opacity="0"/></radialGradient>
-      <filter id="glow"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    </defs>
-    <circle cx="340" cy="230" r="230" fill="url(#gl)"/>
-    <g fill="none" stroke="#7fd4ff" stroke-opacity=".18" stroke-width="1">
-      ${[60, 120, 175, 215].map(r => `<ellipse cx="340" cy="230" rx="${r}" ry="230"/>`).join("")}
-      ${[-150, -90, -30, 30, 90, 150].map(d => { const ry = Math.sqrt(230 * 230 - d * d); return `<ellipse cx="340" cy="${230 + d}" rx="${ry}" ry="${ry * 0.16}"/>`; }).join("")}
-      <circle cx="340" cy="230" r="230" stroke-opacity=".35"/>
-    </g>
-    <g stroke="#bfefff" stroke-width="1.2" filter="url(#glow)">
-      ${links.map(([a, b], i) => `<line x1="${nodes[a][0]}" y1="${nodes[a][1]}" x2="${nodes[b][0]}" y2="${nodes[b][1]}" stroke-opacity=".55" class="lk" style="animation-delay:${(i % 6) * .5}s"/>`).join("")}
-    </g>
-    <g fill="#e8fbff" filter="url(#glow)">${nodes.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 3 ? 2.6 : 4}" class="nd" style="animation-delay:${(i % 5) * .6}s"/>`).join("")}</g>
-  </svg>`;
+/* Écrans d'accueil (spec 03) : accueil → choix du module → scénario → pôle. Le kit physique a sa propre page. */
+const ICON_HOME = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6 1.4 11.6l1.3 1.5L4.5 11.6V21.4h5.6v-6.2h3.8v6.2h5.6V11.6l1.8 1.5 1.3-1.5z" fill="currentColor"/></svg>`;
+const FLAG_SVG = {
+  fr: `<svg viewBox="0 0 36 36" aria-hidden="true"><rect width="12" height="36" fill="#2c4fb5"/><rect x="12" width="12" height="36" fill="#fff"/><rect x="24" width="12" height="36" fill="#ef3340"/></svg>`,
+  en: `<svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" fill="#1f3a93"/><path d="M0 0 36 36M36 0 0 36" stroke="#fff" stroke-width="7"/><path d="M0 0 36 36M36 0 0 36" stroke="#e0263a" stroke-width="2.4"/><path d="M18 0v36M0 18h36" stroke="#fff" stroke-width="11"/><path d="M18 0v36M0 18h36" stroke="#e0263a" stroke-width="6.5"/></svg>`
+};
+const toggleHTML = (on, size = "") => `<span class="toggle${size ? " " + size : ""}${on ? " on" : ""}" aria-hidden="true"></span>`;
+function logoHTML(sub) {
+  return `<button type="button" class="logo" data-act="home" aria-label="Déclic · ${T().homeAria}"><span class="word">Déclic<span class="pill" aria-hidden="true"></span></span>${sub ? `<small>${sub}</small>` : ""}</button>`;
 }
-function heroHUD() {
-  return `<svg class="reticle" viewBox="0 0 160 160" aria-hidden="true">
-    <defs><path id="rp" d="M80 80 m-58 0 a58 58 0 1 1 116 0 a58 58 0 1 1 -116 0"/></defs>
-    <circle cx="80" cy="80" r="74" fill="rgba(5,20,38,.75)" stroke="#7fd4ff" stroke-width="1.5"/>
-    <g class="spin"><circle cx="80" cy="80" r="66" fill="none" stroke="#7fd4ff" stroke-width="3" stroke-dasharray="40 14 6 14"/></g>
-    <text font-family="Orbitron, sans-serif" font-size="8.5" fill="#bfefff"><textPath href="#rp" textLength="356" lengthAdjust="spacing">${T().reticleText}</textPath></text>
-    <circle cx="80" cy="80" r="30" fill="none" stroke="#7fd4ff" stroke-width="1.5"/>
-    <path d="M80 42v14M80 104v14M42 80h14M104 80h14" stroke="#7fd4ff" stroke-width="2"/>
-    <circle cx="80" cy="80" r="9" fill="#7fd4ff" class="pulse"/>
-  </svg>`;
+function flagsHTML() {
+  const lang = window.DECLIC_I18N ? window.DECLIC_I18N.getLang() : "fr";
+  return `<div class="flags" role="group" aria-label="${T().langLabel}">${[["fr", "Français"], ["en", "English"]].map(([id, name]) =>
+    `<button type="button" class="flag" data-act="lang" data-id="${id}" aria-pressed="${lang === id}" title="${name}" aria-label="${name}">${FLAG_SVG[id]}</button>`).join("")}</div>`;
+}
+function pageHeadHTML(sub) {
+  const tr = T();
+  return `<header class="pagehead">${logoHTML(sub)}<button type="button" class="homebtn" data-act="home" aria-label="${tr.homeAria}" title="${tr.homeAria}">${ICON_HOME}</button></header>`;
 }
 function homeHTML() {
   const tr = T();
-  return `<header class="hero">
-      ${heroGlobe()}
-      <div class="hero-txt">
-        <span class="hud-tag">${tr.hudTag}</span>
-        <h1><span class="t1">${tr.heroT1}</span><span class="t2">${tr.heroT2}</span></h1>
-        <p class="hud-sub">${tr.heroSub}</p>
-        <p class="seal">${tr.heroSeal}</p>
-      </div>
-      ${heroHUD()}
-      <div class="hud-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+  const fmt = (id, title, lead) => `<button type="button" class="fmt" data-act="mode" data-id="${id}" aria-pressed="${S.mode === id}"><b>${title}</b>${toggleHTML(S.mode === id)}<i>${lead}</i></button>`;
+  return `<header class="topbar">
+      ${logoHTML(tr.tagline)}
+      ${flagsHTML()}
+      <nav class="nav" aria-label="${tr.navAria}">
+        <button type="button" data-act="home" aria-current="page">${tr.nav.home}</button>${["how", "about", "login"].map(k => `<button type="button" data-act="soon" data-id="${k}">${tr.nav[k]}</button>`).join("")}
+      </nav>
     </header>
-    <div class="tabs" role="tablist" aria-label="${tr.formatAria}">
-      <button type="button" class="tab" role="tab" data-act="mode" data-id="virtuel" aria-selected="${S.mode === "virtuel"}"><b>${tr.modeVirtualTitle}</b><span>${tr.modeVirtualDesc}</span></button>
-      <button type="button" class="tab" role="tab" data-act="mode" data-id="physique" aria-selected="${S.mode === "physique"}"><b>${tr.modePhysicalTitle}</b><span>${tr.modePhysicalDesc}</span></button>
-    </div>
-    <section class="panel">
-      <span class="eyebrow">${tr.step1}</span>
-      <h2>${tr.chooseModule}</h2>
-      <div class="modules">${MODULES.map(m => { const mi = modInfo(m); return `<button type="button" class="module" style="--mc:${m.color}" data-act="module" data-id="${m.id}" aria-pressed="${S.module === m.id}">
-        <span class="eyebrow">${mi.tag}</span><b>${tr.modulePrefix} ${mi.name}</b><span class="d">${mi.desc}</span></button>`; }).join("")}</div>
-    </section>
-    ${!S.module ? "" : S.mode === "physique" ? printHTML() : scenarioPickHTML() + (S.choice ? poleHTML() : "")}`;
+    <main class="welcome">
+      <section class="intro">${tr.welcome.map(p => `<p>${p}</p>`).join("")}</section>
+      <div class="formats">${fmt("virtuel", tr.modeVirtualTitle, tr.modeVirtualLead)}${fmt("physique", tr.modePhysicalTitle, tr.modePhysicalLead)}</div>
+    </main>`;
+}
+function modulesHTML() {
+  const tr = T();
+  return `${pageHeadHTML(tr.versionVirtual)}
+    <main class="page">
+      <div class="modcards">${MODULES.map(m => { const mi = modInfo(m), on = S.module === m.id; return `<button type="button" class="modcard" data-act="module" data-id="${m.id}" aria-pressed="${on}">
+        <h2>${tr.modulePrefix}<br>${mi.name}</h2><p>${mi.pitch || mi.desc}</p>${mi.call ? `<strong>${mi.call}</strong>` : ""}${toggleHTML(on, "sm")}</button>`; }).join("")}</div>
+      <div class="bigbtns">
+        <button type="button" class="bigbtn" data-act="public">${tr.publicGame}</button>
+        <button type="button" class="bigbtn" data-act="ia" aria-disabled="${!S.module}">${tr.playAI}</button>
+        <p class="hint" role="status">${S.hint ? tr.pickModuleFirst : ""}</p>
+      </div>
+    </main>`;
 }
 const moduleScenarios = id => SCENARIOS.filter(s => s.module === id);
 function soonHTML() {
@@ -760,39 +781,45 @@ function soonHTML() {
 }
 function printHTML() {
   const tr = T();
-  return `<section class="panel">
-      <span class="eyebrow">${tr.printEyebrow}</span>
-      <h2>${tr.printTitle}</h2>
-      <p class="lead">${tr.printLead}</p>
-      <div class="print-kit">
-        ${tr.printKit.map(([k, v]) => `<div><b>${k}</b>${v}</div>`).join("")}
-      </div>
-      <div class="row"><button type="button" class="btn" disabled>${tr.printBtn}</button></div>
-    </section>`;
+  return `${pageHeadHTML(tr.versionPhysical)}
+    <main class="page">
+      <div class="pagetitle"><button type="button" class="backlink" data-act="back">← ${tr.back}</button><h1>${tr.printTitle}</h1></div>
+      <section class="panel">
+        <p class="lead">${tr.printLead}</p>
+        <div class="print-kit">
+          ${tr.printKit.map(([k, v]) => `<div><b>${k}</b>${v}</div>`).join("")}
+        </div>
+        <div class="row"><button type="button" class="btn" disabled>${tr.printBtn}</button></div>
+      </section>
+    </main>`;
 }
 function scenarioPickHTML() {
-  const tr = T(), list = moduleScenarios(S.module);
-  return `<section class="panel">
-      <span class="eyebrow">${tr.step2}</span>
-      <h2>${tr.chooseScenario}</h2>
+  const tr = T(), list = moduleScenarios(S.module), m = MODULES.find(x => x.id === S.module) || MODULES[0];
+  return `${pageHeadHTML(tr.versionVirtual)}
+    <main class="page">
+      <div class="pagetitle"><button type="button" class="backlink" data-act="back">← ${tr.back}</button><span class="eyebrow">${tr.modulePrefix} ${modInfo(m).name}</span><h1>${tr.chooseScenario}</h1></div>
       ${tr.scenarioNote ? `<p class="lang-note">${tr.scenarioNote}</p>` : ""}
       <div class="scen-grid">${list.map(sc => `<button type="button" class="scen" data-act="scen" data-id="${sc.id}" aria-pressed="${S.choice === sc.id}">
         <span class="eyebrow">${themeName(sc.theme)}</span><b>${sc.title}</b><span class="d">${sc.resume || sc.pitch}</span></button>`).join("")}
         <button type="button" class="scen random" data-act="scen" data-id="random" aria-pressed="${S.choice === "random"}">
         <span class="eyebrow">${tr.randomEyebrow}</span><b>${tr.randomTitle}</b><span class="d">${tr.randomDesc}</span></button></div>
-    </section>`;
+    </main>`;
 }
 function poleHTML() {
-  const tr = T();
-  return `<section class="panel">
-      <span class="eyebrow">${tr.step3}</span>
-      <h2>${tr.choosePole}</h2>
+  const tr = T(), sc = S.choice && S.choice !== "random" ? findScenario(S.choice) : null;
+  const recap = sc ? `<span class="eyebrow">${themeName(sc.theme)}</span><b>${sc.title}</b><span>${sc.resume || ""}</span>`
+    : `<span class="eyebrow">${tr.randomEyebrow}</span><b>${tr.randomTitle}</b><span>${tr.randomDesc}</span>`;
+  return `${pageHeadHTML(tr.versionVirtual)}
+    <main class="page">
+      <div class="pagetitle"><button type="button" class="backlink" data-act="back">← ${tr.back}</button><span class="eyebrow">${tr.chosenCase}</span></div>
+      <div class="recap">${recap}</div>
+      <div class="pagetitle"><h1>${tr.choosePole}</h1></div>
       <p class="lead">${tr.poleLead}</p>
       <div class="reflex">${tr.reflexHome}</div>
       <div class="pick-grid">${POLES.map(p => `<button type="button" class="pick" style="${pc(p.id)}" data-act="pole" data-id="${p.id}" aria-pressed="${S.player === p.id}">
-        ${avatar(p.id)}<b>${poleName(p.id)}</b><span>${poleRole(p.id)}</span></button>`).join("")}</div>
-      <div class="row"><button type="button" class="btn" data-act="start" ${S.player ? "" : "disabled"}>${tr.startGame}</button></div>
-    </section>`;
+        ${avatar(p.id)}<span class="t"><b>${poleName(p.id)}</b><span>${poleRole(p.id)}</span></span>${toggleHTML(S.player === p.id, "xs")}</button>`).join("")}</div>
+      <div class="bigbtns"><button type="button" class="bigbtn go" data-act="start" ${S.player ? "" : "disabled"}>${tr.startGame}</button></div>
+    </main>`;
 }
 function chatHTML() {
   const now = Date.now(), shown = S.chat.filter(m => m.at <= now);
@@ -984,10 +1011,21 @@ const drawScene = spec => {
   catch (e) { console.warn("Illustration indisponible :", spec, e); return ""; }
 };
 const $app = document.getElementById("app");
+/* Écrans pleine largeur (spec 03) ; la partie et la fin gardent la colonne centrale, sous l'en-tête logo + maison. */
+const VIEWS = { home: homeHTML, modules: modulesHTML, scenarios: scenarioPickHTML, poles: poleHTML, print: printHTML };
+const BACK = { modules: "home", print: "home", scenarios: "modules", poles: "scenarios" };
+let toastMsg = "", toastTimer = 0;
+function toast(msg) {
+  toastMsg = msg; render();
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { toastMsg = ""; render(); }, 2800);
+}
 function render() {
-  document.body.classList.add("hud");
-  const sw = window.DECLIC_I18N ? window.DECLIC_I18N.switcherHTML() : "";
-  $app.innerHTML = sw + (S.screen === "home" ? homeHTML() : S.screen === "end" ? endHTML() : gameHTML());
+  document.body.classList.add("dk");
+  const view = VIEWS[S.screen];
+  $app.className = view ? "wrap bleed" : "wrap";
+  $app.innerHTML = (view ? view() : pageHeadHTML(T().versionVirtual) + (S.screen === "end" ? endHTML() : gameHTML()))
+    + (toastMsg ? `<div class="toast" role="status">${toastMsg}</div>` : "");
 }
 $app.addEventListener("click", ev => {
   const b = ev.target.closest("[data-act]");
@@ -1010,10 +1048,29 @@ $app.addEventListener("click", ev => {
     case "submit": resolveRound(); scroll = true; break;
     case "next": nextRound(); scroll = true; break;
     case "replay": startGame(); scroll = true; break;
-    case "home": S = homeState(); scroll = true; break;
-    case "mode": S.mode = id; break;
-    case "module": if (S.module !== id) { S.module = id; S.choice = null; } break;
-    case "scen": S.choice = id; break;
+    case "home":
+      if (S.screen === "game" && !window.confirm(T().quitConfirm)) return;
+      S = homeState(); scroll = true; break;
+    case "back": S.screen = BACK[S.screen] || "home"; scroll = true; break;
+    case "mode":
+      /* L'interrupteur glisse, puis on ouvre le choix du module (jeu virtuel) ou le kit (jeu physique). */
+      S.mode = id;
+      $app.querySelectorAll(".fmt").forEach(f => f.querySelector(".toggle").classList.toggle("on", f === b));
+      setTimeout(() => { S.screen = id === "physique" ? "print" : "modules"; render(); window.scrollTo({ top: 0 }); }, 340);
+      return;
+    case "module":
+      if (S.module !== id) { S.module = id; S.choice = null; }
+      S.hint = false;
+      /* Mise à jour sur place pour que l'interrupteur glisse (un seul module à la fois). */
+      $app.querySelectorAll(".modcard").forEach(c => { c.setAttribute("aria-pressed", c === b); c.querySelector(".toggle").classList.toggle("on", c === b); });
+      { const ia = $app.querySelector('[data-act="ia"]'), h = $app.querySelector(".hint"); if (ia) ia.setAttribute("aria-disabled", "false"); if (h) h.textContent = ""; }
+      return;
+    case "ia":
+      if (!S.module) { S.hint = true; break; }
+      S.hint = false; S.screen = "scenarios"; scroll = true; break;
+    case "public": toast(T().publicSoon); return;
+    case "soon": toast(T().soonPage(T().nav[id])); return;
+    case "scen": S.choice = id; S.screen = "poles"; scroll = true; break;
   }
   render();
   if (scroll) window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1041,7 +1098,7 @@ setInterval(() => {
 }, 250);
 
 function boot(data) {
-  if (data && data.S && data.S.v === 4) S = data.S;
+  if (data && data.S && data.S.v === 5) S = data.S;
   if (S.scen) useScenario(S.scen);
   render();
 }
