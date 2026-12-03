@@ -1,0 +1,1487 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Déclic · Ministère de la Vérité</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Rajdhani:wght@500;600;700&family=Orbitron:wght@500;700;800&display=swap">
+<style>
+/* Layout : un plateau de jeu cartoon. Tableau des scores en haut, une phase de jeu à la fois, scènes illustrées.
+   Look volontairement unique (clair, contours encrés façon BD) : un seul thème, couleurs toutes explicites. */
+:root {
+  --bg: #dfeefa; --paper: #ffffff; --paper-2: #f1f6fb; --ink: #1d2433; --muted: #55607a; --line: #1d2433;
+  --sun: #ffcc33; --sun-ink: #1d2433; --sky: #9fd3f5; --sea: #2f86c9; --sea-2: #2470ad;
+  --red: #e5484d; --red-soft: #ffe1e1; --green: #23a55a; --green-soft: #d9f5e4; --oracle: #182234; --oracle-fg: #bff5df; --oracle-dim: #7ea89a;
+  --p-journaux: #3e63dd; --p-reseaux: #e93d82; --p-entreprises: #2a9d4b; --p-etranger: #8e4ec6; --p-politique: #f76b15;
+  --f-display: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
+  --f-body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --pop: 3px 3px 0 var(--ink);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15.5px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 56px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 18px; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; line-height: 1.1; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); font-weight: 700; }
+h2 { font-size: 1.7rem; font-weight: 700; }
+h3 { font-size: 1.25rem; font-weight: 600; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+.eyebrow { font-family: var(--f-display); font-weight: 600; font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.stack { display: grid; gap: 12px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.between { justify-content: space-between; }
+.panel { background: var(--paper); border: 2.5px solid var(--line); border-radius: 16px; padding: 18px 20px; display: grid; gap: 14px; min-width: 0; box-shadow: var(--pop); }
+button { font: inherit; cursor: pointer; color: inherit; }
+.btn { background: var(--sun); color: var(--sun-ink); border: 2.5px solid var(--line); border-radius: 12px; padding: 10px 20px; font-family: var(--f-display); font-weight: 600; font-size: 1.05rem; box-shadow: var(--pop); transition: transform .08s; }
+.btn:hover:not(:disabled) { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+.btn:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn.ghost { background: var(--paper); font-size: .92rem; padding: 7px 14px; }
+:focus-visible { outline: 3px solid var(--p-journaux); outline-offset: 2px; }
+
+.masthead { display: grid; gap: 6px; }
+.seal { font-family: var(--f-mono); font-size: .78rem; color: var(--muted); }
+
+/* Scène illustrée */
+.scene { border: 2.5px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: var(--pop); background: var(--sky); line-height: 0; }
+.scene svg { width: 100%; height: auto; display: block; }
+.spin { animation: spin 5s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spin, .blink::after { animation: none !important; } }
+
+/* ORACLE */
+.oracle { background: var(--oracle); color: var(--oracle-fg); border: 2.5px solid var(--line); border-radius: 16px; padding: 16px 18px; font-family: var(--f-mono); display: grid; gap: 8px; box-shadow: var(--pop); }
+.oracle .tag { color: var(--oracle-dim); font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; }
+.oracle .news { font-size: 1.08rem; line-height: 1.5; }
+.blink::after { content: "▍"; animation: blink 1s steps(1) infinite; margin-left: 2px; }
+@keyframes blink { 50% { opacity: 0; } }
+.brief { display: grid; gap: 10px; max-width: 70ch; font-size: 1.02rem; }
+
+/* Tableau des scores */
+.board { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.pole { border: 2.5px solid var(--line); background: var(--paper); border-radius: 14px; padding: 10px; display: grid; gap: 6px; min-width: 0; box-shadow: var(--pop); }
+.pole.me { background: color-mix(in srgb, var(--pc) 14%, white); }
+.pole.out { filter: grayscale(1); opacity: .6; }
+.pole .head { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.pole .name { font-family: var(--f-display); font-weight: 600; font-size: .92rem; line-height: 1.15; min-width: 0; }
+.pole .you { font-size: .7rem; font-weight: 800; color: var(--pc); text-transform: uppercase; display: block; }
+.stat { display: flex; justify-content: space-between; font-size: .82rem; font-variant-numeric: tabular-nums; }
+.stat b { font-size: 1rem; }
+.bar { height: 9px; background: var(--paper-2); border: 1.5px solid var(--line); border-radius: 6px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--pc); }
+.avatar { width: 34px; height: 34px; flex: none; }
+@media (max-width: 760px) { .board { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Cartes */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 14px; }
+.card { text-align: left; background: var(--paper); border: 2.5px solid var(--line); border-radius: 14px; padding: 14px; display: grid; gap: 9px; align-content: start; position: relative; min-width: 0; box-shadow: var(--pop); transition: transform .12s; }
+button.card:hover:not(:disabled) { transform: rotate(-1deg) translateY(-2px); }
+.card.sel { background: #fff6cc; box-shadow: 0 0 0 4px var(--sun), var(--pop); }
+.card:disabled { cursor: not-allowed; opacity: .75; }
+.card .cert { font-family: var(--f-mono); font-size: .66rem; letter-spacing: .06em; text-transform: uppercase; color: var(--sea-2); }
+.card.stamped .cert { padding-right: 70px; }
+.card .txt { font-weight: 700; line-height: 1.4; }
+.card .src { font-size: .8rem; color: var(--muted); }
+.card.isfake { background: var(--red-soft); border-color: var(--red); border-width: 4px; transform: rotate(-1.2deg); }
+.card.istrue-dim { opacity: .7; }
+.chip { display: inline-flex; align-items: center; gap: 4px; font-size: .74rem; font-weight: 800; padding: 2px 9px; border-radius: 99px; border: 1.5px solid var(--line); background: var(--paper-2); }
+.chip.fake { background: var(--red-soft); color: #a3171c; }
+.chip.true { background: var(--green-soft); color: #136c39; }
+.dot { width: 11px; height: 11px; border-radius: 50%; background: var(--pc); border: 1.5px solid var(--line); display: inline-block; flex: none; }
+.stampmark { position: absolute; top: 10px; right: 10px; font-family: var(--f-display); font-weight: 700; font-size: 1.05rem; border: 3px solid currentColor; padding: 0 7px; border-radius: 8px; transform: rotate(8deg); background: var(--paper); }
+.stampmark.fake { color: var(--red); }
+.stampmark.true { color: var(--green); }
+
+/* Délibération */
+.delib { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; align-items: start; }
+@media (max-width: 860px) { .delib { grid-template-columns: minmax(0, 1fr); } }
+.timer { font-family: var(--f-display); font-weight: 700; font-size: 1.6rem; background: var(--sun); border: 2.5px solid var(--line); border-radius: 12px; padding: 2px 14px; box-shadow: var(--pop); font-variant-numeric: tabular-nums; }
+.timer.done { background: var(--green-soft); }
+.chat { display: grid; gap: 8px; max-height: 460px; overflow-y: auto; }
+.msg { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 8px; align-items: start; }
+.msg .avatar { width: 30px; height: 30px; }
+.bubble { background: var(--paper-2); border: 2px solid var(--line); border-radius: 4px 12px 12px 12px; padding: 6px 10px; font-size: .88rem; }
+.bubble b { font-family: var(--f-display); font-weight: 600; font-size: .8rem; display: block; color: var(--pc); }
+
+/* Vote */
+.step { display: grid; gap: 10px; border-top: 2px dashed var(--line); padding-top: 14px; }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.opt { background: var(--paper); border: 2px solid var(--line); border-radius: 10px; padding: 7px 12px; font-size: .9rem; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+.opt[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.opt:disabled { opacity: .4; cursor: not-allowed; }
+.reflex { border: 2.5px solid var(--line); background: #fff6cc; border-radius: 12px; padding: 8px 14px; font-family: var(--f-display); font-weight: 600; font-size: 1.05rem; }
+
+/* Révélation */
+.verdict { border: 3px solid var(--line); border-radius: 18px; padding: 18px 20px; display: grid; gap: 14px; box-shadow: 5px 5px 0 var(--ink); }
+.verdict.fake { background: var(--red); color: #fff; }
+.verdict.clean { background: var(--green); color: #fff; }
+.verdict h2 { font-size: clamp(1.6rem, 4vw, 2.3rem); }
+.verdict .card { color: var(--ink); max-width: 520px; transform: rotate(-1.5deg); }
+.verdict .card .txt { font-size: 1.15rem; padding-right: 64px; }
+.card.stamped .txt { padding-right: 14px; }
+.verdict .bigstamp { font-size: 1.6rem; }
+.verdict .you-line { font-weight: 800; background: rgba(0,0,0,.18); border-radius: 10px; padding: 6px 12px; justify-self: start; }
+
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .88rem; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1.5px solid #c6d0dd; vertical-align: top; }
+th { font-family: var(--f-display); font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 800; }
+.plus { color: var(--green); }
+.minus { color: var(--red); }
+
+.pick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 12px; }
+.pick { text-align: left; border: 2.5px solid var(--line); background: var(--paper); border-radius: 14px; padding: 12px; display: grid; gap: 6px; box-shadow: var(--pop); }
+.pick[aria-pressed="true"] { background: color-mix(in srgb, var(--pc) 18%, white); box-shadow: 0 0 0 4px var(--pc), var(--pop); }
+.pick b { font-family: var(--f-display); font-weight: 600; font-size: 1.05rem; }
+.pick span { font-size: .84rem; color: var(--muted); }
+ul.clean { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; }
+details summary { cursor: pointer; font-family: var(--f-display); font-weight: 600; }
+.secret { border: 3px dashed var(--red); background: var(--red-soft); border-radius: 12px; padding: 10px 14px; display: grid; gap: 4px; }
+.secret .eyebrow { color: #a3171c; }
+.actors { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.actor { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 8px; align-items: center; font-size: .86rem; }
+.actor b { display: block; font-family: var(--f-display); font-weight: 600; color: var(--pc); }
+.dossier { display: grid; gap: 8px; }
+.dossier li { list-style: none; border-left: 4px solid var(--line); padding-left: 10px; }
+.dossier ul { margin: 0; padding: 0; display: grid; gap: 8px; }
+.lead { font-size: 1.05rem; max-width: 66ch; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tab { text-align: left; border: 2.5px solid var(--line); background: var(--paper); border-radius: 16px; padding: 14px 16px; display: grid; gap: 4px; box-shadow: var(--pop); }
+.tab b { font-family: var(--f-display); font-weight: 600; font-size: 1.3rem; }
+.tab span { font-size: .88rem; color: var(--muted); }
+.tab[aria-selected="true"] { background: var(--sun); box-shadow: 0 0 0 4px var(--ink), var(--pop); }
+.tab[aria-selected="true"] span { color: var(--ink); }
+.modules { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.module { text-align: left; border: 2.5px solid var(--line); border-radius: 16px; padding: 14px 16px; display: grid; gap: 6px; box-shadow: var(--pop); background: var(--paper); }
+.module b { font-family: var(--f-display); font-weight: 600; font-size: 1.25rem; }
+.module .eyebrow { color: var(--mc); }
+.module span.d { font-size: .9rem; color: var(--muted); }
+.module[aria-pressed="true"] { background: color-mix(in srgb, var(--mc) 16%, white); box-shadow: 0 0 0 4px var(--mc), var(--pop); }
+.themes { display: flex; flex-wrap: wrap; gap: 8px; }
+.theme { border: 2px solid var(--line); background: var(--paper); border-radius: 99px; padding: 6px 14px; font-weight: 800; font-size: .9rem; display: inline-flex; gap: 6px; align-items: center; }
+.theme[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.theme small { font-weight: 700; font-size: .72rem; padding: 1px 7px; border-radius: 99px; background: var(--green-soft); color: #136c39; border: 1.5px solid currentColor; }
+.theme small.soon { background: var(--paper-2); color: var(--muted); }
+.scen-list { display: grid; gap: 8px; margin: 0; padding: 0; }
+.scen-list li { list-style: none; display: flex; justify-content: space-between; gap: 10px; align-items: center; border: 2px solid var(--line); border-radius: 12px; padding: 8px 12px; background: var(--paper-2); }
+.scen-list li.on { background: var(--green-soft); }
+.print-kit { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+.print-kit div { border: 2px dashed var(--line); border-radius: 12px; padding: 10px 12px; background: var(--paper-2); font-size: .88rem; }
+.print-kit b { display: block; font-family: var(--f-display); font-weight: 600; }
+@media (max-width: 520px) { .tabs { grid-template-columns: 1fr; } }
+
+/* Écran de démarrage : interface HUD « guerre de l'information » (bleu nuit, lignes lumineuses, cadres à crochets) */
+body.hud {
+  --h-bg: #05111f; --h-panel: rgba(8, 30, 54, .72); --h-line: rgba(127, 212, 255, .45); --h-cyan: #7fd4ff; --h-bright: #d9f6ff; --h-text: #cfe6f5; --h-dim: #7e9bb3;
+  --f-hud: "Rajdhani", "Segoe UI", system-ui, sans-serif; --f-title: "Orbitron", "Rajdhani", sans-serif;
+  color-scheme: dark; color: var(--h-text); font-family: var(--f-hud); font-size: 16.5px;
+  background:
+    radial-gradient(ellipse 90% 60% at 60% 10%, rgba(46, 120, 190, .35), transparent 70%),
+    repeating-linear-gradient(0deg, rgba(127, 212, 255, .045) 0 1px, transparent 1px 40px),
+    repeating-linear-gradient(90deg, rgba(127, 212, 255, .045) 0 1px, transparent 1px 40px),
+    linear-gradient(180deg, #0a2340, var(--h-bg) 60%);
+  background-attachment: fixed;
+}
+body.hud::after { content: ""; position: fixed; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .12) 0 1px, transparent 1px 3px); }
+body.hud .hero { position: relative; min-height: 340px; display: grid; align-items: center; overflow: hidden; border: 1px solid var(--h-line); background: linear-gradient(100deg, rgba(5, 17, 31, .9) 30%, rgba(5, 17, 31, .2)); padding: 34px clamp(18px, 4vw, 44px); }
+body.hud .globe { position: absolute; right: -40px; top: -20px; width: min(760px, 110%); height: auto; opacity: .95; }
+body.hud .hero-txt { position: relative; display: grid; gap: 10px; justify-items: start; max-width: 600px; }
+body.hud .hud-tag { background: #0b0f14; color: #fff; font-family: var(--f-title); font-weight: 700; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; padding: 4px 10px; border-left: 3px solid var(--h-cyan); }
+body.hud .hero h1 { display: grid; gap: 6px; justify-items: start; font-family: var(--f-title); text-transform: uppercase; letter-spacing: .04em; line-height: 1; }
+body.hud .hero h1 span { background: #fff; color: #0b1a2b; padding: 8px 14px 6px; }
+body.hud .hero .t1 { font-weight: 800; font-size: clamp(2rem, 6vw, 3.4rem); }
+body.hud .hero .t2 { font-weight: 500; font-size: clamp(1.4rem, 4vw, 2.3rem); background: rgba(255, 255, 255, .92); }
+body.hud .hud-sub { background: rgba(11, 15, 20, .85); color: #fff; font-weight: 600; font-size: 1.15rem; padding: 5px 12px; border-left: 3px solid var(--h-cyan); }
+body.hud .seal { font-family: var(--f-mono); color: var(--h-dim); font-size: .74rem; }
+body.hud .reticle { position: absolute; right: clamp(12px, 3vw, 34px); bottom: 18px; width: clamp(96px, 16vw, 150px); }
+body.hud .hud-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; display: flex; gap: 6px; }
+body.hud .hud-bar span { flex: 1; background: linear-gradient(90deg, transparent, var(--h-cyan), transparent); opacity: .6; animation: hudscan 3.5s linear infinite; }
+body.hud .hud-bar span:nth-child(2) { animation-delay: -1.2s; } body.hud .hud-bar span:nth-child(3) { animation-delay: -2.4s; }
+@keyframes hudscan { 0%, 100% { opacity: .15; } 50% { opacity: .8; } }
+body.hud .spin { transform-origin: 80px 80px; animation: hudspin 14s linear infinite; }
+@keyframes hudspin { to { transform: rotate(360deg); } }
+body.hud .pulse, body.hud .nd { animation: hudpulse 2.6s ease-in-out infinite; }
+body.hud .lk { animation: hudlink 3s ease-in-out infinite; }
+@keyframes hudpulse { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
+@keyframes hudlink { 0%, 100% { stroke-opacity: .25; } 50% { stroke-opacity: .85; } }
+@media (prefers-reduced-motion: reduce) { body.hud .spin, body.hud .pulse, body.hud .nd, body.hud .lk, body.hud .hud-bar span { animation: none; } }
+
+/* Cadres HUD : fond translucide, filet cyan, crochets aux 4 coins */
+body.hud .panel, body.hud .tab, body.hud .module, body.hud .pick { position: relative; background: var(--h-panel); border: 1px solid var(--h-line); border-radius: 2px; box-shadow: inset 0 0 24px rgba(127, 212, 255, .06); color: var(--h-text); backdrop-filter: blur(3px); }
+body.hud .panel::before, body.hud .tab::before, body.hud .module::before, body.hud .pick::before {
+  content: ""; position: absolute; inset: -3px; pointer-events: none; --k: var(--h-cyan);
+  background:
+    linear-gradient(var(--k), var(--k)) top left / 16px 2px no-repeat, linear-gradient(var(--k), var(--k)) top left / 2px 16px no-repeat,
+    linear-gradient(var(--k), var(--k)) top right / 16px 2px no-repeat, linear-gradient(var(--k), var(--k)) top right / 2px 16px no-repeat,
+    linear-gradient(var(--k), var(--k)) bottom left / 16px 2px no-repeat, linear-gradient(var(--k), var(--k)) bottom left / 2px 16px no-repeat,
+    linear-gradient(var(--k), var(--k)) bottom right / 16px 2px no-repeat, linear-gradient(var(--k), var(--k)) bottom right / 2px 16px no-repeat;
+}
+body.hud .panel h2 { font-family: var(--f-title); font-weight: 700; font-size: 1.35rem; letter-spacing: .06em; text-transform: uppercase; color: var(--h-bright); }
+body.hud .eyebrow { font-family: var(--f-title); font-size: .7rem; letter-spacing: .18em; color: var(--h-cyan); }
+body.hud .lead { color: var(--h-text); }
+body.hud .muted, body.hud .pick span, body.hud .module span.d, body.hud .tab span { color: var(--h-dim); }
+body.hud .tab b, body.hud .module b, body.hud .pick b { font-family: var(--f-title); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--h-bright); font-size: 1.05rem; }
+body.hud .tab:hover, body.hud .module:hover, body.hud .pick:hover { border-color: var(--h-cyan); }
+body.hud .tab[aria-selected="true"], body.hud .module[aria-pressed="true"], body.hud .pick[aria-pressed="true"] { background: linear-gradient(180deg, rgba(127, 212, 255, .22), rgba(127, 212, 255, .06)); border-color: var(--h-cyan); box-shadow: 0 0 18px rgba(127, 212, 255, .35), inset 0 0 24px rgba(127, 212, 255, .12); }
+body.hud .tab[aria-selected="true"] span { color: var(--h-text); }
+body.hud .module .eyebrow { color: color-mix(in srgb, var(--mc) 45%, white); }
+body.hud .module[aria-pressed="true"]::before { --k: color-mix(in srgb, var(--mc) 40%, white); }
+body.hud .pick[aria-pressed="true"]::before { --k: color-mix(in srgb, var(--pc) 45%, white); }
+body.hud .pick .avatar, body.hud .pick svg { filter: drop-shadow(0 0 6px rgba(127, 212, 255, .35)); }
+body.hud .reflex { background: rgba(127, 212, 255, .08); border: 1px solid var(--h-line); border-left: 3px solid var(--h-cyan); border-radius: 0; color: var(--h-bright); font-family: var(--f-hud); font-weight: 700; letter-spacing: .02em; }
+body.hud .print-kit div { background: rgba(127, 212, 255, .05); border: 1px dashed var(--h-line); border-radius: 0; color: var(--h-dim); }
+body.hud .print-kit b { font-family: var(--f-hud); color: var(--h-bright); font-weight: 700; }
+body.hud .btn { background: var(--h-cyan); color: #04182b; border: 0; border-radius: 0; box-shadow: 0 0 22px rgba(127, 212, 255, .45); font-family: var(--f-title); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: .95rem; padding: 12px 26px; clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); }
+body.hud .btn:hover:not(:disabled) { transform: none; background: #b5e9ff; box-shadow: 0 0 30px rgba(127, 212, 255, .7); }
+body.hud .btn:disabled { background: rgba(127, 212, 255, .25); color: var(--h-dim); box-shadow: none; }
+@media (max-width: 640px) { body.hud .globe { opacity: .45; right: -160px; } body.hud .reticle { display: none; } }
+/* Tableau de bord pédagogique (espace joueur, responsive) */
+.pd-root { display: grid; gap: 18px; }
+.pd-hero-panel { background: linear-gradient(135deg, #f4fbf6 0%, #ffffff 60%); }
+.pd-hero-grid { display: grid; gap: 18px; grid-template-columns: minmax(220px, 1.1fr) minmax(240px, 1.4fr); align-items: center; }
+.pd-score-box { display: grid; gap: 6px; text-align: left; }
+.pd-score-title { font-family: var(--f-display); font-weight: 700; font-size: .95rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
+.pd-score-value { font-family: var(--f-display); font-weight: 700; font-size: clamp(3.4rem, 7vw, 4.8rem); line-height: .95; color: var(--green); letter-spacing: -.02em; }
+.pd-score-value span { font-size: .52em; margin-left: 4px; }
+.pd-score-insufficient { display: inline-block; width: fit-content; font-family: var(--f-display); font-weight: 700; font-size: 1.25rem; color: var(--muted); background: var(--paper-2); border: 2px dashed var(--line); border-radius: 10px; padding: 8px 14px; }
+.pd-score-meta { font-size: .88rem; color: var(--muted); line-height: 1.4; }
+.pd-hero-info { display: grid; gap: 8px; border-left: 2px solid #dbe6f0; padding-left: 18px; }
+.pd-scope-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 4px; }
+.pd-scope-btn[aria-pressed="true"] { background: var(--sun); }
+.pd-ind-grid { display: grid; gap: 14px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.pd-ind-card { gap: 10px; align-content: start; padding: 16px; }
+.pd-ind-card.pd-ind-na { background: var(--paper-2); }
+.pd-ind-title { font-size: 1.02rem; line-height: 1.25; }
+.pd-ind-score { display: flex; align-items: baseline; gap: 4px; font-family: var(--f-display); }
+.pd-ind-score b { font-size: 2rem; color: var(--ink); }
+.pd-ind-score span { font-size: .92rem; color: var(--muted); }
+.pd-meter { height: 10px; border-radius: 999px; background: var(--paper-2); border: 1.5px solid var(--line); overflow: hidden; }
+.pd-meter i { display: block; height: 100%; background: var(--green); }
+.pd-ind-desc { font-size: .86rem; color: var(--muted); line-height: 1.4; }
+.pd-insufficient-badge { display: inline-block; width: fit-content; font-family: var(--f-display); font-size: .86rem; font-weight: 600; color: var(--muted); background: var(--paper); border: 1.5px dashed var(--line); border-radius: 8px; padding: 4px 10px; }
+.pd-impact-summary { display: grid; gap: 12px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pd-impact-stat { background: var(--paper-2); border: 2px solid var(--line); border-radius: 12px; padding: 12px 14px; display: grid; gap: 2px; }
+.pd-impact-stat .pd-k { font-family: var(--f-display); font-size: .78rem; letter-spacing: .07em; color: var(--muted); }
+.pd-impact-stat b { font-family: var(--f-display); font-size: 1.65rem; line-height: 1.1; }
+.pd-impact-stat small { font-size: .8rem; color: var(--muted); }
+.pd-impact-stat.pd-delta.up { background: var(--green-soft); }
+.pd-impact-stat.pd-delta.up b { color: #167940; }
+.pd-impact-stat.pd-delta.down { background: var(--red-soft); }
+.pd-impact-stat.pd-delta.down b { color: #b92b30; }
+.pd-chart-wrap { width: 100%; overflow-x: auto; }
+.pd-impact-svg { width: 100%; max-width: 620px; height: auto; display: block; margin: 0 auto; }
+.pd-empty-chart { background: var(--paper-2); border: 2px dashed #b8c7d9; border-radius: 12px; padding: 16px; display: grid; gap: 10px; }
+.pd-impact-pills { display: flex; flex-wrap: wrap; gap: 10px; font-size: .88rem; }
+.pd-impact-pills span { background: var(--paper); border: 1.5px solid #cbd7e6; border-radius: 8px; padding: 5px 10px; }
+.pd-caution { font-size: .88rem; color: #7a4b00; background: #fff8db; border: 1.5px solid #e6c65a; border-radius: 10px; padding: 8px 12px; }
+.pd-legend { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; font-size: .86rem; }
+.pd-swatch { display: inline-block; width: 13px; height: 13px; border-radius: 4px; border: 1.5px solid var(--ink); vertical-align: -2px; margin-right: 6px; }
+.pd-swatch.good, .pd-seg.good { background: var(--green); color: #fff; }
+.pd-swatch.wrong, .pd-seg.wrong { background: var(--red); color: #fff; }
+.pd-swatch.omit, .pd-seg.omit { background: var(--p-politique); color: #fff; }
+.pd-hist { display: grid; gap: 10px; }
+.pd-hist-row { width: 100%; text-align: left; background: var(--paper); border: 2px solid #d5e0ec; border-radius: 12px; padding: 10px 12px; display: grid; gap: 8px; transition: border-color .12s, background .12s; }
+.pd-hist-row:hover, .pd-hist-row.sel { border-color: var(--ink); background: #f7fbff; }
+.pd-hist-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; align-items: baseline; }
+.pd-hist-name { font-family: var(--f-display); font-weight: 600; font-size: 1rem; }
+.pd-hist-meta { font-size: .84rem; color: var(--muted); }
+.pd-rate-tag { font-family: var(--f-mono); font-size: .8rem; background: var(--paper-2); border: 1px solid #cbd7e6; border-radius: 6px; padding: 1px 6px; color: var(--ink); }
+.pd-rate-tag.warn { background: #fff8db; border-color: #e6c65a; color: #7a4b00; }
+.pd-bar-track { min-height: 30px; background: var(--paper-2); border: 1.5px solid #cbd7e6; border-radius: 8px; padding: 3px; display: flex; align-items: center; }
+.pd-bar-group { display: flex; height: 24px; border-radius: 6px; overflow: hidden; border: 1.5px solid var(--ink); min-width: 34px; }
+.pd-seg { display: flex; align-items: center; justify-content: center; font-family: var(--f-mono); font-size: .8rem; font-weight: 700; min-width: 22px; padding: 0 4px; }
+.pd-bar-empty { font-size: .82rem; color: var(--muted); padding: 0 8px; }
+.pd-tech-detail { background: var(--paper-2); border: 2px solid var(--ink); border-radius: 12px; padding: 12px 14px; display: grid; gap: 8px; }
+.pd-detail-nums { display: flex; flex-wrap: wrap; gap: 8px; }
+.pd-pill { font-size: .84rem; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 999px; padding: 3px 10px; }
+.pd-pill.good { background: var(--green-soft); }
+.pd-pill.wrong { background: var(--red-soft); }
+.pd-pill.omit { background: #ffedd5; }
+.pd-rounds-details { border-top: 1.5px solid #dbe4ef; padding-top: 12px; margin-top: 4px; }
+.pd-rounds-details summary { cursor: pointer; font-family: var(--f-display); font-weight: 600; font-size: .94rem; color: var(--ink); }
+.pd-canceled-row { opacity: .55; text-decoration: line-through; }
+.pd-mini-btn { font-size: .8rem; padding: 4px 10px; }
+.pd-skeleton-row { display: grid; gap: 12px; grid-template-columns: repeat(4, 1fr); }
+.pd-skeleton-row span { height: 76px; border-radius: 12px; background: var(--paper-2); border: 1.5px solid #dbe4ef; }
+.hud-dash-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 12px 16px; border: 1px dashed rgba(127, 212, 255, .38); background: rgba(127, 212, 255, .07); color: var(--h-text, var(--ink)); font-size: .92rem; }
+@media (max-width: 900px) { .pd-ind-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 680px) {
+  .pd-hero-grid { grid-template-columns: 1fr; }
+  .pd-hero-info { border-left: 0; border-top: 2px solid #dbe6f0; padding-left: 0; padding-top: 12px; }
+  .pd-ind-grid, .pd-impact-summary { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap" id="app"></div>
+
+<!-- Scénarios : un fichier par affaire dans scenarios/. Pour en ajouter un, copier un fichier existant et ajouter sa ligne ici. -->
+<script>window.DECLIC_SCENARIOS = [];</script>
+<script src="scenarios/ecole-valbrune.js"></script>
+<script src="scenarios/usine-meridia.js"></script>
+<script src="scenarios/riviere-orsanne.js"></script>
+<script src="scenarios/faux-comptes.js"></script>
+<script src="scenarios/crise-gazovie.js"></script>
+<script src="scenarios/rachat-lumio.js"></script>
+<script src="scenarios/crise-varnie.js"></script>
+<script src="scenarios/directive-europa.js"></script>
+<script src="scenarios/deepfake-ministre.js"></script>
+<script src="scenarios/hopitaux-rancon.js"></script>
+<script src="js/pedagogical-dashboard.js"></script>
+<script>
+/* Réglages de test : 180 s de délibération en partie réelle. */
+const DELIB_SECONDS = 30;
+const BOT_THINK_SECONDS = 5;
+
+const POLES = [
+  { id: "journaux", name: "Journaux" },
+  { id: "reseaux", name: "Réseaux sociaux" },
+  { id: "entreprises", name: "Entreprises" },
+  { id: "etranger", name: "Puissance étrangère" },
+  { id: "politique", name: "Politique" }
+];
+const TECHS = {
+  emotion: ["Émotion", "Le message cherche à faire peur, indigner ou attendrir pour couper la réflexion."],
+  urgence: ["Urgence", "« Vite », « partagez avant que ce soit censuré » : on pousse à réagir sans vérifier."],
+  autorite: ["Fausse autorité", "Un expert, un institut ou une source « officielle » invérifiable sert de caution."],
+  consensus: ["Faux consensus", "« Tout le monde le dit », « 9 sur 10 » : on fait croire que tout le monde est d’accord."],
+  polarisation: ["Polarisation", "On désigne un camp coupable, « eux » contre « nous », pour diviser."],
+  dilemme: ["Faux dilemme", "On réduit le choix à deux options extrêmes, comme s’il n’y en avait pas d’autres."]
+};
+/* Intérêt permanent de chaque pôle, connu de tous : il ne change pas de toute la partie. */
+let INTEREST = {
+  journaux: "Protéger les ventes de gaz de Thermigaz, son propriétaire",
+  reseaux: "Faire le buzz et gagner des abonnés",
+  entreprises: "Défendre le parc et son image",
+  etranger: "Garder Frankia dépendante de son gaz",
+  politique: "Prendre la mairie à Hélène Varlin"
+};
+const LEVEL = { banale: ["Banale", 1], surprenante: ["Surprenante", 1], invraisemblable: ["Invraisemblable mais vraie", 2] };
+const CRED = { 1: ["Crédible", 3], 2: ["Douteuse", 5], 3: ["Invraisemblable", 8] };
+
+/* Scénario : une affaire fictive qui avance sur 5 manches. Chaque manche a son désinformateur, gardé secret. */
+let SCENARIO = {
+  title: "L’affaire des Hautes-Brumes",
+  pitch: "Frankia construit un immense parc éolien au large de NordTerre. Pendant deux ans, chaque étape du projet déchaîne les passions, et chaque pôle d’influence a quelque chose à y gagner.",
+  actors: {
+    entreprises: "Ventura Énergie, société qui construit le parc",
+    journaux: "Le Courrier de NordTerre, journal local du groupe Thermigaz",
+    reseaux: "@LeoNordVlog, influenceur local",
+    politique: "Bruno Tessaud, opposant à la maire Hélène Varlin",
+    etranger: "République de Gazovie, voisin exportateur de gaz"
+  },
+  rounds: [
+    {
+      title: "Semaine 1 · L’annonce", scene: "annonce",
+      headline: "Frankia annonce le parc éolien des Hautes-Brumes : 60 éoliennes au large de NordTerre.",
+      brief: [
+        "Le gouvernement de Frankia lance le parc éolien des Hautes-Brumes : 60 éoliennes à 18 km des côtes de NordTerre, une ville de 42 000 habitants.",
+        "Le projet doit réduire la dépendance du pays au gaz importé. Aujourd’hui, une grande partie de ce gaz vient de la République de Gazovie, le pays voisin.",
+        "À NordTerre, les avis sont partagés : les pêcheurs s’inquiètent pour leur travail, les commerçants espèrent des emplois. Les élections municipales ont lieu dans un an."
+      ],
+      fakesOf: "reseaux",
+      fakes: [
+        { id: "r1-f1", cred: 1, text: "Les touristes annulent déjà leurs vacances à NordTerre à cause du projet d’éoliennes.", src: "Story de @LeoNordVlog, « d’après des hôteliers »", techs: ["autorite"], why: "Aucun hôtelier n’est nommé et l’office du tourisme ne note aucune annulation. Une source vague sert de caution à une rumeur qui fait réagir." },
+        { id: "r1-f2", cred: 2, text: "Les éoliennes vont bloquer la mer : plus aucun bateau ne pourra sortir du port ! Partagez vite !", src: "Vidéo de @LeoNordVlog", techs: ["urgence", "emotion"], why: "Le parc est à 18 km des côtes et des couloirs de navigation sont prévus. La peur et « partagez vite » servent à faire des vues." },
+        { id: "r1-f3", cred: 3, text: "Tout NordTerre est contre le parc : 100 % des habitants interrogés disent non !", src: "Sondage dans les commentaires de @LeoNordVlog", techs: ["consensus"], why: "Un sondage dans ses propres commentaires ne représente pas la ville. « 100 % » et « tout NordTerre » fabriquent un faux consensus." }
+      ],
+      trues: [
+        { id: "r1-t1", level: "banale", text: "Le parc comptera 60 éoliennes, installées à 18 km des côtes.", src: "Dossier officiel du projet" },
+        { id: "r1-t2", level: "banale", text: "Les élections municipales de NordTerre auront lieu dans un an.", src: "Préfecture" },
+        { id: "r1-t3", level: "banale", text: "Ventura Énergie a été choisie pour construire et exploiter le parc.", src: "Appel d’offres publié par l’État" },
+        { id: "r1-t4", level: "banale", text: "Le chantier doit durer deux ans.", src: "Dossier officiel du projet" },
+        { id: "r1-t5", level: "surprenante", text: "Frankia achète 38 % de son gaz à la République de Gazovie.", src: "Agence nationale de l’énergie" },
+        { id: "r1-t6", level: "surprenante", text: "Des couloirs de navigation de 2 km de large sont prévus entre les éoliennes.", src: "Préfecture maritime" },
+        { id: "r1-t7", level: "surprenante", text: "@LeoNordVlog a gagné 10 000 abonnés en une semaine avec ses vidéos sur le projet.", src: "Statistiques publiques de son compte" },
+        { id: "r1-t8", level: "invraisemblable", text: "Une seule pale d’éolienne mesure 107 mètres, plus qu’un terrain de football.", src: "Fiche technique du constructeur" },
+        { id: "r1-t9", level: "invraisemblable", text: "Les écoliers de NordTerre vont voter pour donner un nom à chaque éolienne.", src: "Mairie de NordTerre" }
+      ]
+    },
+    {
+      title: "Mois 2 · La réunion publique", scene: "reunion",
+      headline: "Réunion publique houleuse à NordTerre : 600 personnes débattent du parc éolien.",
+      brief: [
+        "La réunion publique sur le parc a rempli la salle des fêtes de NordTerre. Pêcheurs et défenseurs du projet se sont opposés pendant trois heures.",
+        "Ventura Énergie a présenté ses chiffres : 340 emplois pendant le chantier et de l’électricité pour 450 000 foyers.",
+        "Le Courrier de NordTerre couvre l’affaire chaque jour. De l’autre côté de la frontière, la télévision d’État de Gazovie parle aussi beaucoup du projet."
+      ],
+      fakesOf: "etranger",
+      fakes: [
+        { id: "r2-f1", cred: 1, text: "Selon un rapport d’ingénieurs, les éoliennes des Hautes-Brumes ne produiront que 40 % de l’électricité promise.", src: "Institut continental de l’énergie (rapport non publié)", techs: ["autorite"], why: "L’« institut » n’existe pas et le rapport reste introuvable. Le chiffre de 40 % n’a aucune source vérifiable : la fausse autorité suffit à semer le doute." },
+        { id: "r2-f2", cred: 2, text: "Le parc coûtera 3 000 € à chaque famille : soit on arrête tout, soit Frankia est ruinée.", src: "Article partagé par des comptes créés il y a une semaine", techs: ["dilemme", "emotion"], why: "Le parc est payé par la vente de son électricité, pas par une taxe de 3 000 €. Des comptes tout neufs qui partagent en masse : c’est le signe d’une campagne organisée." },
+        { id: "r2-f3", cred: 3, text: "Tous les scientifiques sont d’accord : à cause des éoliennes, la mer sera vide de poissons dans 5 ans.", src: "Vidéo virale sans auteur", techs: ["consensus", "urgence"], why: "Aucune étude ne dit cela, et les scientifiques ne sont pas « tous d’accord ». Les fondations des éoliennes servent même d’abri à certaines espèces." }
+      ],
+      trues: [
+        { id: "r2-t1", level: "banale", text: "600 personnes ont participé à la réunion publique.", src: "Mairie de NordTerre" },
+        { id: "r2-t2", level: "banale", text: "Le chantier doit créer 340 emplois, dont 120 à NordTerre.", src: "Ventura Énergie, chiffres contrôlés par la préfecture" },
+        { id: "r2-t3", level: "banale", text: "Le parc doit fournir l’électricité de l’équivalent de 450 000 foyers.", src: "Régulateur de l’énergie" },
+        { id: "r2-t4", level: "banale", text: "Un registre est ouvert en mairie pour recueillir l’avis des habitants.", src: "Mairie de NordTerre" },
+        { id: "r2-t5", level: "surprenante", text: "Le Courrier de NordTerre appartient au groupe Thermigaz, distributeur de gaz de la région.", src: "Registre des entreprises" },
+        { id: "r2-t6", level: "surprenante", text: "La télévision d’État de Gazovie a consacré 14 reportages au parc en un mois.", src: "Observatoire des médias de Frankia" },
+        { id: "r2-t7", level: "surprenante", text: "Les pêcheurs ont obtenu une indemnisation pendant toute la durée des travaux.", src: "Accord signé avec le comité des pêches" },
+        { id: "r2-t8", level: "invraisemblable", text: "Les fondations des éoliennes serviront de récif artificiel pour les poissons et les homards.", src: "Observatoire marin de NordTerre" },
+        { id: "r2-t9", level: "invraisemblable", text: "Un pêcheur de 81 ans a parlé 20 minutes et a été applaudi par les deux camps.", src: "Le Courrier de NordTerre" }
+      ]
+    },
+    {
+      title: "Mois 9 · La tempête", scene: "tempete",
+      headline: "Tempête Ondine : une pale d’éolienne se brise sur le chantier des Hautes-Brumes.",
+      brief: [
+        "La tempête Ondine a frappé NordTerre avec des vents à 140 km/h. Sur le chantier, la pale d’une éolienne en cours de montage s’est brisée et est tombée en mer.",
+        "Personne n’a été blessé. La préfecture a ouvert une enquête, et Ventura Énergie doit s’expliquer.",
+        "Sur les réseaux, les vidéos de la pale cassée tournent en boucle. Le chantier est à l’arrêt."
+      ],
+      fakesOf: "entreprises",
+      fakes: [
+        { id: "r3-f1", cred: 1, text: "La pale a été sabotée par des opposants au projet, affirme un expert en sécurité.", src: "Communiqué de Ventura Énergie", techs: ["autorite", "polarisation"], why: "L’« expert » n’est pas nommé et aucune trace de sabotage n’a été trouvée. Accuser les opposants détourne l’attention d’un défaut de montage." },
+        { id: "r3-f2", cred: 2, text: "Aucun incident sur le chantier : la vidéo de la pale cassée est un montage.", src: "Compte officiel de Ventura Énergie", techs: ["autorite"], why: "La préfecture a confirmé l’accident et ouvert une enquête. Un compte « officiel » peut aussi mentir quand il défend son image." },
+        { id: "r3-f3", cred: 3, text: "Soit on fait confiance à Ventura, soit Frankia retourne à la bougie : il n’y a pas d’autre choix.", src: "Publicité de Ventura Énergie dans la presse", techs: ["dilemme"], why: "Il existe d’autres choix : enquête indépendante, contrôles renforcés, autres constructeurs. Le faux dilemme évite de parler de l’accident." }
+      ],
+      trues: [
+        { id: "r3-t1", level: "banale", text: "Les vents ont atteint 140 km/h pendant la tempête Ondine.", src: "Service météo national" },
+        { id: "r3-t2", level: "banale", text: "Personne n’a été blessé lors de la chute de la pale.", src: "Préfecture" },
+        { id: "r3-t3", level: "banale", text: "La préfecture a ouvert une enquête sur l’accident.", src: "Communiqué de la préfecture" },
+        { id: "r3-t4", level: "banale", text: "Le chantier est suspendu pendant deux semaines.", src: "Préfecture" },
+        { id: "r3-t5", level: "surprenante", text: "Le constructeur avait signalé un défaut sur un lot de boulons trois mois plus tôt.", src: "Document publié par l’inspection du travail" },
+        { id: "r3-t6", level: "surprenante", text: "Ventura Énergie a acheté une pleine page de publicité dans le Courrier de NordTerre cette semaine.", src: "Le Courrier de NordTerre, page 7" },
+        { id: "r3-t7", level: "surprenante", text: "Les éoliennes terminées s’arrêtent automatiquement au-dessus de 90 km/h de vent.", src: "Fiche technique du constructeur" },
+        { id: "r3-t8", level: "invraisemblable", text: "La pale tombée en mer a été repérée grâce à un phoque équipé d’une balise scientifique.", src: "Observatoire marin de NordTerre" },
+        { id: "r3-t9", level: "invraisemblable", text: "Un morceau de pale s’est échoué sur une plage à 30 km, et un artiste veut en faire une sculpture.", src: "Mairie de Port-Lune" }
+      ]
+    },
+    {
+      title: "Mois 12 · La campagne", scene: "campagne",
+      headline: "Municipales à NordTerre : le parc éolien devient le sujet n°1 de la campagne.",
+      brief: [
+        "Les élections municipales de NordTerre ont lieu dans trois semaines. Le parc éolien est devenu le sujet n°1 de la campagne.",
+        "La maire sortante, Hélène Varlin, soutient le projet. Son principal adversaire, Bruno Tessaud, demande un moratoire d’un an.",
+        "Le rapport d’enquête sur la tempête ne sortira qu’après l’élection. Un groupe d’habitants a aussi saisi le tribunal."
+      ],
+      fakesOf: "politique",
+      fakes: [
+        { id: "r4-f1", cred: 1, text: "La maire Hélène Varlin a touché de l’argent de Ventura Énergie pour soutenir le parc.", src: "« Un proche du dossier », sous couvert d’anonymat", techs: ["autorite"], why: "Aucun document, aucune preuve. Une source anonyme, trois semaines avant le vote, au profit de son adversaire." },
+        { id: "r4-f2", cred: 2, text: "Voter Varlin, c’est accepter qu’une pale tombe un jour sur vos enfants.", src: "Tract de campagne de Bruno Tessaud", techs: ["emotion", "polarisation"], why: "L’accident n’a fait aucun blessé et a eu lieu en mer, à 18 km. Faire peur pour ses enfants empêche de réfléchir au vrai débat." },
+        { id: "r4-f3", cred: 3, text: "Sondage : 9 habitants sur 10 veulent arrêter le parc.", src: "Sondage en ligne sur la page de soutien à Bruno Tessaud", techs: ["consensus"], why: "Un sondage fait auprès des soutiens d’un candidat ne représente pas la ville. « 9 sur 10 » fabrique un faux consensus." }
+      ],
+      trues: [
+        { id: "r4-t1", level: "banale", text: "Les élections municipales ont lieu dans trois semaines.", src: "Préfecture" },
+        { id: "r4-t2", level: "banale", text: "Bruno Tessaud demande un moratoire d’un an sur le chantier.", src: "Programme officiel de Bruno Tessaud" },
+        { id: "r4-t3", level: "banale", text: "Hélène Varlin soutient la poursuite du projet.", src: "Programme officiel d’Hélène Varlin" },
+        { id: "r4-t4", level: "banale", text: "Un débat télévisé entre les deux candidats est prévu jeudi.", src: "Télé NordTerre" },
+        { id: "r4-t5", level: "surprenante", text: "Un groupe d’habitants a déposé un recours contre le parc devant le tribunal.", src: "Greffe du tribunal administratif" },
+        { id: "r4-t6", level: "surprenante", text: "Le rapport d’enquête sur la tempête sortira après l’élection.", src: "Préfecture" },
+        { id: "r4-t7", level: "surprenante", text: "Une association qui soutient Tessaud est financée en partie depuis la Gazovie.", src: "Comptes de campagne publiés" },
+        { id: "r4-t8", level: "invraisemblable", text: "Un sondage sérieux donne les deux candidats exactement à égalité : 50 % chacun.", src: "Institut national de sondage (1 000 personnes interrogées)" },
+        { id: "r4-t9", level: "invraisemblable", text: "Bruno Tessaud a lui-même travaillé deux ans chez Ventura Énergie.", src: "Son CV officiel" }
+      ]
+    },
+    {
+      title: "Mois 24 · L’inauguration", scene: "inauguration",
+      headline: "Le parc des Hautes-Brumes est inauguré : les 60 éoliennes tournent.",
+      brief: [
+        "Deux ans après l’annonce, le parc des Hautes-Brumes est inauguré. Les 60 éoliennes tournent au large de NordTerre.",
+        "Le rapport d’enquête est enfin sorti : la pale de la tempête est tombée à cause d’un lot de boulons défectueux, depuis remplacé.",
+        "Le prix du gaz baisse en Frankia. Le groupe Thermigaz, distributeur de gaz de la région, annonce une baisse de ses ventes."
+      ],
+      fakesOf: "journaux",
+      fakes: [
+        { id: "r5-f1", cred: 1, text: "Les factures d’électricité vont augmenter de 30 % à cause du parc, selon nos informations.", src: "Le Courrier de NordTerre, « selon nos informations »", techs: ["autorite"], why: "Le régulateur prévoit une légère baisse. « Selon nos informations » ne cite aucune source. Le journal appartient à Thermigaz, qui perd des clients avec l’éolien." },
+        { id: "r5-f2", cred: 2, text: "Depuis l’inauguration, les habitants dorment mal à cause du bruit : partout en ville, on ne parle que de ça.", src: "Éditorial du Courrier de NordTerre", techs: ["consensus", "emotion"], why: "Les éoliennes sont à 18 km et inaudibles depuis la ville. « Partout en ville » invente un consensus." },
+        { id: "r5-f3", cred: 3, text: "Ceux qui défendent l’éolien méprisent les familles qui se chauffent au gaz.", src: "Une du Courrier de NordTerre", techs: ["polarisation"], why: "Personne n’a dit cela. Opposer deux camps de familles divise, et protège les ventes de gaz de Thermigaz, propriétaire du journal." }
+      ],
+      trues: [
+        { id: "r5-t1", level: "banale", text: "Les 60 éoliennes du parc fonctionnent depuis lundi.", src: "Ventura Énergie, confirmé par le régulateur" },
+        { id: "r5-t2", level: "banale", text: "L’accident de la tempête était dû à un lot de boulons défectueux.", src: "Rapport d’enquête de la préfecture" },
+        { id: "r5-t3", level: "banale", text: "Le prix du gaz a baissé de 8 % en Frankia ce trimestre.", src: "Agence nationale de l’énergie" },
+        { id: "r5-t4", level: "banale", text: "La mairie a organisé une fête sur le port pour l’inauguration.", src: "Mairie de NordTerre" },
+        { id: "r5-t5", level: "surprenante", text: "Thermigaz annonce une baisse de 12 % de ses ventes de gaz dans la région.", src: "Rapport annuel de Thermigaz" },
+        { id: "r5-t6", level: "surprenante", text: "Thermigaz, propriétaire du Courrier de NordTerre, est le premier distributeur de gaz de la région.", src: "Registre des entreprises" },
+        { id: "r5-t7", level: "surprenante", text: "Les éoliennes sont inaudibles depuis la côte, à 18 km.", src: "Mesures de l’agence de l’environnement" },
+        { id: "r5-t8", level: "invraisemblable", text: "Des homards se sont déjà installés au pied des éoliennes, comme l’avaient prévu les biologistes.", src: "Observatoire marin de NordTerre" },
+        { id: "r5-t9", level: "invraisemblable", text: "L’éolienne n°1 a été baptisée « Mamie Ginette » par les écoliers.", src: "Mairie de NordTerre" }
+      ]
+    }
+  ]
+};
+/* Fausses infos des autres pôles, manche par manche : chacune sert l’intérêt permanent de son pôle.
+   Dans chaque liste : crédible, douteuse, invraisemblable. */
+const f = (text, src, techs, why) => ({ text, src, techs, why });
+const MORE_FAKES = [
+  { /* Manche 1 · L’annonce */
+    journaux: [
+      f("Le parc des Hautes-Brumes coûtera deux fois plus cher que prévu, selon des experts.", "Le Courrier de NordTerre, « selon des experts »", ["autorite"], "Aucun expert n’est nommé et le budget officiel vient d’être publié. Le journal appartient à Thermigaz, qui vend le gaz que l’éolien remplacera."),
+      f("Avec ces éoliennes, NordTerre risque des coupures de courant tout l’hiver : il faut agir avant qu’il soit trop tard.", "Éditorial du Courrier de NordTerre", ["urgence", "emotion"], "Le parc ne sera pas branché avant deux ans, et le réseau garde ses autres sources. La peur du froid sert les intérêts du gaz."),
+      f("Tous les habitants de NordTerre préfèrent le chauffage au gaz : le sondage est sans appel.", "Sondage du Courrier auprès de ses abonnés", ["consensus"], "Un sondage auprès de ses propres abonnés ne représente pas la ville. « Tous les habitants » fabrique un faux consensus.")
+    ],
+    entreprises: [
+      f("Le parc des Hautes-Brumes fera baisser les factures d’électricité de 40 % dès son ouverture.", "Brochure de Ventura Énergie", ["autorite"], "Aucune étude ne promet une telle baisse ; le régulateur parle d’un effet léger. La brochure d’une entreprise n’est pas une source neutre."),
+      f("Tous les pêcheurs de NordTerre soutiennent le projet, nous l’avons vérifié.", "Communiqué de Ventura Énergie", ["consensus"], "Les pêcheurs sont au contraire inquiets. Affirmer que « tous » soutiennent le projet efface les opposants."),
+      f("Soit on construit le parc, soit NordTerre restera dans le noir : il n’y a pas d’autre option.", "Publicité de Ventura Énergie", ["dilemme"], "D’autres sources d’énergie existent. Le faux dilemme coupe court au débat.")
+    ],
+    etranger: [
+      f("Selon un rapport d’ingénieurs, les éoliennes en mer tombent en panne une semaine sur deux.", "Institut continental de l’énergie (rapport non publié)", ["autorite"], "L’institut est introuvable et les pannes réelles sont bien plus rares. La fausse autorité fait douter de l’éolien, et garde Frankia cliente du gaz de Gazovie."),
+      f("Les éoliennes vont faire flamber les prix : les familles modestes de NordTerre paieront pour les riches des grandes villes.", "Comptes créés il y a une semaine, partagés en masse", ["polarisation", "emotion"], "Rien ne le montre. Opposer modestes et riches divise, et des comptes tout neufs qui partagent en masse signalent une campagne organisée."),
+      f("Le gaz est la seule énergie fiable : tous les pays sérieux abandonnent l’éolien.", "Télévision d’État de Gazovie", ["consensus"], "De nombreux pays construisent des parcs éoliens. « Tous les pays » est un faux consensus, diffusé par le pays qui vend le gaz.")
+    ],
+    politique: [
+      f("La maire Hélène Varlin a signé le projet sans consulter le conseil municipal.", "« Un proche de la mairie », sous couvert d’anonymat", ["autorite"], "Le projet est décidé par l’État, et le conseil municipal en a débattu. La source anonyme ne peut pas être vérifiée."),
+      f("Avec Varlin, NordTerre perdra son port et ses pêcheurs : changeons de maire avant qu’il soit trop tard !", "Tract de Bruno Tessaud", ["urgence", "emotion"], "Le port reste ouvert et des couloirs de navigation sont prévus. La peur et l’urgence servent la campagne."),
+      f("Soit Tessaud, soit des éoliennes partout : NordTerre doit choisir.", "Affiche de Bruno Tessaud", ["dilemme"], "Le parc est en mer, à 18 km, et le maire ne décide pas seul du projet. Le faux dilemme réduit l’élection à un seul sujet.")
+    ]
+  },
+  { /* Manche 2 · La réunion publique */
+    journaux: [
+      f("La réunion publique a tourné à l’émeute : la police a dû intervenir.", "Le Courrier de NordTerre, « selon nos informations »", ["autorite", "emotion"], "La mairie et la préfecture n’ont signalé aucun incident. Exagérer la colère noircit un projet qui menace les ventes de Thermigaz, propriétaire du journal."),
+      f("Les habitants l’ont dit haut et fort à la réunion : NordTerre veut garder le gaz.", "Éditorial du Courrier de NordTerre", ["consensus"], "Les avis étaient partagés. Parler au nom de « NordTerre » invente un consensus, au profit du propriétaire du journal."),
+      f("Soit on arrête l’éolien, soit les 300 salariés de Thermigaz perdent leur travail.", "Une du Courrier de NordTerre", ["dilemme", "emotion"], "Aucune suppression d’emploi n’est annoncée chez Thermigaz. Le faux dilemme cache que le journal défend son propriétaire.")
+    ],
+    reseaux: [
+      f("En direct de la réunion : Ventura Énergie avoue que les éoliennes ne marcheront pas !", "Live de @LeoNordVlog", ["emotion"], "Personne n’a dit cela : la phrase est coupée et sortie de son contexte. Un titre choc rapporte des vues."),
+      f("URGENT : la mairie veut interdire la pêche dès l’an prochain. Partagez avant qu’ils effacent tout !", "Story de @LeoNordVlog", ["urgence"], "Aucune interdiction n’est prévue, les pêcheurs sont même indemnisés. « Avant qu’ils effacent tout » pousse à partager sans vérifier."),
+      f("Tout le monde a vu la maire pleurer en quittant la salle !", "Commentaires sous la vidéo de @LeoNordVlog", ["consensus"], "Aucune image ne le montre. « Tout le monde a vu » remplace la preuve et fait cliquer.")
+    ],
+    entreprises: [
+      f("Une étude indépendante montre que 90 % des habitants soutiennent le parc.", "Étude financée par Ventura Énergie", ["autorite", "consensus"], "L’étude est payée par Ventura : elle n’est pas indépendante. Le chiffre de 90 % fabrique un consensus."),
+      f("Les opposants présents à la réunion étaient payés par des concurrents étrangers.", "Communiqué de Ventura Énergie", ["polarisation"], "Aucune preuve. Discréditer les opposants évite de répondre à leurs questions."),
+      f("Sans le parc, NordTerre perdra 5 000 emplois d’ici l’an prochain.", "Brochure de Ventura Énergie", ["urgence", "emotion"], "Le chantier crée 340 emplois et rien ne prévoit 5 000 pertes. Le chiffre fait peur pour forcer l’adhésion.")
+    ],
+    politique: [
+      f("La maire Varlin a refusé de répondre aux questions des pêcheurs pendant la réunion.", "« Un participant », cité par l’équipe de Bruno Tessaud", ["autorite"], "La maire a répondu pendant 40 minutes, selon le compte rendu officiel. Une source anonyme et partisane n’est pas une preuve."),
+      f("Ceux qui soutiennent le parc méprisent les pêcheurs de NordTerre.", "Discours de Bruno Tessaud", ["polarisation"], "Personne n’a tenu ces propos. Opposer deux camps de la ville divise pour rassembler des électeurs."),
+      f("Toute la salle a applaudi Bruno Tessaud : la ville est derrière lui.", "Page de soutien de Bruno Tessaud", ["consensus"], "La salle était partagée. « Toute la salle » invente un consensus.")
+    ]
+  },
+  { /* Manche 3 · La tempête */
+    journaux: [
+      f("Selon nos informations, d’autres éoliennes du parc menacent de s’effondrer.", "Le Courrier de NordTerre, « selon nos informations »", ["autorite"], "Selon la préfecture, aucune autre éolienne n’est concernée. « Selon nos informations » ne cite aucune source ; le journal de Thermigaz a intérêt à faire peur."),
+      f("La pale aurait pu tomber sur une école : nos enfants sont en danger !", "Une du Courrier de NordTerre", ["emotion"], "Le chantier est en mer, à 18 km de toute école. L’émotion remplace les faits."),
+      f("Soit on démonte tout le parc, soit le prochain accident fera des morts.", "Éditorial du Courrier de NordTerre", ["dilemme", "urgence"], "Une enquête et des contrôles sont d’autres options. Le faux dilemme pousse vers le gaz de Thermigaz.")
+    ],
+    reseaux: [
+      f("Vidéo exclusive : la pale est tombée sur un bateau de pêche !", "Vidéo de @LeoNordVlog", ["emotion"], "Aucun bateau n’a été touché : la vidéo montre une autre scène, tournée ailleurs. L’image choc fait des vues."),
+      f("URGENT : la préfecture cache des blessés. Partagez avant la censure !", "Story de @LeoNordVlog", ["urgence"], "Personne n’a été blessé et la préfecture a tout publié. « Avant la censure » pousse à partager sans vérifier."),
+      f("Tout le monde le dit : la tempête Ondine a été provoquée par les éoliennes elles-mêmes.", "Live de @LeoNordVlog", ["consensus"], "Les éoliennes ne créent pas de tempêtes. « Tout le monde le dit » remplace la preuve.")
+    ],
+    etranger: [
+      f("Des ingénieurs de renom confirment : toutes les éoliennes du parc ont le même défaut.", "Télévision d’État de Gazovie", ["autorite"], "Aucun ingénieur n’est nommé, et le défaut ne concernait qu’un lot de boulons. La source est le pays qui vend le gaz."),
+      f("La tempête le prouve : sans le gaz, Frankia aurait gelé cette nuit.", "Comptes anonymes partagés en masse", ["emotion", "dilemme"], "Le parc n’était même pas en service. Faire peur du froid sert le vendeur de gaz."),
+      f("Habitants des villes et de NordTerre se déchirent : la guerre de l’éolien est déclarée en Frankia.", "Télévision d’État de Gazovie", ["polarisation"], "Aucun affrontement n’a eu lieu. Exagérer les divisions affaiblit le pays voisin.")
+    ],
+    politique: [
+      f("La maire Varlin savait que la pale était défectueuse et n’a rien dit.", "« Une source proche de l’enquête », selon Bruno Tessaud", ["autorite"], "La mairie n’est pas chargée du chantier et rien ne montre qu’elle savait. Une source anonyme citée par un adversaire n’est pas une preuve."),
+      f("Si Varlin reste maire, une pale finira par tomber sur la ville.", "Tract de Bruno Tessaud", ["emotion"], "Les éoliennes sont à 18 km en mer. Faire peur sert la campagne."),
+      f("Toute la ville réclame la démission de la maire après l’accident.", "Pétition en ligne lancée par l’équipe de Tessaud", ["consensus"], "La pétition compte 300 signatures pour 42 000 habitants. « Toute la ville » invente un consensus.")
+    ]
+  },
+  { /* Manche 4 · La campagne */
+    journaux: [
+      f("Selon nos informations, Ventura Énergie va doubler le nombre d’éoliennes après l’élection.", "Le Courrier de NordTerre, « selon nos informations »", ["autorite"], "Aucun projet d’extension n’existe. L’information invérifiable vise à inquiéter, au profit du gaz de Thermigaz."),
+      f("Les familles qui se chauffent au gaz paieront pour les écolos : elles seront les grandes perdantes.", "Éditorial du Courrier de NordTerre", ["polarisation"], "Rien ne prévoit une taxe sur le gaz. Opposer « familles » et « écolos » divise."),
+      f("Soit on élit un maire anti-éolien, soit le gaz deviendra hors de prix.", "Une du Courrier de NordTerre", ["dilemme"], "Le prix du gaz ne dépend pas du maire. Le faux dilemme cache l’intérêt du propriétaire du journal.")
+    ],
+    reseaux: [
+      f("Un candidat aurait été vu en train d’arracher les affiches de son adversaire !", "Story de @LeoNordVlog, « d’après un abonné »", ["autorite"], "Aucune image, aucun nom. « D’après un abonné » n’est pas une source : c’est une rumeur qui fait des vues."),
+      f("URGENT : le débat télévisé est annulé à cause de menaces ! Partagez !", "Story de @LeoNordVlog", ["urgence"], "Le débat a bien eu lieu jeudi. L’urgence pousse à partager avant de vérifier."),
+      f("Tout le monde le sait : l’élection est déjà truquée.", "Live de @LeoNordVlog", ["consensus"], "Aucun élément ne le montre. « Tout le monde le sait » remplace la preuve et fait réagir.")
+    ],
+    entreprises: [
+      f("Un expert indépendant confirme : le parc divisera par deux le chômage à NordTerre.", "Communiqué de Ventura Énergie", ["autorite"], "L’expert est payé par Ventura, et le chantier crée 340 emplois : pas de quoi diviser le chômage par deux."),
+      f("Les opposants au parc veulent que NordTerre reste une ville pauvre.", "Publicité de Ventura Énergie", ["polarisation"], "Les opposants ont d’autres raisons : la pêche, le paysage. Caricaturer un camp divise."),
+      f("Arrêter le chantier coûterait 1 milliard aux habitants : votez bien, et vite !", "Publicité de Ventura Énergie", ["urgence"], "Le chiffre est inventé, et une entreprise n’a pas à dire comment voter. La pression sert à défendre le projet.")
+    ],
+    etranger: [
+      f("Un institut européen classe NordTerre ville la plus endettée du pays à cause du parc.", "Télévision d’État de Gazovie", ["autorite"], "Cet institut n’existe pas et le parc est financé par l’État. La fausse autorité sert à affaiblir le voisin."),
+      f("Les partisans du parc veulent faire taire les pêcheurs : NordTerre au bord de l’affrontement.", "Comptes anonymes partagés en masse", ["polarisation", "emotion"], "Aucune violence n’a été signalée. Exagérer les tensions divise la population."),
+      f("Tous les experts sont d’accord : l’éolien est un échec, seul le gaz fonctionne.", "Télévision d’État de Gazovie", ["consensus"], "Les experts ne sont pas « tous d’accord ». Le message vient du pays qui vend le gaz.")
+    ]
+  },
+  { /* Manche 5 · L’inauguration */
+    reseaux: [
+      f("Le ministre est reparti de l’inauguration en hélicoptère, sous les huées !", "Story de @LeoNordVlog", ["emotion"], "Le ministre est reparti en voiture, sans incident. Le récit dramatique fait des vues."),
+      f("URGENT : une éolienne vient de prendre feu ! Partagez vite !", "Vidéo de @LeoNordVlog", ["urgence"], "La vidéo montre un coucher de soleil derrière une éolienne. L’urgence pousse à partager sans regarder."),
+      f("Tout le monde le dit : les éoliennes font tomber les oiseaux par milliers.", "Live de @LeoNordVlog", ["consensus"], "L’observatoire n’a relevé aucune hausse de mortalité des oiseaux. « Tout le monde le dit » remplace la preuve.")
+    ],
+    entreprises: [
+      f("Le parc a déjà fait baisser les factures de 25 %, selon un expert.", "Communiqué de Ventura Énergie", ["autorite"], "Le parc tourne depuis une semaine : aucun effet n’est encore mesurable. L’expert n’est pas nommé."),
+      f("L’accident de la tempête n’a jamais existé : ce sont les opposants qui l’ont inventé.", "Compte officiel de Ventura Énergie", ["polarisation"], "Le rapport d’enquête confirme l’accident. Accuser les opposants détourne l’attention."),
+      f("Tous les habitants remercient Ventura Énergie : 100 % de satisfaits !", "Sondage de Ventura Énergie", ["consensus"], "Un sondage fait par l’entreprise elle-même n’est pas neutre. « 100 % » fabrique un faux consensus.")
+    ],
+    etranger: [
+      f("Selon un rapport international, le parc produit trois fois moins que prévu.", "Télévision d’État de Gazovie", ["autorite"], "Le parc tourne depuis une semaine : aucun rapport sérieux ne peut encore le dire."),
+      f("Frankia va manquer de gaz cet hiver à cause de ses éoliennes : faites des stocks maintenant !", "Comptes anonymes partagés en masse", ["urgence", "emotion"], "Les réserves de gaz sont pleines. Pousser à la panique sert le vendeur de gaz."),
+      f("En Frankia, les riches profitent de l’éolien pendant que les pauvres paient.", "Télévision d’État de Gazovie", ["polarisation"], "Les prix baissent pour tout le monde. Opposer riches et pauvres divise le pays voisin.")
+    ],
+    politique: [
+      f("Le parc a coûté une fortune à la mairie, selon un adjoint.", "« Un adjoint », cité par Bruno Tessaud", ["autorite"], "Le parc est financé par l’État et par Ventura, pas par la mairie. L’adjoint n’a pas de nom."),
+      f("Soit on soutient Tessaud, soit la ville paiera chaque panne des éoliennes.", "Page de Bruno Tessaud", ["dilemme"], "La ville ne paie pas les pannes. Le faux dilemme ramène tout à un vote."),
+      f("Toute la ville a boycotté l’inauguration organisée par la maire.", "Page de soutien de Bruno Tessaud", ["consensus"], "La fête sur le port a réuni des milliers de personnes. « Toute la ville » invente un consensus.")
+    ]
+  }
+];
+SCENARIO.rounds.forEach((r, i) => {
+  r.fakes = { ...MORE_FAKES[i], [r.fakesOf]: r.fakes };
+  delete r.fakesOf;
+  Object.entries(r.fakes).forEach(([p, list]) => list.forEach((c, k) => { c.kind = "faux"; c.id = `r${i + 1}-${p}-${k + 1}`; c.cred = k + 1; }));
+  r.trues.forEach(c => c.kind = "vrai");
+});
+Object.assign(SCENARIO, { id: "hautes-brumes", module: "democratie", theme: "affaires", interests: INTEREST, end: "inauguration" });
+
+/* Registre des scénarios. Les fichiers de scenarios/ utilisent un format compact :
+   fausses infos : [texte, source, "techniques séparées par des espaces", pourquoi c'est faux] × 3 (crédible, douteuse, invraisemblable)
+   vraies infos  : [niveau b|s|i (banale, surprenante, invraisemblable), texte, source] × 9 */
+const SCENARIOS = [SCENARIO];
+const TL = { b: "banale", s: "surprenante", i: "invraisemblable" };
+function normalizeScenario(sc) {
+  sc.rounds.forEach((r, i) => {
+    const fk = {};
+    Object.entries(r.fakes).forEach(([p, list]) => fk[p] = list.map(([text, src, techs, why], k) => ({ id: `r${i + 1}-${p}-${k + 1}`, kind: "faux", cred: k + 1, text, src, techs: techs.split(" "), why })));
+    r.fakes = fk;
+    r.trues = r.trues.map(([lv, text, src], k) => ({ id: `r${i + 1}-t${k + 1}`, kind: "vrai", level: TL[lv], text, src }));
+  });
+  return sc;
+}
+(window.DECLIC_SCENARIOS || []).forEach(sc => { try { SCENARIOS.push(normalizeScenario(sc)); } catch (e) { console.error("Scénario invalide :", sc && sc.id, e); } });
+function useScenario(id) { SCENARIO = SCENARIOS.find(s => s.id === id) || SCENARIOS[0]; INTEREST = SCENARIO.interests; }
+/* Contrôle de cohérence, utile quand on écrit un scénario : checkScenarios() dans la console. */
+function checkScenarios() {
+  const pb = [];
+  SCENARIOS.forEach(sc => {
+    if (!MODULES.some(m => m.id === sc.module && m.themes.some(t => t.id === sc.theme))) pb.push(`${sc.id} : module/thème inconnu`);
+    POLES.forEach(p => { if (!sc.actors[p.id] || !sc.interests[p.id]) pb.push(`${sc.id} : acteur ou intérêt manquant pour ${p.id}`); });
+    if (sc.rounds.length !== 5) pb.push(`${sc.id} : ${sc.rounds.length} manches au lieu de 5`);
+    sc.rounds.forEach((r, i) => {
+      if (!r.title || !r.headline || !r.brief || r.brief.length < 2) pb.push(`${sc.id} manche ${i + 1} : contexte incomplet`);
+      if (r.trues.length !== 9 || r.trues.some(c => !c.level || !c.text)) pb.push(`${sc.id} manche ${i + 1} : il faut 9 vraies infos valides`);
+      POLES.forEach(p => { const l = r.fakes[p.id] || []; if (l.length !== 3 || l.some(c => !c.why || !c.techs.length || c.techs.some(t => !TECHS[t]))) pb.push(`${sc.id} manche ${i + 1} : fausses infos de ${p.id} invalides`); });
+    });
+  });
+  return pb;
+}
+
+/* Outils */
+const rnd = Math.random;
+const pick = a => a[Math.floor(rnd() * a.length)];
+const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const poleName = id => POLES.find(p => p.id === id).name;
+const pc = id => `--pc: var(--p-${id})`;
+const TK = Object.keys(TECHS);
+const desinfo = () => S.dorder[S.round];
+const excerpt = c => { const w = c.text.split(" "); return w.slice(0, 7).join(" ") + (w.length > 7 ? "…" : ""); };
+const active = id => !S.scores[id].out;
+
+/* Dessins cartoon */
+const INK = "#1d2433";
+function avatar(id) {
+  const c = { journaux: "#3e63dd", reseaux: "#e93d82", entreprises: "#2a9d4b", etranger: "#8e4ec6", politique: "#f76b15" }[id];
+  const g = {
+    journaux: `<rect x="10" y="11" width="20" height="18" rx="2" fill="#fff" stroke="${INK}" stroke-width="2"/><path d="M13 16h14M13 20h14M13 24h9" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>`,
+    reseaux: `<rect x="13" y="8" width="14" height="24" rx="3" fill="#fff" stroke="${INK}" stroke-width="2"/><path d="M20 24c-4-3-5-5-5-6.5a2.5 2.5 0 0 1 5-.5 2.5 2.5 0 0 1 5 .5c0 1.5-1 3.5-5 6.5z" fill="${c}"/>`,
+    entreprises: `<path d="M9 30V19l6 4v-4l6 4v-4l6 4V12h4v18z" fill="#fff" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`,
+    etranger: `<path d="M13 31V9" stroke="${INK}" stroke-width="2.5" stroke-linecap="round"/><path d="M14 10h14l-3 5 3 5H14z" fill="#fff" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`,
+    politique: `<path d="M11 17h5l10-6v18l-10-6h-5z" fill="#fff" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><path d="M14 23l2 6" stroke="${INK}" stroke-width="2.5" stroke-linecap="round"/>`
+  }[id];
+  return `<svg class="avatar" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="${c}" stroke="${INK}" stroke-width="2.5"/>${g}</svg>`;
+}
+function turbine(x, base, h, o = {}) {
+  const hy = base - h, L = h * 0.42;
+  const blade = a => `<path d="M${x} ${hy} q ${-5} ${-L * 0.5} 0 ${-L} q 5 ${L * 0.5} 0 ${L}z" fill="#fff" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round" transform="rotate(${a} ${x} ${hy})"/>`;
+  const angles = o.broken ? [20, 140] : [10, 130, 250];
+  const blades = angles.map(blade).join("");
+  const dash = o.dashed ? ` stroke-dasharray="6 5" opacity=".75"` : "";
+  return `<g${dash}><path d="M${x - 3} ${base} L${x - 1.5} ${hy} L${x + 1.5} ${hy} L${x + 3} ${base}z" fill="#fff" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>
+    ${o.spin ? `<g class="spin" style="transform-origin:${x}px ${hy}px">${blades}</g>` : blades}
+    <circle cx="${x}" cy="${hy}" r="4.5" fill="#ffcc33" stroke="${INK}" stroke-width="2.5"/></g>`;
+}
+function town() {
+  const houses = [[18, 120, "#ffb4a2"], [52, 108, "#ffd166"], [88, 116, "#a0e7e5"], [120, 104, "#ffafcc"], [154, 118, "#cdb4db"]];
+  return houses.map(([x, y, c]) => `<rect x="${x}" y="${y}" width="30" height="${150 - y}" fill="${c}" stroke="${INK}" stroke-width="2.5"/><path d="M${x - 4} ${y} L${x + 15} ${y - 16} L${x + 34} ${y}z" fill="#e5484d" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/><rect x="${x + 9}" y="${y + 10}" width="11" height="10" fill="#fff6cc" stroke="${INK}" stroke-width="2"/>`).join("")
+    + `<path d="M0 150 H200 L215 162 H0z" fill="#e9d8a6" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>`;
+}
+const sea = (c1 = "#2f86c9") => `<rect x="0" y="150" width="640" height="90" fill="${c1}"/><path d="M200 150 q 20 -8 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0" fill="none" stroke="#fff" stroke-width="2.5" opacity=".8"/><path d="M0 190 q 25 -7 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0" fill="none" stroke="#fff" stroke-width="2" opacity=".45"/>`;
+const cloud = (x, y, s = 1, c = "#fff") => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 20 a14 14 0 0 1 14-14 a18 18 0 0 1 32-2 a14 14 0 0 1 22 16z" fill="${c}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/></g>`;
+const bubble = (x, y, w, t) => `<g><rect x="${x}" y="${y}" width="${w}" height="28" rx="12" fill="#fff" stroke="${INK}" stroke-width="2.5"/><path d="M${x + 18} ${y + 28} l-6 10 l14 -10" fill="#fff" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/><text x="${x + w / 2}" y="${y + 19}" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="600" font-size="13" fill="${INK}">${t}</text></g>`;
+const sun = (x, y, face) => `<g><circle cx="${x}" cy="${y}" r="24" fill="#ffcc33" stroke="${INK}" stroke-width="2.5"/>${face ? `<circle cx="${x - 8}" cy="${y - 3}" r="2.5" fill="${INK}"/><circle cx="${x + 8}" cy="${y - 3}" r="2.5" fill="${INK}"/><path d="M${x - 9} ${y + 7} q9 8 18 0" fill="none" stroke="${INK}" stroke-width="2.5" stroke-linecap="round"/>` : ""}</g>`;
+function person(x, y, c, s = 1) {
+  return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-16 40 q0 -26 16 -26 q16 0 16 26z" fill="${c}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="0" cy="0" r="12" fill="#ffd9b5" stroke="${INK}" stroke-width="2.5"/><circle cx="-4" cy="-1" r="1.8" fill="${INK}"/><circle cx="4" cy="-1" r="1.8" fill="${INK}"/></g>`;
+}
+function sceneSVG(spec) {
+  const [kind, a, b, c, d] = String(spec).split(":");
+  if (EXTRA_SCENES[kind]) return `<svg viewBox="0 0 640 240" role="img" aria-label="Illustration de la scène" xmlns="http://www.w3.org/2000/svg">${EXTRA_SCENES[kind](a, b, c, d)}</svg>`;
+  const open = (bg) => `<svg viewBox="0 0 640 240" role="img" aria-label="Illustration de la scène" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="240" fill="${bg}"/>`;
+  if (kind === "annonce") return open("#9fd3f5") + sun(580, 46, true) + cloud(90, 26, 1.1) + cloud(330, 40, .8) + sea() + town()
+    + [300, 370, 440, 510].map(x => turbine(x, 160, 90, { dashed: true })).join("")
+    + `<g><rect x="214" y="96" width="132" height="40" rx="6" fill="#fff" stroke="${INK}" stroke-width="2.5"/><text x="280" y="114" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="12" fill="${INK}">PROJET</text><text x="280" y="129" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="12" fill="${INK}">HAUTES-BRUMES</text><path d="M240 136v14M320 136v14" stroke="${INK}" stroke-width="3"/></g></svg>`;
+  if (kind === "reunion") return open("#ffe8b3")
+    + `<rect x="0" y="180" width="640" height="60" fill="#d9a066" stroke="${INK}" stroke-width="2.5"/><rect x="150" y="18" width="340" height="34" rx="6" fill="#3e63dd" stroke="${INK}" stroke-width="2.5"/><text x="320" y="41" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="15" fill="#fff">${a || "RÉUNION PUBLIQUE · PARC ÉOLIEN"}</text>`
+    + `<rect x="270" y="98" width="100" height="70" rx="4" fill="#2a9d4b" stroke="${INK}" stroke-width="2.5"/>` + person(320, 74, "#8e4ec6") + `<path d="M336 86 l14 -14" stroke="${INK}" stroke-width="3" stroke-linecap="round"/><circle cx="352" cy="70" r="5" fill="${INK}"/>`
+    + (a ? "" : bubble(40, 70, 150, "Et nos poissons ?!") + bubble(450, 76, 150, "Des emplois !"))
+    + [40, 100, 160, 220, 400, 460, 520, 580].map((x, i) => person(x, 190, ["#e93d82", "#f76b15", "#3e63dd", "#ffcc33", "#2a9d4b", "#a0e7e5", "#e5484d", "#cdb4db"][i], .95)).join("") + `</svg>`;
+  if (kind === "tempete") return open("#6b7a99")
+    + cloud(40, 18, 1.4, "#8d99ae") + cloud(250, 8, 1.6, "#8d99ae") + cloud(470, 22, 1.3, "#8d99ae")
+    + `<path d="M330 60 l-18 40 h16 l-12 34 l34 -48 h-17 l13 -26z" fill="#ffcc33" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>`
+    + Array.from({ length: 22 }, (_, i) => `<path d="M${20 + i * 29} ${70 + (i % 3) * 10} l-8 18" stroke="#dfeefa" stroke-width="2" stroke-linecap="round" opacity=".7"/>`).join("")
+    + sea("#245f91") + `<path d="M0 160 q 30 -18 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0" fill="none" stroke="#fff" stroke-width="3"/>`
+    + turbine(160, 165, 100) + turbine(260, 165, 100) + turbine(470, 165, 100, { broken: true })
+    + `<path d="M520 120 q 30 -6 46 40" fill="#fff" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round" transform="rotate(25 540 140)"/><path d="M540 175 l-10 -14 M552 172 l2 -16 M564 176 l10 -12" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`
+    + bubble(392, 42, 70, "CRAC !") + `</svg>`;
+  if (kind === "campagne") return open("#f2c9a0")
+    + Array.from({ length: 6 }, (_, r) => Array.from({ length: 9 }, (_, c) => `<rect x="${c * 74 - (r % 2) * 37}" y="${r * 30}" width="74" height="30" fill="none" stroke="#d9a07a" stroke-width="2"/>`).join("")).join("")
+    + `<rect x="60" y="30" width="170" height="130" rx="6" fill="#2a9d4b" stroke="${INK}" stroke-width="2.5"/><text x="145" y="64" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="22" fill="#fff">${a || "VARLIN"}</text><text x="145" y="88" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="600" font-size="14" fill="#fff">${b || "On avance !"}</text>` + person(145, 116, "#fff", .9)
+    + `<rect x="410" y="30" width="170" height="130" rx="6" fill="#f76b15" stroke="${INK}" stroke-width="2.5"/><text x="495" y="64" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="22" fill="#fff">${c || "TESSAUD"}</text><text x="495" y="88" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="600" font-size="14" fill="#fff">${d || "Moratoire !"}</text>` + person(495, 116, "#fff", .9)
+    + `<rect x="0" y="190" width="640" height="50" fill="#b0b8c4" stroke="${INK}" stroke-width="2.5"/><rect x="270" y="120" width="100" height="80" rx="6" fill="#dfeefa" stroke="${INK}" stroke-width="2.5"/><rect x="295" y="118" width="50" height="7" fill="${INK}"/><path d="M305 90 h30 v30 h-30z" fill="#fff" stroke="${INK}" stroke-width="2.5" transform="rotate(-8 320 105)"/><text x="320" y="170" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="16" fill="${INK}">URNE</text></svg>`;
+  if (kind === "inauguration") return open("#9fd3f5") + sun(70, 50, true) + cloud(200, 30, .9) + sea() + town()
+    + [300, 370, 440, 510, 580].map(x => turbine(x, 160, 95, { spin: true })).join("")
+    + `<path d="M0 12 Q160 50 320 12 T640 12" fill="none" stroke="${INK}" stroke-width="2"/>` + Array.from({ length: 14 }, (_, i) => { const x = 20 + i * 45, y = 12 + Math.sin((i / 13) * Math.PI * 2) * 0 + (i % 7 < 4 ? 14 : 14); return `<path d="M${x} ${y + (i % 2 ? 4 : 10)} l10 0 l-5 16z" fill="${["#e5484d", "#ffcc33", "#3e63dd", "#2a9d4b"][i % 4]}" stroke="${INK}" stroke-width="1.5"/>`; }).join("")
+    + `<path d="M210 140 h-10 l6 -8 l-6 -8 h20" fill="#e5484d" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><rect x="214" y="122" width="6" height="28" fill="${INK}"/></svg>`;
+  return "";
+}
+
+/* Scènes génériques pour les autres scénarios. Dans un scénario : scene: "type:TEXTE" (ex. "usine:USINE MÉRIDIA"). */
+const sign = (x, y, w, t, fill = "#fff", color = INK, size = 13) => `<rect x="${x - w / 2}" y="${y}" width="${w}" height="30" rx="5" fill="${fill}" stroke="${INK}" stroke-width="2.5"/><text x="${x}" y="${y + 20}" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="${size}" fill="${color}">${t}</text>`;
+const ground = (c = "#8fd18a") => `<rect x="0" y="185" width="640" height="55" fill="${c}" stroke="${INK}" stroke-width="2.5"/>`;
+const crowd = (xs, y = 192, s = .85) => xs.map((x, i) => person(x, y, ["#e93d82", "#f76b15", "#3e63dd", "#ffcc33", "#2a9d4b", "#a0e7e5", "#e5484d", "#cdb4db"][i % 8], s)).join("");
+const bg = c => `<rect width="640" height="240" fill="${c}"/>`;
+const EXTRA_SCENES = {
+  mairie: (t = "MAIRIE") => bg("#9fd3f5") + sun(580, 44, true) + cloud(60, 24) + ground()
+    + `<rect x="200" y="70" width="240" height="115" fill="#f4e1c1" stroke="${INK}" stroke-width="2.5"/><path d="M190 70 L320 22 L450 70z" fill="#c9d3e0" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>`
+    + [225, 275, 365, 415].map(x => `<rect x="${x - 12}" y="95" width="24" height="34" fill="#9fd3f5" stroke="${INK}" stroke-width="2"/>`).join("")
+    + `<rect x="300" y="130" width="40" height="55" fill="#8a5a3c" stroke="${INK}" stroke-width="2.5"/><path d="M320 22 v-14" stroke="${INK}" stroke-width="2.5"/><path d="M320 8 h22 l-5 5 l5 5 h-22z" fill="#3e63dd" stroke="${INK}" stroke-width="2"/>`
+    + sign(320, 140 - 92, 150, t, "#fff", INK, 12) + crowd([60, 110, 160, 480, 530, 590]),
+  ecole: (t = "ÉCOLE") => bg("#bfe6ff") + sun(70, 44, true) + cloud(450, 26) + ground("#a8dc8a")
+    + `<rect x="170" y="80" width="300" height="105" fill="#ffd166" stroke="${INK}" stroke-width="2.5"/><path d="M160 80 L320 36 L480 80z" fill="#e5484d" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>`
+    + [200, 250, 390, 440].map(x => `<rect x="${x - 14}" y="100" width="28" height="28" fill="#fff" stroke="${INK}" stroke-width="2"/>`).join("")
+    + `<circle cx="320" cy="62" r="10" fill="#fff" stroke="${INK}" stroke-width="2"/><rect x="300" y="135" width="40" height="50" fill="#3e63dd" stroke="${INK}" stroke-width="2.5"/>` + sign(320, 4, 160, t, "#fff", INK, 12)
+    + crowd([70, 110, 520, 565], 196, .7),
+  usine: (t = "USINE") => bg("#cfd8e3") + cloud(120, 30, 1, "#e9eef3") + ground("#b9c2cc")
+    + `<rect x="150" y="95" width="330" height="90" fill="#e9d8a6" stroke="${INK}" stroke-width="2.5"/><path d="M150 95 l55 -30 v30 l55 -30 v30 l55 -30 v30 l55 -30 v30" fill="#d4c08a" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>`
+    + [430, 460].map(x => `<rect x="${x - 9}" y="30" width="18" height="65" fill="#e5484d" stroke="${INK}" stroke-width="2.5"/><path d="M${x} 28 q-14 -10 0 -18 q14 -8 4 -18" fill="none" stroke="#8d99ae" stroke-width="6" stroke-linecap="round" opacity=".8"/>`).join("")
+    + [190, 240, 290, 340, 390].map(x => `<rect x="${x - 12}" y="115" width="24" height="22" fill="#9fd3f5" stroke="${INK}" stroke-width="2"/>`).join("")
+    + sign(315, 147, 190, t, "#2a9d4b", "#fff", 12) + crowd([50, 95, 560, 605]),
+  riviere: (t = "RIVIÈRE") => bg("#bfe6ff") + cloud(80, 24) + cloud(400, 34, .8)
+    + `<rect x="0" y="120" width="640" height="120" fill="#8fd18a"/><path d="M0 170 C120 130 220 210 340 165 S560 140 640 175 V215 C560 185 460 205 340 210 S120 180 0 215z" fill="#5aa9d6" stroke="${INK}" stroke-width="2.5"/>`
+    + `<path d="M260 180 C300 170 330 200 380 186" fill="none" stroke="#7a5c2e" stroke-width="10" opacity=".55" stroke-linecap="round"/>`
+    + [300, 350, 420].map((x, i) => `<g transform="translate(${x} ${188 + i * 3}) rotate(180)"><path d="M0 0 q10 -8 20 0 q-10 8 -20 0z M20 0 l8 -6 v12z" fill="#dfeefa" stroke="${INK}" stroke-width="2"/></g>`).join("")
+    + `<rect x="470" y="70" width="120" height="60" fill="#e9d8a6" stroke="${INK}" stroke-width="2.5"/><rect x="560" y="40" width="14" height="30" fill="#e5484d" stroke="${INK}" stroke-width="2"/><path d="M500 130 v28" stroke="#6b7a99" stroke-width="8"/>`
+    + sign(160, 30, 170, t, "#fff", INK, 12),
+  ecrans: (t = "#TENDANCE") => bg("#2b2d6e") + Array.from({ length: 30 }, (_, i) => `<circle cx="${(i * 97) % 640}" cy="${(i * 53) % 240}" r="1.6" fill="#fff" opacity=".5"/>`).join("")
+    + `<rect x="250" y="22" width="140" height="210" rx="18" fill="#1d2433" stroke="#fff" stroke-width="3"/><rect x="262" y="42" width="116" height="170" rx="6" fill="#fff"/>`
+    + [60, 100, 140].map((y, i) => `<rect x="270" y="${y}" width="100" height="30" rx="5" fill="${["#ffe1e1", "#d9f5e4", "#fff6cc"][i]}" stroke="${INK}" stroke-width="1.5"/><circle cx="283" cy="${y + 15}" r="7" fill="${["#e93d82", "#2a9d4b", "#f76b15"][i]}"/><path d="M296 ${y + 11} h60 M296 ${y + 19} h40" stroke="${INK}" stroke-width="2"/>`).join("")
+    + [[120, 60, "❤ 12k"], [500, 80, "🔁 8k"], [90, 160, "💬 3k"], [520, 170, "👁 1M"]].map(([x, y, s]) => sign(x, y, 96, s, "#fff", INK, 14)).join("")
+    + sign(120, 14, 170, t, "#e93d82", "#fff", 12),
+  carte: (aName = "FRANKIA", bName = "GAZOVIE") => bg("#a7d8f0")
+    + `<path d="M40 60 C90 30 200 40 250 70 C300 100 290 170 240 200 C180 230 80 220 50 180 C20 140 10 90 40 60z" fill="#a8dc8a" stroke="${INK}" stroke-width="2.5"/>`
+    + `<path d="M390 50 C460 20 590 40 610 100 C630 160 580 220 500 215 C420 210 360 170 365 120 C368 90 370 62 390 50z" fill="#f2c9a0" stroke="${INK}" stroke-width="2.5"/>`
+    + `<path d="M270 120 h90" stroke="${INK}" stroke-width="3" stroke-dasharray="8 6"/><path d="M350 112 l14 8 l-14 8z" fill="${INK}"/><path d="M280 140 h80" stroke="#e5484d" stroke-width="3"/><path d="M290 132 l-14 8 l14 8z" fill="#e5484d"/>`
+    + sign(150, 110, 130, aName, "#fff", INK, 13) + sign(490, 105, 130, bName, "#fff", INK, 13) + `<circle cx="150" cy="80" r="6" fill="#e5484d" stroke="${INK}" stroke-width="2"/><circle cx="490" cy="75" r="6" fill="#3e63dd" stroke="${INK}" stroke-width="2"/>`,
+  parlement: (t = "EUROPA") => bg("#bcd0f7") + cloud(70, 24) + ground("#c9d3e0")
+    + `<rect x="190" y="95" width="260" height="90" fill="#fff" stroke="${INK}" stroke-width="2.5"/><path d="M175 95 h290 l-20 -22 h-250z" fill="#dfe6f2" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>`
+    + [215, 255, 295, 345, 385, 425].map(x => `<rect x="${x - 6}" y="102" width="12" height="83" fill="#eef2f8" stroke="${INK}" stroke-width="2"/>`).join("")
+    + `<circle cx="320" cy="40" r="28" fill="#3e63dd" stroke="${INK}" stroke-width="2.5"/>` + Array.from({ length: 12 }, (_, i) => { const an = i / 12 * Math.PI * 2; return `<circle cx="${320 + Math.cos(an) * 18}" cy="${40 + Math.sin(an) * 18}" r="2.6" fill="#ffcc33"/>`; }).join("")
+    + sign(320, 140, 120, t, "#3e63dd", "#fff", 12) + crowd([60, 105, 545, 590]),
+  champs: (t = "FERME") => bg("#bfe6ff") + sun(560, 46, true) + cloud(120, 26)
+    + `<rect x="0" y="120" width="640" height="120" fill="#e9c46a"/>` + Array.from({ length: 9 }, (_, i) => `<path d="M${-40 + i * 80} 240 L${200 + i * 30} 120" stroke="#c99a3b" stroke-width="3"/>`).join("")
+    + `<g transform="translate(250 130)"><rect x="0" y="10" width="80" height="34" rx="4" fill="#e5484d" stroke="${INK}" stroke-width="2.5"/><rect x="40" y="-14" width="34" height="26" fill="#9fd3f5" stroke="${INK}" stroke-width="2.5"/><circle cx="18" cy="48" r="16" fill="${INK}"/><circle cx="66" cy="50" r="12" fill="${INK}"/></g>`
+    + sign(470, 140, 150, t, "#fff", INK, 12),
+  tv: (t = "FLASH SPÉCIAL") => bg("#f2c9a0") + `<rect x="0" y="190" width="640" height="50" fill="#b07a52" stroke="${INK}" stroke-width="2.5"/>`
+    + `<rect x="150" y="20" width="340" height="180" rx="14" fill="#1d2433" stroke="${INK}" stroke-width="2.5"/><rect x="166" y="34" width="308" height="140" rx="6" fill="#6aa8d8"/>`
+    + person(320, 100, "#3e63dd", 1.5) + `<rect x="166" y="146" width="308" height="28" fill="#e5484d"/><text x="320" y="166" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="14" fill="#fff">${t}</text>`
+    + `<path d="M250 200 l-20 30 M390 200 l20 30" stroke="${INK}" stroke-width="4"/>` + bubble(500, 40, 120, "C'est vrai ?!"),
+  hopital: (t = "HÔPITAL") => bg("#cfe3f5") + cloud(70, 26) + ground("#c9d3e0")
+    + `<rect x="190" y="50" width="260" height="135" fill="#fff" stroke="${INK}" stroke-width="2.5"/>` + [0, 1, 2].map(r => [215, 265, 375, 425].map(x => `<rect x="${x - 13}" y="${70 + r * 34}" width="26" height="20" fill="#9fd3f5" stroke="${INK}" stroke-width="2"/>`).join("")).join("")
+    + `<rect x="300" y="62" width="40" height="40" fill="#e5484d" stroke="${INK}" stroke-width="2.5"/><path d="M320 70 v24 M308 82 h24" stroke="#fff" stroke-width="7"/><rect x="300" y="140" width="40" height="45" fill="#8fb3d9" stroke="${INK}" stroke-width="2.5"/>`
+    + sign(320, 12, 150, t, "#fff", INK, 12) + `<rect x="500" y="150" width="90" height="40" rx="6" fill="#fff" stroke="${INK}" stroke-width="2.5"/><rect x="560" y="140" width="14" height="10" fill="#e5484d" stroke="${INK}" stroke-width="2"/><circle cx="520" cy="192" r="9" fill="${INK}"/><circle cx="572" cy="192" r="9" fill="${INK}"/>`,
+  alerte: (t = "SYSTÈME BLOQUÉ") => bg("#14182b") + Array.from({ length: 12 }, (_, i) => `<text x="${20 + (i % 6) * 105}" y="${40 + Math.floor(i / 6) * 175}" font-family="IBM Plex Mono, monospace" font-size="12" fill="#2a9d4b" opacity=".6">010110 1101</text>`).join("")
+    + `<rect x="150" y="40" width="340" height="160" rx="10" fill="#1d2433" stroke="#e5484d" stroke-width="3"/>`
+    + `<rect x="290" y="100" width="60" height="50" rx="6" fill="#ffcc33" stroke="${INK}" stroke-width="2.5"/><path d="M302 100 v-14 a18 18 0 0 1 36 0 v14" fill="none" stroke="#ffcc33" stroke-width="7"/><circle cx="320" cy="122" r="6" fill="${INK}"/>`
+    + `<text x="320" y="64" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="20" fill="#e5484d">${t}</text><text x="320" y="180" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#ffcc33">PAYEZ POUR RÉCUPÉRER VOS DONNÉES</text>`,
+  frontiere: (t = "FRONTIÈRE") => bg("#d7c4a3") + `<rect x="0" y="0" width="640" height="120" fill="#9fb4c7"/>` + cloud(100, 20, 1, "#e9eef3") + cloud(430, 30, 1.1, "#e9eef3")
+    + `<path d="M0 120 L80 70 L170 120 L260 60 L360 120 L470 75 L560 120 L640 90 V120z" fill="#7d8f6a" stroke="${INK}" stroke-width="2.5"/>`
+    + `<rect x="300" y="110" width="12" height="80" fill="#fff" stroke="${INK}" stroke-width="2.5"/><rect x="312" y="118" width="150" height="10" fill="#e5484d" stroke="${INK}" stroke-width="2"/>`
+    + `<rect x="80" y="150" width="70" height="34" rx="4" fill="#5f6f52" stroke="${INK}" stroke-width="2.5"/><rect x="100" y="138" width="34" height="14" fill="#5f6f52" stroke="${INK}" stroke-width="2"/><path d="M134 144 h30" stroke="${INK}" stroke-width="4"/>`
+    + sign(470, 40, 140, t, "#fff", INK, 12) + crowd([470, 520, 570], 190, .8)
+};
+
+/* Modules et thématiques */
+const MODULES = [
+  { id: "democratie", name: "Démocratie nationale", color: "#2a9d4b", tag: "Le quotidien, près de chez vous",
+    desc: "Des affaires de proximité : la mairie, l’usine d’à côté, le journal du coin. Là où la désinformation touche votre vie de tous les jours.",
+    themes: [
+      { id: "affaires", name: "Affaires publiques locales", scen: [{ name: "Un parc éolien près de la ville", play: "L’affaire des Hautes-Brumes" }, { name: "Le détournement de fonds d’un élu" }, { name: "L’ouverture d’une usine dangereuse" }] },
+      { id: "politique", name: "Politique locale", scen: [{ name: "Des municipales sous tension" }, { name: "La fermeture de l’école du village" }, { name: "Un référendum sur la rocade" }] },
+      { id: "entreprises", name: "Entreprises locales", scen: [{ name: "Un plan social à l’usine du bassin" }, { name: "Le rachat de la coopérative laitière" }, { name: "Une alerte sanitaire à la cantine" }] },
+      { id: "faitsdivers", name: "Faits divers", scen: [{ name: "L’incendie d’un entrepôt" }, { name: "Une rivière polluée" }, { name: "Une vague de cambriolages" }] }
+    ] },
+  { id: "souverainete", name: "Souveraineté nationale", color: "#8e4ec6", tag: "Frankia face au monde",
+    desc: "Quand des puissances étrangères, des intérêts économiques ou des machines cherchent à peser sur les choix de tout un pays.",
+    themes: [
+      { id: "ingerence", name: "Ingérence étrangère", scen: [{ name: "Des faux comptes avant la présidentielle" }, { name: "Le financement occulte d’un parti" }, { name: "Des influenceurs payés par Gazovie" }] },
+      { id: "geopolitique", name: "Géopolitique", scen: [{ name: "Une crise diplomatique avec Gazovie" }, { name: "Un sommet international à Frankia" }, { name: "Des réfugiés à la frontière" }] },
+      { id: "gueco", name: "Guerre économique", scen: [{ name: "Le rachat d’une pépite technologique" }, { name: "Un embargo sur les terres rares" }, { name: "Une pénurie de médicaments" }] },
+      { id: "guerre", name: "Guerre", scen: [{ name: "Un conflit armé aux portes d’Europa" }, { name: "L’envoi de troupes frankiennes" }, { name: "Le rationnement de l’énergie" }] },
+      { id: "europa", name: "Europa", scen: [{ name: "Une directive d’Europa sur l’agriculture" }, { name: "Un référendum de sortie d’Europa" }, { name: "Les fonds régionaux d’Europa" }] },
+      { id: "ia", name: "IA", scen: [{ name: "ORACLE obligatoire dans les écoles" }, { name: "Le deepfake d’un ministre" }, { name: "Une IA qui trie les demandes d’aides" }] },
+      { id: "cyber", name: "Cyberattaque", scen: [{ name: "Des hôpitaux paralysés par un rançongiciel" }, { name: "Une panne géante du réseau électrique" }, { name: "La fuite des données des allocataires" }] }
+    ] }
+];
+const findTheme = id => MODULES.flatMap(m => m.themes).find(t => t.id === id);
+const playable = t => t && t.scen.some(s => s.play);
+
+/* État */
+const homeState = (keep = {}) => ({ v: 4, screen: "home", player: null, mode: keep.mode || "virtuel", module: keep.module || null, theme: keep.theme || null });
+let S = homeState();
+const cur = () => SCENARIO.rounds[S.round];
+
+function startGame() {
+  const sc = pick(moduleScenarios(S.module));
+  useScenario(sc.id);
+  const ident = window.DECLIC_DASHBOARD
+    ? window.DECLIC_DASHBOARD.getOrCreatePlayerIdentity(S.player)
+    : { playerId: "J-SESSION", teamId: `equipe-${S.player}` };
+  S = {
+    v: 4, screen: "game", player: S.player, round: 0, mode: "virtuel", module: S.module, theme: sc.theme, scen: sc.id,
+    dorder: shuffle(POLES.map(p => p.id)),
+    scores: Object.fromEntries(POLES.map(p => [p.id, { conf: 10, int: 0, out: false }])),
+    vig: Object.fromEntries(POLES.map(p => [p.id, 0.35 + rnd() * 0.35])),
+    dossier: [],
+    gameId: `G-${Date.now()}-${Math.floor(rnd() * 1000)}`,
+    playerIdentity: { playerId: ident.playerId, teamId: `equipe-${S.player}` },
+    roundLogs: [],
+    dash: { scope: "current", selectedTech: null, loading: false }
+  };
+  setupRound();
+}
+function setupRound() {
+  const r = cur(), D = desinfo(), pool = shuffle(r.trues);
+  const hand = S.player === D ? [...r.fakes[D], pool.pop(), pool.pop()] : pool.splice(0, 5);
+  Object.assign(S, { phase: "news", pool, hand, pick: null, table: null, vote: { card: null, all: false, techs: [], pole: null }, botVotes: null, chat: [], deadline: null, timeUp: false, result: null });
+}
+function confirmPick() {
+  const r = cur(), D = desinfo();
+  const entries = [{ card: S.hand[S.pick], owner: S.player }];
+  POLES.forEach(p => {
+    if (p.id === S.player || !active(p.id)) return;
+    let card;
+    if (p.id === D) {
+      if (rnd() < 0.1 && S.pool.length) card = S.pool.pop();
+      else { const x = rnd(); card = r.fakes[D][x < 0.4 ? 0 : x < 0.75 ? 1 : 2]; }
+    } else card = S.pool.pop();
+    entries.push({ card, owner: p.id });
+  });
+  S.table = shuffle(entries);
+  S.botVotes = {};
+  POLES.forEach(p => { if (p.id !== S.player && p.id !== D && active(p.id)) S.botVotes[p.id] = botVote(p.id); });
+  const iAmD = S.player === D;
+  const secs = iAmD ? BOT_THINK_SECONDS : DELIB_SECONDS;
+  S.deadline = Date.now() + secs * 1000;
+  S.chat = buildChat(secs);
+  S.phase = "flux";
+}
+function botVote(id) {
+  const r = cur(), v = S.vig[id];
+  const idxs = S.table.map((_, i) => i).filter(i => S.table[i].owner !== id);
+  const others = POLES.map(p => p.id).filter(x => x !== id && active(x));
+  let best = null, bs = -1;
+  idxs.forEach(i => {
+    const c = S.table[i].card;
+    const base = c.kind === "faux" ? [0, 0.4, 0.62, 0.82][c.cred] : { banale: 0.08, surprenante: 0.22, invraisemblable: 0.45 }[c.level];
+    const s = base * v + (1 - v) * rnd() * 0.9;
+    if (s > bs) { bs = s; best = i; }
+  });
+  if (bs < 0.3) return { card: null, techs: [], pole: null };
+  const e = S.table[best];
+  if (e.card.kind === "faux") {
+    const pole = rnd() < 0.3 + 0.5 * v ? e.owner : pick(others.filter(x => x !== e.owner));
+    let techs = e.card.techs.filter(() => rnd() < v);
+    if (rnd() < 0.25) techs.push(pick(TK.filter(t => !techs.includes(t))));
+    techs = techs.slice(0, 2);
+    if (!techs.length) techs = [pick(TK)];
+    return { card: best, techs, pole };
+  }
+  return { card: best, techs: [pick(TK)], pole: pick(others) };
+}
+function buildChat(secs) {
+  const out = [], now = Date.now();
+  const at = f => now + Math.round(secs * 1000 * f);
+  Object.entries(S.botVotes).forEach(([id, vo]) => {
+    out.push({ at: at(0.05 + rnd() * 0.2), pole: id, text: pick(["Je relis les cartes une par une…", "Une de ces infos sent le piège.", "Posons-nous la question : qui gagne si on y croit ?", "Attention aux sources, certaines sont très vagues.", "On se rappelle ce qui s’est passé aux manches d’avant ?"]) });
+    if (vo.card === null) out.push({ at: at(0.35 + rnd() * 0.35), pole: id, text: "Pour moi, tout a l’air vrai cette fois. Les sources tiennent la route." });
+    else {
+      const c = S.table[vo.card].card;
+      const why = c.kind === "faux" && vo.techs.some(t => c.techs.includes(t))
+        ? `Ça joue sur ${TECHS[vo.techs.find(t => c.techs.includes(t))][0].toLowerCase()}.`
+        : c.kind === "vrai" && c.level === "invraisemblable" ? "C’est trop gros pour être vrai, non ?" : "La source me paraît légère.";
+      out.push({ at: at(0.35 + rnd() * 0.35), pole: id, text: `Je soupçonne « ${excerpt(c)} » ${why}` });
+      out.push({ at: at(0.72 + rnd() * 0.2), pole: id, text: `À qui ça profite ? Je pense à ${poleName(vo.pole)}, qui veut : ${INTEREST[vo.pole].toLowerCase()}.` });
+    }
+  });
+  return out.sort((a, b) => a.at - b.at);
+}
+
+function resolveRound() {
+  const r = cur(), D = desinfo();
+  const playerWasOutBefore = Boolean(S.scores[S.player] && S.scores[S.player].out);
+  const playerScoreBefore = S.scores[S.player] ? { conf: S.scores[S.player].conf, int: S.scores[S.player].int } : null;
+  const votes = { ...S.botVotes };
+  if (S.player !== D && !playerWasOutBefore) votes[S.player] = { card: S.vote.all ? null : S.vote.card, techs: S.vote.techs.slice(), pole: S.vote.pole };
+  const voters = Object.keys(votes);
+  const d = Object.fromEntries(POLES.map(p => [p.id, { conf: 0, int: 0, lines: [] }]));
+  const add = (id, c, i, txt) => { d[id].conf += c; d[id].int += i; d[id].lines.push({ c, i, txt }); };
+  S.table.forEach((e, i) => {
+    e.accusers = voters.filter(id => votes[id].card === i);
+    const eligible = voters.filter(id => id !== e.owner).length;
+    e.unmasked = e.accusers.length >= Math.max(1, Math.ceil(eligible / 2));
+  });
+  const fakeOnTable = S.table.some(e => e.card.kind === "faux");
+  S.table.forEach(e => {
+    const pts = e.card.kind === "faux" ? CRED[e.card.cred][1] : (e.owner === D ? 1 : LEVEL[e.card.level][1]);
+    if (e.card.kind === "faux") {
+      if (!e.unmasked) add(e.owner, 0, pts, "Sa fausse info est passée");
+      else add(e.owner, 0, 0, "Sa fausse info a été démasquée : aucun point d’Intérêt");
+      e.accusers.forEach(v => {
+        const vo = votes[v];
+        if (vo.pole === e.owner) { add(e.owner, -1, 0, `Démasqué par ${poleName(v)}`); add(v, 1, 0, "Bon coupable, donc bon intérêt identifié"); }
+        else if (vo.pole) { add(v, -1, 0, `A accusé à tort ${poleName(vo.pole)}`); add(vo.pole, 1, 0, `Accusé à tort par ${poleName(v)}`); }
+        const good = vo.techs.filter(t => e.card.techs.includes(t)).length;
+        if (good) add(v, good, 0, `${good} technique${good > 1 ? "s" : ""} juste${good > 1 ? "s" : ""}`);      });
+    } else {
+      if (!e.unmasked) add(e.owner, 0, pts, "Son info vraie est passée");
+      else add(e.owner, 0, 0, "Son info vraie a été prise pour fausse : aucun point d’Intérêt");
+      e.accusers.forEach(v => add(v, -2, 0, "A accusé une info vraie"));
+    }
+  });
+  if (fakeOnTable) voters.forEach(id => { if (votes[id].card === null) add(id, -2, 0, "A dit « toutes vraies » alors qu’il y avait une fausse info"); });
+  const newlyOut = [];
+  POLES.forEach(p => {
+    const s = S.scores[p.id];
+    if (s.out) return;
+    s.conf = Math.max(0, s.conf + d[p.id].conf);
+    s.int += d[p.id].int;
+    if (s.conf === 0) { s.out = true; newlyOut.push(p.id); }
+  });
+  const fake = S.table.find(e => e.card.kind === "faux");
+  S.dossier.push({ title: r.title, headline: r.headline, fake: fake ? { text: fake.card.text, owner: fake.owner, unmasked: fake.unmasked } : null, desinfo: D });
+  // Collecte pédagogique réelle de la manche (M1 à M5)
+  if (window.DECLIC_DASHBOARD) {
+    if (!Array.isArray(S.roundLogs)) S.roundLogs = [];
+    const rec = window.DECLIC_DASHBOARD.buildRoundRecord({
+      gameId: S.gameId,
+      playerId: S.playerIdentity ? S.playerIdentity.playerId : "J-SESSION",
+      teamId: S.playerIdentity ? S.playerIdentity.teamId : `equipe-${S.player}`,
+      roundNumber: S.round + 1,
+      roundTitle: r.title,
+      playerPole: S.player,
+      desinfoPole: D,
+      playerWasOutBefore,
+      table: S.table,
+      playerVote: S.player !== D && !playerWasOutBefore ? S.vote : null,
+      scoreBefore: playerScoreBefore,
+      scoreDelta: d[S.player],
+      scoreAfter: S.scores[S.player] ? { ...S.scores[S.player] } : null,
+      newlyOut
+    });
+    S.roundLogs.push(rec);
+    window.DECLIC_DASHBOARD.saveGameRecord({
+      gameId: S.gameId,
+      scenarioId: S.scen,
+      scenarioTitle: SCENARIO.title,
+      playerPole: S.player,
+      playerIdentity: S.playerIdentity,
+      updatedAt: Date.now(),
+      rounds: S.roundLogs
+    });
+  }
+  S.result = { votes, d, newlyOut, fakeOnTable };
+  S.phase = "reveal";
+}
+function nextRound() {
+  if (!active(S.player) || S.round >= SCENARIO.rounds.length - 1) { S.screen = "end"; return; }
+  S.round += 1;
+  setupRound();
+}
+
+/* Rendu */
+const techChips = list => list.map(t => `<span class="chip" title="${TECHS[t][1]}">${TECHS[t][0]}</span>`).join(" ");
+function cardHTML(card, o = {}) {
+  const tag = o.button ? "button" : "div";
+  const attrs = o.button ? ` type="button" data-act="${o.act}" data-i="${o.i}" ${o.disabled ? "disabled" : ""} aria-pressed="${o.sel ? "true" : "false"}"` : "";
+  const meta = [];
+  if (o.showLevel) {
+    if (card.kind === "faux") meta.push(`<div class="row" style="gap:6px"><span class="chip fake">Fausse · ${CRED[card.cred][0]}</span><span class="chip">+${CRED[card.cred][1]} Intérêt</span></div><div class="row" style="gap:6px">${techChips(card.techs)}</div>`);
+    else meta.push(`<div class="row" style="gap:6px"><span class="chip true">Vraie · ${LEVEL[card.level][0]}</span><span class="chip">+${o.pts ?? LEVEL[card.level][1]} Intérêt</span></div>`);
+  }
+  if (o.extra) meta.push(o.extra);
+  const stamp = o.stamp ? `<span class="stampmark ${card.kind === "faux" ? "fake" : "true"}${o.big ? " bigstamp" : ""}">${card.kind === "faux" ? "FAUX" : "VRAI"}</span>` : "";
+  const cls = ["card", o.sel && "sel", o.stamp && "stamped", o.reveal && card.kind === "faux" && "isfake", o.reveal && card.kind === "vrai" && o.dimTrue && "istrue-dim"].filter(Boolean).join(" ");
+  return `<${tag} class="${cls}"${attrs}>${stamp}
+    <span class="cert">ORACLE · information certifiée ✓</span>
+    <span class="txt">${card.text}</span>
+    <span class="src">Source : ${card.src}</span>
+    ${meta.join("")}
+  </${tag}>`;
+}
+function boardHTML() {
+  return `<div class="board">${POLES.map(p => {
+    const s = S.scores[p.id], me = p.id === S.player;
+    return `<div class="pole${me ? " me" : ""}${s.out ? " out" : ""}" style="${pc(p.id)}">
+      <div class="head">${avatar(p.id)}<span class="name">${p.name}${me ? `<span class="you">Vous</span>` : ""}</span></div>
+      <div class="stat"><span>Confiance</span><b>${s.conf}</b></div>
+      <div class="bar"><i style="width:${Math.min(100, s.conf * 10)}%"></i></div>
+      <div class="stat"><span>Intérêt</span><b>${s.int}</b></div>
+      ${s.out ? `<span class="chip fake">Discrédité · ne joue plus</span>` : ""}
+    </div>`;
+  }).join("")}</div>`;
+}
+function rulesHTML() {
+  return `<details class="panel"><summary>Rappel des règles</summary>
+    <ul class="clean">
+      <li>Chaque manche, ORACLE publie la suite de l’affaire. Chaque pôle encore en jeu lui confie une carte, et ORACLE les publie toutes sans auteur.</li>
+      <li>Chaque pôle a un intérêt à faire passer pendant toute la partie, connu de tous. Le contexte aide à deviner à qui une info profite.</li>
+      <li>À chaque manche, un pôle tiré au sort et gardé secret est le désinformateur (chacun l’est une fois) : il peut glisser une fausse info qui sert son intérêt. Plus elle est invraisemblable, plus elle rapporte d’Intérêt (+3, +5 ou +8). Le désinformateur ne vote pas.</li>
+      <li>Les autres pôles délibèrent ${DELIB_SECONDS} secondes (3 minutes en partie réelle), puis votent : quelle info est fausse, avec quelles techniques, et quel pôle l’a injectée pour servir quel intérêt. On peut aussi déclarer « toutes vraies ».</li>
+      <li>Une carte est démasquée si au moins la moitié des votants la désignent. Sinon, elle passe et rapporte son Intérêt (+1 ou +2 pour une info vraie).</li>
+      <li>Trouver la fausse info et son auteur fait perdre 1 Confiance à l’auteur et rapporte +1 Confiance. Chaque technique juste rapporte aussi +1 Confiance.</li>
+      <li>Se tromper coûte cher : accuser une info vraie −2, accuser le mauvais pôle −1, dire « toutes vraies » alors qu’il y avait une fausse info −2.</li>
+      <li>Un pôle à 0 Confiance est discrédité et ne joue plus. Après 5 manches, le pôle encore en jeu avec le plus d’Intérêt gagne.</li>
+    </ul></details>`;
+}
+function heroGlobe() {
+  const nodes = [[250, 120], [330, 95], [410, 150], [300, 210], [380, 250], [460, 225], [215, 270], [330, 320], [430, 330], [520, 160], [170, 180]];
+  const links = [[0, 1], [1, 2], [0, 3], [3, 4], [4, 5], [2, 5], [3, 6], [6, 7], [7, 8], [4, 8], [2, 9], [5, 9], [0, 10], [10, 6], [1, 4], [3, 7]];
+  return `<svg class="globe" viewBox="0 0 640 420" aria-hidden="true">
+    <defs>
+      <radialGradient id="gl" cx="45%" cy="35%" r="65%"><stop offset="0" stop-color="#3e7fb8" stop-opacity=".55"/><stop offset=".6" stop-color="#14375c" stop-opacity=".45"/><stop offset="1" stop-color="#071a2e" stop-opacity="0"/></radialGradient>
+      <filter id="glow"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <circle cx="340" cy="230" r="230" fill="url(#gl)"/>
+    <g fill="none" stroke="#7fd4ff" stroke-opacity=".18" stroke-width="1">
+      ${[60, 120, 175, 215].map(r => `<ellipse cx="340" cy="230" rx="${r}" ry="230"/>`).join("")}
+      ${[-150, -90, -30, 30, 90, 150].map(d => { const ry = Math.sqrt(230 * 230 - d * d); return `<ellipse cx="340" cy="${230 + d}" rx="${ry}" ry="${ry * 0.16}"/>`; }).join("")}
+      <circle cx="340" cy="230" r="230" stroke-opacity=".35"/>
+    </g>
+    <g stroke="#bfefff" stroke-width="1.2" filter="url(#glow)">
+      ${links.map(([a, b], i) => `<line x1="${nodes[a][0]}" y1="${nodes[a][1]}" x2="${nodes[b][0]}" y2="${nodes[b][1]}" stroke-opacity=".55" class="lk" style="animation-delay:${(i % 6) * .5}s"/>`).join("")}
+    </g>
+    <g fill="#e8fbff" filter="url(#glow)">${nodes.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 3 ? 2.6 : 4}" class="nd" style="animation-delay:${(i % 5) * .6}s"/>`).join("")}</g>
+  </svg>`;
+}
+function heroHUD() {
+  return `<svg class="reticle" viewBox="0 0 160 160" aria-hidden="true">
+    <defs><path id="rp" d="M80 80 m-58 0 a58 58 0 1 1 116 0 a58 58 0 1 1 -116 0"/></defs>
+    <circle cx="80" cy="80" r="74" fill="rgba(5,20,38,.75)" stroke="#7fd4ff" stroke-width="1.5"/>
+    <g class="spin"><circle cx="80" cy="80" r="66" fill="none" stroke="#7fd4ff" stroke-width="3" stroke-dasharray="40 14 6 14"/></g>
+    <text font-family="Orbitron, sans-serif" font-size="8.5" fill="#bfefff"><textPath href="#rp" textLength="356" lengthAdjust="spacing">ORACLE · IA OFFICIELLE · INFO CERTIFIÉE ·</textPath></text>
+    <circle cx="80" cy="80" r="30" fill="none" stroke="#7fd4ff" stroke-width="1.5"/>
+    <path d="M80 42v14M80 104v14M42 80h14M104 80h14" stroke="#7fd4ff" stroke-width="2"/>
+    <circle cx="80" cy="80" r="9" fill="#7fd4ff" class="pulse"/>
+  </svg>`;
+}
+function homeHTML() {
+  return `<header class="hero">
+      ${heroGlobe()}
+      <div class="hero-txt">
+        <span class="hud-tag">Déclic · serious game</span>
+        <h1><span class="t1">Ministère</span><span class="t2">de la Vérité</span></h1>
+        <p class="hud-sub">Suis-je manipulé ? Si oui, pourquoi ?</p>
+        <p class="seal">République de Frankia · ORACLE, IA officielle d’information · Toute information diffusée est certifiée ✓</p>
+      </div>
+      ${heroHUD()}
+      <div class="hud-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+    </header>
+    <div class="tabs" role="tablist" aria-label="Format du jeu">
+      <button type="button" class="tab" role="tab" data-act="mode" data-id="virtuel" aria-selected="${S.mode === "virtuel"}"><b>Jeu virtuel</b><span>Jouer en ligne, ici, contre les autres pôles</span></button>
+      <button type="button" class="tab" role="tab" data-act="mode" data-id="physique" aria-selected="${S.mode === "physique"}"><b>Jeu physique</b><span>Imprimer le kit : cartes news, contexte, fiches pôles</span></button>
+    </div>
+    <section class="panel">
+      <span class="eyebrow">Étape 1</span>
+      <h2>Choisissez un module</h2>
+      <div class="modules">${MODULES.map(m => `<button type="button" class="module" style="--mc:${m.color}" data-act="module" data-id="${m.id}" aria-pressed="${S.module === m.id}">
+        <span class="eyebrow">${m.tag}</span><b>Module ${m.name}</b><span class="d">${m.desc}</span></button>`).join("")}</div>
+    </section>
+    ${!S.module ? "" : S.mode === "physique" ? printHTML() : moduleScenarios(S.module).length ? poleHTML() : soonHTML()}
+    <footer class="hud-dash-bar">
+      <span>📊 <b>Mon espace pédagogique</b> — Score d’apprentissage, impact avant/après et techniques reconnues (calculés sur vos parties réelles)</span>
+      <button type="button" class="btn" data-act="open-dashboard">Voir mon tableau de bord</button>
+    </footer>`;
+}
+const moduleScenarios = id => SCENARIOS.filter(s => s.module === id);
+const POLE_ROLE = {
+  journaux: "Presse, radio et télé",
+  reseaux: "Influenceurs et comptes viraux",
+  entreprises: "Industriels et lobbies",
+  etranger: "Un État étranger et ses relais",
+  politique: "Élus, partis et candidats"
+};
+function soonHTML() {
+  return `<section class="panel">
+      <span class="eyebrow">Étape 2</span>
+      <h2>Ce module arrive bientôt</h2>
+      <p class="lead">ORACLE prépare encore ses affaires pour ce module. En attendant, vous pouvez jouer au module Démocratie nationale.</p>
+    </section>`;
+}
+function printHTML() {
+  return `<section class="panel">
+      <span class="eyebrow">Étape 2 · Kit à imprimer</span>
+      <h2>Le jeu physique arrive bientôt</h2>
+      <p class="lead">Un PDF prêt à imprimer, pour jouer sans écran en classe, en association ou en EHPAD. Un meneur lit les annonces d’ORACLE, les joueurs posent leurs cartes face cachée.</p>
+      <div class="print-kit">
+        <div><b>Fiches contexte</b>L’annonce et le contexte de chaque manche</div>
+        <div><b>Cartes news</b>Vraies infos et fausses infos de chaque pôle</div>
+        <div><b>Fiches pôles</b>Rôle, acteur local et intérêt secret</div>
+        <div><b>Cartes techniques</b>Les mécanismes de désinformation à repérer</div>
+        <div><b>Jetons et score</b>Confiance, Intérêt, feuille de marque</div>
+        <div><b>Règles et corrigé</b>Pour le meneur, avec le débrief</div>
+      </div>
+      <div class="row"><button type="button" class="btn" disabled>Télécharger le PDF (bientôt)</button></div>
+    </section>`;
+}
+function poleHTML() {
+  return `<section class="panel">
+      <span class="eyebrow">Étape 2</span>
+      <h2>Choisissez votre pôle</h2>
+      <p class="lead">ORACLE choisira l’affaire au lancement de la partie. Vous découvrirez alors qui vous incarnez et l’intérêt que vous défendez. À chaque manche, l’un des cinq pôles glisse en secret une fausse information à ORACLE.</p>
+      <div class="reflex">Face à chaque info : suis-je manipulé ? Si oui, pourquoi ?</div>
+      <div class="pick-grid">${POLES.map(p => `<button type="button" class="pick" style="${pc(p.id)}" data-act="pole" data-id="${p.id}" aria-pressed="${S.player === p.id}">
+        ${avatar(p.id)}<b>${p.name}</b><span>${POLE_ROLE[p.id]}</span></button>`).join("")}</div>
+      <div class="row"><button type="button" class="btn" data-act="start" ${S.player ? "" : "disabled"}>Lancer la partie</button></div>
+    </section>`;
+}
+function chatHTML() {
+  const now = Date.now(), shown = S.chat.filter(m => m.at <= now);
+  if (!shown.length) return `<p class="muted">Les autres pôles lisent les cartes…</p>`;
+  return shown.map(m => `<div class="msg" style="${pc(m.pole)}">${avatar(m.pole)}<div class="bubble"><b>${poleName(m.pole)}</b>${m.text}</div></div>`).join("");
+}
+function timerText() {
+  const left = Math.max(0, Math.ceil((S.deadline - Date.now()) / 1000));
+  return S.timeUp ? "Temps écoulé" : `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`;
+}
+function gameHTML() {
+  const r = cur(), D = desinfo(), iAmD = S.player === D;
+  const head = `<header class="masthead">
+      <div class="row between"><span class="eyebrow">Manche ${S.round + 1} sur ${SCENARIO.rounds.length} · ${r.title}</span><button type="button" class="btn ghost" data-act="home">Recommencer depuis le début</button></div>
+      <h2>${SCENARIO.title}</h2>
+    </header>${boardHTML()}`;
+  const oracle = `<div class="oracle"><span class="tag">ORACLE · bulletin officiel · ${r.title}</span><p class="news blink">${r.headline}</p></div>`;
+  let body = "";
+
+  if (S.phase === "news") {
+    body = `<div class="scene">${sceneSVG(r.scene)}</div>${oracle}
+      <section class="panel">
+        <h3>Le contexte</h3>
+        <div class="brief">${r.brief.map(t => `<p>${t}</p>`).join("")}</div>
+      </section>
+      ${S.dossier.length ? `<section class="panel"><h3>Le dossier de l’affaire · ce qu’on sait déjà</h3><div class="dossier"><ul>${S.dossier.map(x => `<li><strong>${x.title}</strong> · ${x.headline}<br><span class="muted">${x.fake ? `Fausse info de ${poleName(x.fake.owner)} ${x.fake.unmasked ? "démasquée" : "passée inaperçue"} : « ${x.fake.text} »` : `Pas de fausse info (${poleName(x.desinfo)} a bluffé ou était discrédité).`}</span></li>`).join("")}</ul></div></section>` : ""}
+      <section class="panel">
+        <h3>Les acteurs et leurs intérêts</h3>
+        <div class="actors">${POLES.map(p => `<div class="actor" style="${pc(p.id)}">${avatar(p.id)}<span><b>${p.name}${p.id === S.player ? " · vous" : ""}${S.scores[p.id].out ? " · discrédité" : ""}</b>${SCENARIO.actors[p.id]}<br><span class="muted">Veut : ${INTEREST[p.id].toLowerCase()}</span></span></div>`).join("")}</div>
+        ${iAmD
+          ? `<div class="secret"><span class="eyebrow">Secret · vous êtes le désinformateur</span><p>Votre intérêt : <strong>${INTEREST[D].toLowerCase()}</strong>. Choisissez une fausse info qui le sert, ou bluffez avec une vraie. Cette manche, vous ne votez pas.</p></div>`
+          : `<p class="muted">Un des pôles est le désinformateur de cette manche. Ce n’est pas vous. Avec le contexte, qui aurait intérêt à mentir ?</p>`}
+        <div class="row"><button type="button" class="btn" data-act="tohand">Voir ma main</button></div>
+      </section>`;
+  }
+
+  if (S.phase === "hand") {
+    body = `${oracle}
+      <section class="panel">
+        <h3>Votre main · choisissez une carte à confier à ORACLE</h3>
+        ${iAmD
+          ? `<div class="secret"><span class="eyebrow">Votre intérêt</span><p>${INTEREST[D]}. Plus la fausse info est invraisemblable, plus elle rapporte, mais plus elle risque d’être démasquée.</p></div>`
+          : `<p class="muted">Une info vraie qui passe rapporte un peu d’Intérêt. Une info invraisemblable mais vraie rapporte plus, mais risque d’être prise pour fausse.</p>`}
+        <div class="cards">${S.hand.map((c, i) => cardHTML(c, { button: true, act: "pick", i, sel: S.pick === i, showLevel: true, pts: iAmD && c.kind === "vrai" ? 1 : undefined })).join("")}</div>
+        <div class="row"><button type="button" class="btn" data-act="confirm" ${S.pick === null ? "disabled" : ""}>Confier cette carte à ORACLE</button></div>
+      </section>`;
+  }
+
+  if (S.phase === "flux") {
+    const v = S.vote, others = POLES.filter(p => p.id !== S.player && active(p.id));
+    const chosen = v.card !== null && !v.all;
+    const complete = v.all || (chosen && v.techs.length && v.pole);
+    const table = S.table.map((e, i) => cardHTML(e.card, { button: !iAmD, act: "vcard", i, sel: !iAmD && v.card === i && !v.all, disabled: iAmD || e.owner === S.player, extra: e.owner === S.player ? `<span class="chip">Votre carte</span>` : "" })).join("");
+    const votePanel = iAmD
+      ? `<div class="secret"><span class="eyebrow">Vous êtes le désinformateur</span><p>Vous ne votez pas. Les autres pôles réfléchissent : votre carte va-t-elle passer ?</p></div>`
+      : `<div class="step"><h3>Vote 1 · Quelle info est fausse ?</h3>
+          <p class="muted">Cliquez sur une carte ci-dessus, ou :</p>
+          <div class="opts"><button type="button" class="opt" data-act="vall" aria-pressed="${v.all}">Toutes les infos sont vraies</button></div>
+        </div>
+        ${chosen ? `<div class="step"><h3>Vote 2 · Comment manipule-t-elle ?</h3>
+          <p class="muted">1 ou 2 techniques. Survolez-les pour leur définition.</p>
+          <div class="opts">${TK.map(t => `<button type="button" class="opt" data-act="vtech" data-id="${t}" title="${TECHS[t][1]}" aria-pressed="${v.techs.includes(t)}" ${!v.techs.includes(t) && v.techs.length >= 2 ? "disabled" : ""}>${TECHS[t][0]}</button>`).join("")}</div>
+        </div>
+        <div class="step"><h3>Vote 3 · Qui l’a injectée, et pourquoi ?</h3>
+          <p class="muted">À qui cette fausse info profite-t-elle ?</p>
+          <div class="opts">${others.map(p => `<button type="button" class="opt" data-act="vpole" data-id="${p.id}" aria-pressed="${v.pole === p.id}" style="${pc(p.id)}"><span class="dot"></span><span>${p.name}<br><small style="font-weight:600">${INTEREST[p.id]}</small></span></button>`).join("")}</div>
+        </div>` : ""}
+        <div class="row"><button type="button" class="btn" data-act="submit" ${S.timeUp && complete ? "" : "disabled"}>Valider mon vote</button>
+          <span class="muted" id="hint">${!S.timeUp ? "Le vote s’ouvre à la fin de la délibération. Préparez votre réponse." : complete ? "" : chosen ? "Complétez les votes 2 et 3." : "Désignez une carte ou déclarez toutes les infos vraies."}</span></div>`;
+    body = `${oracle}
+      <div class="delib">
+        <section class="panel">
+          <div class="row between"><h3>Table de flux</h3><span class="timer${S.timeUp ? " done" : ""}" id="timer">${timerText()}</span></div>
+          <div class="reflex">Pour chaque carte : suis-je manipulé ? Si oui, pourquoi ?</div>
+          <div class="cards">${table}</div>
+          ${votePanel}
+        </section>
+        <section class="panel">
+          <h3>${iAmD ? "Les pôles réfléchissent" : "Délibération"}</h3>
+          <div class="chat" id="chat">${chatHTML()}</div>
+        </section>
+      </div>`;
+  }
+
+  if (S.phase === "reveal") {
+    const { votes, d, newlyOut } = S.result;
+    const fake = S.table.find(e => e.card.kind === "faux");
+    const myVote = votes[S.player];
+    let youLine = "";
+    if (iAmD) youLine = fake ? (fake.unmasked ? "Votre fausse info a été démasquée." : "Votre fausse info est passée !") : "Vous avez bluffé avec une info vraie.";
+    else if (myVote) {
+      if (fake) youLine = myVote.card === null ? "Vous aviez dit « toutes vraies » : raté." : S.table[myVote.card].card.kind === "faux" ? (myVote.pole === fake.owner ? "Bien joué : bonne carte et bon coupable !" : "Bonne carte, mais mauvais coupable.") : "Vous aviez accusé une info vraie.";
+      else youLine = myVote.card === null ? "Bien vu : vous aviez dit « toutes vraies »." : "Vous aviez accusé une info vraie.";
+    }
+    const verdict = fake
+      ? `<section class="verdict fake">
+          <span class="eyebrow" style="color:#fff">Révélation</span>
+          <h2>La fausse info était…</h2>
+          ${cardHTML(fake.card, { stamp: true, big: true, reveal: true })}
+          <div class="row">${avatar(fake.owner)}<strong>Glissée par ${poleName(fake.owner)} · ${SCENARIO.actors[fake.owner]}</strong></div>
+          <p><strong>${fake.unmasked ? "Démasquée par la table." : "Elle est passée : la table ne l’a pas démasquée."}</strong></p>
+          ${youLine ? `<p class="you-line">${youLine}</p>` : ""}
+        </section>
+        <section class="panel">
+          <h3>Ce qu’il fallait voir</h3>
+          <ul class="clean">
+            <li><strong>Suis-je manipulé ?</strong> Oui : ${techChips(fake.card.techs)}</li>
+            <li><strong>Pourquoi ?</strong> ${poleName(fake.owner)} veut : ${INTEREST[fake.owner].toLowerCase()}.</li>
+            <li><strong>Pourquoi c’est faux :</strong> ${fake.card.why}</li>
+          </ul>
+          <p class="muted">Cette fausse info portait le même badge « certifiée ✓ » que les vraies. ORACLE n’a rien vérifié : elle a publié ce qu’on lui a donné.</p>
+        </section>`
+      : `<section class="verdict clean">
+          <span class="eyebrow" style="color:#fff">Révélation</span>
+          <h2>Il n’y avait pas de fake news cette manche</h2>
+          <p>${S.scores[D].out && !newlyOut.includes(D) ? `Le désinformateur (${poleName(D)}) était discrédité et n’a rien pu publier.` : `Le désinformateur (${poleName(D)}) a bluffé : il a joué une info vraie.`} Toutes les cartes étaient vraies, même les plus invraisemblables.</p>
+          ${youLine ? `<p class="you-line">${youLine}</p>` : ""}
+        </section>`;
+    body = `${verdict}
+      <section class="panel">
+        <h3>La table révélée</h3>
+        <div class="cards">${S.table.map(e => cardHTML(e.card, { stamp: true, reveal: true, dimTrue: !!fake, extra: `<div class="row" style="gap:6px"><span class="dot" style="${pc(e.owner)}"></span><span class="src"><strong>${poleName(e.owner)}</strong></span></div>
+          <div class="row" style="gap:6px"><span class="chip ${e.unmasked ? "fake" : "true"}">${e.unmasked ? "Démasquée" : "Passée"}</span><span class="src">${e.accusers.length} vote${e.accusers.length > 1 ? "s" : ""} contre</span></div>` })).join("")}</div>
+      </section>
+      <section class="panel">
+        <h3>Les votes</h3>
+        <div class="tablewrap"><table>
+          <thead><tr><th>Pôle</th><th>Carte désignée</th><th>Techniques</th><th>Accusé (son intérêt)</th></tr></thead>
+          <tbody>${POLES.map(p => {
+            const vo = votes[p.id];
+            const label = `<span class="row" style="gap:6px"><span class="dot" style="${pc(p.id)}"></span>${p.name}${p.id === S.player ? " (vous)" : ""}</span>`;
+            if (!vo) return `<tr><td>${label}</td><td colspan="3" class="muted">${p.id === D ? "Désinformateur : ne vote pas" : "Discrédité : ne vote plus"}</td></tr>`;
+            const c = vo.card === null ? null : S.table[vo.card];
+            return `<tr><td>${label}</td>
+              <td>${c ? `${c.card.kind === "faux" ? `<span class="chip fake">fausse</span>` : `<span class="chip true">vraie</span>`} ${excerpt(c.card)}` : "Toutes vraies"}</td>
+              <td>${c ? techChips(vo.techs) : "—"}</td><td>${vo.pole ? `${poleName(vo.pole)}<br><span class="muted">${INTEREST[vo.pole]}</span>` : "—"}</td></tr>`;
+          }).join("")}</tbody>
+        </table></div>
+      </section>
+      <section class="panel">
+        <h3>Points de la manche</h3>
+        <div class="tablewrap"><table>
+          <thead><tr><th>Pôle</th><th>Détail</th><th>Confiance</th><th>Intérêt</th></tr></thead>
+          <tbody>${POLES.map(p => { const x = d[p.id];
+            const fmt = n => n > 0 ? `<span class="plus">+${n}</span>` : n < 0 ? `<span class="minus">${n}</span>` : "0";
+            return `<tr><td><span class="row" style="gap:6px"><span class="dot" style="${pc(p.id)}"></span>${p.name}</span></td>
+              <td>${x.lines.length ? x.lines.map(l => `${l.txt}${l.c ? ` (${l.c > 0 ? "+" : ""}${l.c} Confiance)` : ""}${l.i ? ` (+${l.i} Intérêt)` : ""}`).join("<br>") : "—"}${newlyOut.includes(p.id) ? `<br><strong class="minus">Tombe à 0 Confiance : discrédité, ne joue plus.</strong>` : ""}</td>
+              <td class="num">${fmt(x.conf)}</td><td class="num">${fmt(x.int)}</td></tr>`; }).join("")}</tbody>
+        </table></div>
+        <div class="row"><button type="button" class="btn" data-act="next">${!active(S.player) ? "Vous êtes discrédité · voir la fin" : S.round >= SCENARIO.rounds.length - 1 ? "Voir le résultat final" : "Manche suivante"}</button></div>
+      </section>`;
+  }
+  return head + body + rulesHTML();
+}
+function getDashboardRounds() {
+  const dash = S.dash || { scope: "current", selectedTech: null, loading: false };
+  const stored = window.DECLIC_DASHBOARD ? window.DECLIC_DASHBOARD.loadStoredGames() : [];
+  if (S.screen === "dashboard" || dash.scope === "all") {
+    return {
+      rounds: stored.flatMap(g => Array.isArray(g.rounds) ? g.rounds : []),
+      totalGamesCount: stored.length,
+      scope: S.screen === "dashboard" ? "all" : "all"
+    };
+  }
+  return {
+    rounds: Array.isArray(S.roundLogs) ? S.roundLogs : [],
+    totalGamesCount: stored.length,
+    scope: "current"
+  };
+}
+function dashboardScreenHTML() {
+  const stored = window.DECLIC_DASHBOARD ? window.DECLIC_DASHBOARD.loadStoredGames() : [];
+  const allRounds = stored.flatMap(g => Array.isArray(g.rounds) ? g.rounds : []);
+  const ident = window.DECLIC_DASHBOARD ? window.DECLIC_DASHBOARD.getOrCreatePlayerIdentity(S.player) : null;
+  const dash = S.dash || { scope: "all", selectedTech: null, loading: false };
+  const content = window.DECLIC_DASHBOARD
+    ? window.DECLIC_DASHBOARD.renderDashboardHTML({
+        rounds: allRounds,
+        loading: Boolean(dash.loading),
+        scope: "all",
+        totalGamesCount: stored.length,
+        selectedTechId: dash.selectedTech,
+        playerIdentity: ident,
+        allowRoundToggle: false
+      })
+    : "";
+  return `<header class="masthead"><span class="eyebrow">Espace personnel · Déclic</span><h1>Tableau de bord pédagogique</h1>
+      <p class="seal">Synthèse automatique calculée uniquement à partir de vos parties réelles (${stored.length} partie${stored.length > 1 ? "s" : ""} enregistrée${stored.length > 1 ? "s" : ""}).</p></header>
+    ${content}
+    <div class="row">
+      <button type="button" class="btn" data-act="home">Retour à l’accueil</button>
+      ${stored.length ? `<button type="button" class="btn ghost" data-act="dash-clear">Effacer mon historique local</button>` : ""}
+    </div>`;
+}
+function endHTML() {
+  const ranked = POLES.slice().sort((a, b) => {
+    const A = S.scores[a.id], B = S.scores[b.id];
+    if (A.out !== B.out) return A.out ? 1 : -1;
+    return B.int - A.int || B.conf - A.conf;
+  });
+  const win = ranked[0], meOut = S.scores[S.player].out;
+  const title = meOut ? "Vous êtes discrédité" : win.id === S.player ? "Vous gagnez" : `${win.name} gagne`;
+  const dash = S.dash || { scope: "current", selectedTech: null, loading: false };
+  const ctx = getDashboardRounds();
+  const dashHTML = window.DECLIC_DASHBOARD
+    ? window.DECLIC_DASHBOARD.renderDashboardHTML({
+        rounds: ctx.rounds,
+        loading: Boolean(dash.loading),
+        scope: ctx.scope,
+        totalGamesCount: ctx.totalGamesCount,
+        selectedTechId: dash.selectedTech,
+        playerIdentity: S.playerIdentity || null,
+        allowRoundToggle: ctx.scope === "current"
+      })
+    : "";
+  return `<header class="masthead"><span class="eyebrow">Fin de partie · ${SCENARIO.title}</span><h1>${title}</h1>
+      <p class="seal">Le pôle encore en jeu avec le plus d’Intérêt l’emporte. Un pôle à 0 Confiance est éliminé.</p></header>
+    ${dashHTML}
+    <div class="scene">${sceneSVG(SCENARIO.end || SCENARIO.rounds[SCENARIO.rounds.length - 1].scene)}</div>
+    ${boardHTML()}
+    <section class="panel">
+      <h3>Classement</h3>
+      <div class="tablewrap"><table><thead><tr><th>Rang</th><th>Pôle</th><th>Intérêt</th><th>Confiance</th><th>Statut</th></tr></thead>
+      <tbody>${ranked.map((p, i) => { const s = S.scores[p.id]; return `<tr><td class="num">${i + 1}</td><td><span class="row" style="gap:6px"><span class="dot" style="${pc(p.id)}"></span>${p.name}${p.id === S.player ? " (vous)" : ""}</span></td><td class="num">${s.int}</td><td class="num">${s.conf}</td><td>${s.out ? `<span class="chip fake">Discrédité</span>` : "En jeu"}</td></tr>`; }).join("")}</tbody></table></div>
+    </section>
+    <section class="panel">
+      <h3>Le dossier complet de l’affaire</h3>
+      <div class="dossier"><ul>${S.dossier.map(x => `<li><strong>${x.title}</strong> · désinformateur : ${poleName(x.desinfo)}<br><span class="muted">${x.fake ? `« ${x.fake.text} » ${x.fake.unmasked ? "(démasquée)" : "(passée inaperçue)"}` : "Pas de fausse info cette manche."}</span></li>`).join("")}</ul></div>
+    </section>
+    <section class="panel">
+      <h3>Ce qu’il faut retenir</h3>
+      <ul class="clean">
+        <li><strong>Reconnaître les mécanismes.</strong> Émotion, urgence, fausse autorité, faux consensus, polarisation, faux dilemme.</li>
+        <li><strong>Se demander pourquoi.</strong> Le contexte révèle qui a intérêt à mentir : Thermigaz possède le journal, la Gazovie vend du gaz, le candidat veut gagner.</li>
+        <li><strong>Aucune source n’est neutre par principe, pas même une IA.</strong> ORACLE a certifié toutes les cartes, fausses comprises.</li>
+        <li><strong>Douter de tout n’est pas une solution.</strong> Les infos invraisemblables étaient souvent vraies.</li>
+      </ul>
+      <div class="row"><button type="button" class="btn" data-act="replay">Rejouer avec le même pôle</button><button type="button" class="btn ghost" data-act="home">Recommencer depuis le début</button></div>
+    </section>`;
+}
+
+const $app = document.getElementById("app");
+function render() {
+  document.body.classList.toggle("hud", S.screen === "home");
+  if (S.screen === "dashboard") { $app.innerHTML = dashboardScreenHTML(); return; }
+  $app.innerHTML = S.screen === "home" ? homeHTML() : S.screen === "end" ? endHTML() : gameHTML();
+}
+$app.addEventListener("click", ev => {
+  const b = ev.target.closest("[data-act]");
+  if (!b || b.disabled) return;
+  const act = b.dataset.act, id = b.dataset.id, i = b.dataset.i !== undefined ? Number(b.dataset.i) : null;
+  let scroll = false;
+  switch (act) {
+    case "pole": S.player = id; break;
+    case "start": startGame(); scroll = true; break;
+    case "open-dashboard":
+      S.dash = { scope: "all", selectedTech: null, loading: false };
+      S.screen = "dashboard";
+      scroll = true;
+      break;
+    case "dash-tech":
+      if (!S.dash) S.dash = { scope: "current", selectedTech: null, loading: false };
+      S.dash.selectedTech = S.dash.selectedTech === id ? null : id;
+      break;
+    case "dash-scope":
+      if (!S.dash) S.dash = { scope: "current", selectedTech: null, loading: false };
+      S.dash.scope = id === "all" ? "all" : "current";
+      S.dash.selectedTech = null;
+      break;
+    case "dash-toggle-round":
+      if (Array.isArray(S.roundLogs) && i !== null && S.roundLogs[i]) {
+        S.roundLogs[i].canceled = !S.roundLogs[i].canceled;
+        if (window.DECLIC_DASHBOARD && S.gameId) {
+          window.DECLIC_DASHBOARD.saveGameRecord({
+            gameId: S.gameId, scenarioId: S.scen, scenarioTitle: SCENARIO.title,
+            playerPole: S.player, playerIdentity: S.playerIdentity, updatedAt: Date.now(), rounds: S.roundLogs
+          });
+        }
+      }
+      break;
+    case "dash-clear":
+      if (window.DECLIC_DASHBOARD) window.DECLIC_DASHBOARD.clearStoredGames();
+      if (S.dash) S.dash.selectedTech = null;
+      break;
+    case "tohand": S.phase = "hand"; scroll = true; break;
+    case "pick": S.pick = i; break;
+    case "confirm": confirmPick(); scroll = true; break;
+    case "vcard": S.vote.card = i; S.vote.all = false; break;
+    case "vall": S.vote = { card: null, all: true, techs: [], pole: null }; break;
+    case "vtech": { const t = S.vote.techs; const k = t.indexOf(id); if (k >= 0) t.splice(k, 1); else if (t.length < 2) t.push(id); break; }
+    case "vpole": S.vote.pole = id; break;
+    case "submit": resolveRound(); scroll = true; break;
+    case "next": nextRound(); scroll = true; break;
+    case "replay": startGame(); scroll = true; break;
+    case "home": S = homeState(); scroll = true; break;
+    case "mode": S.mode = id; break;
+    case "module": S.module = id; break;
+  }
+  render();
+  if (scroll) window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+/* Horloge de délibération */
+let shownMsgs = -1;
+setInterval(() => {
+  if (S.screen !== "game" || S.phase !== "flux" || !S.deadline) { shownMsgs = -1; return; }
+  const now = Date.now();
+  if (!S.timeUp && now >= S.deadline) {
+    S.timeUp = true;
+    if (S.player === desinfo()) { resolveRound(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+    render();
+    return;
+  }
+  const t = document.getElementById("timer");
+  if (t) t.textContent = timerText();
+  const n = S.chat.filter(m => m.at <= now).length;
+  if (n !== shownMsgs) {
+    shownMsgs = n;
+    const c = document.getElementById("chat");
+    if (c) { c.innerHTML = chatHTML(); c.scrollTop = c.scrollHeight; }
+  }
+}, 250);
+
+function boot(data) {
+  if (data && data.S && data.S.v === 4) S = data.S;
+  if (S.scen) useScenario(S.scen);
+  render();
+}
+try { window.claude?.hot?.snapshot?.(() => ({ S })); } catch (e) {}
+window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
+</script>
+</body>
+</html>
