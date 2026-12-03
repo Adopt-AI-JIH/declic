@@ -192,7 +192,7 @@ body.dk {
   --d-grad: linear-gradient(90deg, rgba(89, 95, 109, .96), rgba(15, 61, 86, .96));
   --f-display: "Urbanist", "Segoe UI", system-ui, sans-serif; --f-body: "Urbanist", "Segoe UI", system-ui, sans-serif; --f-logo: "Playfair Display", Georgia, serif;
   color-scheme: dark; color: var(--d-text); font-size: 17px; padding: 0;
-  background: var(--d-bg) url("assets/fond-reseau.svg?v=74ff19a2") center / cover fixed;
+  background: var(--d-bg) url("assets/fond-reseau.svg?v=bffaceef") center / cover fixed;
 }
 body.dk :focus-visible { outline: 3px solid var(--d-acc); outline-offset: 3px; }
 body.dk .wrap { max-width: 1100px; padding: 0 max(16px, env(safe-area-inset-right, 0px)) 56px max(16px, env(safe-area-inset-left, 0px)); }
@@ -555,31 +555,33 @@ body.dk .chatbox .chat { max-height: 520px; }
 
 <!-- Scénarios : un fichier par affaire dans scenarios/. Pour en ajouter un, copier un fichier existant et ajouter sa ligne ici. -->
 <!-- Illustrations de contexte (style dessin de presse) : voir docs/direction-artistique.md -->
-<script src="js/illustrations.js?v=74ff19a2"></script>
+<script src="js/illustrations.js?v=bffaceef"></script>
 <script>window.DECLIC_SCENARIOS = [];</script>
-<script src="scenarios/hautes-brumes.js?v=74ff19a2"></script>
-<script src="scenarios/ecole-valbrune.js?v=74ff19a2"></script>
-<script src="scenarios/usine-meridia.js?v=74ff19a2"></script>
-<script src="scenarios/riviere-orsanne.js?v=74ff19a2"></script>
-<script src="scenarios/faux-comptes.js?v=74ff19a2"></script>
-<script src="scenarios/crise-gazovie.js?v=74ff19a2"></script>
-<script src="scenarios/rachat-lumio.js?v=74ff19a2"></script>
-<script src="scenarios/crise-varnie.js?v=74ff19a2"></script>
-<script src="scenarios/directive-europa.js?v=74ff19a2"></script>
-<script src="scenarios/deepfake-ministre.js?v=74ff19a2"></script>
-<script src="scenarios/hopitaux-rancon.js?v=74ff19a2"></script>
-<script src="scenarios/comptes-belcourt.js?v=74ff19a2"></script>
-<script src="scenarios/rocade-montclair.js?v=74ff19a2"></script>
-<script src="scenarios/cantine-ravel.js?v=74ff19a2"></script>
-<script src="scenarios/incendie-port-sable.js?v=74ff19a2"></script>
-<script src="scenarios/penurie-febrilex.js?v=74ff19a2"></script>
+<script src="scenarios/hautes-brumes.js?v=bffaceef"></script>
+<script src="scenarios/ecole-valbrune.js?v=bffaceef"></script>
+<script src="scenarios/usine-meridia.js?v=bffaceef"></script>
+<script src="scenarios/riviere-orsanne.js?v=bffaceef"></script>
+<script src="scenarios/faux-comptes.js?v=bffaceef"></script>
+<script src="scenarios/crise-gazovie.js?v=bffaceef"></script>
+<script src="scenarios/rachat-lumio.js?v=bffaceef"></script>
+<script src="scenarios/crise-varnie.js?v=bffaceef"></script>
+<script src="scenarios/directive-europa.js?v=bffaceef"></script>
+<script src="scenarios/deepfake-ministre.js?v=bffaceef"></script>
+<script src="scenarios/hopitaux-rancon.js?v=bffaceef"></script>
+<script src="scenarios/comptes-belcourt.js?v=bffaceef"></script>
+<script src="scenarios/rocade-montclair.js?v=bffaceef"></script>
+<script src="scenarios/cantine-ravel.js?v=bffaceef"></script>
+<script src="scenarios/incendie-port-sable.js?v=bffaceef"></script>
+<script src="scenarios/penurie-febrilex.js?v=bffaceef"></script>
 <!-- Générateur du bouton « Scénario aléatoire » -->
-<script src="js/generateur.js?v=74ff19a2"></script>
+<script src="js/generateur.js?v=bffaceef"></script>
 <!-- Traduction FR / EN de l'interface -->
-<script src="js/i18n.js?v=74ff19a2"></script>
+<script src="js/i18n.js?v=bffaceef"></script>
 <script>
-/* Réglages de test : 180 s de délibération en partie réelle. */
-const DELIB_SECONDS = 30;
+/* Délibération de 3 minutes (spec 05). Contre l'IA, le joueur peut voter avant la fin : son vote clôt la manche. */
+const DELIB_SECONDS = 180;
+/* Les messages des bots arrivent pendant la première minute, pour que le joueur ait le débat avant de voter. */
+const CHAT_SECONDS = 60;
 const BOT_THINK_SECONDS = 5;
 
 const POLES = [
@@ -755,7 +757,7 @@ function confirmPick() {
   const iAmD = S.player === D;
   const secs = iAmD ? BOT_THINK_SECONDS : DELIB_SECONDS;
   S.deadline = Date.now() + secs * 1000;
-  S.chat = buildChat(secs);
+  S.chat = buildChat(Math.min(secs, CHAT_SECONDS));
   S.phase = "flux";
 }
 function botVote(id) {
@@ -1076,8 +1078,8 @@ function gameHTML() {
       : `${step(1, tr.vote1Title, tr.vote1Hint, `<div class="vopts"><button type="button" class="vpill" data-act="vall" aria-pressed="${v.all}">${tr.allTrueBtn}</button></div>`)}
         ${chosen ? step(2, tr.vote2Title, tr.vote2Hint, `<div class="vopts">${TK.map(t => `<button type="button" class="vpill" data-act="vtech" data-id="${t}" title="${techDesc(t)}" aria-pressed="${v.techs.includes(t)}" ${!v.techs.includes(t) && v.techs.length >= 2 ? "disabled" : ""}>${techName(t)}</button>`).join("")}</div>`)
           + step(3, tr.vote3Title, tr.vote3Hint, `<div class="vtiles">${others.map(p => `<button type="button" class="tile mini" data-act="vpole" data-id="${p.id}" aria-pressed="${v.pole === p.id}"><b>${poleName(p.id)}</b>${POLE_ICON[p.id]}<small>${INTEREST[p.id]}</small></button>`).join("")}</div>`) : ""}
-        <div class="vgo"><button type="button" class="gobtn" data-act="submit" ${S.timeUp && complete ? "" : "disabled"}>${tr.submitVoteBtn}</button>
-          <p class="hint" id="hint">${!S.timeUp ? tr.hintWait : complete ? "" : chosen ? tr.hintComplete23 : tr.hintPickOne}</p></div>`;
+        <div class="vgo"><button type="button" class="gobtn" data-act="submit" ${complete ? "" : "disabled"}>${tr.submitVoteBtn}</button>
+          <p class="hint" id="hint">${complete ? tr.hintWait : chosen ? tr.hintComplete23 : tr.hintPickOne}</p></div>`;
     body = `<div class="fluxbar">
         <h2>${tr.feedTitle}</h2>
         <div class="banner reflex-banner">${tr.reflexCard}</div>
