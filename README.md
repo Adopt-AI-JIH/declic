@@ -6,7 +6,7 @@ Serious game contre la désinformation. Projet AdoptAI 2026, défi « Disinforma
 
 ## Le principe
 
-En République de Frankia, ORACLE, l'IA officielle d'information, publie les nouvelles sur la Table de flux. Elle se dit neutre. Mais à chaque manche, l'un des cinq pôles d'influence (Journaux, Réseaux sociaux, Entreprises, Puissance étrangère, Politique) lui glisse en secret une fausse information qui sert son intérêt.
+En République de Frankia, ORACLE, l'IA officielle d'information, publie les nouvelles sur la Table de flux. Elle se dit neutre. Mais à chaque manche, l'un des six pôles d'influence (Média, Réseaux sociaux, Entreprises, Association, Politique, Puissance étrangère) lui glisse en secret une fausse information qui sert son intérêt.
 
 Les joueurs délibèrent, puis votent : quelle info est fausse, quelle technique de manipulation elle utilise, et quel pôle l'a injectée.
 
@@ -19,24 +19,29 @@ Les joueurs délibèrent, puis votent : quelle info est fausse, quelle technique
 - **Jeu virtuel :** la version web, jouable contre des bots.
 - **Jeu physique :** un kit PDF à imprimer (à venir).
 
-Le joueur choisit un module. L'IA tire ensuite au sort une thématique et un scénario, sans l'annoncer.
+Le joueur choisit un module, puis un des 8 scénarios du module (un bouton avec titre et court descriptif), ou le bouton **« Scénario aléatoire »**, qui invente une affaire inédite à chaque partie (`js/generateur.js`, sans IA ni serveur).
 
 | Module | Thématiques |
 | --- | --- |
 | Démocratie nationale (le quotidien, la proximité) | Affaires publiques locales, politique locale, entreprises locales, faits divers |
 | Souveraineté nationale (Frankia face au monde) | Ingérence étrangère, géopolitique, guerre économique, guerre, Europa, IA, cyberattaque |
 
-Scénarios jouables aujourd'hui (un par thématique, 11 au total) :
+Scénarios prédéfinis (8 par module, 16 au total) :
 
 | Module | Thématique | Scénario | Fichier |
 | --- | --- | --- | --- |
-| Démocratie nationale | Affaires publiques locales | L'affaire des Hautes-Brumes (parc éolien) | dans `index.html` |
+| Démocratie nationale | Affaires publiques locales | L'affaire des Hautes-Brumes (parc éolien) | `scenarios/hautes-brumes.js` |
+| Démocratie nationale | Affaires publiques locales | Les comptes de Belcourt | `scenarios/comptes-belcourt.js` |
 | Démocratie nationale | Politique locale | L'école de Valbrune | `scenarios/ecole-valbrune.js` |
+| Démocratie nationale | Politique locale | La rocade de Montclair | `scenarios/rocade-montclair.js` |
 | Démocratie nationale | Entreprises locales | Le plan social de Méridia | `scenarios/usine-meridia.js` |
+| Démocratie nationale | Entreprises locales | La cantine de Ravel | `scenarios/cantine-ravel.js` |
 | Démocratie nationale | Faits divers | Les poissons de l'Orsanne | `scenarios/riviere-orsanne.js` |
+| Démocratie nationale | Faits divers | L'incendie de Port-Sablé | `scenarios/incendie-port-sable.js` |
 | Souveraineté nationale | Ingérence étrangère | Les 4 000 faux comptes | `scenarios/faux-comptes.js` |
 | Souveraineté nationale | Géopolitique | La crise du détroit de Varn | `scenarios/crise-gazovie.js` |
 | Souveraineté nationale | Guerre économique | L'affaire Lumio | `scenarios/rachat-lumio.js` |
+| Souveraineté nationale | Guerre économique | La pénurie de Fébrilex | `scenarios/penurie-febrilex.js` |
 | Souveraineté nationale | Guerre | La guerre de Varnie | `scenarios/crise-varnie.js` |
 | Souveraineté nationale | Europa | La directive des champs | `scenarios/directive-europa.js` |
 | Souveraineté nationale | IA | Le deepfake du ministre | `scenarios/deepfake-ministre.js` |
@@ -44,8 +49,8 @@ Scénarios jouables aujourd'hui (un par thématique, 11 au total) :
 
 ## Règles en bref
 
-- Chaque pôle commence avec 10 Confiance et 0 Intérêt.
-- Le désinformateur change à chaque manche et reste secret. Il a 3 fausses infos (crédible +3, douteuse +5, invraisemblable +8) et 2 vraies (+1). Il ne vote pas.
+- 6 pôles : Média, Réseaux sociaux, Entreprises, Association, Politique, Puissance étrangère. Chaque pôle commence avec 10 Confiance et 0 Intérêt.
+- Le désinformateur change à chaque manche et reste secret (avec 6 pôles et 5 manches, un pôle ne l'est pas de la partie). Il a 3 fausses infos (crédible +3, douteuse +5, invraisemblable +8) et 2 vraies (+1). Il ne vote pas.
 - Les autres pôles ont 5 vraies infos (+1 ou +2).
 - Bien démasquer la fausse info et son auteur rapporte de la Confiance. Accuser à tort en coûte. On peut aussi déclarer « toutes vraies ».
 - À 0 Confiance, un pôle est discrédité et ne joue plus. Après 5 manches, le pôle encore en jeu avec le plus d'Intérêt gagne.
@@ -69,7 +74,7 @@ Dans le code :
 
 1. Créez une branche (`git checkout -b scenario/mon-scenario`).
 2. Copiez un fichier de `scenarios/` et renommez-le.
-3. Changez `id`, `module`, `theme` (un identifiant de `MODULES`), le titre, le pitch, les 5 acteurs et leurs 5 intérêts.
+3. Changez `id`, `module`, `theme` (un identifiant de `MODULES`), le titre, le court descriptif `resume` (affiché sur le bouton), le pitch, les 6 acteurs et leurs 6 intérêts.
 4. Pour chacune des 5 manches, écrivez :
    - un titre, une scène (`"usine:TEXTE DU PANNEAU"`), un titre d'annonce et 3 paragraphes de contexte ;
    - pour chaque pôle, 3 fausses infos qui servent son intérêt, de la plus crédible à la moins crédible : `[texte, source, "techniques", pourquoi c'est faux]` ;
