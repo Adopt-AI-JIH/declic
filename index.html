@@ -578,8 +578,10 @@ body.dk .chatbox .chat { max-height: 520px; }
 <!-- Traduction FR / EN de l'interface -->
 <script src="js/i18n.js"></script>
 <script>
-/* Réglages de test : 180 s de délibération en partie réelle. */
-const DELIB_SECONDS = 30;
+/* Délibération de 3 minutes (spec 05). Contre l'IA, le joueur peut voter avant la fin : son vote clôt la manche. */
+const DELIB_SECONDS = 180;
+/* Les messages des bots arrivent pendant la première minute, pour que le joueur ait le débat avant de voter. */
+const CHAT_SECONDS = 60;
 const BOT_THINK_SECONDS = 5;
 
 const POLES = [
@@ -755,7 +757,7 @@ function confirmPick() {
   const iAmD = S.player === D;
   const secs = iAmD ? BOT_THINK_SECONDS : DELIB_SECONDS;
   S.deadline = Date.now() + secs * 1000;
-  S.chat = buildChat(secs);
+  S.chat = buildChat(Math.min(secs, CHAT_SECONDS));
   S.phase = "flux";
 }
 function botVote(id) {
@@ -1076,8 +1078,8 @@ function gameHTML() {
       : `${step(1, tr.vote1Title, tr.vote1Hint, `<div class="vopts"><button type="button" class="vpill" data-act="vall" aria-pressed="${v.all}">${tr.allTrueBtn}</button></div>`)}
         ${chosen ? step(2, tr.vote2Title, tr.vote2Hint, `<div class="vopts">${TK.map(t => `<button type="button" class="vpill" data-act="vtech" data-id="${t}" title="${techDesc(t)}" aria-pressed="${v.techs.includes(t)}" ${!v.techs.includes(t) && v.techs.length >= 2 ? "disabled" : ""}>${techName(t)}</button>`).join("")}</div>`)
           + step(3, tr.vote3Title, tr.vote3Hint, `<div class="vtiles">${others.map(p => `<button type="button" class="tile mini" data-act="vpole" data-id="${p.id}" aria-pressed="${v.pole === p.id}"><b>${poleName(p.id)}</b>${POLE_ICON[p.id]}<small>${INTEREST[p.id]}</small></button>`).join("")}</div>`) : ""}
-        <div class="vgo"><button type="button" class="gobtn" data-act="submit" ${S.timeUp && complete ? "" : "disabled"}>${tr.submitVoteBtn}</button>
-          <p class="hint" id="hint">${!S.timeUp ? tr.hintWait : complete ? "" : chosen ? tr.hintComplete23 : tr.hintPickOne}</p></div>`;
+        <div class="vgo"><button type="button" class="gobtn" data-act="submit" ${complete ? "" : "disabled"}>${tr.submitVoteBtn}</button>
+          <p class="hint" id="hint">${complete ? tr.hintWait : chosen ? tr.hintComplete23 : tr.hintPickOne}</p></div>`;
     body = `<div class="fluxbar">
         <h2>${tr.feedTitle}</h2>
         <div class="banner reflex-banner">${tr.reflexCard}</div>
