@@ -128,9 +128,23 @@ Chaque image se dépose dans `assets/scenes/`, avec pour nom exact le type de sc
 | `frontiere.webp` | route, poste-frontière, familles avec valises |
 | `ville.webp` | rue de ville (scène par défaut) |
 
+### Image de référence
+
+![Référence du style comics : incendie de voitures, pompiers](images/reference-comics.webp)
+
+`docs/images/reference-comics.webp` est **la référence obligatoire** : toutes les images doivent avoir l'air de sortir de la même série. Dans un générateur qui l'accepte (Midjourney `--sref`, Gemini, ChatGPT, Firefly…), joignez-la comme **image de style** à chaque génération.
+
+Ce qui fait ce style :
+- **Une scène quasi photo-réaliste, redessinée en comics :** proportions, perspective et objets réels (voitures, uniformes, bâtiments), mais retracés à l'encre.
+- **Encrage noir irrégulier :** contours appuyés autour des personnages et des objets, et des hachures dans les ombres.
+- **Trame de points (benday)** visible dans les zones claires et dans le ciel.
+- **Palette très contrastée :** un foyer chaud (orange, rouge, jaune) contre des ombres bleu nuit et gris acier. Un seul accent fluo, comme le casque jaune.
+- **Lumière dramatique :** contre-jour, braises, fumée, reflets sur les carrosseries.
+- **Cadrage cinéma :** personnages au premier plan, de dos ou de trois quarts, l'événement au fond. Les bords de l'image sont un peu assombris.
+
 ### Règles du style
 
-- **Comics encré :** contours noirs épais, trame de points (benday), couleurs saturées.
+- **Comics encré, comme la référence :** contours noirs, trame de points (benday), couleurs saturées.
 - **Lumière dramatique :** contre-jours, flammes, néons, gyrophares.
 - **Aucun texte dans l'image :** ni enseigne lisible, ni bulle, ni bandeau, ni logo. Le jeu affiche déjà le titre et le contexte à côté.
 - **Personnages crédibles et variés** en âge, en couleur de peau et en style. Pas de visage de personne réelle, pas de marque réelle.
@@ -141,6 +155,10 @@ Chaque image se dépose dans `assets/scenes/`, avec pour nom exact le type de sc
 
 ### Prompt type (générateur d'images)
 
-> Illustration de bande dessinée style comics américain moderne, encrage noir épais, trame de points visible, couleurs saturées, éclairage dramatique. Scène : *[description de la ligne du tableau]*, dans un pays européen fictif. Plan large cinématographique, personnages vus de trois quarts. **Aucun texte, aucune lettre, aucun panneau lisible, aucune bulle.** Format paysage 4:3.
+À utiliser **avec l'image de référence jointe comme image de style** :
+
+> Dans exactement le même style que l'image de référence : scène quasi photo-réaliste redessinée en comics, encrage noir appuyé, hachures dans les ombres, trame de points benday visible, palette très contrastée (foyer de lumière chaude orange et rouge contre des ombres bleu nuit et gris acier), lumière dramatique, bords légèrement assombris. Scène : *[description de la ligne du tableau]*, dans une ville européenne fictive d'aujourd'hui. Cadrage cinéma, plan large, personnages au premier plan de dos ou de trois quarts. **Aucun texte, aucune lettre, aucun chiffre, aucun panneau lisible, aucune bulle, aucun logo.** Format paysage 4:3.
+
+Pour Midjourney, ajoutez à la fin : `--sref <lien de l'image de référence> --ar 4:3 --no text, letters, logo, watermark`.
 
 Avant de déposer une image, vérifiez qu'aucune lettre n'y apparaît : les générateurs en ajoutent souvent sur les panneaux. Ouvrez ensuite le jeu et lancez une manche de cette scène.
