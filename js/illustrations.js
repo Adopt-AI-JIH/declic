@@ -1,25 +1,21 @@
 /* ============================================================================
-   Déclic · Illustrations de contexte
-   Direction artistique : docs/direction-artistique.md (à lire avant de modifier ce fichier).
+   Déclic · Illustrations de contexte (style Comics / Bande Dessinée, sans texte)
+   Direction artistique : docs/direction-artistique.md.
 
-   En bref :
-   - Ligne claire : contour fin et régulier, encre bleu-noir, seulement sur les plans proches
-     (personnages, mobilier, bâtiments du premier plan). Ciel, nuages et lointains sans contour.
-   - Aplats + un seul ton d'ombre. Dégradés réservés au ciel, aux sols et aux lumières.
-   - Une ambiance (palette réduite) par image + un accent saturé. Perspective atmosphérique :
-     plus c'est loin, plus c'est clair et désaturé.
-   - Grain fin sur toute l'image et léger vignettage.
-   - Personnages aux proportions réalistes, de profil, visage minimal (un point pour l'œil).
+   Les scènes illustrées en style Comics / BD sont chargées depuis img/scenes/<type>.jpg
+   (plein cadre 16:9, sans texte, encrage noir marqué et trame halftone) via un conteneur
+   <svg> responsive compatible avec le moteur du jeu et scripts/validate.mjs.
+   Les scènes non encore illustrées en bitmap utilisent un rendu SVG de secours
+   également stylisé Comics / BD (trame halftone, encrage marqué, sans texte).
 
-   Utilisation : sceneSVG("usine:USINE MÉRIDIA") renvoie un <svg> de 640 × 280.
-   Chaque scène est déterministe : la même scène donne toujours la même image.
+   Utilisation : sceneSVG("usine:USINE MÉRIDIA") renvoie un <svg>.
    ========================================================================== */
 (function () {
   "use strict";
 
   const W = 640, H = 280;
-  const INK = "#1b2a33";
-  const LW = 1.1;
+  const INK = "#0c1018";
+  const LW = 1.9;
   const FONT = "Rajdhani, 'Arial Narrow', Arial, sans-serif";
 
   /* ---------------------------------------------------------------- Outils */
@@ -38,14 +34,13 @@
   }
   const shade = (c, t = .22) => mix(c, "#0e1a22", t);
   const tint = (c, t = .25) => mix(c, "#ffffff", t);
-  const ink = (w = LW) => `stroke="${INK}" stroke-width="${r1(w * 100) / 100}" stroke-linejoin="round" stroke-linecap="round"`;
+  const ink = (w = LW) => `stroke="${INK}" stroke-width="${r1(Math.max(1.2, w * 1.45) * 100) / 100}" stroke-linejoin="round" stroke-linecap="round"`;
   const rect = (x, y, w, h, fill, extra = "") => `<rect x="${r1(x)}" y="${r1(y)}" width="${r1(Math.max(0, w))}" height="${r1(Math.max(0, h))}" fill="${fill}" ${extra}/>`;
   const poly = (pts, fill, extra = "") => `<polygon points="${pts.map(p => r1(p[0]) + "," + r1(p[1])).join(" ")}" fill="${fill}" ${extra}/>`;
   const line = (x1, y1, x2, y2, extra) => `<line x1="${r1(x1)}" y1="${r1(y1)}" x2="${r1(x2)}" y2="${r1(y2)}" ${extra}/>`;
   const circle = (x, y, r, fill, extra = "") => `<circle cx="${r1(x)}" cy="${r1(y)}" r="${r1(r)}" fill="${fill}" ${extra}/>`;
-  function text(x, y, s, size, fill, extra = "") {
-    return `<text x="${r1(x)}" y="${r1(y)}" font-family="${FONT}" font-weight="700" font-size="${r1(size)}" letter-spacing="${r1(size * .06)}" text-anchor="middle" fill="${fill}" ${extra}>${esc(s)}</text>`;
-  }
+  /* Illustrations volontairement sans texte : le titre de la manche vit dans l'interface. */
+  function text() { return ""; }
 
   /* -------------------------------------------------------------- Palettes
      Chaque ambiance vient d'une référence : jour (parc, vert d'eau et corail),
@@ -116,16 +111,17 @@
   }
   const SPIN_STYLE = `<style>.il-spin{animation:il-spin 7s linear infinite}@keyframes il-spin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion: reduce){.il-spin{animation:none}}</style>`;
   function finish(c, body) {
-    const vig = c.rad([[0, "#0b1720", 0], [.6, "#0b1720", 0], [1, "#0b1720", .34]], .5, .42, .78);
-    const g1 = `${c.id}-n1`, g2 = `${c.id}-n2`, seed = Math.floor(c.rnd() * 97);
+    const vig = c.rad([[0, "#0b1720", 0], [.55, "#0b1720", 0], [1, "#060b12", .48]], .5, .44, .78);
+    const g1 = `${c.id}-n1`, ht = `${c.id}-ht`, seed = Math.floor(c.rnd() * 97);
     return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Illustration de la scène" xmlns="http://www.w3.org/2000/svg">`
       + `<defs>${c.defs.join("")}`
-      + `<filter id="${g1}" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="1" seed="${seed}"/><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.6 0 0 0 1.28"/></filter>`
-      + `<filter id="${g2}" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="${seed + 7}"/><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  2.6 0 0 0 -1.4"/></filter>`
+      + `<pattern id="${ht}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><circle cx="2.5" cy="2.5" r="1.25" fill="#090d14"/></pattern>`
+      + `<filter id="${g1}" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="1.15" numOctaves="1" seed="${seed}"/><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.4 0 0 0 1.24"/></filter>`
       + `</defs>${SPIN_STYLE}${body}`
-      + `<rect width="${W}" height="${H}" filter="url(#${g1})" opacity=".2" pointer-events="none"/>`
-      + `<rect width="${W}" height="${H}" filter="url(#${g2})" opacity=".1" pointer-events="none"/>`
-      + `<rect width="${W}" height="${H}" fill="${vig}" pointer-events="none"/></svg>`;
+      + `<rect width="${W}" height="${H}" fill="url(#${ht})" opacity=".18" pointer-events="none"/>`
+      + `<rect width="${W}" height="${H}" filter="url(#${g1})" opacity=".18" pointer-events="none"/>`
+      + `<rect width="${W}" height="${H}" fill="${vig}" pointer-events="none"/>`
+      + `<rect x="2" y="2" width="${W - 4}" height="${H - 4}" fill="none" stroke="#090d14" stroke-width="4" pointer-events="none"/></svg>`;
   }
 
   /* -------------------------------------------------------- Ciel, nature */
@@ -261,13 +257,8 @@
     }
     return s;
   }
-  /* Panneau, enseigne ou bandeau : lettrage simple en capitales, intégré au décor. */
-  function sign(c, x, y, w, h, label, bg = "#f4eee2", fg = INK, posts = 0, postCol = "#2b3a40") {
-    const L = String(label).toUpperCase(), size = Math.min(h * .6, (w - 12) / Math.max(3, L.length * .52));
-    let s = "";
-    if (posts) s += rect(x - w / 2 + w * .14, y + h, 2.6, posts, postCol, ink(.6)) + rect(x + w / 2 - w * .14 - 2.6, y + h, 2.6, posts, postCol, ink(.6));
-    return s + rect(x - w / 2, y, w, h, bg, ink(.9)) + text(x, y + h / 2 + size * .35, L, size, fg);
-  }
+  /* Illustrations sans texte : pas de panneau ni d'enseigne textuelle. */
+  function sign() { return ""; }
   /* Grande fenêtre vue de l'intérieur : vue clippée + croisillons. */
   function bigWindow(c, x, y, w, h, cols, rows, view, frame) {
     const cl = c.clip(rect(x, y, w, h));
@@ -740,11 +731,13 @@
       const view = rect(0, 0, W, 200, c.lin([[0, "#0e1530"], [1, "#24306a"]])) + skyline(c, 540, W, 190, { cols: ["#1b2550", "#222e60"], wMin: 14, wMax: 28, hMin: 50, hMax: 140, win: true, lit: .3, winColor: "#151d40" });
       s += bigWindow(c, 548, 18, 80, 170, 1, 3, view, "#0a1026");
       s += rect(150, 24, 340, 134, "#0b0f1e", ink(1)) + rect(158, 32, 324, 118, c.lin([[0, "#3d1020"], [1, "#1a0a16"]]));
-      for (let i = 0; i < 8; i++) s += text(196, 48 + i * 13, "0101 1101 0110", 7, "#e8453a", `opacity=".35" font-family="IBM Plex Mono, monospace"`) + text(446, 48 + i * 13, "1101 0010 1011", 7, "#e8453a", `opacity=".35" font-family="IBM Plex Mono, monospace"`);
-      s += `<path d="M304 98 L304 86 A16 16 0 0 1 336 86 L336 98" fill="none" stroke="#ff6a5c" stroke-width="5"/>` + rect(296, 96, 48, 38, "#ff6a5c", `rx="4"`) + circle(320, 112, 5, "#3d1020") + rect(318, 114, 4, 10, "#3d1020");
-      s += text(320, 72, a || "SYSTÈME BLOQUÉ", 16, "#ff8a7f");
-      s += circle(320, 92, 220, c.rad([[0, "#e8453a", .22], [1, "#e8453a", 0]]));
-      s += rect(0, 198, W, H - 198, c.lin([[0, p.floor[0]], [1, p.floor[1]]])) + poly([[150, 200], [490, 200], [600, H], [40, H]], "#e8453a", `opacity=".12"`);
+      for (let i = 0; i < 8; i++) {
+        const w1 = 28 + ((i * 19) % 44), w2 = 24 + ((i * 29) % 48);
+        s += rect(170, 44 + i * 12, w1, 4, "#e8453a", `opacity=".38"`) + rect(468 - w2, 44 + i * 12, w2, 4, "#e8453a", `opacity=".38"`);
+      }
+      s += `<path d="M304 92 L304 78 A16 16 0 0 1 336 78 L336 92" fill="none" stroke="#ff6a5c" stroke-width="5"/>` + rect(296, 90, 48, 38, "#ff6a5c", `rx="4" ${ink(.8)}`) + circle(320, 106, 5, "#3d1020") + rect(318, 108, 4, 10, "#3d1020");
+      s += circle(320, 92, 220, c.rad([[0, "#e8453a", .28], [1, "#e8453a", 0]]));
+      s += rect(0, 198, W, H - 198, c.lin([[0, p.floor[0]], [1, p.floor[1]]])) + poly([[150, 200], [490, 200], [600, H], [40, H]], "#e8453a", `opacity=".14"`);
       for (const x of [30, 470]) { s += rect(x, 206, 140, 6, "#2a3460", ink(.8)); for (let k = 0; k < 3; k++) s += rect(x + 8 + k * 44, 178, 38, 26, "#0b0f1e", ink(.7)) + rect(x + 11 + k * 44, 181, 32, 20, k === 1 ? "#5a1626" : "#1d3c6e"); }
       s += figure(c, { x: 250, y: 266, h: 90, dir: 1, arms: "head", top: "#c9cfe0", bcol: "#1d2747", hair: "short", skin: "#c9a08e" });
       s += figure(c, { x: 410, y: 268, h: 88, dir: -1, arms: "phone", top: "#3a4f7a", bcol: "#2f3b5e", bottom: "skirt", hair: "long", hcol: "#3a2a22", skin: "#a87a66", glow: "#ffd6d0" });
@@ -763,7 +756,6 @@
       for (let x = 350; x < W; x += 26) s += rect(x, 176 - (W - x) * .02, 2, 12, "#6b5a48");
       s += building(c, { x: 230, base: 196, w: 50, h: 32, fill: "#efe6d3", outline: true }) + poly([[226, 164], [284, 164], [276, 156], [234, 156]], "#6f7a5a", ink(.8)) + rect(240, 172, 16, 10, "#9fc3c6", ink(.6));
       s += rect(282, 180, 5, 16, "#3d3a36") + `<g transform="rotate(-4 285 186)">${Array.from({ length: 8 }, (_, i) => rect(286 + i * 14, 184, 14, 4, i % 2 ? "#f4eee2" : p.accent)).join("")}</g>`;
-      s += sign(c, 470, 136, 140, 22, a || "FRONTIÈRE", "#f4eee2", INK, 50, "#3d3a36");
       s += figure(c, { x: 254, y: 198, h: 34, dir: 1, arms: "down", top: "#6f7a5a", bcol: "#6f7a5a", prop: "cap", propCol: "#4f5a3f" });
       s += someone(c, { x: 330, y: 262, h: 84, dir: 1, pose: "walk", arms: "case", prop: "suitcase", propCol: "#3d6fd1" });
       s += someone(c, { x: 360, y: 262, h: 50, dir: 1, pose: "walk", arms: "swing", bottom: "shorts", prop: "backpack", propCol: p.accent });
@@ -783,10 +775,26 @@
 
   const AMBIANCE = { tempete: "orage", reunion: "soir", ecrans: "soir", tv: "soir", alerte: "alerte", frontiere: "poussiere", usine: "bureau", carte: "bureau", campagne: "bureau" };
 
+  /* Illustrations Comics / Bande Dessinée (sans texte, plein cadre 16:9, chemins relatifs). */
+  const COMIC_W = 640, COMIC_H = 360;
+  const COMIC_SCENES = new Set([
+    "alerte", "annonce", "campagne", "carte", "champs", "ecole", "ecrans", "frontiere",
+    "hopital", "inauguration", "mairie", "parlement", "reunion", "riviere", "tempete",
+    "tv", "usine", "ville"
+  ]);
+  function comicImageSVG(kind) {
+    const src = `img/scenes/${kind}.jpg`;
+    return `<svg viewBox="0 0 ${COMIC_W} ${COMIC_H}" role="img" aria-label="Illustration de la scène" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">`
+      + `<image href="${src}" xlink:href="${src}" width="${COMIC_W}" height="${COMIC_H}" preserveAspectRatio="xMidYMid slice"/>`
+      + `<rect x="1.5" y="1.5" width="${COMIC_W - 3}" height="${COMIC_H - 3}" fill="none" stroke="#090d14" stroke-width="3" pointer-events="none"/>`
+      + `</svg>`;
+  }
+
   /* Point d'entrée utilisé par le jeu : sceneSVG("type:TEXTE:…"). */
   function sceneSVG(spec) {
     const parts = String(spec || "ville").split(":");
     const kind = SCENES[parts[0]] ? parts[0] : "ville";
+    if (COMIC_SCENES.has(kind)) return comicImageSVG(kind);
     const c = makeCtx(spec, PAL[AMBIANCE[kind] || "jour"]);
     let body;
     try { body = SCENES[kind](c, ...parts.slice(1)); }
@@ -796,5 +804,5 @@
   window.sceneSVG = sceneSVG;
   window.SCENE_TYPES = Object.keys(SCENES);
   /* Outils exposés pour dessiner une planche de test dans la console (voir docs/direction-artistique.md). */
-  window.ILLU = { PAL, makeCtx, finish, figure, someone, backFigure, canopy, cloud, building, skyline, SCENES };
+  window.ILLU = { PAL, makeCtx, finish, figure, someone, backFigure, canopy, cloud, building, skyline, SCENES, COMIC_SCENES };
 })();
