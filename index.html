@@ -242,6 +242,81 @@ body.hud .btn { background: var(--h-cyan); color: #04182b; border: 0; border-rad
 body.hud .btn:hover:not(:disabled) { transform: none; background: #b5e9ff; box-shadow: 0 0 30px rgba(127, 212, 255, .7); }
 body.hud .btn:disabled { background: rgba(127, 212, 255, .25); color: var(--h-dim); box-shadow: none; }
 @media (max-width: 640px) { body.hud .globe { opacity: .45; right: -160px; } body.hud .reticle { display: none; } }
+/* Tableau de bord pédagogique (espace joueur, responsive) */
+.pd-root { display: grid; gap: 18px; }
+.pd-hero-panel { background: linear-gradient(135deg, #f4fbf6 0%, #ffffff 60%); }
+.pd-hero-grid { display: grid; gap: 18px; grid-template-columns: minmax(220px, 1.1fr) minmax(240px, 1.4fr); align-items: center; }
+.pd-score-box { display: grid; gap: 6px; text-align: left; }
+.pd-score-title { font-family: var(--f-display); font-weight: 700; font-size: .95rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
+.pd-score-value { font-family: var(--f-display); font-weight: 700; font-size: clamp(3.4rem, 7vw, 4.8rem); line-height: .95; color: var(--green); letter-spacing: -.02em; }
+.pd-score-value span { font-size: .52em; margin-left: 4px; }
+.pd-score-insufficient { display: inline-block; width: fit-content; font-family: var(--f-display); font-weight: 700; font-size: 1.25rem; color: var(--muted); background: var(--paper-2); border: 2px dashed var(--line); border-radius: 10px; padding: 8px 14px; }
+.pd-score-meta { font-size: .88rem; color: var(--muted); line-height: 1.4; }
+.pd-hero-info { display: grid; gap: 8px; border-left: 2px solid #dbe6f0; padding-left: 18px; }
+.pd-scope-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 4px; }
+.pd-scope-btn[aria-pressed="true"] { background: var(--sun); }
+.pd-ind-grid { display: grid; gap: 14px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.pd-ind-card { gap: 10px; align-content: start; padding: 16px; }
+.pd-ind-card.pd-ind-na { background: var(--paper-2); }
+.pd-ind-title { font-size: 1.02rem; line-height: 1.25; }
+.pd-ind-score { display: flex; align-items: baseline; gap: 4px; font-family: var(--f-display); }
+.pd-ind-score b { font-size: 2rem; color: var(--ink); }
+.pd-ind-score span { font-size: .92rem; color: var(--muted); }
+.pd-meter { height: 10px; border-radius: 999px; background: var(--paper-2); border: 1.5px solid var(--line); overflow: hidden; }
+.pd-meter i { display: block; height: 100%; background: var(--green); }
+.pd-ind-desc { font-size: .86rem; color: var(--muted); line-height: 1.4; }
+.pd-insufficient-badge { display: inline-block; width: fit-content; font-family: var(--f-display); font-size: .86rem; font-weight: 600; color: var(--muted); background: var(--paper); border: 1.5px dashed var(--line); border-radius: 8px; padding: 4px 10px; }
+.pd-impact-summary { display: grid; gap: 12px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pd-impact-stat { background: var(--paper-2); border: 2px solid var(--line); border-radius: 12px; padding: 12px 14px; display: grid; gap: 2px; }
+.pd-impact-stat .pd-k { font-family: var(--f-display); font-size: .78rem; letter-spacing: .07em; color: var(--muted); }
+.pd-impact-stat b { font-family: var(--f-display); font-size: 1.65rem; line-height: 1.1; }
+.pd-impact-stat small { font-size: .8rem; color: var(--muted); }
+.pd-impact-stat.pd-delta.up { background: var(--green-soft); }
+.pd-impact-stat.pd-delta.up b { color: #167940; }
+.pd-impact-stat.pd-delta.down { background: var(--red-soft); }
+.pd-impact-stat.pd-delta.down b { color: #b92b30; }
+.pd-chart-wrap { width: 100%; overflow-x: auto; }
+.pd-impact-svg { width: 100%; max-width: 620px; height: auto; display: block; margin: 0 auto; }
+.pd-empty-chart { background: var(--paper-2); border: 2px dashed #b8c7d9; border-radius: 12px; padding: 16px; display: grid; gap: 10px; }
+.pd-impact-pills { display: flex; flex-wrap: wrap; gap: 10px; font-size: .88rem; }
+.pd-impact-pills span { background: var(--paper); border: 1.5px solid #cbd7e6; border-radius: 8px; padding: 5px 10px; }
+.pd-caution { font-size: .88rem; color: #7a4b00; background: #fff8db; border: 1.5px solid #e6c65a; border-radius: 10px; padding: 8px 12px; }
+.pd-legend { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; font-size: .86rem; }
+.pd-swatch { display: inline-block; width: 13px; height: 13px; border-radius: 4px; border: 1.5px solid var(--ink); vertical-align: -2px; margin-right: 6px; }
+.pd-swatch.good, .pd-seg.good { background: var(--green); color: #fff; }
+.pd-swatch.wrong, .pd-seg.wrong { background: var(--red); color: #fff; }
+.pd-swatch.omit, .pd-seg.omit { background: var(--p-politique); color: #fff; }
+.pd-hist { display: grid; gap: 10px; }
+.pd-hist-row { width: 100%; text-align: left; background: var(--paper); border: 2px solid #d5e0ec; border-radius: 12px; padding: 10px 12px; display: grid; gap: 8px; transition: border-color .12s, background .12s; }
+.pd-hist-row:hover, .pd-hist-row.sel { border-color: var(--ink); background: #f7fbff; }
+.pd-hist-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; align-items: baseline; }
+.pd-hist-name { font-family: var(--f-display); font-weight: 600; font-size: 1rem; }
+.pd-hist-meta { font-size: .84rem; color: var(--muted); }
+.pd-rate-tag { font-family: var(--f-mono); font-size: .8rem; background: var(--paper-2); border: 1px solid #cbd7e6; border-radius: 6px; padding: 1px 6px; color: var(--ink); }
+.pd-rate-tag.warn { background: #fff8db; border-color: #e6c65a; color: #7a4b00; }
+.pd-bar-track { min-height: 30px; background: var(--paper-2); border: 1.5px solid #cbd7e6; border-radius: 8px; padding: 3px; display: flex; align-items: center; }
+.pd-bar-group { display: flex; height: 24px; border-radius: 6px; overflow: hidden; border: 1.5px solid var(--ink); min-width: 34px; }
+.pd-seg { display: flex; align-items: center; justify-content: center; font-family: var(--f-mono); font-size: .8rem; font-weight: 700; min-width: 22px; padding: 0 4px; }
+.pd-bar-empty { font-size: .82rem; color: var(--muted); padding: 0 8px; }
+.pd-tech-detail { background: var(--paper-2); border: 2px solid var(--ink); border-radius: 12px; padding: 12px 14px; display: grid; gap: 8px; }
+.pd-detail-nums { display: flex; flex-wrap: wrap; gap: 8px; }
+.pd-pill { font-size: .84rem; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 999px; padding: 3px 10px; }
+.pd-pill.good { background: var(--green-soft); }
+.pd-pill.wrong { background: var(--red-soft); }
+.pd-pill.omit { background: #ffedd5; }
+.pd-rounds-details { border-top: 1.5px solid #dbe4ef; padding-top: 12px; margin-top: 4px; }
+.pd-rounds-details summary { cursor: pointer; font-family: var(--f-display); font-weight: 600; font-size: .94rem; color: var(--ink); }
+.pd-canceled-row { opacity: .55; text-decoration: line-through; }
+.pd-mini-btn { font-size: .8rem; padding: 4px 10px; }
+.pd-skeleton-row { display: grid; gap: 12px; grid-template-columns: repeat(4, 1fr); }
+.pd-skeleton-row span { height: 76px; border-radius: 12px; background: var(--paper-2); border: 1.5px solid #dbe4ef; }
+.hud-dash-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 12px 16px; border: 1px dashed rgba(127, 212, 255, .38); background: rgba(127, 212, 255, .07); color: var(--h-text, var(--ink)); font-size: .92rem; }
+@media (max-width: 900px) { .pd-ind-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 680px) {
+  .pd-hero-grid { grid-template-columns: 1fr; }
+  .pd-hero-info { border-left: 0; border-top: 2px solid #dbe6f0; padding-left: 0; padding-top: 12px; }
+  .pd-ind-grid, .pd-impact-summary { grid-template-columns: 1fr; }
+}
 </style>
 </head>
 <body>
@@ -260,6 +335,7 @@ body.hud .btn:disabled { background: rgba(127, 212, 255, .25); color: var(--h-di
 <script src="scenarios/directive-europa.js"></script>
 <script src="scenarios/deepfake-ministre.js"></script>
 <script src="scenarios/hopitaux-rancon.js"></script>
+<script src="js/pedagogical-dashboard.js"></script>
 <script>
 /* Réglages de test : 180 s de délibération en partie réelle. */
 const DELIB_SECONDS = 30;
@@ -766,12 +842,19 @@ const cur = () => SCENARIO.rounds[S.round];
 function startGame() {
   const sc = pick(moduleScenarios(S.module));
   useScenario(sc.id);
+  const ident = window.DECLIC_DASHBOARD
+    ? window.DECLIC_DASHBOARD.getOrCreatePlayerIdentity(S.player)
+    : { playerId: "J-SESSION", teamId: `equipe-${S.player}` };
   S = {
     v: 4, screen: "game", player: S.player, round: 0, mode: "virtuel", module: S.module, theme: sc.theme, scen: sc.id,
     dorder: shuffle(POLES.map(p => p.id)),
     scores: Object.fromEntries(POLES.map(p => [p.id, { conf: 10, int: 0, out: false }])),
     vig: Object.fromEntries(POLES.map(p => [p.id, 0.35 + rnd() * 0.35])),
-    dossier: []
+    dossier: [],
+    gameId: `G-${Date.now()}-${Math.floor(rnd() * 1000)}`,
+    playerIdentity: { playerId: ident.playerId, teamId: `equipe-${S.player}` },
+    roundLogs: [],
+    dash: { scope: "current", selectedTech: null, loading: false }
   };
   setupRound();
 }
@@ -844,8 +927,10 @@ function buildChat(secs) {
 
 function resolveRound() {
   const r = cur(), D = desinfo();
+  const playerWasOutBefore = Boolean(S.scores[S.player] && S.scores[S.player].out);
+  const playerScoreBefore = S.scores[S.player] ? { conf: S.scores[S.player].conf, int: S.scores[S.player].int } : null;
   const votes = { ...S.botVotes };
-  if (S.player !== D) votes[S.player] = { card: S.vote.all ? null : S.vote.card, techs: S.vote.techs.slice(), pole: S.vote.pole };
+  if (S.player !== D && !playerWasOutBefore) votes[S.player] = { card: S.vote.all ? null : S.vote.card, techs: S.vote.techs.slice(), pole: S.vote.pole };
   const voters = Object.keys(votes);
   const d = Object.fromEntries(POLES.map(p => [p.id, { conf: 0, int: 0, lines: [] }]));
   const add = (id, c, i, txt) => { d[id].conf += c; d[id].int += i; d[id].lines.push({ c, i, txt }); };
@@ -883,6 +968,36 @@ function resolveRound() {
   });
   const fake = S.table.find(e => e.card.kind === "faux");
   S.dossier.push({ title: r.title, headline: r.headline, fake: fake ? { text: fake.card.text, owner: fake.owner, unmasked: fake.unmasked } : null, desinfo: D });
+  // Collecte pédagogique réelle de la manche (M1 à M5)
+  if (window.DECLIC_DASHBOARD) {
+    if (!Array.isArray(S.roundLogs)) S.roundLogs = [];
+    const rec = window.DECLIC_DASHBOARD.buildRoundRecord({
+      gameId: S.gameId,
+      playerId: S.playerIdentity ? S.playerIdentity.playerId : "J-SESSION",
+      teamId: S.playerIdentity ? S.playerIdentity.teamId : `equipe-${S.player}`,
+      roundNumber: S.round + 1,
+      roundTitle: r.title,
+      playerPole: S.player,
+      desinfoPole: D,
+      playerWasOutBefore,
+      table: S.table,
+      playerVote: S.player !== D && !playerWasOutBefore ? S.vote : null,
+      scoreBefore: playerScoreBefore,
+      scoreDelta: d[S.player],
+      scoreAfter: S.scores[S.player] ? { ...S.scores[S.player] } : null,
+      newlyOut
+    });
+    S.roundLogs.push(rec);
+    window.DECLIC_DASHBOARD.saveGameRecord({
+      gameId: S.gameId,
+      scenarioId: S.scen,
+      scenarioTitle: SCENARIO.title,
+      playerPole: S.player,
+      playerIdentity: S.playerIdentity,
+      updatedAt: Date.now(),
+      rounds: S.roundLogs
+    });
+  }
   S.result = { votes, d, newlyOut, fakeOnTable };
   S.phase = "reveal";
 }
@@ -990,7 +1105,11 @@ function homeHTML() {
       <div class="modules">${MODULES.map(m => `<button type="button" class="module" style="--mc:${m.color}" data-act="module" data-id="${m.id}" aria-pressed="${S.module === m.id}">
         <span class="eyebrow">${m.tag}</span><b>Module ${m.name}</b><span class="d">${m.desc}</span></button>`).join("")}</div>
     </section>
-    ${!S.module ? "" : S.mode === "physique" ? printHTML() : moduleScenarios(S.module).length ? poleHTML() : soonHTML()}`;
+    ${!S.module ? "" : S.mode === "physique" ? printHTML() : moduleScenarios(S.module).length ? poleHTML() : soonHTML()}
+    <footer class="hud-dash-bar">
+      <span>📊 <b>Mon espace pédagogique</b> — Score d’apprentissage, impact avant/après et techniques reconnues (calculés sur vos parties réelles)</span>
+      <button type="button" class="btn" data-act="open-dashboard">Voir mon tableau de bord</button>
+    </footer>`;
 }
 const moduleScenarios = id => SCENARIOS.filter(s => s.module === id);
 const POLE_ROLE = {
@@ -1187,6 +1306,46 @@ function gameHTML() {
   }
   return head + body + rulesHTML();
 }
+function getDashboardRounds() {
+  const dash = S.dash || { scope: "current", selectedTech: null, loading: false };
+  const stored = window.DECLIC_DASHBOARD ? window.DECLIC_DASHBOARD.loadStoredGames() : [];
+  if (S.screen === "dashboard" || dash.scope === "all") {
+    return {
+      rounds: stored.flatMap(g => Array.isArray(g.rounds) ? g.rounds : []),
+      totalGamesCount: stored.length,
+      scope: S.screen === "dashboard" ? "all" : "all"
+    };
+  }
+  return {
+    rounds: Array.isArray(S.roundLogs) ? S.roundLogs : [],
+    totalGamesCount: stored.length,
+    scope: "current"
+  };
+}
+function dashboardScreenHTML() {
+  const stored = window.DECLIC_DASHBOARD ? window.DECLIC_DASHBOARD.loadStoredGames() : [];
+  const allRounds = stored.flatMap(g => Array.isArray(g.rounds) ? g.rounds : []);
+  const ident = window.DECLIC_DASHBOARD ? window.DECLIC_DASHBOARD.getOrCreatePlayerIdentity(S.player) : null;
+  const dash = S.dash || { scope: "all", selectedTech: null, loading: false };
+  const content = window.DECLIC_DASHBOARD
+    ? window.DECLIC_DASHBOARD.renderDashboardHTML({
+        rounds: allRounds,
+        loading: Boolean(dash.loading),
+        scope: "all",
+        totalGamesCount: stored.length,
+        selectedTechId: dash.selectedTech,
+        playerIdentity: ident,
+        allowRoundToggle: false
+      })
+    : "";
+  return `<header class="masthead"><span class="eyebrow">Espace personnel · Déclic</span><h1>Tableau de bord pédagogique</h1>
+      <p class="seal">Synthèse automatique calculée uniquement à partir de vos parties réelles (${stored.length} partie${stored.length > 1 ? "s" : ""} enregistrée${stored.length > 1 ? "s" : ""}).</p></header>
+    ${content}
+    <div class="row">
+      <button type="button" class="btn" data-act="home">Retour à l’accueil</button>
+      ${stored.length ? `<button type="button" class="btn ghost" data-act="dash-clear">Effacer mon historique local</button>` : ""}
+    </div>`;
+}
 function endHTML() {
   const ranked = POLES.slice().sort((a, b) => {
     const A = S.scores[a.id], B = S.scores[b.id];
@@ -1195,8 +1354,22 @@ function endHTML() {
   });
   const win = ranked[0], meOut = S.scores[S.player].out;
   const title = meOut ? "Vous êtes discrédité" : win.id === S.player ? "Vous gagnez" : `${win.name} gagne`;
+  const dash = S.dash || { scope: "current", selectedTech: null, loading: false };
+  const ctx = getDashboardRounds();
+  const dashHTML = window.DECLIC_DASHBOARD
+    ? window.DECLIC_DASHBOARD.renderDashboardHTML({
+        rounds: ctx.rounds,
+        loading: Boolean(dash.loading),
+        scope: ctx.scope,
+        totalGamesCount: ctx.totalGamesCount,
+        selectedTechId: dash.selectedTech,
+        playerIdentity: S.playerIdentity || null,
+        allowRoundToggle: ctx.scope === "current"
+      })
+    : "";
   return `<header class="masthead"><span class="eyebrow">Fin de partie · ${SCENARIO.title}</span><h1>${title}</h1>
       <p class="seal">Le pôle encore en jeu avec le plus d’Intérêt l’emporte. Un pôle à 0 Confiance est éliminé.</p></header>
+    ${dashHTML}
     <div class="scene">${sceneSVG(SCENARIO.end || SCENARIO.rounds[SCENARIO.rounds.length - 1].scene)}</div>
     ${boardHTML()}
     <section class="panel">
@@ -1223,6 +1396,7 @@ function endHTML() {
 const $app = document.getElementById("app");
 function render() {
   document.body.classList.toggle("hud", S.screen === "home");
+  if (S.screen === "dashboard") { $app.innerHTML = dashboardScreenHTML(); return; }
   $app.innerHTML = S.screen === "home" ? homeHTML() : S.screen === "end" ? endHTML() : gameHTML();
 }
 $app.addEventListener("click", ev => {
@@ -1233,6 +1407,35 @@ $app.addEventListener("click", ev => {
   switch (act) {
     case "pole": S.player = id; break;
     case "start": startGame(); scroll = true; break;
+    case "open-dashboard":
+      S.dash = { scope: "all", selectedTech: null, loading: false };
+      S.screen = "dashboard";
+      scroll = true;
+      break;
+    case "dash-tech":
+      if (!S.dash) S.dash = { scope: "current", selectedTech: null, loading: false };
+      S.dash.selectedTech = S.dash.selectedTech === id ? null : id;
+      break;
+    case "dash-scope":
+      if (!S.dash) S.dash = { scope: "current", selectedTech: null, loading: false };
+      S.dash.scope = id === "all" ? "all" : "current";
+      S.dash.selectedTech = null;
+      break;
+    case "dash-toggle-round":
+      if (Array.isArray(S.roundLogs) && i !== null && S.roundLogs[i]) {
+        S.roundLogs[i].canceled = !S.roundLogs[i].canceled;
+        if (window.DECLIC_DASHBOARD && S.gameId) {
+          window.DECLIC_DASHBOARD.saveGameRecord({
+            gameId: S.gameId, scenarioId: S.scen, scenarioTitle: SCENARIO.title,
+            playerPole: S.player, playerIdentity: S.playerIdentity, updatedAt: Date.now(), rounds: S.roundLogs
+          });
+        }
+      }
+      break;
+    case "dash-clear":
+      if (window.DECLIC_DASHBOARD) window.DECLIC_DASHBOARD.clearStoredGames();
+      if (S.dash) S.dash.selectedTech = null;
+      break;
     case "tohand": S.phase = "hand"; scroll = true; break;
     case "pick": S.pick = i; break;
     case "confirm": confirmPick(); scroll = true; break;
