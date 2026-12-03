@@ -24,3 +24,6 @@ jobs:
 
       - name: Exécuter la validation Déclic
         run: node scripts/validate.mjs
+
+      - name: Tests unitaires du tableau de bord pédagogique
+        run: node scripts/test-dashboard.mjs
