@@ -192,7 +192,7 @@ body.dk {
   --d-grad: linear-gradient(90deg, rgba(89, 95, 109, .96), rgba(15, 61, 86, .96));
   --f-display: "Urbanist", "Segoe UI", system-ui, sans-serif; --f-body: "Urbanist", "Segoe UI", system-ui, sans-serif; --f-logo: "Playfair Display", Georgia, serif;
   color-scheme: dark; color: var(--d-text); font-size: 17px; padding: 0;
-  background: var(--d-bg) url("assets/fond-reseau.svg?v=5492e450") center / cover fixed;
+  background: var(--d-bg) url("assets/fond-reseau.svg?v=cc63b87e") center / cover fixed;
 }
 body.dk :focus-visible { outline: 3px solid var(--d-acc); outline-offset: 3px; }
 body.dk .wrap { max-width: 1100px; padding: 0 max(16px, env(safe-area-inset-right, 0px)) 56px max(16px, env(safe-area-inset-left, 0px)); }
@@ -439,11 +439,16 @@ body.dk .ctx-panel { border-radius: 0; border-left: 4px solid rgba(125, 211, 252
 .ctx-panel .brief { font-size: .98rem; line-height: 1.6; }
 .scene.comic { aspect-ratio: 4 / 3; border-radius: 0; box-shadow: 0 14px 34px rgba(0, 0, 0, .45); border-top: 3px solid #f1e4c8; }
 .scene.comic img, .scene.comic svg { width: 100%; height: 100%; object-fit: cover; display: block; }
-.deck { position: relative; height: 142px; margin-top: -36px; overflow: hidden; display: grid; justify-items: center; align-content: start; padding-top: 30px; }
-.backs { position: absolute; left: 50%; bottom: -112px; width: 0; height: 0; }
-.back { position: absolute; left: -82px; bottom: 0; width: 164px; height: 232px; background: #f8fafc; border: 2px solid #1b2a33; border-radius: 22px; transform-origin: 50% 330%; transform: rotate(calc(var(--k) * 10deg)); display: grid; place-items: start center; padding-top: 52px; box-shadow: 0 6px 18px rgba(0, 0, 0, .35); }
-.back b { font-family: var(--f-logo); font-weight: 900; font-size: 2.2rem; color: #0f172a; }
+/* Éventail de 5 cartes entières (maquette) : chaque carte a son décalage (--x, --y) et son inclinaison (--r). */
+.deck { position: relative; height: 300px; margin-top: 4px; display: grid; justify-items: center; align-content: start; padding-top: 62px; }
+.backs { position: absolute; left: 50%; top: 22px; width: 0; height: 0; }
+.back { position: absolute; left: -75px; top: 0; width: 150px; height: 205px; background: #f8fafc; border: 2px solid #1b2a33; border-radius: 20px; transform: translate(var(--x), var(--y)) rotate(var(--r)); display: grid; place-items: center; box-shadow: 0 6px 18px rgba(0, 0, 0, .35); }
+.back b { font-family: var(--f-logo); font-weight: 900; font-size: 1.95rem; color: #0f172a; }
 .deck .gobtn { position: relative; z-index: 2; }
+@media (max-width: 700px) {
+  .deck { height: 190px; padding-top: 40px; overflow: hidden; }
+  .backs { top: 14px; transform: scale(.52); transform-origin: 0 0; }
+}
 
 /* Écran 3 : la main */
 .banner { width: min(926px, 100%); margin: 0 auto; background: var(--d-teal); color: #fff; border-radius: 8px; padding: 6px 20px; text-align: center; font-size: clamp(1.05rem, 1.7vw, 1.4rem); line-height: 1.35; }
@@ -550,28 +555,28 @@ body.dk .chatbox .chat { max-height: 520px; }
 
 <!-- Scénarios : un fichier par affaire dans scenarios/. Pour en ajouter un, copier un fichier existant et ajouter sa ligne ici. -->
 <!-- Illustrations de contexte (style dessin de presse) : voir docs/direction-artistique.md -->
-<script src="js/illustrations.js?v=5492e450"></script>
+<script src="js/illustrations.js?v=cc63b87e"></script>
 <script>window.DECLIC_SCENARIOS = [];</script>
-<script src="scenarios/hautes-brumes.js?v=5492e450"></script>
-<script src="scenarios/ecole-valbrune.js?v=5492e450"></script>
-<script src="scenarios/usine-meridia.js?v=5492e450"></script>
-<script src="scenarios/riviere-orsanne.js?v=5492e450"></script>
-<script src="scenarios/faux-comptes.js?v=5492e450"></script>
-<script src="scenarios/crise-gazovie.js?v=5492e450"></script>
-<script src="scenarios/rachat-lumio.js?v=5492e450"></script>
-<script src="scenarios/crise-varnie.js?v=5492e450"></script>
-<script src="scenarios/directive-europa.js?v=5492e450"></script>
-<script src="scenarios/deepfake-ministre.js?v=5492e450"></script>
-<script src="scenarios/hopitaux-rancon.js?v=5492e450"></script>
-<script src="scenarios/comptes-belcourt.js?v=5492e450"></script>
-<script src="scenarios/rocade-montclair.js?v=5492e450"></script>
-<script src="scenarios/cantine-ravel.js?v=5492e450"></script>
-<script src="scenarios/incendie-port-sable.js?v=5492e450"></script>
-<script src="scenarios/penurie-febrilex.js?v=5492e450"></script>
+<script src="scenarios/hautes-brumes.js?v=cc63b87e"></script>
+<script src="scenarios/ecole-valbrune.js?v=cc63b87e"></script>
+<script src="scenarios/usine-meridia.js?v=cc63b87e"></script>
+<script src="scenarios/riviere-orsanne.js?v=cc63b87e"></script>
+<script src="scenarios/faux-comptes.js?v=cc63b87e"></script>
+<script src="scenarios/crise-gazovie.js?v=cc63b87e"></script>
+<script src="scenarios/rachat-lumio.js?v=cc63b87e"></script>
+<script src="scenarios/crise-varnie.js?v=cc63b87e"></script>
+<script src="scenarios/directive-europa.js?v=cc63b87e"></script>
+<script src="scenarios/deepfake-ministre.js?v=cc63b87e"></script>
+<script src="scenarios/hopitaux-rancon.js?v=cc63b87e"></script>
+<script src="scenarios/comptes-belcourt.js?v=cc63b87e"></script>
+<script src="scenarios/rocade-montclair.js?v=cc63b87e"></script>
+<script src="scenarios/cantine-ravel.js?v=cc63b87e"></script>
+<script src="scenarios/incendie-port-sable.js?v=cc63b87e"></script>
+<script src="scenarios/penurie-febrilex.js?v=cc63b87e"></script>
 <!-- Générateur du bouton « Scénario aléatoire » -->
-<script src="js/generateur.js?v=5492e450"></script>
+<script src="js/generateur.js?v=cc63b87e"></script>
 <!-- Traduction FR / EN de l'interface -->
-<script src="js/i18n.js?v=5492e450"></script>
+<script src="js/i18n.js?v=cc63b87e"></script>
 <script>
 /* Réglages de test : 180 s de délibération en partie réelle. */
 const DELIB_SECONDS = 30;
@@ -1038,7 +1043,7 @@ function gameHTML() {
         ${sceneHTML(r.scene, "scene comic")}
       </div>
       <div class="deck">
-        <div class="backs" aria-hidden="true">${[-2, -1, 0, 1, 2].map(k => `<span class="back" style="--k:${k}"><b>Déclic</b></span>`).join("")}</div>
+        <div class="backs" aria-hidden="true">${[[-205, 58, -40], [-105, 12, -18], [0, 0, 0], [105, 12, 18], [205, 58, 40]].map(([x, y, r]) => `<span class="back" style="--x:${x}px;--y:${y}px;--r:${r}deg"><b>Déclic</b></span>`).join("")}</div>
         <button type="button" class="gobtn" data-act="tohand">${tr.viewHandBtn}</button>
       </div>`;
   }
