@@ -330,6 +330,18 @@ body.hud .actor { color: var(--h-text); }
 body.hud .actor b { color: color-mix(in srgb, var(--pc) 55%, white); font-family: var(--f-hud); font-weight: 700; }
 body.hud .dossier li { border-left: 2px solid var(--h-cyan); }
 @media (max-width: 640px) { body.hud .globe { opacity: .45; right: -160px; } body.hud .reticle { display: none; } }
+/* Sélecteur de langue FR / EN (drapeaux emoji en haut à droite) */
+.lang-bar { display: flex; justify-content: flex-end; align-items: center; }
+.lang-switch { display: inline-flex; gap: 4px; padding: 3px; border: 2px solid var(--line); border-radius: 999px; background: var(--paper); box-shadow: var(--pop); }
+.lang-btn { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border: 0; border-radius: 999px; background: transparent; font-family: var(--f-display); font-weight: 700; font-size: .82rem; letter-spacing: .04em; color: var(--muted); transition: background .12s, color .12s, box-shadow .12s; }
+.lang-btn .flag { font-size: 1.1rem; line-height: 1; }
+.lang-btn:hover { color: var(--ink); background: var(--paper-2); }
+.lang-btn[aria-pressed="true"] { background: var(--sun); color: var(--sun-ink); }
+body.hud .lang-switch { background: var(--h-panel); border: 1px solid var(--h-line); border-radius: 2px; box-shadow: 0 0 16px rgba(127, 212, 255, .15); backdrop-filter: blur(4px); }
+body.hud .lang-btn { font-family: var(--f-title); font-size: .74rem; letter-spacing: .08em; border-radius: 1px; color: var(--h-dim); padding: 5px 11px; }
+body.hud .lang-btn:hover { color: var(--h-bright); background: rgba(127, 212, 255, .12); }
+body.hud .lang-btn[aria-pressed="true"] { background: var(--h-cyan); color: #04182b; box-shadow: 0 0 14px rgba(127, 212, 255, .45); }
+.lang-note { font-size: .86rem; color: var(--h-dim, var(--muted)); font-style: italic; }
 </style>
 </head>
 <body>
@@ -358,6 +370,8 @@ body.hud .dossier li { border-left: 2px solid var(--h-cyan); }
 <script src="scenarios/penurie-febrilex.js"></script>
 <!-- Générateur du bouton « Scénario aléatoire » -->
 <script src="js/generateur.js"></script>
+<!-- Traduction FR / EN de l'interface -->
+<script src="js/i18n.js"></script>
 <script>
 /* Réglages de test : 180 s de délibération en partie réelle. */
 const DELIB_SECONDS = 30;
@@ -435,7 +449,15 @@ function checkScenarios(list = SCENARIOS) {
 const rnd = Math.random;
 const pick = a => a[Math.floor(rnd() * a.length)];
 const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
-const poleName = id => POLES.find(p => p.id === id).name;
+const T = () => window.DECLIC_I18N.t();
+const poleName = id => T().poles[id].name;
+const poleRole = id => T().poles[id].role;
+const techName = id => T().techs[id][0];
+const techDesc = id => T().techs[id][1];
+const levelName = id => T().levels[id];
+const credName = c => T().creds[c];
+const modInfo = m => T().modules[m.id] || m;
+const themeName = id => T().themes[id] || (findTheme(id) || {}).name || "";
 /* Intérêt affiché après « veut : » : seule la première lettre passe en minuscule (les noms propres restent intacts). */
 const lcFirst = s => s ? s.charAt(0).toLowerCase() + s.slice(1) : s;
 const pc = id => `--pc: var(--p-${id})`;
@@ -555,30 +577,37 @@ function botVote(id) {
   return { card: best, techs: [pick(TK)], pole: pick(others) };
 }
 function buildChat(secs) {
-  const out = [], now = Date.now();
+  const out = [], now = Date.now(), tr = T();
   const at = f => now + Math.round(secs * 1000 * f);
   Object.entries(S.botVotes).forEach(([id, vo]) => {
-    out.push({ at: at(0.05 + rnd() * 0.2), pole: id, text: pick(["Je relis les cartes une par une…", "Une de ces infos sent le piège.", "Posons-nous la question : qui gagne si on y croit ?", "Attention aux sources, certaines sont très vagues.", "On se rappelle ce qui s’est passé aux manches d’avant ?"]) });
-    if (vo.card === null) out.push({ at: at(0.35 + rnd() * 0.35), pole: id, text: "Pour moi, tout a l’air vrai cette fois. Les sources tiennent la route." });
+    out.push({ at: at(0.05 + rnd() * 0.2), pole: id, text: pick(tr.chatOpeners) });
+    if (vo.card === null) out.push({ at: at(0.35 + rnd() * 0.35), pole: id, text: tr.chatAllTrue });
     else {
       const c = S.table[vo.card].card;
       const why = c.kind === "faux" && vo.techs.some(t => c.techs.includes(t))
-        ? `Ça joue sur ${TECHS[vo.techs.find(t => c.techs.includes(t))][0].toLowerCase()}.`
-        : c.kind === "vrai" && c.level === "invraisemblable" ? "C’est trop gros pour être vrai, non ?" : "La source me paraît légère.";
-      out.push({ at: at(0.35 + rnd() * 0.35), pole: id, text: `Je soupçonne « ${excerpt(c)} » ${why}` });
-      out.push({ at: at(0.72 + rnd() * 0.2), pole: id, text: `À qui ça profite ? Je pense à ${poleName(vo.pole)}, qui veut : ${lcFirst(INTEREST[vo.pole])}.` });
+        ? tr.chatWhyTech(techName(vo.techs.find(t => c.techs.includes(t))).toLowerCase())
+        : c.kind === "vrai" && c.level === "invraisemblable" ? tr.chatWhyImplausible : tr.chatWhySource;
+      out.push({ at: at(0.35 + rnd() * 0.35), pole: id, text: tr.chatSuspect(excerpt(c), why) });
+      out.push({ at: at(0.72 + rnd() * 0.2), pole: id, text: tr.chatMotive(poleName(vo.pole), lcFirst(INTEREST[vo.pole])) });
     }
   });
   return out.sort((a, b) => a.at - b.at);
 }
 
+function scoreLineText(l) {
+  if (!l.k) return l.txt || "";
+  const sl = T().scoreLines;
+  const entry = sl[l.k];
+  if (typeof entry === "function") return entry(l.p ? poleName(l.p) : l.n);
+  return entry || l.txt || "";
+}
 function resolveRound() {
   const r = cur(), D = desinfo();
   const votes = { ...S.botVotes };
   if (S.player !== D) votes[S.player] = { card: S.vote.all ? null : S.vote.card, techs: S.vote.techs.slice(), pole: S.vote.pole };
   const voters = Object.keys(votes);
   const d = Object.fromEntries(POLES.map(p => [p.id, { conf: 0, int: 0, lines: [] }]));
-  const add = (id, c, i, txt) => { d[id].conf += c; d[id].int += i; d[id].lines.push({ c, i, txt }); };
+  const add = (id, c, i, k, extra = {}) => { d[id].conf += c; d[id].int += i; d[id].lines.push({ c, i, k, ...extra }); };
   S.table.forEach((e, i) => {
     e.accusers = voters.filter(id => votes[id].card === i);
     const eligible = voters.filter(id => id !== e.owner).length;
@@ -588,21 +617,22 @@ function resolveRound() {
   S.table.forEach(e => {
     const pts = e.card.kind === "faux" ? CRED[e.card.cred][1] : (e.owner === D ? 1 : LEVEL[e.card.level][1]);
     if (e.card.kind === "faux") {
-      if (!e.unmasked) add(e.owner, 0, pts, "Sa fausse info est passée");
-      else add(e.owner, 0, 0, "Sa fausse info a été démasquée : aucun point d’Intérêt");
+      if (!e.unmasked) add(e.owner, 0, pts, "fakePassed");
+      else add(e.owner, 0, 0, "fakeUnmasked");
       e.accusers.forEach(v => {
         const vo = votes[v];
-        if (vo.pole === e.owner) { add(e.owner, -1, 0, `Démasqué par ${poleName(v)}`); add(v, 1, 0, "Bon coupable, donc bon intérêt identifié"); }
-        else if (vo.pole) { add(v, -1, 0, `A accusé à tort ${poleName(vo.pole)}`); add(vo.pole, 1, 0, `Accusé à tort par ${poleName(v)}`); }
+        if (vo.pole === e.owner) { add(e.owner, -1, 0, "unmaskedBy", { p: v }); add(v, 1, 0, "goodCulprit"); }
+        else if (vo.pole) { add(v, -1, 0, "wronglyAccused", { p: vo.pole }); add(vo.pole, 1, 0, "wronglyAccusedBy", { p: v }); }
         const good = vo.techs.filter(t => e.card.techs.includes(t)).length;
-        if (good) add(v, good, 0, `${good} technique${good > 1 ? "s" : ""} juste${good > 1 ? "s" : ""}`);      });
+        if (good) add(v, good, 0, "goodTechs", { n: good });
+      });
     } else {
-      if (!e.unmasked) add(e.owner, 0, pts, "Son info vraie est passée");
-      else add(e.owner, 0, 0, "Son info vraie a été prise pour fausse : aucun point d’Intérêt");
-      e.accusers.forEach(v => add(v, -2, 0, "A accusé une info vraie"));
+      if (!e.unmasked) add(e.owner, 0, pts, "truePassed");
+      else add(e.owner, 0, 0, "trueTakenFake");
+      e.accusers.forEach(v => add(v, -2, 0, "accusedTrue"));
     }
   });
-  if (fakeOnTable) voters.forEach(id => { if (votes[id].card === null) add(id, -2, 0, "A dit « toutes vraies » alors qu’il y avait une fausse info"); });
+  if (fakeOnTable) voters.forEach(id => { if (votes[id].card === null) add(id, -2, 0, "saidAllTrueWrong"); });
   const newlyOut = [];
   POLES.forEach(p => {
     const s = S.scores[p.id];
@@ -623,48 +653,44 @@ function nextRound() {
 }
 
 /* Rendu */
-const techChips = list => list.map(t => `<span class="chip" title="${TECHS[t][1]}">${TECHS[t][0]}</span>`).join(" ");
+const techChips = list => list.map(t => `<span class="chip" title="${techDesc(t)}">${techName(t)}</span>`).join(" ");
 function cardHTML(card, o = {}) {
+  const tr = T();
   const tag = o.button ? "button" : "div";
   const attrs = o.button ? ` type="button" data-act="${o.act}" data-i="${o.i}" ${o.disabled ? "disabled" : ""} aria-pressed="${o.sel ? "true" : "false"}"` : "";
   const meta = [];
   if (o.showLevel) {
-    if (card.kind === "faux") meta.push(`<div class="row" style="gap:6px"><span class="chip fake">Fausse · ${CRED[card.cred][0]}</span><span class="chip">+${CRED[card.cred][1]} Intérêt</span></div><div class="row" style="gap:6px">${techChips(card.techs)}</div>`);
-    else meta.push(`<div class="row" style="gap:6px"><span class="chip true">Vraie · ${LEVEL[card.level][0]}</span><span class="chip">+${o.pts ?? LEVEL[card.level][1]} Intérêt</span></div>`);
+    if (card.kind === "faux") meta.push(`<div class="row" style="gap:6px"><span class="chip fake">${tr.fakeLabel} · ${credName(card.cred)}</span><span class="chip">+${CRED[card.cred][1]} ${tr.interest}</span></div><div class="row" style="gap:6px">${techChips(card.techs)}</div>`);
+    else meta.push(`<div class="row" style="gap:6px"><span class="chip true">${tr.trueLabel} · ${levelName(card.level)}</span><span class="chip">+${o.pts ?? LEVEL[card.level][1]} ${tr.interest}</span></div>`);
   }
   if (o.extra) meta.push(o.extra);
-  const stamp = o.stamp ? `<span class="stampmark ${card.kind === "faux" ? "fake" : "true"}${o.big ? " bigstamp" : ""}">${card.kind === "faux" ? "FAUX" : "VRAI"}</span>` : "";
+  const stamp = o.stamp ? `<span class="stampmark ${card.kind === "faux" ? "fake" : "true"}${o.big ? " bigstamp" : ""}">${card.kind === "faux" ? tr.stampFake : tr.stampTrue}</span>` : "";
   const cls = ["card", o.sel && "sel", o.stamp && "stamped", o.reveal && card.kind === "faux" && "isfake", o.reveal && card.kind === "vrai" && o.dimTrue && "istrue-dim"].filter(Boolean).join(" ");
   return `<${tag} class="${cls}"${attrs}>${stamp}
-    <span class="cert">ORACLE · information certifiée ✓</span>
+    <span class="cert">${tr.cardCert}</span>
     <span class="txt">${card.text}</span>
-    <span class="src">Source : ${card.src}</span>
+    <span class="src">${tr.sourcePrefix} ${card.src}</span>
     ${meta.join("")}
   </${tag}>`;
 }
 function boardHTML() {
+  const tr = T();
   return `<div class="board">${POLES.map(p => {
     const s = S.scores[p.id], me = p.id === S.player;
     return `<div class="pole${me ? " me" : ""}${s.out ? " out" : ""}" style="${pc(p.id)}">
-      <div class="head">${avatar(p.id)}<span class="name">${p.name}${me ? `<span class="you">Vous</span>` : ""}</span></div>
-      <div class="stat"><span>Confiance</span><b>${s.conf}</b></div>
+      <div class="head">${avatar(p.id)}<span class="name">${poleName(p.id)}${me ? `<span class="you">${tr.you}</span>` : ""}</span></div>
+      <div class="stat"><span>${tr.trust}</span><b>${s.conf}</b></div>
       <div class="bar"><i style="width:${Math.min(100, s.conf * 10)}%"></i></div>
-      <div class="stat"><span>Intérêt</span><b>${s.int}</b></div>
-      ${s.out ? `<span class="chip fake">Discrédité · ne joue plus</span>` : ""}
+      <div class="stat"><span>${tr.interest}</span><b>${s.int}</b></div>
+      ${s.out ? `<span class="chip fake">${tr.discreditedOut}</span>` : ""}
     </div>`;
   }).join("")}</div>`;
 }
 function rulesHTML() {
-  return `<details class="panel"><summary>Rappel des règles</summary>
+  const tr = T();
+  return `<details class="panel"><summary>${tr.rulesSummary}</summary>
     <ul class="clean">
-      <li>Chaque manche, ORACLE publie la suite de l’affaire. Chaque pôle encore en jeu lui confie une carte, et ORACLE les publie toutes sans auteur.</li>
-      <li>Chaque pôle a un intérêt à faire passer pendant toute la partie, connu de tous. Le contexte aide à deviner à qui une info profite.</li>
-      <li>À chaque manche, un pôle tiré au sort et gardé secret est le désinformateur : il peut glisser une fausse info qui sert son intérêt. Plus elle est invraisemblable, plus elle rapporte d’Intérêt (+3, +5 ou +8). Le désinformateur ne vote pas.</li>
-      <li>Les autres pôles délibèrent ${DELIB_SECONDS} secondes (3 minutes en partie réelle), puis votent : quelle info est fausse, avec quelles techniques, et quel pôle l’a injectée pour servir quel intérêt. On peut aussi déclarer « toutes vraies ».</li>
-      <li>Une carte est démasquée si au moins la moitié des votants la désignent. Sinon, elle passe et rapporte son Intérêt (+1 ou +2 pour une info vraie).</li>
-      <li>Trouver la fausse info et son auteur fait perdre 1 Confiance à l’auteur et rapporte +1 Confiance. Chaque technique juste rapporte aussi +1 Confiance.</li>
-      <li>Se tromper coûte cher : accuser une info vraie −2, accuser le mauvais pôle −1, dire « toutes vraies » alors qu’il y avait une fausse info −2.</li>
-      <li>Un pôle à 0 Confiance est discrédité et ne joue plus. Après 5 manches, le pôle encore en jeu avec le plus d’Intérêt gagne.</li>
+      ${tr.rulesItems(DELIB_SECONDS).map(item => `<li>${item}</li>`).join("")}
     </ul></details>`;
 }
 function heroGlobe() {
@@ -692,134 +718,126 @@ function heroHUD() {
     <defs><path id="rp" d="M80 80 m-58 0 a58 58 0 1 1 116 0 a58 58 0 1 1 -116 0"/></defs>
     <circle cx="80" cy="80" r="74" fill="rgba(5,20,38,.75)" stroke="#7fd4ff" stroke-width="1.5"/>
     <g class="spin"><circle cx="80" cy="80" r="66" fill="none" stroke="#7fd4ff" stroke-width="3" stroke-dasharray="40 14 6 14"/></g>
-    <text font-family="Orbitron, sans-serif" font-size="8.5" fill="#bfefff"><textPath href="#rp" textLength="356" lengthAdjust="spacing">ORACLE · IA OFFICIELLE · INFO CERTIFIÉE ·</textPath></text>
+    <text font-family="Orbitron, sans-serif" font-size="8.5" fill="#bfefff"><textPath href="#rp" textLength="356" lengthAdjust="spacing">${T().reticleText}</textPath></text>
     <circle cx="80" cy="80" r="30" fill="none" stroke="#7fd4ff" stroke-width="1.5"/>
     <path d="M80 42v14M80 104v14M42 80h14M104 80h14" stroke="#7fd4ff" stroke-width="2"/>
     <circle cx="80" cy="80" r="9" fill="#7fd4ff" class="pulse"/>
   </svg>`;
 }
 function homeHTML() {
+  const tr = T();
   return `<header class="hero">
       ${heroGlobe()}
       <div class="hero-txt">
-        <span class="hud-tag">Déclic · serious game</span>
-        <h1><span class="t1">Ministère</span><span class="t2">de la Vérité</span></h1>
-        <p class="hud-sub">Suis-je manipulé ? Si oui, pourquoi ?</p>
-        <p class="seal">République de Frankia · ORACLE, IA officielle d’information · Toute information diffusée est certifiée ✓</p>
+        <span class="hud-tag">${tr.hudTag}</span>
+        <h1><span class="t1">${tr.heroT1}</span><span class="t2">${tr.heroT2}</span></h1>
+        <p class="hud-sub">${tr.heroSub}</p>
+        <p class="seal">${tr.heroSeal}</p>
       </div>
       ${heroHUD()}
       <div class="hud-bar" aria-hidden="true"><span></span><span></span><span></span></div>
     </header>
-    <div class="tabs" role="tablist" aria-label="Format du jeu">
-      <button type="button" class="tab" role="tab" data-act="mode" data-id="virtuel" aria-selected="${S.mode === "virtuel"}"><b>Jeu virtuel</b><span>Jouer en ligne, ici, contre les autres pôles</span></button>
-      <button type="button" class="tab" role="tab" data-act="mode" data-id="physique" aria-selected="${S.mode === "physique"}"><b>Jeu physique</b><span>Imprimer le kit : cartes news, contexte, fiches pôles</span></button>
+    <div class="tabs" role="tablist" aria-label="${tr.formatAria}">
+      <button type="button" class="tab" role="tab" data-act="mode" data-id="virtuel" aria-selected="${S.mode === "virtuel"}"><b>${tr.modeVirtualTitle}</b><span>${tr.modeVirtualDesc}</span></button>
+      <button type="button" class="tab" role="tab" data-act="mode" data-id="physique" aria-selected="${S.mode === "physique"}"><b>${tr.modePhysicalTitle}</b><span>${tr.modePhysicalDesc}</span></button>
     </div>
     <section class="panel">
-      <span class="eyebrow">Étape 1</span>
-      <h2>Choisissez un module</h2>
-      <div class="modules">${MODULES.map(m => `<button type="button" class="module" style="--mc:${m.color}" data-act="module" data-id="${m.id}" aria-pressed="${S.module === m.id}">
-        <span class="eyebrow">${m.tag}</span><b>Module ${m.name}</b><span class="d">${m.desc}</span></button>`).join("")}</div>
+      <span class="eyebrow">${tr.step1}</span>
+      <h2>${tr.chooseModule}</h2>
+      <div class="modules">${MODULES.map(m => { const mi = modInfo(m); return `<button type="button" class="module" style="--mc:${m.color}" data-act="module" data-id="${m.id}" aria-pressed="${S.module === m.id}">
+        <span class="eyebrow">${mi.tag}</span><b>${tr.modulePrefix} ${mi.name}</b><span class="d">${mi.desc}</span></button>`; }).join("")}</div>
     </section>
     ${!S.module ? "" : S.mode === "physique" ? printHTML() : scenarioPickHTML() + (S.choice ? poleHTML() : "")}`;
 }
 const moduleScenarios = id => SCENARIOS.filter(s => s.module === id);
-const POLE_ROLE = {
-  media: "Presse, radio, télé et sites d’info",
-  reseaux: "Influenceurs et comptes viraux",
-  entreprises: "Industriels et lobbies",
-  association: "ONG, collectifs et associations",
-  politique: "Élus, partis et candidats",
-  etranger: "Un État étranger et ses relais"
-};
 function soonHTML() {
+  const tr = T();
   return `<section class="panel">
-      <span class="eyebrow">Étape 2</span>
-      <h2>Ce module arrive bientôt</h2>
-      <p class="lead">ORACLE prépare encore ses affaires pour ce module. En attendant, vous pouvez jouer au module Démocratie nationale.</p>
+      <span class="eyebrow">${tr.step2}</span>
+      <h2>${tr.soonTitle}</h2>
+      <p class="lead">${tr.soonLead}</p>
     </section>`;
 }
 function printHTML() {
+  const tr = T();
   return `<section class="panel">
-      <span class="eyebrow">Étape 2 · Kit à imprimer</span>
-      <h2>Le jeu physique arrive bientôt</h2>
-      <p class="lead">Un PDF prêt à imprimer, pour jouer sans écran en classe, en association ou en EHPAD. Un meneur lit les annonces d’ORACLE, les joueurs posent leurs cartes face cachée.</p>
+      <span class="eyebrow">${tr.printEyebrow}</span>
+      <h2>${tr.printTitle}</h2>
+      <p class="lead">${tr.printLead}</p>
       <div class="print-kit">
-        <div><b>Fiches contexte</b>L’annonce et le contexte de chaque manche</div>
-        <div><b>Cartes news</b>Vraies infos et fausses infos de chaque pôle</div>
-        <div><b>Fiches pôles</b>Rôle, acteur local et intérêt secret</div>
-        <div><b>Cartes techniques</b>Les mécanismes de désinformation à repérer</div>
-        <div><b>Jetons et score</b>Confiance, Intérêt, feuille de marque</div>
-        <div><b>Règles et corrigé</b>Pour le meneur, avec le débrief</div>
+        ${tr.printKit.map(([k, v]) => `<div><b>${k}</b>${v}</div>`).join("")}
       </div>
-      <div class="row"><button type="button" class="btn" disabled>Télécharger le PDF (bientôt)</button></div>
+      <div class="row"><button type="button" class="btn" disabled>${tr.printBtn}</button></div>
     </section>`;
 }
 function scenarioPickHTML() {
-  const list = moduleScenarios(S.module);
+  const tr = T(), list = moduleScenarios(S.module);
   return `<section class="panel">
-      <span class="eyebrow">Étape 2</span>
-      <h2>Choisissez un scénario</h2>
+      <span class="eyebrow">${tr.step2}</span>
+      <h2>${tr.chooseScenario}</h2>
+      ${tr.scenarioNote ? `<p class="lang-note">${tr.scenarioNote}</p>` : ""}
       <div class="scen-grid">${list.map(sc => `<button type="button" class="scen" data-act="scen" data-id="${sc.id}" aria-pressed="${S.choice === sc.id}">
-        <span class="eyebrow">${(findTheme(sc.theme) || {}).name || ""}</span><b>${sc.title}</b><span class="d">${sc.resume || sc.pitch}</span></button>`).join("")}
+        <span class="eyebrow">${themeName(sc.theme)}</span><b>${sc.title}</b><span class="d">${sc.resume || sc.pitch}</span></button>`).join("")}
         <button type="button" class="scen random" data-act="scen" data-id="random" aria-pressed="${S.choice === "random"}">
-        <span class="eyebrow">Inédit</span><b>Scénario aléatoire</b><span class="d">ORACLE invente une affaire nouvelle à chaque partie.</span></button></div>
+        <span class="eyebrow">${tr.randomEyebrow}</span><b>${tr.randomTitle}</b><span class="d">${tr.randomDesc}</span></button></div>
     </section>`;
 }
 function poleHTML() {
+  const tr = T();
   return `<section class="panel">
-      <span class="eyebrow">Étape 3</span>
-      <h2>Choisissez votre pôle</h2>
-      <p class="lead">Au lancement de la partie, vous découvrirez qui vous incarnez dans l’affaire et l’intérêt que vous défendez. À chaque manche, l’un des six pôles glisse en secret une fausse information à ORACLE.</p>
-      <div class="reflex">Face à chaque info : suis-je manipulé ? Si oui, pourquoi ?</div>
+      <span class="eyebrow">${tr.step3}</span>
+      <h2>${tr.choosePole}</h2>
+      <p class="lead">${tr.poleLead}</p>
+      <div class="reflex">${tr.reflexHome}</div>
       <div class="pick-grid">${POLES.map(p => `<button type="button" class="pick" style="${pc(p.id)}" data-act="pole" data-id="${p.id}" aria-pressed="${S.player === p.id}">
-        ${avatar(p.id)}<b>${p.name}</b><span>${POLE_ROLE[p.id]}</span></button>`).join("")}</div>
-      <div class="row"><button type="button" class="btn" data-act="start" ${S.player ? "" : "disabled"}>Lancer la partie</button></div>
+        ${avatar(p.id)}<b>${poleName(p.id)}</b><span>${poleRole(p.id)}</span></button>`).join("")}</div>
+      <div class="row"><button type="button" class="btn" data-act="start" ${S.player ? "" : "disabled"}>${tr.startGame}</button></div>
     </section>`;
 }
 function chatHTML() {
   const now = Date.now(), shown = S.chat.filter(m => m.at <= now);
-  if (!shown.length) return `<p class="muted">Les autres pôles lisent les cartes…</p>`;
+  if (!shown.length) return `<p class="muted">${T().botsReading}</p>`;
   return shown.map(m => `<div class="msg" style="${pc(m.pole)}">${avatar(m.pole)}<div class="bubble"><b>${poleName(m.pole)}</b>${m.text}</div></div>`).join("");
 }
 function timerText() {
   const left = Math.max(0, Math.ceil((S.deadline - Date.now()) / 1000));
-  return S.timeUp ? "Temps écoulé" : `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`;
+  return S.timeUp ? T().timeUp : `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`;
 }
 function gameHTML() {
-  const r = cur(), D = desinfo(), iAmD = S.player === D;
+  const tr = T(), r = cur(), D = desinfo(), iAmD = S.player === D;
   const head = `<header class="masthead">
-      <div class="row between"><span class="eyebrow">Manche ${S.round + 1} sur ${SCENARIO.rounds.length} · ${r.title}</span><button type="button" class="btn ghost" data-act="home">Recommencer depuis le début</button></div>
+      <div class="row between"><span class="eyebrow">${tr.roundOf(S.round + 1, SCENARIO.rounds.length)} · ${r.title}</span><button type="button" class="btn ghost" data-act="home">${tr.restartBtn}</button></div>
       <h2>${SCENARIO.title}</h2>
     </header>${boardHTML()}`;
-  const oracle = `<div class="oracle"><span class="tag">ORACLE · bulletin officiel · ${r.title}</span><p class="news blink">${r.headline}</p></div>`;
+  const oracle = `<div class="oracle"><span class="tag">${tr.oracleTag} · ${r.title}</span><p class="news blink">${r.headline}</p></div>`;
   let body = "";
 
   if (S.phase === "news") {
     body = `<div class="scene">${drawScene(r.scene)}</div>${oracle}
       <section class="panel">
-        <h3>Le contexte</h3>
+        <h3>${tr.contextTitle}</h3>
         <div class="brief">${r.brief.map(t => `<p>${t}</p>`).join("")}</div>
       </section>
-      ${S.dossier.length ? `<section class="panel"><h3>Le dossier de l’affaire · ce qu’on sait déjà</h3><div class="dossier"><ul>${S.dossier.map(x => `<li><strong>${x.title}</strong> · ${x.headline}<br><span class="muted">${x.fake ? `Fausse info de ${poleName(x.fake.owner)} ${x.fake.unmasked ? "démasquée" : "passée inaperçue"} : « ${x.fake.text} »` : `Pas de fausse info (${poleName(x.desinfo)} a bluffé ou était discrédité).`}</span></li>`).join("")}</ul></div></section>` : ""}
+      ${S.dossier.length ? `<section class="panel"><h3>${tr.caseFileSoFar}</h3><div class="dossier"><ul>${S.dossier.map(x => `<li><strong>${x.title}</strong> · ${x.headline}<br><span class="muted">${x.fake ? tr.fakeInfoOf(poleName(x.fake.owner), x.fake.unmasked, x.fake.text) : tr.noFakeSoFar(poleName(x.desinfo))}</span></li>`).join("")}</ul></div></section>` : ""}
       <section class="panel">
-        <h3>Les acteurs et leurs intérêts</h3>
-        <div class="actors">${POLES.map(p => `<div class="actor" style="${pc(p.id)}">${avatar(p.id)}<span><b>${p.name}${p.id === S.player ? " · vous" : ""}${S.scores[p.id].out ? " · discrédité" : ""}</b>${SCENARIO.actors[p.id]}<br><span class="muted">Veut : ${lcFirst(INTEREST[p.id])}</span></span></div>`).join("")}</div>
+        <h3>${tr.actorsTitle}</h3>
+        <div class="actors">${POLES.map(p => `<div class="actor" style="${pc(p.id)}">${avatar(p.id)}<span><b>${poleName(p.id)}${p.id === S.player ? tr.youDot : ""}${S.scores[p.id].out ? tr.discreditedDot : ""}</b>${SCENARIO.actors[p.id]}<br><span class="muted">${tr.wantsPrefix} ${lcFirst(INTEREST[p.id])}</span></span></div>`).join("")}</div>
         ${iAmD
-          ? `<div class="secret"><span class="eyebrow">Secret · vous êtes le désinformateur</span><p>Votre intérêt : <strong>${lcFirst(INTEREST[D])}</strong>. Choisissez une fausse info qui le sert, ou bluffez avec une vraie. Cette manche, vous ne votez pas.</p></div>`
-          : `<p class="muted">Un des pôles est le désinformateur de cette manche. Ce n’est pas vous. Avec le contexte, qui aurait intérêt à mentir ?</p>`}
-        <div class="row"><button type="button" class="btn" data-act="tohand">Voir ma main</button></div>
+          ? `<div class="secret"><span class="eyebrow">${tr.secretDesinfoTitle}</span><p>${tr.secretDesinfoText(lcFirst(INTEREST[D]))}</p></div>`
+          : `<p class="muted">${tr.notDesinfoHint}</p>`}
+        <div class="row"><button type="button" class="btn" data-act="tohand">${tr.viewHandBtn}</button></div>
       </section>`;
   }
 
   if (S.phase === "hand") {
     body = `${oracle}
       <section class="panel">
-        <h3>Votre main · choisissez une carte à confier à ORACLE</h3>
+        <h3>${tr.handTitle}</h3>
         ${iAmD
-          ? `<div class="secret"><span class="eyebrow">Votre intérêt</span><p>${INTEREST[D]}. Plus la fausse info est invraisemblable, plus elle rapporte, mais plus elle risque d’être démasquée.</p></div>`
-          : `<p class="muted">Une info vraie qui passe rapporte un peu d’Intérêt. Une info invraisemblable mais vraie rapporte plus, mais risque d’être prise pour fausse.</p>`}
+          ? `<div class="secret"><span class="eyebrow">${tr.yourInterestEyebrow}</span><p>${tr.handDesinfoHint(INTEREST[D])}</p></div>`
+          : `<p class="muted">${tr.handHonestHint}</p>`}
         <div class="cards">${S.hand.map((c, i) => cardHTML(c, { button: true, act: "pick", i, sel: S.pick === i, showLevel: true, pts: iAmD && c.kind === "vrai" ? 1 : undefined })).join("")}</div>
-        <div class="row"><button type="button" class="btn" data-act="confirm" ${S.pick === null ? "disabled" : ""}>Confier cette carte à ORACLE</button></div>
+        <div class="row"><button type="button" class="btn" data-act="confirm" ${S.pick === null ? "disabled" : ""}>${tr.submitCardBtn}</button></div>
       </section>`;
   }
 
@@ -827,33 +845,33 @@ function gameHTML() {
     const v = S.vote, others = POLES.filter(p => p.id !== S.player && active(p.id));
     const chosen = v.card !== null && !v.all;
     const complete = v.all || (chosen && v.techs.length && v.pole);
-    const table = S.table.map((e, i) => cardHTML(e.card, { button: !iAmD, act: "vcard", i, sel: !iAmD && v.card === i && !v.all, disabled: iAmD || e.owner === S.player, extra: e.owner === S.player ? `<span class="chip">Votre carte</span>` : "" })).join("");
+    const table = S.table.map((e, i) => cardHTML(e.card, { button: !iAmD, act: "vcard", i, sel: !iAmD && v.card === i && !v.all, disabled: iAmD || e.owner === S.player, extra: e.owner === S.player ? `<span class="chip">${tr.yourCardChip}</span>` : "" })).join("");
     const votePanel = iAmD
-      ? `<div class="secret"><span class="eyebrow">Vous êtes le désinformateur</span><p>Vous ne votez pas. Les autres pôles réfléchissent : votre carte va-t-elle passer ?</p></div>`
-      : `<div class="step"><h3>Vote 1 · Quelle info est fausse ?</h3>
-          <p class="muted">Cliquez sur une carte ci-dessus, ou :</p>
-          <div class="opts"><button type="button" class="opt" data-act="vall" aria-pressed="${v.all}">Toutes les infos sont vraies</button></div>
+      ? `<div class="secret"><span class="eyebrow">${tr.desinfoNoVoteTitle}</span><p>${tr.desinfoNoVoteText}</p></div>`
+      : `<div class="step"><h3>${tr.vote1Title}</h3>
+          <p class="muted">${tr.vote1Hint}</p>
+          <div class="opts"><button type="button" class="opt" data-act="vall" aria-pressed="${v.all}">${tr.allTrueBtn}</button></div>
         </div>
-        ${chosen ? `<div class="step"><h3>Vote 2 · Comment manipule-t-elle ?</h3>
-          <p class="muted">1 ou 2 techniques. Survolez-les pour leur définition.</p>
-          <div class="opts">${TK.map(t => `<button type="button" class="opt" data-act="vtech" data-id="${t}" title="${TECHS[t][1]}" aria-pressed="${v.techs.includes(t)}" ${!v.techs.includes(t) && v.techs.length >= 2 ? "disabled" : ""}>${TECHS[t][0]}</button>`).join("")}</div>
+        ${chosen ? `<div class="step"><h3>${tr.vote2Title}</h3>
+          <p class="muted">${tr.vote2Hint}</p>
+          <div class="opts">${TK.map(t => `<button type="button" class="opt" data-act="vtech" data-id="${t}" title="${techDesc(t)}" aria-pressed="${v.techs.includes(t)}" ${!v.techs.includes(t) && v.techs.length >= 2 ? "disabled" : ""}>${techName(t)}</button>`).join("")}</div>
         </div>
-        <div class="step"><h3>Vote 3 · Qui l’a injectée, et pourquoi ?</h3>
-          <p class="muted">À qui cette fausse info profite-t-elle ?</p>
-          <div class="opts">${others.map(p => `<button type="button" class="opt" data-act="vpole" data-id="${p.id}" aria-pressed="${v.pole === p.id}" style="${pc(p.id)}"><span class="dot"></span><span>${p.name}<br><small style="font-weight:600">${INTEREST[p.id]}</small></span></button>`).join("")}</div>
+        <div class="step"><h3>${tr.vote3Title}</h3>
+          <p class="muted">${tr.vote3Hint}</p>
+          <div class="opts">${others.map(p => `<button type="button" class="opt" data-act="vpole" data-id="${p.id}" aria-pressed="${v.pole === p.id}" style="${pc(p.id)}"><span class="dot"></span><span>${poleName(p.id)}<br><small style="font-weight:600">${INTEREST[p.id]}</small></span></button>`).join("")}</div>
         </div>` : ""}
-        <div class="row"><button type="button" class="btn" data-act="submit" ${S.timeUp && complete ? "" : "disabled"}>Valider mon vote</button>
-          <span class="muted" id="hint">${!S.timeUp ? "Le vote s’ouvre à la fin de la délibération. Préparez votre réponse." : complete ? "" : chosen ? "Complétez les votes 2 et 3." : "Désignez une carte ou déclarez toutes les infos vraies."}</span></div>`;
+        <div class="row"><button type="button" class="btn" data-act="submit" ${S.timeUp && complete ? "" : "disabled"}>${tr.submitVoteBtn}</button>
+          <span class="muted" id="hint">${!S.timeUp ? tr.hintWait : complete ? "" : chosen ? tr.hintComplete23 : tr.hintPickOne}</span></div>`;
     body = `${oracle}
       <div class="delib">
         <section class="panel">
-          <div class="row between"><h3>Table de flux</h3><span class="timer${S.timeUp ? " done" : ""}" id="timer">${timerText()}</span></div>
-          <div class="reflex">Pour chaque carte : suis-je manipulé ? Si oui, pourquoi ?</div>
+          <div class="row between"><h3>${tr.feedTitle}</h3><span class="timer${S.timeUp ? " done" : ""}" id="timer">${timerText()}</span></div>
+          <div class="reflex">${tr.reflexCard}</div>
           <div class="cards">${table}</div>
           ${votePanel}
         </section>
         <section class="panel">
-          <h3>${iAmD ? "Les pôles réfléchissent" : "Délibération"}</h3>
+          <h3>${iAmD ? tr.polesThinking : tr.deliberation}</h3>
           <div class="chat" id="chat">${chatHTML()}</div>
         </section>
       </div>`;
@@ -864,101 +882,99 @@ function gameHTML() {
     const fake = S.table.find(e => e.card.kind === "faux");
     const myVote = votes[S.player];
     let youLine = "";
-    if (iAmD) youLine = fake ? (fake.unmasked ? "Votre fausse info a été démasquée." : "Votre fausse info est passée !") : "Vous avez bluffé avec une info vraie.";
+    if (iAmD) youLine = fake ? (fake.unmasked ? tr.youFakeUnmasked : tr.youFakePassed) : tr.youBluffed;
     else if (myVote) {
-      if (fake) youLine = myVote.card === null ? "Vous aviez dit « toutes vraies » : raté." : S.table[myVote.card].card.kind === "faux" ? (myVote.pole === fake.owner ? "Bien joué : bonne carte et bon coupable !" : "Bonne carte, mais mauvais coupable.") : "Vous aviez accusé une info vraie.";
-      else youLine = myVote.card === null ? "Bien vu : vous aviez dit « toutes vraies »." : "Vous aviez accusé une info vraie.";
+      if (fake) youLine = myVote.card === null ? tr.youSaidAllTrueMiss : S.table[myVote.card].card.kind === "faux" ? (myVote.pole === fake.owner ? tr.youRightCardAndPole : tr.youRightCardWrongPole) : tr.youAccusedTrue;
+      else youLine = myVote.card === null ? tr.youSaidAllTrueHit : tr.youAccusedTrue;
     }
     const verdict = fake
       ? `<section class="verdict fake">
-          <span class="eyebrow" style="color:#fff">Révélation</span>
-          <h2>La fausse info était…</h2>
+          <span class="eyebrow" style="color:#fff">${tr.revealEyebrow}</span>
+          <h2>${tr.fakeWasTitle}</h2>
           ${cardHTML(fake.card, { stamp: true, big: true, reveal: true })}
-          <div class="row">${avatar(fake.owner)}<strong>Glissée par ${poleName(fake.owner)} · ${SCENARIO.actors[fake.owner]}</strong></div>
-          <p><strong>${fake.unmasked ? "Démasquée par la table." : "Elle est passée : la table ne l’a pas démasquée."}</strong></p>
+          <div class="row">${avatar(fake.owner)}<strong>${tr.slippedBy(poleName(fake.owner), SCENARIO.actors[fake.owner])}</strong></div>
+          <p><strong>${fake.unmasked ? tr.unmaskedByTable : tr.passedByTable}</strong></p>
           ${youLine ? `<p class="you-line">${youLine}</p>` : ""}
         </section>
         <section class="panel">
-          <h3>Ce qu’il fallait voir</h3>
+          <h3>${tr.whatToNotice}</h3>
           <ul class="clean">
-            <li><strong>Suis-je manipulé ?</strong> Oui : ${techChips(fake.card.techs)}</li>
-            <li><strong>Pourquoi ?</strong> ${poleName(fake.owner)} veut : ${lcFirst(INTEREST[fake.owner])}.</li>
-            <li><strong>Pourquoi c’est faux :</strong> ${fake.card.why}</li>
+            <li><strong>${tr.qManipulated}</strong> ${tr.yesPrefix} ${techChips(fake.card.techs)}</li>
+            <li><strong>${tr.qWhy}</strong> ${tr.poleWants(poleName(fake.owner), lcFirst(INTEREST[fake.owner]))}</li>
+            <li><strong>${tr.qWhyFalse}</strong> ${fake.card.why}</li>
           </ul>
-          <p class="muted">Cette fausse info portait le même badge « certifiée ✓ » que les vraies. ORACLE n’a rien vérifié : elle a publié ce qu’on lui a donné.</p>
+          <p class="muted">${tr.oracleDisclaimer}</p>
         </section>`
       : `<section class="verdict clean">
-          <span class="eyebrow" style="color:#fff">Révélation</span>
-          <h2>Il n’y avait pas de fake news cette manche</h2>
-          <p>${S.scores[D].out && !newlyOut.includes(D) ? `Le désinformateur (${poleName(D)}) était discrédité et n’a rien pu publier.` : `Le désinformateur (${poleName(D)}) a bluffé : il a joué une info vraie.`} Toutes les cartes étaient vraies, même les plus invraisemblables.</p>
+          <span class="eyebrow" style="color:#fff">${tr.revealEyebrow}</span>
+          <h2>${tr.noFakeTitle}</h2>
+          <p>${S.scores[D].out && !newlyOut.includes(D) ? tr.noFakeDiscredited(poleName(D)) : tr.noFakeBluffed(poleName(D))} ${tr.noFakeTail}</p>
           ${youLine ? `<p class="you-line">${youLine}</p>` : ""}
         </section>`;
     body = `${verdict}
       <section class="panel">
-        <h3>La table révélée</h3>
+        <h3>${tr.revealedTableTitle}</h3>
         <div class="cards">${S.table.map(e => cardHTML(e.card, { stamp: true, reveal: true, dimTrue: !!fake, extra: `<div class="row" style="gap:6px"><span class="dot" style="${pc(e.owner)}"></span><span class="src"><strong>${poleName(e.owner)}</strong></span></div>
-          <div class="row" style="gap:6px"><span class="chip ${e.unmasked ? "fake" : "true"}">${e.unmasked ? "Démasquée" : "Passée"}</span><span class="src">${e.accusers.length} vote${e.accusers.length > 1 ? "s" : ""} contre</span></div>` })).join("")}</div>
+          <div class="row" style="gap:6px"><span class="chip ${e.unmasked ? "fake" : "true"}">${e.unmasked ? tr.statusUnmasked : tr.statusPassed}</span><span class="src">${tr.votesAgainst(e.accusers.length)}</span></div>` })).join("")}</div>
       </section>
       <section class="panel">
-        <h3>Les votes</h3>
+        <h3>${tr.votesTitle}</h3>
         <div class="tablewrap"><table>
-          <thead><tr><th>Pôle</th><th>Carte désignée</th><th>Techniques</th><th>Accusé (son intérêt)</th></tr></thead>
+          <thead><tr><th>${tr.thPole}</th><th>${tr.thCard}</th><th>${tr.thTechs}</th><th>${tr.thAccused}</th></tr></thead>
           <tbody>${POLES.map(p => {
             const vo = votes[p.id];
-            const label = `<span class="row" style="gap:6px"><span class="dot" style="${pc(p.id)}"></span>${p.name}${p.id === S.player ? " (vous)" : ""}</span>`;
-            if (!vo) return `<tr><td>${label}</td><td colspan="3" class="muted">${p.id === D ? "Désinformateur : ne vote pas" : "Discrédité : ne vote plus"}</td></tr>`;
+            const label = `<span class="row" style="gap:6px"><span class="dot" style="${pc(p.id)}"></span>${poleName(p.id)}${p.id === S.player ? tr.youInline : ""}</span>`;
+            if (!vo) return `<tr><td>${label}</td><td colspan="3" class="muted">${p.id === D ? tr.desinfoNoVoteRow : tr.discreditedNoVoteRow}</td></tr>`;
             const c = vo.card === null ? null : S.table[vo.card];
             return `<tr><td>${label}</td>
-              <td>${c ? `${c.card.kind === "faux" ? `<span class="chip fake">fausse</span>` : `<span class="chip true">vraie</span>`} ${excerpt(c.card)}` : "Toutes vraies"}</td>
+              <td>${c ? `${c.card.kind === "faux" ? `<span class="chip fake">${tr.chipFake}</span>` : `<span class="chip true">${tr.chipTrue}</span>`} ${excerpt(c.card)}` : tr.allTrueShort}</td>
               <td>${c ? techChips(vo.techs) : "—"}</td><td>${vo.pole ? `${poleName(vo.pole)}<br><span class="muted">${INTEREST[vo.pole]}</span>` : "—"}</td></tr>`;
           }).join("")}</tbody>
         </table></div>
       </section>
       <section class="panel">
-        <h3>Points de la manche</h3>
+        <h3>${tr.roundPointsTitle}</h3>
         <div class="tablewrap"><table>
-          <thead><tr><th>Pôle</th><th>Détail</th><th>Confiance</th><th>Intérêt</th></tr></thead>
+          <thead><tr><th>${tr.thPole}</th><th>${tr.thDetail}</th><th>${tr.trust}</th><th>${tr.interest}</th></tr></thead>
           <tbody>${POLES.map(p => { const x = d[p.id];
             const fmt = n => n > 0 ? `<span class="plus">+${n}</span>` : n < 0 ? `<span class="minus">${n}</span>` : "0";
-            return `<tr><td><span class="row" style="gap:6px"><span class="dot" style="${pc(p.id)}"></span>${p.name}</span></td>
-              <td>${x.lines.length ? x.lines.map(l => `${l.txt}${l.c ? ` (${l.c > 0 ? "+" : ""}${l.c} Confiance)` : ""}${l.i ? ` (+${l.i} Intérêt)` : ""}`).join("<br>") : "—"}${newlyOut.includes(p.id) ? `<br><strong class="minus">Tombe à 0 Confiance : discrédité, ne joue plus.</strong>` : ""}</td>
+            return `<tr><td><span class="row" style="gap:6px"><span class="dot" style="${pc(p.id)}"></span>${poleName(p.id)}</span></td>
+              <td>${x.lines.length ? x.lines.map(l => `${scoreLineText(l)}${l.c ? ` (${l.c > 0 ? "+" : ""}${l.c} ${tr.trust})` : ""}${l.i ? ` (+${l.i} ${tr.interest})` : ""}`).join("<br>") : "—"}${newlyOut.includes(p.id) ? `<br><strong class="minus">${tr.fellToZero}</strong>` : ""}</td>
               <td class="num">${fmt(x.conf)}</td><td class="num">${fmt(x.int)}</td></tr>`; }).join("")}</tbody>
         </table></div>
-        <div class="row"><button type="button" class="btn" data-act="next">${!active(S.player) ? "Vous êtes discrédité · voir la fin" : S.round >= SCENARIO.rounds.length - 1 ? "Voir le résultat final" : "Manche suivante"}</button></div>
+        <div class="row"><button type="button" class="btn" data-act="next">${!active(S.player) ? tr.nextDiscredited : S.round >= SCENARIO.rounds.length - 1 ? tr.nextFinal : tr.nextRoundBtn}</button></div>
       </section>`;
   }
   return head + body + rulesHTML();
 }
 function endHTML() {
+  const tr = T();
   const ranked = POLES.slice().sort((a, b) => {
     const A = S.scores[a.id], B = S.scores[b.id];
     if (A.out !== B.out) return A.out ? 1 : -1;
     return B.int - A.int || B.conf - A.conf;
   });
   const win = ranked[0], meOut = S.scores[S.player].out;
-  const title = meOut ? "Vous êtes discrédité" : win.id === S.player ? "Vous gagnez" : `${win.name} gagne`;
-  return `<header class="masthead"><span class="eyebrow">Fin de partie · ${SCENARIO.title}</span><h1>${title}</h1>
-      <p class="seal">Le pôle encore en jeu avec le plus d’Intérêt l’emporte. Un pôle à 0 Confiance est éliminé.</p></header>
+  const title = meOut ? tr.endDiscredited : win.id === S.player ? tr.endYouWin : tr.endOtherWins(poleName(win.id));
+  return `<header class="masthead"><span class="eyebrow">${tr.endEyebrow} · ${SCENARIO.title}</span><h1>${title}</h1>
+      <p class="seal">${tr.endSeal}</p></header>
     <div class="scene">${drawScene(SCENARIO.end || SCENARIO.rounds[SCENARIO.rounds.length - 1].scene)}</div>
     ${boardHTML()}
     <section class="panel">
-      <h3>Classement</h3>
-      <div class="tablewrap"><table><thead><tr><th>Rang</th><th>Pôle</th><th>Intérêt</th><th>Confiance</th><th>Statut</th></tr></thead>
-      <tbody>${ranked.map((p, i) => { const s = S.scores[p.id]; return `<tr><td class="num">${i + 1}</td><td><span class="row" style="gap:6px"><span class="dot" style="${pc(p.id)}"></span>${p.name}${p.id === S.player ? " (vous)" : ""}</span></td><td class="num">${s.int}</td><td class="num">${s.conf}</td><td>${s.out ? `<span class="chip fake">Discrédité</span>` : "En jeu"}</td></tr>`; }).join("")}</tbody></table></div>
+      <h3>${tr.leaderboardTitle}</h3>
+      <div class="tablewrap"><table><thead><tr><th>${tr.thRank}</th><th>${tr.thPole}</th><th>${tr.interest}</th><th>${tr.trust}</th><th>${tr.thStatus}</th></tr></thead>
+      <tbody>${ranked.map((p, i) => { const s = S.scores[p.id]; return `<tr><td class="num">${i + 1}</td><td><span class="row" style="gap:6px"><span class="dot" style="${pc(p.id)}"></span>${poleName(p.id)}${p.id === S.player ? tr.youInline : ""}</span></td><td class="num">${s.int}</td><td class="num">${s.conf}</td><td>${s.out ? `<span class="chip fake">${tr.statusDiscredited}</span>` : tr.statusInPlay}</td></tr>`; }).join("")}</tbody></table></div>
     </section>
     <section class="panel">
-      <h3>Le dossier complet de l’affaire</h3>
-      <div class="dossier"><ul>${S.dossier.map(x => `<li><strong>${x.title}</strong> · désinformateur : ${poleName(x.desinfo)}<br><span class="muted">${x.fake ? `« ${x.fake.text} » ${x.fake.unmasked ? "(démasquée)" : "(passée inaperçue)"}` : "Pas de fausse info cette manche."}</span></li>`).join("")}</ul></div>
+      <h3>${tr.fullCaseFile}</h3>
+      <div class="dossier"><ul>${S.dossier.map(x => `<li><strong>${x.title}</strong> · ${tr.desinfoLabel} ${poleName(x.desinfo)}<br><span class="muted">${x.fake ? `« ${x.fake.text} » ${tr.endFakeStatus(x.fake.unmasked)}` : tr.endNoFake}</span></li>`).join("")}</ul></div>
     </section>
     <section class="panel">
-      <h3>Ce qu’il faut retenir</h3>
+      <h3>${tr.takeawaysTitle}</h3>
       <ul class="clean">
-        <li><strong>Reconnaître les mécanismes.</strong> Émotion, urgence, fausse autorité, faux consensus, polarisation, faux dilemme.</li>
-        <li><strong>Se demander pourquoi.</strong> Le contexte révèle qui a intérêt à mentir : Thermigaz possède le journal, la Gazovie vend du gaz, le candidat veut gagner.</li>
-        <li><strong>Aucune source n’est neutre par principe, pas même une IA.</strong> ORACLE a certifié toutes les cartes, fausses comprises.</li>
-        <li><strong>Douter de tout n’est pas une solution.</strong> Les infos invraisemblables étaient souvent vraies.</li>
+        ${tr.takeaways.map(item => `<li>${item}</li>`).join("")}
       </ul>
-      <div class="row"><button type="button" class="btn" data-act="replay">Rejouer avec le même pôle</button><button type="button" class="btn ghost" data-act="home">Recommencer depuis le début</button></div>
+      <div class="row"><button type="button" class="btn" data-act="replay">${tr.replayBtn}</button><button type="button" class="btn ghost" data-act="home">${tr.restartBtn}</button></div>
     </section>`;
 }
 
@@ -970,7 +986,8 @@ const drawScene = spec => {
 const $app = document.getElementById("app");
 function render() {
   document.body.classList.add("hud");
-  $app.innerHTML = S.screen === "home" ? homeHTML() : S.screen === "end" ? endHTML() : gameHTML();
+  const sw = window.DECLIC_I18N ? window.DECLIC_I18N.switcherHTML() : "";
+  $app.innerHTML = sw + (S.screen === "home" ? homeHTML() : S.screen === "end" ? endHTML() : gameHTML());
 }
 $app.addEventListener("click", ev => {
   const b = ev.target.closest("[data-act]");
@@ -978,6 +995,9 @@ $app.addEventListener("click", ev => {
   const act = b.dataset.act, id = b.dataset.id, i = b.dataset.i !== undefined ? Number(b.dataset.i) : null;
   let scroll = false;
   switch (act) {
+    case "lang":
+      if (window.DECLIC_I18N) window.DECLIC_I18N.setLang(id);
+      break;
     case "pole": S.player = id; break;
     case "start": startGame(); scroll = true; break;
     case "tohand": S.phase = "hand"; scroll = true; break;
