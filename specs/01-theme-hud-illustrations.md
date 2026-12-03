@@ -1,7 +1,7 @@
 # Spec — Interface HUD sur tout le jeu et illustrations en style « dessin de presse »
 
 - **Issue GitHub :** aucune (demande directe de Tristan, validée en conversation le 2 décembre 2026)
-- **Statut :** `Validée`
+- **Statut :** `Implémentée` · l’interface HUD est remplacée par le design de la spec 03 (`specs/03-refonte-design.md`) ; les illustrations restent valables.
 - **Auteur(s) :** Tristan, avec Claude Code
 
 ## 1. Contexte et objectif

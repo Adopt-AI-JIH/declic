@@ -23,6 +23,29 @@
       modeVirtualDesc: "Jouer en ligne, ici, contre les autres pôles",
       modePhysicalTitle: "Jeu physique",
       modePhysicalDesc: "Imprimer le kit : cartes news, contexte, fiches pôles",
+      /* Refonte du design (spec 03) : accueil, choix du module, navigation */
+      tagline: "Êtes-vous prêt à déjouer la désinformation ?",
+      navAria: "Menu principal",
+      nav: { home: "Accueil", how: "Comment jouer", about: "Nous connaître", login: "Connexion" },
+      soonPage: (name) => `« ${name} » : cette page arrive bientôt.`,
+      welcome: [
+        "<strong><em>Bienvenue en République de Frankia.</em></strong>",
+        "Ici, l’<strong><em>ORACLE,</em></strong> IA officielle d’information du pays, diffuse l’information sur notre Table de flux et jure d’être neutre…",
+        "Pourtant, à chaque manche, 1 des 6 pôles glisse en secret sa propre intox dans le système.",
+        "<strong>À vous de mener l’enquête :</strong> démasquez la fausse info, repérez le piège et trouvez <strong>qui</strong> tire les ficelles."
+      ],
+      modeVirtualLead: "Lancer une partie en ligne dès maintenant.",
+      modePhysicalLead: "Imprimer le kit physique : cartes news, contexte… un jeu clé en main à partir de 3 joueurs.",
+      versionVirtual: "Version virtuelle",
+      versionPhysical: "Version physique",
+      homeAria: "Retour à l’accueil",
+      publicGame: "Partie publique",
+      playAI: "Jouer contre l’IA",
+      publicSoon: "Les parties publiques, entre plusieurs joueurs en ligne, arrivent bientôt.",
+      pickModuleFirst: "Choisissez d’abord un module.",
+      back: "Retour",
+      chosenCase: "Votre affaire",
+      quitConfirm: "Quitter la partie en cours et revenir à l’accueil ?",
       step1: "Étape 1",
       chooseModule: "Choisissez un module",
       modulePrefix: "Module",
@@ -30,12 +53,16 @@
         democratie: {
           name: "Démocratie nationale",
           tag: "Le quotidien, près de chez vous",
-          desc: "Des affaires de proximité : la mairie, l’usine d’à côté, le journal du coin. Là où la désinformation touche votre vie de tous les jours."
+          desc: "Des affaires de proximité : la mairie, l’usine d’à côté, le journal du coin. Là où la désinformation touche votre vie de tous les jours.",
+          pitch: "Décisions locales, rumeurs de quartier, débats de proximité : où se cache la manipulation ?",
+          call: "Démêlez le vrai du faux au plus près de chez vous."
         },
         souverainete: {
           name: "Souveraineté nationale",
           tag: "Frankia face au monde",
-          desc: "Quand des puissances étrangères, des intérêts économiques ou des machines cherchent à peser sur les choix de tout un pays."
+          desc: "Quand des puissances étrangères, des intérêts économiques ou des machines cherchent à peser sur les choix de tout un pays.",
+          pitch: "Puissances étrangères, intérêts économiques, algorithmes : qui cherche à peser sur le pays ?",
+          call: "Déjouez les campagnes d’influence à grande échelle."
         }
       },
       themes: {
@@ -263,6 +290,29 @@
       modeVirtualDesc: "Play online right here against the other factions",
       modePhysicalTitle: "Tabletop kit",
       modePhysicalDesc: "Print the kit: news cards, briefings, faction sheets",
+      /* Design overhaul (spec 03): home page, module choice, navigation */
+      tagline: "Ready to outsmart disinformation?",
+      navAria: "Main menu",
+      nav: { home: "Home", how: "How to play", about: "About us", login: "Log in" },
+      soonPage: (name) => `“${name}”: this page is coming soon.`,
+      welcome: [
+        "<strong><em>Welcome to the Republic of Frankia.</em></strong>",
+        "Here, <strong><em>ORACLE,</em></strong> the country’s official news AI, broadcasts the news on our News feed and swears it is neutral…",
+        "Yet in every round, 1 of the 6 factions secretly slips its own fake news into the system.",
+        "<strong>Your turn to investigate:</strong> unmask the fake news, spot the trap and find out <strong>who</strong> is pulling the strings."
+      ],
+      modeVirtualLead: "Start an online game right now.",
+      modePhysicalLead: "Print the tabletop kit: news cards, briefings… a ready-to-play game for 3 players or more.",
+      versionVirtual: "Online version",
+      versionPhysical: "Tabletop version",
+      homeAria: "Back to home",
+      publicGame: "Public game",
+      playAI: "Play against the AI",
+      publicSoon: "Public games, with several players online, are coming soon.",
+      pickModuleFirst: "Pick a module first.",
+      back: "Back",
+      chosenCase: "Your case",
+      quitConfirm: "Quit the current game and go back to the home page?",
       step1: "Step 1",
       chooseModule: "Choose a module",
       modulePrefix: "Module",
@@ -270,12 +320,16 @@
         democratie: {
           name: "National Democracy",
           tag: "Everyday life, close to home",
-          desc: "Local affairs: city hall, the nearby factory, the local paper. Where disinformation affects your daily life."
+          desc: "Local affairs: city hall, the nearby factory, the local paper. Where disinformation affects your daily life.",
+          pitch: "Local decisions, neighbourhood rumours, community debates: where is the manipulation hiding?",
+          call: "Tell true from false, close to home."
         },
         souverainete: {
           name: "National Sovereignty",
           tag: "Frankia facing the world",
-          desc: "When foreign powers, economic interests, or machines try to sway the choices of an entire nation."
+          desc: "When foreign powers, economic interests, or machines try to sway the choices of an entire nation.",
+          pitch: "Foreign powers, economic interests, algorithms: who is trying to sway the country?",
+          call: "Foil influence campaigns on a large scale."
         }
       },
       themes: {
