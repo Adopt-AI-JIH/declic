@@ -37,6 +37,9 @@ Il remplace les deux écrans actuels (« Choix du scénario » puis « Choix du 
   - en dessous, le panneau « Le contexte » avec ses 3 paragraphes.
 - **À droite :** l'image de la manche, **style comics, sans aucun texte** (voir § Images).
 - **En bas :** un éventail de 5 cartes retournées, au dos « Déclic », avec par-dessus le bouton « VOIR MA MAIN ».
+  - Les 5 cartes sont **entières**, jamais coupées par le bas de l'écran. Les cartes des bords sont plus inclinées et plus basses que celle du centre. Le bouton recouvre le haut des cartes du milieu (maquette d'éventail fournie par Tristan le 3 décembre 2026).
+  - Conséquence acceptée : sur un écran de 1366 × 768, il faut défiler un peu pour voir le bas de l'éventail.
+  - Sur téléphone, l'éventail est réduit pour tenir dans la largeur de l'écran.
 - **Ce qui sort de l’écran principal** (gardé derrière le bouton « Dossier » de l’en-tête, qui ouvre un panneau latéral, disponible à toutes les étapes de la partie) :
   - le dossier des manches précédentes ;
   - la liste des acteurs et de leurs intérêts ;
@@ -106,7 +109,8 @@ Il remplace les deux écrans actuels (« Choix du scénario » puis « Choix du 
 ## 5. Critères d'acceptation (testables dans la preview PR)
 
 - [ ] Après « Jouer contre l'IA », un seul écran permet de choisir le pôle (tuiles) et le scénario (liste déroulante avec vignettes et « Scénario aléatoire »), puis de lancer la partie.
-- [ ] La mise en contexte tient sur un écran d'ordinateur : scores, bulletin ORACLE, contexte, image comics sans texte, cartes retournées et « Voir ma main ».
+- [ ] La mise en contexte montre les scores, le bulletin ORACLE, le contexte, l'image comics sans texte et « Voir ma main ». Le haut de l'écran tient sans défiler sur un ordinateur.
+- [ ] Les 5 cartes « Déclic » de l'éventail sont entières (aucune coupée), sur ordinateur comme sur téléphone.
 - [ ] Le dossier et les acteurs restent accessibles par le bouton « Dossier ».
 - [ ] « Ma main » affiche l'intérêt du pôle, le bandeau désinformateur quand il le faut, les 5 cartes (✓ vert ou « FAKE ! » rouge) et le bon gain d'Intérêt, et « Soumettre » envoie la carte.
 - [ ] Sans image comics pour une scène, l'ancienne illustration s'affiche.
