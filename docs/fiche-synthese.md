@@ -13,10 +13,10 @@ Une IA d'État, ORACLE, publie chaque manche une information par pôle. Un pôle
 1. **Suis-je manipulé ?** Le message joue-t-il sur une technique (émotion, urgence…) ?
 2. **Si oui, pourquoi ?** Qui a intérêt à ce que j'y croie, et qu'est-ce qu'il y gagne ?
 
-- Format : jeu de plateau, 3 à 5 équipes ; une partie suit un seul scénario sur 5 manches
+- Format : jeu de plateau, 3 à 6 équipes ; une partie suit un seul scénario sur 5 manches
 - Public : tous les âges, des lycéens aux résidents d'EHPAD (lycées, associations, collectivités, entreprises, maisons de retraite) ; parties possibles entre générations
 - Lien avec Déclic : mêmes 6 techniques de manipulation (émotion, urgence, fausse autorité, faux consensus, polarisation, faux dilemme)
-- Prototype : [maquette web jouable](https://adopt-ai-jih.github.io/declic/), contre 4 bots
+- Prototype : [maquette web jouable](https://adopt-ai-jih.github.io/declic/), contre 5 bots
 
 ## Univers et rôles
 
@@ -40,17 +40,18 @@ Chaque pôle a un intérêt fixe, connu de tous, qu'il cherche à faire passer p
 
 | Pôle | Acteur dans le scénario | Son intérêt |
 | --- | --- | --- |
-| Journaux | Le Courrier de NordTerre, journal du groupe Thermigaz | Protéger les ventes de gaz de Thermigaz, son propriétaire |
+| Média | Le Courrier de NordTerre, journal du groupe Thermigaz | Protéger les ventes de gaz de Thermigaz, son propriétaire |
 | Réseaux sociaux | @LeoNordVlog, influenceur local | Faire le buzz et gagner des abonnés |
 | Entreprises | Ventura Énergie, qui construit le parc | Défendre le parc et son image |
-| Puissance étrangère | République de Gazovie, voisin exportateur de gaz | Garder Frankia dépendante de son gaz |
+| Association | Collectif Mer Vivante, pêcheurs et riverains | Faire annuler le parc pour protéger la pêche |
 | Politique | Bruno Tessaud, opposant à la maire Hélène Varlin | Prendre la mairie à Hélène Varlin |
+| Puissance étrangère | République de Gazovie, voisin exportateur de gaz | Garder Frankia dépendante de son gaz |
 
-À 3 ou 4 équipes, on retire un ou deux pôles.
+À moins de 6 équipes, on retire un ou plusieurs pôles.
 
 ## Déroulement d'une manche
 
-Une partie compte 5 manches. Au début, un ordre secret est tiré au sort : chaque pôle sera désinformateur une fois, sans que les autres sachent quand.
+Une partie compte 5 manches. Au début, un ordre secret est tiré au sort : un pôle différent est désinformateur à chaque manche (avec 6 pôles, l'un d'eux ne l'est pas de la partie), sans que les autres sachent quand.
 
 **Les cartes en main.** À chaque manche, ORACLE rédige la main de chaque pôle à partir du contexte. Une carte « passe » si moins de la moitié des votants la désignent comme fausse.
 

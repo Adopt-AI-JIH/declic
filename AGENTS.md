@@ -8,7 +8,9 @@ Ce fichier est la **source de vérité unique** pour tous les agents IA et contr
 - **Site en production :** https://adopt-ai-jih.github.io/declic/
 - **Architecture volontairement simple (zéro build, zéro dépendance) :**
   - `index.html` : moteur complet du jeu (HTML, CSS, JavaScript vanilla).
-  - `scenarios/*.js` : un fichier par scénario au format compact (enregistré via `window.DECLIC_SCENARIOS.push(...)` et déclaré par `<script src="scenarios/...">` dans `index.html`).
+  - `js/illustrations.js` : illustrations de contexte en SVG (`sceneSVG`), selon `docs/direction-artistique.md`.
+  - `scenarios/*.js` : un fichier par scénario au format compact (enregistré via `window.DECLIC_SCENARIOS.push(...)` et déclaré par `<script src="scenarios/...">` dans `index.html`). 8 scénarios par module.
+  - `js/generateur.js` : générateur du bouton « Scénario aléatoire » (affaires inédites assemblées à partir de trames, sans IA ni serveur).
   - `specs/` : invariants et spécifications fonctionnelles (méthode SDD).
   - `docs/` : documentation produit (`docs/fiche-synthese.md`) et guide d'équipe (`docs/guide-equipe.md`).
   - `scripts/validate.mjs` : harness de validation automatique (Node.js sans dépendance).
@@ -41,7 +43,7 @@ Avant d'écrire ou de modifier du code :
 - **Scénarios (`scenarios/*.js`)** :
   - Respecter exactement le format décrit dans `specs/00-invariants.md` et `README.md`.
   - Tout nouveau fichier dans `scenarios/` doit être déclaré via `<script src="scenarios/<fichier>.js"></script>` dans `index.html`.
-  - Respecter les 6 techniques autorisées (`emotion`, `urgence`, `autorite`, `consensus`, `polarisation`, `dilemme`) et les 5 pôles (`journaux`, `reseaux`, `entreprises`, `etranger`, `politique`).
+  - Respecter les 6 techniques autorisées (`emotion`, `urgence`, `autorite`, `consensus`, `polarisation`, `dilemme`) et les 6 pôles (`media`, `reseaux`, `entreprises`, `association`, `politique`, `etranger`).
 
 ## 5. Boucle de vérification obligatoire (Harness)
 

@@ -12,12 +12,13 @@ Ce document liste les règles **produit, pédagogiques et techniques** qui ne do
 
 ## 2. Mécaniques de jeu immuables (sauf spec dédiée)
 
-- **5 pôles d'influence** (identifiants fixes dans le code) :
-  - `journaux` (Journaux)
+- **6 pôles d'influence** (identifiants fixes dans le code, voir `specs/02-poles-scenarios-generateur.md`) :
+  - `media` (Média)
   - `reseaux` (Réseaux sociaux)
   - `entreprises` (Entreprises)
-  - `etranger` (Puissance étrangère)
+  - `association` (Association)
   - `politique` (Politique)
+  - `etranger` (Puissance étrangère)
 - **6 techniques de manipulation** (identifiants fixes dans `TECHS`) :
   - `emotion`, `urgence`, `autorite`, `consensus`, `polarisation`, `dilemme`
 - **2 modules** (identifiants fixes dans `MODULES`) :
@@ -32,10 +33,10 @@ Chaque fichier dans `scenarios/` doit :
 1. Appeler `window.DECLIC_SCENARIOS.push({ ... })`.
 2. Être déclaré dans `index.html` via `<script src="scenarios/<nom>.js"></script>`.
 3. Avoir un `id` unique, un `module` et un `theme` présents dans `MODULES`.
-4. Définir les 5 `actors` et 5 `interests` (un par pôle).
+4. Définir les 6 `actors` et 6 `interests` (un par pôle), et un court descriptif `resume` affiché sur le bouton du scénario.
 5. Contenir exactement **5 manches** (`rounds`), chacune avec :
    - `title`, `scene` (valide dans `sceneSVG`), `headline`, `brief` (au moins 2 paragraphes, idéalement 3).
-   - `fakes` : pour chacun des 5 pôles, exactement **3 fausses infos** classées de la plus crédible à la moins crédible : `[texte, source, "techniques", pourquoi]`.
+   - `fakes` : pour chacun des 6 pôles, exactement **3 fausses infos** classées de la plus crédible à la moins crédible : `[texte, source, "techniques", pourquoi]`.
    - `trues` : exactement **9 vraies infos** : `[niveau ("b"|"s"|"i"), texte, source]`.
 6. Passer `node scripts/validate.mjs` (qui exécute `checkScenarios()` et vérifie le rendu SVG + démarrage de partie).
 

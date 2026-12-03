@@ -4,18 +4,21 @@
 window.DECLIC_SCENARIOS.push({
   id: "deepfake-ministre", module: "souverainete", theme: "ia",
   title: "Le deepfake du ministre",
+  resume: "Une fausse vidéo du ministre provoque la panique devant les banques.",
   pitch: "Un lundi à 7 h, une vidéo montre le ministre des Finances annoncer le blocage des comptes bancaires. Elle est fausse, fabriquée par une IA. Mais en deux heures, des files se forment devant les distributeurs.",
   actors: {
-    journaux: "Le Réveil, site d’information qui vit des clics",
+    media: "Le Réveil, site d’information qui vit des clics",
     reseaux: "@NeoTech, influenceur tech",
     entreprises: "Synthia, start-up qui crée des voix et des visages artificiels",
+    association: "Liberté Numérique, association de défense des libertés en ligne",
     etranger: "Kord, via un groupe de pirates informatiques",
     politique: "Claire Vasseur, cheffe de l’opposition"
   },
   interests: {
-    journaux: "Faire des clics pour vendre de la publicité",
+    media: "Faire des clics pour vendre de la publicité",
     reseaux: "Vendre sa formation payante « détecter les deepfakes »",
     entreprises: "Éviter une loi qui encadrerait ses outils",
+    association: "Empêcher toute loi qui encadre Internet",
     etranger: "Faire perdre confiance dans les banques et l’État de Frankia",
     politique: "Faire tomber le ministre des Finances"
   },
@@ -30,7 +33,7 @@ window.DECLIC_SCENARIOS.push({
         "Certains remarquent que le ministre ne cligne presque pas des yeux dans la vidéo."
       ],
       fakes: {
-        journaux: [
+        media: [
           ["Selon un banquier, la vidéo serait authentique et le blocage déjà programmé.", "Le Réveil, « un banquier »", "autorite", "Le banquier n’est pas nommé et aucune banque ne confirme. Le scoop fait des clics."],
           ["Retirez votre argent avant midi : tout ce qu’on sait en direct !", "Titre du Réveil", "urgence", "Rien n’est vérifié. Le titre pousse à la panique, et à cliquer."],
           ["Tout le pays se rue sur les distributeurs.", "Le Réveil", "consensus emotion", "Des files se forment dans certaines villes, pas partout. L’exagération entretient la panique."]
@@ -44,6 +47,11 @@ window.DECLIC_SCENARIOS.push({
           ["Selon nos ingénieurs, aucune IA au monde ne peut encore imiter un ministre aussi bien.", "Communiqué de Synthia", "autorite", "Les outils actuels, dont ceux de Synthia, le permettent. L’entreprise détourne l’attention de ses outils."],
           ["Interdire les IA de création serait une catastrophe pour tout le pays.", "Directeur de Synthia", "emotion dilemme", "Personne ne parle d’interdire, seulement d’encadrer. Le faux dilemme défend l’entreprise."],
           ["Tous les spécialistes disent que la vidéo est une vraie vidéo truquée à la main.", "Communiqué de Synthia", "consensus", "Les spécialistes parlent d’une vidéo générée par IA. Le faux consensus éloigne les soupçons."]
+        ],
+        association: [
+          ["Selon un expert, aucune vidéo truquée ne peut tromper plus de quelques minutes.", "Liberté Numérique, « selon un expert »", "autorite", "La vidéo a été vue 2 millions de fois avant d’être démentie. L’association minimise le danger pour éviter une loi."],
+          ["Attention : le gouvernement va profiter de cette vidéo pour couper Internet cette semaine !", "Message de Liberté Numérique", "urgence emotion", "Aucune mesure de ce type n’est prévue. La peur sert à mobiliser contre une future loi."],
+          ["Tout le monde sait que les deepfakes ne trompent personne.", "Communiqué de Liberté Numérique", "consensus", "Des files se sont formées devant les distributeurs à cause de la vidéo. Le faux consensus minimise le problème."]
         ],
         etranger: [
           ["Selon des économistes, les banques de Frankia seraient déjà en faillite.", "Comptes liés à Kord", "autorite", "La banque centrale affirme que les banques sont solides. La fausse autorité aggrave la panique."],
@@ -77,7 +85,7 @@ window.DECLIC_SCENARIOS.push({
         "Les retraits reviennent à la normale dans l’après-midi. L’ANCF ouvre une enquête."
       ],
       fakes: {
-        journaux: [
+        media: [
           ["Selon un expert, c’est le démenti qui serait un deepfake.", "Le Réveil, « un expert »", "autorite", "Le ministre a parlé en direct devant des dizaines de journalistes. L’hypothèse choc fait des clics."],
           ["Vrai ou faux ? Le mystère s’épaissit, suivez notre direct !", "Titre du Réveil", "urgence", "Le faux est démontré. Entretenir le doute fait cliquer."],
           ["Personne ne croit le démenti du ministre.", "Le Réveil", "consensus", "Les retraits sont revenus à la normale, signe que beaucoup l’ont cru. Le faux consensus fait des clics."]
@@ -91,6 +99,11 @@ window.DECLIC_SCENARIOS.push({
           ["La vidéo n’aurait pas pu être faite avec nos outils, selon nos tests.", "Communiqué de Synthia", "autorite", "Les tests sont faits par Synthia elle-même. Ils ne sont pas neutres."],
           ["Si on encadre l’IA, Frankia prendra dix ans de retard sur le monde.", "Directeur de Synthia", "emotion", "D’autres pays encadrent l’IA sans prendre de retard. La peur défend l’entreprise."],
           ["Soit l’IA reste libre, soit on retourne à l’âge de pierre.", "Directeur de Synthia", "dilemme", "Encadrer n’est pas interdire. Le faux dilemme caricature le débat."]
+        ],
+        association: [
+          ["Selon nos juristes, le démenti du ministre serait illégal.", "Liberté Numérique, « selon nos juristes »", "autorite", "Un ministre peut démentir une fausse vidéo. Les juristes ne sont pas nommés."],
+          ["Ceux qui veulent encadrer l’IA veulent surtout faire taire les citoyens.", "Message de Liberté Numérique", "polarisation", "Encadrer les deepfakes ne vise pas les opinions. Prêter de mauvaises intentions divise."],
+          ["Soit Internet reste totalement libre, soit c’est la censure.", "Affiche de Liberté Numérique", "dilemme", "Entre liberté totale et censure, il y a l’étiquetage et la transparence. Le faux dilemme vise la future loi."]
         ],
         etranger: [
           ["Selon des analystes, la banque centrale cacherait de grosses pertes.", "Comptes liés à Kord", "autorite", "La banque centrale publie ses comptes. La fausse autorité entretient la méfiance."],
@@ -124,7 +137,7 @@ window.DECLIC_SCENARIOS.push({
         "Synthia reconnaît que son outil a été utilisé, mais refuse toute responsabilité."
       ],
       fakes: {
-        journaux: [
+        media: [
           ["Selon nos informations, d’autres deepfakes du gouvernement seraient prêts à sortir.", "Le Réveil, « nos informations »", "autorite", "Aucune preuve n’est apportée. La menace fait des clics."],
           ["Votre visage pourrait être volé dès ce soir : comment vous protéger, à lire d’urgence !", "Titre du Réveil", "urgence emotion", "Le risque existe mais ne tombe pas « ce soir ». L’urgence fait cliquer."],
           ["Tout le monde a désormais peur de publier des photos.", "Le Réveil", "consensus", "Rien ne le montre. Le faux consensus nourrit l’angoisse."]
@@ -138,6 +151,11 @@ window.DECLIC_SCENARIOS.push({
           ["Une marque invisible sur nos vidéos coûterait des milliards, selon nos ingénieurs.", "Communiqué de Synthia", "autorite", "D’autres entreprises le font déjà à faible coût. Les ingénieurs de Synthia défendent leur entreprise."],
           ["Ce n’est pas l’outil qui est coupable, c’est l’utilisateur : comme pour un couteau.", "Directeur de Synthia", "dilemme", "On peut poursuivre les fraudeurs et demander des garde-fous aux outils. Le faux dilemme évite toute règle."],
           ["Tous nos clients sont des artistes honnêtes.", "Communiqué de Synthia", "consensus", "L’outil est accessible à tous sans vérification. Le faux consensus est démenti par l’enquête."]
+        ],
+        association: [
+          ["Selon nos experts, l’enquête de l’ANCF serait truquée pour justifier une loi.", "Liberté Numérique, « selon nos experts »", "autorite", "L’ANCF a publié ses preuves techniques. Les experts de l’association ne sont pas nommés."],
+          ["Une loi arrive : demain, vos photos de vacances seront interdites !", "Vidéo de Liberté Numérique", "emotion urgence", "Aucune loi n’interdit les photos de vacances. L’exagération sert à mobiliser contre la loi."],
+          ["Tous les informaticiens refusent qu’on touche aux outils d’IA.", "Communiqué de Liberté Numérique", "consensus", "Beaucoup d’informaticiens soutiennent la marque invisible. Le faux consensus sert la cause."]
         ],
         etranger: [
           ["Selon des experts internationaux, le deepfake aurait été fabriqué par Frankia elle-même.", "Télévision d’État de Kord", "autorite", "Les traces techniques mènent à des comptes liés à Kord. L’accusation retournée sème le doute."],
@@ -171,7 +189,7 @@ window.DECLIC_SCENARIOS.push({
         "Synthia mène une campagne contre la loi. Europa prépare un texte similaire."
       ],
       fakes: {
-        journaux: [
+        media: [
           ["Selon un juriste, la loi interdirait toutes les parodies.", "Le Réveil, « un juriste »", "autorite", "Le texte autorise les parodies signalées. Le titre trompeur fait des clics."],
           ["Votez contre avant qu’on vous interdise de rire ! Signez vite !", "Titre du Réveil", "urgence emotion", "L’humour reste autorisé. L’urgence fait cliquer."],
           ["Tout le monde trouve cette loi liberticide.", "Le Réveil", "consensus", "Les sondages montrent une majorité favorable. Le faux consensus est démenti."]
@@ -185,6 +203,11 @@ window.DECLIC_SCENARIOS.push({
           ["Selon une étude, la loi détruirait 50 000 emplois.", "Étude financée par Synthia", "autorite", "L’étude est payée par Synthia. Le chiffre n’est pas vérifiable."],
           ["Soit on refuse la loi, soit Frankia laisse l’IA aux autres pays.", "Campagne de Synthia", "dilemme", "Europa prépare la même règle, et d’autres pays l’appliquent déjà. Le faux dilemme défend Synthia."],
           ["Tous les créateurs soutiennent Synthia contre la loi.", "Campagne de Synthia", "consensus", "Plusieurs collectifs d’artistes soutiennent la loi pour protéger leur image. Le faux consensus est contredit."]
+        ],
+        association: [
+          ["Selon un juriste, la loi permettrait d’emprisonner les humoristes.", "Liberté Numérique, « selon un juriste »", "autorite", "Le texte autorise les parodies signalées. Le juriste n’est pas nommé."],
+          ["Si cette loi passe, plus personne n’osera rien publier !", "Appel de Liberté Numérique", "emotion", "La loi vise les deepfakes trompeurs, pas les publications ordinaires. La peur sert la cause."],
+          ["Tous les pays libres ont refusé ce type de loi.", "Communiqué de Liberté Numérique", "consensus", "Europa prépare la même règle et d’autres pays l’appliquent déjà. Le faux consensus est démenti."]
         ],
         etranger: [
           ["Selon des experts, la loi servirait à censurer l’opposition.", "Comptes liés à Kord", "autorite polarisation", "La loi vise les contenus trompeurs créés par IA, pas les opinions. L’accusation vise à diviser."],
@@ -218,7 +241,7 @@ window.DECLIC_SCENARIOS.push({
         "Synthia ajoute une marque invisible à ses vidéos. Le ministre Marceau reste en poste."
       ],
       fakes: {
-        journaux: [
+        media: [
           ["Selon un expert, la loi n’aurait servi à rien : le nouveau deepfake a trompé tout le monde.", "Le Réveil, « un expert »", "autorite", "Le deepfake a été repéré en vingt minutes. Le titre contredit les faits pour faire des clics."],
           ["Nouveau deepfake : la panique revient, toutes les infos en direct !", "Titre du Réveil", "urgence emotion", "Aucune panique n’a eu lieu. L’urgence fait cliquer."],
           ["Tout le monde se moque des ateliers dans les écoles.", "Le Réveil", "consensus", "Les parents et les enseignants les jugent utiles, selon une enquête. Le faux consensus est démenti."]
@@ -232,6 +255,11 @@ window.DECLIC_SCENARIOS.push({
           ["Synthia aurait inventé seule la marque invisible, selon ses ingénieurs.", "Communiqué de Synthia", "autorite", "La loi l’impose, et d’autres entreprises le faisaient avant. Synthia s’attribue le mérite."],
           ["Grâce à Synthia, Frankia est le pays le plus sûr du monde.", "Publicité de Synthia", "emotion", "C’est la loi et les ateliers qui ont changé la donne. L’entreprise embellit son rôle."],
           ["Tous les clients préfèrent les vidéos Synthia, les plus sûres du marché.", "Publicité de Synthia", "consensus", "Aucune étude ne le montre. Le faux consensus sert le marketing."]
+        ],
+        association: [
+          ["Selon nos relevés, la loi aurait déjà fait supprimer des milliers de vidéos innocentes.", "Liberté Numérique, « selon nos relevés »", "autorite", "Aucun chiffre officiel ne le montre, et les relevés ne sont pas publiés. L’association veut faire abroger la loi."],
+          ["Les ateliers dans les écoles apprennent aux enfants à obéir à l’État.", "Message de Liberté Numérique", "polarisation", "Les ateliers apprennent à vérifier toutes les sources, y compris officielles. L’accusation divise."],
+          ["Soit on abroge la loi, soit Frankia devient une dictature numérique.", "Affiche de Liberté Numérique", "dilemme", "Une règle d’étiquetage n’est pas une dictature. Le faux dilemme sert la cause."]
         ],
         etranger: [
           ["Selon des observateurs, la loi aurait déjà servi à faire taire des journalistes.", "Comptes liés à Kord", "autorite", "Aucun journaliste n’a été poursuivi. L’accusation vise à discréditer la loi."],
