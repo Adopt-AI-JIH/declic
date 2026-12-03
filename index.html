@@ -439,11 +439,16 @@ body.dk .ctx-panel { border-radius: 0; border-left: 4px solid rgba(125, 211, 252
 .ctx-panel .brief { font-size: .98rem; line-height: 1.6; }
 .scene.comic { aspect-ratio: 4 / 3; border-radius: 0; box-shadow: 0 14px 34px rgba(0, 0, 0, .45); border-top: 3px solid #f1e4c8; }
 .scene.comic img, .scene.comic svg { width: 100%; height: 100%; object-fit: cover; display: block; }
-.deck { position: relative; height: 142px; margin-top: -36px; overflow: hidden; display: grid; justify-items: center; align-content: start; padding-top: 30px; }
-.backs { position: absolute; left: 50%; bottom: -112px; width: 0; height: 0; }
-.back { position: absolute; left: -82px; bottom: 0; width: 164px; height: 232px; background: #f8fafc; border: 2px solid #1b2a33; border-radius: 22px; transform-origin: 50% 330%; transform: rotate(calc(var(--k) * 10deg)); display: grid; place-items: start center; padding-top: 52px; box-shadow: 0 6px 18px rgba(0, 0, 0, .35); }
-.back b { font-family: var(--f-logo); font-weight: 900; font-size: 2.2rem; color: #0f172a; }
+/* Éventail de 5 cartes entières (maquette) : chaque carte a son décalage (--x, --y) et son inclinaison (--r). */
+.deck { position: relative; height: 300px; margin-top: 4px; display: grid; justify-items: center; align-content: start; padding-top: 62px; }
+.backs { position: absolute; left: 50%; top: 22px; width: 0; height: 0; }
+.back { position: absolute; left: -75px; top: 0; width: 150px; height: 205px; background: #f8fafc; border: 2px solid #1b2a33; border-radius: 20px; transform: translate(var(--x), var(--y)) rotate(var(--r)); display: grid; place-items: center; box-shadow: 0 6px 18px rgba(0, 0, 0, .35); }
+.back b { font-family: var(--f-logo); font-weight: 900; font-size: 1.95rem; color: #0f172a; }
 .deck .gobtn { position: relative; z-index: 2; }
+@media (max-width: 700px) {
+  .deck { height: 190px; padding-top: 40px; overflow: hidden; }
+  .backs { top: 14px; transform: scale(.52); transform-origin: 0 0; }
+}
 
 /* Écran 3 : la main */
 .banner { width: min(926px, 100%); margin: 0 auto; background: var(--d-teal); color: #fff; border-radius: 8px; padding: 6px 20px; text-align: center; font-size: clamp(1.05rem, 1.7vw, 1.4rem); line-height: 1.35; }
@@ -464,6 +469,43 @@ body.dk .ctx-panel { border-radius: 0; border-left: 4px solid rgba(125, 211, 252
 .hand-hint { text-align: center; color: var(--d-dim); font-size: .95rem; max-width: 80ch; margin: 0 auto; }
 .hand-go { display: grid; justify-items: center; }
 
+/* Écran 4 : Table de flux et vote */
+.fluxbar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 16px; }
+.fluxbar h2 { font-family: var(--f-body); font-weight: 800; font-size: clamp(1.1rem, 1.7vw, 1.45rem); text-transform: uppercase; letter-spacing: .04em; }
+.banner.reflex-banner { width: auto; font-size: clamp(.98rem, 1.4vw, 1.15rem); font-weight: 600; }
+body.dk .fluxbar .timer { background: var(--d-teal); color: #fff; border: 3px solid var(--d-acc); border-radius: 99px; padding: 2px 22px; font-family: var(--f-body); font-size: 1.6rem; }
+body.dk .fluxbar .timer.done { border-color: #4ade80; color: #bbf7d0; background: var(--d-teal); }
+.fluxgrid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; align-items: start; }
+.fluxmain { display: grid; gap: 18px; min-width: 0; }
+.fcards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; padding-top: 10px; }
+.hcard.flux { border-color: var(--d-teal-2); grid-template-rows: auto 1fr auto; min-height: 200px; padding: 14px 14px 14px; gap: 8px; }
+.hcard.flux .htxt { font-size: 1rem; }
+.hcard:disabled { cursor: default; }
+.hcard:disabled:hover { transform: none; }
+.hcard.mine { border-style: dashed; opacity: .82; }
+.fcert { font-family: var(--f-mono); font-size: .66rem; letter-spacing: .06em; text-transform: uppercase; color: #0e7490; }
+.mine-tag { justify-self: center; background: var(--d-teal); color: #fff; border-radius: 99px; padding: 1px 12px; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.vote { display: grid; gap: 16px; }
+.vstep { background: rgba(14, 58, 72, .55); border: 1px solid var(--d-line); border-radius: 12px; padding: 14px 18px; display: grid; gap: 10px; }
+.vhead { display: flex; align-items: center; gap: 12px; }
+.vnum { width: 34px; height: 34px; border-radius: 50%; background: var(--d-acc); color: #0f172a; display: grid; place-items: center; font-weight: 800; font-size: 1.1rem; flex: none; }
+.vhead h3 { font-family: var(--f-body); font-weight: 700; font-size: 1.2rem; }
+.vhint { color: var(--d-dim); font-size: .95rem; }
+.vhint.center { text-align: center; }
+.vopts { display: flex; flex-wrap: wrap; gap: 10px; }
+.vpill { background: #d9d9d9; color: #111827; border: 3px solid var(--pill-line); border-radius: 99px; padding: 5px 18px; font-weight: 800; font-size: .98rem; transition: background .15s, transform .15s; }
+.vpill:hover:not(:disabled) { transform: translateY(-1px); background: #ececec; }
+.vpill[aria-pressed="true"] { background: var(--d-acc); border-color: var(--d-acc); }
+.vpill:disabled { opacity: .4; cursor: not-allowed; }
+.vtiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.tile.mini { min-height: 0; padding: 12px 10px; gap: 6px; align-content: start; }
+.tile.mini b { font-size: 1.02rem; }
+.tile.mini svg { width: 38px; height: 38px; }
+.tile.mini small { font-size: .8rem; line-height: 1.3; color: #dbe3ee; }
+.vgo { display: grid; justify-items: center; gap: 6px; }
+.chatbox { position: sticky; top: 12px; }
+body.dk .chatbox .chat { max-height: 520px; }
+
 /* Panneau « Dossier » */
 .drawer-bg { position: fixed; inset: 0; background: rgba(2, 6, 23, .6); z-index: 20; }
 .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(560px, 100vw); overflow-y: auto; z-index: 21; background: #0f172a; border-left: 4px solid var(--d-acc); padding: 22px; display: grid; gap: 16px; align-content: start; box-shadow: -12px 0 30px rgba(0, 0, 0, .5); animation: drawer-in .2s ease; }
@@ -471,6 +513,16 @@ body.dk .ctx-panel { border-radius: 0; border-left: 4px solid rgba(125, 211, 252
 
 @media (max-width: 1100px) {
   .hand { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 40px; }
+  .fluxgrid { grid-template-columns: minmax(0, 1fr); }
+  .chatbox { position: static; }
+}
+@media (max-width: 760px) {
+  .fluxbar { grid-template-columns: 1fr auto; }
+  .fluxbar .reflex-banner { grid-column: 1 / -1; grid-row: 2; }
+  .fcards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .fcards { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 900px) {
   .setup { grid-template-columns: minmax(0, 1fr); }
@@ -991,7 +1043,7 @@ function gameHTML() {
         ${sceneHTML(r.scene, "scene comic")}
       </div>
       <div class="deck">
-        <div class="backs" aria-hidden="true">${[-2, -1, 0, 1, 2].map(k => `<span class="back" style="--k:${k}"><b>Déclic</b></span>`).join("")}</div>
+        <div class="backs" aria-hidden="true">${[[-205, 58, -40], [-105, 12, -18], [0, 0, 0], [105, 12, 18], [205, 58, 40]].map(([x, y, r]) => `<span class="back" style="--x:${x}px;--y:${y}px;--r:${r}deg"><b>Déclic</b></span>`).join("")}</div>
         <button type="button" class="gobtn" data-act="tohand">${tr.viewHandBtn}</button>
       </div>`;
   }
@@ -1009,32 +1061,34 @@ function gameHTML() {
     const v = S.vote, others = POLES.filter(p => p.id !== S.player && active(p.id));
     const chosen = v.card !== null && !v.all;
     const complete = v.all || (chosen && v.techs.length && v.pole);
-    const table = S.table.map((e, i) => cardHTML(e.card, { button: !iAmD, act: "vcard", i, sel: !iAmD && v.card === i && !v.all, disabled: iAmD || e.owner === S.player, extra: e.owner === S.player ? `<span class="chip">${tr.yourCardChip}</span>` : "" })).join("");
+    /* Spec 04 · Table de flux : cartes blanches au cadre neutre, vote en trois bandeaux, délibération à droite. */
+    const table = S.table.map((e, i) => {
+      const mine = e.owner === S.player, sel = !iAmD && v.card === i && !v.all;
+      return `<button type="button" class="hcard flux${mine ? " mine" : ""}" data-act="vcard" data-i="${i}" aria-pressed="${sel}" ${iAmD || mine ? "disabled" : ""}>
+          ${mine ? `<span class="mine-tag">${tr.yourCardChip}</span>` : `<span class="fcert">${tr.cardCert}</span>`}
+          <span class="htxt">${e.card.text}</span>
+          <span class="hsrc">${tr.sourcePrefix} ${e.card.src}</span>
+        </button>`;
+    }).join("");
+    const step = (n, title, hint, inner) => `<div class="vstep"><div class="vhead"><span class="vnum">${n}</span><h3>${title.replace(/^[^·]*·\s*/, "")}</h3></div>${hint ? `<p class="vhint">${hint}</p>` : ""}${inner}</div>`;
     const votePanel = iAmD
-      ? `<div class="secret"><span class="eyebrow">${tr.desinfoNoVoteTitle}</span><p>${tr.desinfoNoVoteText}</p></div>`
-      : `<div class="step"><h3>${tr.vote1Title}</h3>
-          <p class="muted">${tr.vote1Hint}</p>
-          <div class="opts"><button type="button" class="opt" data-act="vall" aria-pressed="${v.all}">${tr.allTrueBtn}</button></div>
+      ? `<div class="banner red">${tr.youAreDesinfo}</div><p class="vhint center">${tr.desinfoNoVoteText}</p>`
+      : `${step(1, tr.vote1Title, tr.vote1Hint, `<div class="vopts"><button type="button" class="vpill" data-act="vall" aria-pressed="${v.all}">${tr.allTrueBtn}</button></div>`)}
+        ${chosen ? step(2, tr.vote2Title, tr.vote2Hint, `<div class="vopts">${TK.map(t => `<button type="button" class="vpill" data-act="vtech" data-id="${t}" title="${techDesc(t)}" aria-pressed="${v.techs.includes(t)}" ${!v.techs.includes(t) && v.techs.length >= 2 ? "disabled" : ""}>${techName(t)}</button>`).join("")}</div>`)
+          + step(3, tr.vote3Title, tr.vote3Hint, `<div class="vtiles">${others.map(p => `<button type="button" class="tile mini" data-act="vpole" data-id="${p.id}" aria-pressed="${v.pole === p.id}"><b>${poleName(p.id)}</b>${POLE_ICON[p.id]}<small>${INTEREST[p.id]}</small></button>`).join("")}</div>`) : ""}
+        <div class="vgo"><button type="button" class="gobtn" data-act="submit" ${S.timeUp && complete ? "" : "disabled"}>${tr.submitVoteBtn}</button>
+          <p class="hint" id="hint">${!S.timeUp ? tr.hintWait : complete ? "" : chosen ? tr.hintComplete23 : tr.hintPickOne}</p></div>`;
+    body = `<div class="fluxbar">
+        <h2>${tr.feedTitle}</h2>
+        <div class="banner reflex-banner">${tr.reflexCard}</div>
+        <span class="timer${S.timeUp ? " done" : ""}" id="timer">${timerText()}</span>
+      </div>
+      <div class="fluxgrid">
+        <div class="fluxmain">
+          <div class="fcards">${table}</div>
+          <div class="vote">${votePanel}</div>
         </div>
-        ${chosen ? `<div class="step"><h3>${tr.vote2Title}</h3>
-          <p class="muted">${tr.vote2Hint}</p>
-          <div class="opts">${TK.map(t => `<button type="button" class="opt" data-act="vtech" data-id="${t}" title="${techDesc(t)}" aria-pressed="${v.techs.includes(t)}" ${!v.techs.includes(t) && v.techs.length >= 2 ? "disabled" : ""}>${techName(t)}</button>`).join("")}</div>
-        </div>
-        <div class="step"><h3>${tr.vote3Title}</h3>
-          <p class="muted">${tr.vote3Hint}</p>
-          <div class="opts">${others.map(p => `<button type="button" class="opt" data-act="vpole" data-id="${p.id}" aria-pressed="${v.pole === p.id}" style="${pc(p.id)}"><span class="dot"></span><span>${poleName(p.id)}<br><small style="font-weight:600">${INTEREST[p.id]}</small></span></button>`).join("")}</div>
-        </div>` : ""}
-        <div class="row"><button type="button" class="btn" data-act="submit" ${S.timeUp && complete ? "" : "disabled"}>${tr.submitVoteBtn}</button>
-          <span class="muted" id="hint">${!S.timeUp ? tr.hintWait : complete ? "" : chosen ? tr.hintComplete23 : tr.hintPickOne}</span></div>`;
-    body = `${oracle}
-      <div class="delib">
-        <section class="panel">
-          <div class="row between"><h3>${tr.feedTitle}</h3><span class="timer${S.timeUp ? " done" : ""}" id="timer">${timerText()}</span></div>
-          <div class="reflex">${tr.reflexCard}</div>
-          <div class="cards">${table}</div>
-          ${votePanel}
-        </section>
-        <section class="panel">
+        <section class="panel chatbox">
           <h3>${iAmD ? tr.polesThinking : tr.deliberation}</h3>
           <div class="chat" id="chat">${chatHTML()}</div>
         </section>
@@ -1229,7 +1283,7 @@ function toast(msg) {
 function render() {
   document.body.classList.add("dk");
   const view = VIEWS[S.screen];
-  const wide = S.screen === "game" && (S.phase === "news" || S.phase === "hand");
+  const wide = S.screen === "game" && (S.phase === "news" || S.phase === "hand" || S.phase === "flux");
   /* La liste des scénarios garde sa position de défilement d'un rendu à l'autre. */
   const kept = {};
   $app.querySelectorAll("[data-keep-scroll]").forEach(el => { kept[el.dataset.keepScroll] = el.scrollTop; });
