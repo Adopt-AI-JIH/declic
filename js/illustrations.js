@@ -778,8 +778,9 @@
   /* Illustrations Comics / Bande Dessinée (sans texte, plein cadre 16:9, chemins relatifs). */
   const COMIC_W = 640, COMIC_H = 360;
   const COMIC_SCENES = new Set([
-    "annonce", "campagne", "carte", "champs", "ecole", "ecrans", "inauguration",
-    "mairie", "parlement", "reunion", "riviere", "tempete", "tv", "usine"
+    "alerte", "annonce", "campagne", "carte", "champs", "ecole", "ecrans", "frontiere",
+    "hopital", "inauguration", "mairie", "parlement", "reunion", "riviere", "tempete",
+    "tv", "usine", "ville"
   ]);
   function comicImageSVG(kind) {
     const src = `img/scenes/${kind}.jpg`;
