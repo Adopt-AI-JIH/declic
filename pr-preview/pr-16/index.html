@@ -360,6 +360,8 @@ const rnd = Math.random;
 const pick = a => a[Math.floor(rnd() * a.length)];
 const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 const poleName = id => POLES.find(p => p.id === id).name;
+/* Intérêt affiché après « veut : » : seule la première lettre passe en minuscule (les noms propres restent intacts). */
+const lcFirst = s => s ? s.charAt(0).toLowerCase() + s.slice(1) : s;
 const pc = id => `--pc: var(--p-${id})`;
 const TK = Object.keys(TECHS);
 const desinfo = () => S.dorder[S.round];
@@ -607,7 +609,7 @@ function buildChat(secs) {
         ? `Ça joue sur ${TECHS[vo.techs.find(t => c.techs.includes(t))][0].toLowerCase()}.`
         : c.kind === "vrai" && c.level === "invraisemblable" ? "C’est trop gros pour être vrai, non ?" : "La source me paraît légère.";
       out.push({ at: at(0.35 + rnd() * 0.35), pole: id, text: `Je soupçonne « ${excerpt(c)} » ${why}` });
-      out.push({ at: at(0.72 + rnd() * 0.2), pole: id, text: `À qui ça profite ? Je pense à ${poleName(vo.pole)}, qui veut : ${INTEREST[vo.pole].toLowerCase()}.` });
+      out.push({ at: at(0.72 + rnd() * 0.2), pole: id, text: `À qui ça profite ? Je pense à ${poleName(vo.pole)}, qui veut : ${lcFirst(INTEREST[vo.pole])}.` });
     }
   });
   return out.sort((a, b) => a.at - b.at);
@@ -844,9 +846,9 @@ function gameHTML() {
       ${S.dossier.length ? `<section class="panel"><h3>Le dossier de l’affaire · ce qu’on sait déjà</h3><div class="dossier"><ul>${S.dossier.map(x => `<li><strong>${x.title}</strong> · ${x.headline}<br><span class="muted">${x.fake ? `Fausse info de ${poleName(x.fake.owner)} ${x.fake.unmasked ? "démasquée" : "passée inaperçue"} : « ${x.fake.text} »` : `Pas de fausse info (${poleName(x.desinfo)} a bluffé ou était discrédité).`}</span></li>`).join("")}</ul></div></section>` : ""}
       <section class="panel">
         <h3>Les acteurs et leurs intérêts</h3>
-        <div class="actors">${POLES.map(p => `<div class="actor" style="${pc(p.id)}">${avatar(p.id)}<span><b>${p.name}${p.id === S.player ? " · vous" : ""}${S.scores[p.id].out ? " · discrédité" : ""}</b>${SCENARIO.actors[p.id]}<br><span class="muted">Veut : ${INTEREST[p.id].toLowerCase()}</span></span></div>`).join("")}</div>
+        <div class="actors">${POLES.map(p => `<div class="actor" style="${pc(p.id)}">${avatar(p.id)}<span><b>${p.name}${p.id === S.player ? " · vous" : ""}${S.scores[p.id].out ? " · discrédité" : ""}</b>${SCENARIO.actors[p.id]}<br><span class="muted">Veut : ${lcFirst(INTEREST[p.id])}</span></span></div>`).join("")}</div>
         ${iAmD
-          ? `<div class="secret"><span class="eyebrow">Secret · vous êtes le désinformateur</span><p>Votre intérêt : <strong>${INTEREST[D].toLowerCase()}</strong>. Choisissez une fausse info qui le sert, ou bluffez avec une vraie. Cette manche, vous ne votez pas.</p></div>`
+          ? `<div class="secret"><span class="eyebrow">Secret · vous êtes le désinformateur</span><p>Votre intérêt : <strong>${lcFirst(INTEREST[D])}</strong>. Choisissez une fausse info qui le sert, ou bluffez avec une vraie. Cette manche, vous ne votez pas.</p></div>`
           : `<p class="muted">Un des pôles est le désinformateur de cette manche. Ce n’est pas vous. Avec le contexte, qui aurait intérêt à mentir ?</p>`}
         <div class="row"><button type="button" class="btn" data-act="tohand">Voir ma main</button></div>
       </section>`;
@@ -923,7 +925,7 @@ function gameHTML() {
           <h3>Ce qu’il fallait voir</h3>
           <ul class="clean">
             <li><strong>Suis-je manipulé ?</strong> Oui : ${techChips(fake.card.techs)}</li>
-            <li><strong>Pourquoi ?</strong> ${poleName(fake.owner)} veut : ${INTEREST[fake.owner].toLowerCase()}.</li>
+            <li><strong>Pourquoi ?</strong> ${poleName(fake.owner)} veut : ${lcFirst(INTEREST[fake.owner])}.</li>
             <li><strong>Pourquoi c’est faux :</strong> ${fake.card.why}</li>
           </ul>
           <p class="muted">Cette fausse info portait le même badge « certifiée ✓ » que les vraies. ORACLE n’a rien vérifié : elle a publié ce qu’on lui a donné.</p>
