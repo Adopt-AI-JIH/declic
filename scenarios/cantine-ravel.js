@@ -35,9 +35,9 @@ window.DECLIC_SCENARIOS.push({
       title: "Lundi · Les enfants malades", scene: "ecole:GROUPE SCOLAIRE JEAN-ROSTAND",
       headline: "62 enfants malades après un repas de cantine à Ravel.",
       brief: [
-        "Depuis vendredi, 62 enfants de trois écoles de Ravel souffrent de vomissements et de fièvre. Neuf ont été hospitalisés, tous sont sortis depuis.",
-        "Tous avaient mangé jeudi à la cantine. Les repas des 12 écoles de la ville sont préparés par Restaurel, une cuisine centrale qui en livre 5 000 par jour.",
-        "L’agence régionale de santé ouvre une enquête. Des échantillons du repas de jeudi sont envoyés au laboratoire."
+        "Depuis vendredi, 62 enfants de trois écoles de Ravel souffrent de vomissements et de fièvre. Neuf ont été hospitalisés, tous sont sortis depuis. La mairie a prévenu les familles dès vendredi.",
+        "Tous avaient mangé jeudi à la cantine : carottes râpées, poisson pané, riz et gâteau aux œufs. Les repas des 12 écoles sont préparés par Restaurel, une cuisine centrale de 80 salariés qui en livre 5 000 par jour.",
+        "L’agence régionale de santé ouvre une enquête. Les échantillons du repas de jeudi, gardés comme chaque jour, sont envoyés au laboratoire."
       ],
       fakes: {
         media: [
@@ -87,9 +87,9 @@ window.DECLIC_SCENARIOS.push({
       title: "Mercredi · Les analyses", scene: "hopital:LABORATOIRE DE RAVEL",
       headline: "Les analyses trouvent des salmonelles dans le gâteau aux œufs du repas de jeudi.",
       brief: [
-        "Le laboratoire a trouvé des salmonelles, une bactérie, dans le gâteau aux œufs servi jeudi. Les autres plats sont sains.",
-        "La mairie suspend tous les desserts aux œufs. Restaurel continue de livrer les repas, sous contrôle renforcé.",
-        "L’enquête doit dire d’où vient la bactérie : des œufs eux-mêmes, ou de la cuisine."
+        "Le laboratoire trouve des salmonelles dans le gâteau aux œufs servi jeudi. Les autres plats sont sains. L’agence de santé publie les résultats le jour même.",
+        "La mairie suspend les desserts aux œufs, et seulement eux. Restaurel continue de livrer les repas, sous contrôle renforcé.",
+        "L’enquête doit encore dire d’où vient la bactérie : des œufs eux-mêmes, ou de la cuisine. Une cuisson complète détruit les salmonelles."
       ],
       fakes: {
         media: [
@@ -139,9 +139,9 @@ window.DECLIC_SCENARIOS.push({
       title: "Semaine 2 · L’enquête", scene: "usine:CUISINE CENTRALE RESTAUREL",
       headline: "L’enquête désigne deux causes : un lot d’œufs contaminé et un frigo en panne.",
       brief: [
-        "L’enquête conclut que les œufs venaient d’un élevage où un lot était contaminé. Mais chez Restaurel, un frigo est aussi resté en panne six heures, ce qui a laissé la bactérie se multiplier.",
-        "Restaurel reconnaît la panne et dit l’avoir signalée trop tard. L’élevage a été contrôlé et le lot retiré.",
-        "La mairie doit décider de garder ou non Restaurel. Le contrat se termine dans un an."
+        "L’enquête conclut à deux causes. Les œufs venaient d’un élevage de la région, 12 000 poules en plein air, où un lot était contaminé. Et chez Restaurel, un frigo est resté en panne six heures, ce qui a laissé la bactérie se multiplier.",
+        "Restaurel reconnaît avoir signalé la panne trop tard. L’élevage, contrôlé régulièrement, a été vérifié et le lot retiré.",
+        "La mairie doit décider de garder ou non Restaurel : le contrat se termine dans un an. Le groupe Agrovia, qui fournit des cantines dans quatre pays d’Europa, a écrit à la mairie."
       ],
       fakes: {
         media: [
@@ -192,8 +192,8 @@ window.DECLIC_SCENARIOS.push({
       headline: "Cantines : le conseil municipal débat de l’avenir des repas des écoles.",
       brief: [
         "Le conseil municipal étudie trois options : garder Restaurel avec des contrôles renforcés, confier les repas à une cuisine municipale, ou lancer un nouvel appel d’offres.",
-        "Une cuisine municipale coûterait 1,20 € de plus par repas, soit 1,2 million d’euros par an. Les parents sont divisés sur le prix.",
-        "Les élections municipales ont lieu dans six mois. L’opposition fait des cantines son sujet principal."
+        "Selon l’étude de la mairie, une cuisine municipale coûterait 1,20 € de plus par repas, soit 1,2 million d’euros par an. Les recommandations nationales prévoient au moins 20 % de bio à la cantine.",
+        "La fréquentation des cantines est revenue à la normale. Les élections municipales ont lieu dans six mois, et l’opposition fait des cantines son sujet principal."
       ],
       fakes: {
         media: [

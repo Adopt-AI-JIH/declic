@@ -36,8 +36,8 @@ window.DECLIC_SCENARIOS.push({
       headline: "Une vidéo du ministre des Finances annonce le blocage des comptes bancaires.",
       brief: [
         "Une vidéo circule : le ministre des Finances, Julien Marceau, annonce que les comptes de plus de 10 000 € seront bloqués dès mardi. Elle est vue 2 millions de fois en deux heures.",
-        "Des files se forment devant les distributeurs de billets. Le ministère ne réagit pas encore : le ministre est en avion.",
-        "Certains remarquent que le ministre ne cligne presque pas des yeux dans la vidéo."
+        "Des files se forment devant certains distributeurs. Le ministère ne réagit pas encore : le ministre est en avion jusqu’à 11 h.",
+        "Certains remarquent que le ministre ne cligne presque pas des yeux. Synthia, une start-up de Frankia, vend un outil qui fabrique ce genre de vidéo à partir de quelques photos."
       ],
       fakes: {
         media: [
@@ -87,9 +87,9 @@ window.DECLIC_SCENARIOS.push({
       title: "Lundi 11 h · Le démenti", scene: "mairie:MINISTÈRE DES FINANCES",
       headline: "Le ministre dément : « Cette vidéo est un faux fabriqué par une IA. »",
       brief: [
-        "À l’atterrissage, le ministre dément en direct : aucun compte ne sera bloqué. La banque centrale confirme que les banques sont solides.",
+        "À 11 h, dès son atterrissage, le ministre dément en direct : aucun compte ne sera bloqué. La banque centrale confirme que les banques sont solides et qu’aucune aide d’urgence n’a été nécessaire.",
         "Des experts montrent les signes du trucage : yeux qui ne clignent pas, lèvres décalées, cravate qui change de couleur.",
-        "Les retraits reviennent à la normale dans l’après-midi. L’ANCF ouvre une enquête."
+        "Les retraits du matin ont été trois fois plus élevés qu’un lundi normal, puis reviennent à la normale dans l’après-midi. L’ANCF ouvre une enquête."
       ],
       fakes: {
         media: [
@@ -139,9 +139,9 @@ window.DECLIC_SCENARIOS.push({
       title: "Semaine 2 · L’enquête", scene: "ecrans:#DEEPFAKE",
       headline: "L’ANCF remonte le deepfake jusqu’à un groupe de pirates lié à Kord.",
       brief: [
-        "L’enquête montre que la vidéo a été fabriquée avec un outil de Synthia, accessible à tous pour 20 € par mois. L’outil n’ajoute aucune marque invisible indiquant que c’est de l’IA.",
-        "La vidéo a d’abord été diffusée par 300 comptes liés à un groupe de pirates proche de l’État de Kord. Kord dément.",
-        "Synthia reconnaît que son outil a été utilisé, mais refuse toute responsabilité."
+        "L’enquête montre que la vidéo a été fabriquée avec un outil de Synthia, accessible à tous pour 20 € par mois. L’outil n’ajoute aucune marque invisible indiquant que c’est de l’IA, alors que d’autres entreprises le font déjà.",
+        "La vidéo a d’abord été diffusée par 300 comptes que l’ANCF relie, preuves techniques publiées à l’appui, à un groupe de pirates proche de l’État de Kord. Kord dément.",
+        "Il a suffi de 12 photos et d’un discours public du ministre. Synthia reconnaît que son outil a été utilisé, mais refuse toute responsabilité."
       ],
       fakes: {
         media: [
@@ -193,7 +193,7 @@ window.DECLIC_SCENARIOS.push({
       brief: [
         "Le projet de loi obligerait les outils d’IA à ajouter une marque invisible à leurs vidéos, et les réseaux à afficher « contenu généré par IA ».",
         "Faire un deepfake pour tromper le public deviendrait un délit. Les créations artistiques et humoristiques resteraient autorisées si elles sont signalées.",
-        "Synthia mène une campagne contre la loi. Europa prépare un texte similaire."
+        "Le texte suit la procédure normale et a reçu plus de 1 200 amendements. Synthia mène une campagne contre la loi. Europa prépare un texte similaire."
       ],
       fakes: {
         media: [
@@ -243,9 +243,9 @@ window.DECLIC_SCENARIOS.push({
       title: "Mois 4 · L’atelier", scene: "ecole:ATELIER ANTI-DEEPFAKE",
       headline: "Loi adoptée. Un nouveau deepfake est repéré en vingt minutes.",
       brief: [
-        "La loi est adoptée. Les écoles organisent des ateliers pour apprendre à repérer les deepfakes.",
+        "La loi est adoptée. Les écoles organisent des ateliers pour apprendre à repérer les deepfakes, y compris à vérifier les messages officiels.",
         "Un nouveau deepfake, montrant cette fois la présidente, est repéré et étiqueté en vingt minutes. Il ne provoque aucune panique.",
-        "Synthia ajoute une marque invisible à ses vidéos. Le ministre Marceau reste en poste."
+        "Synthia ajoute une marque invisible à ses vidéos, comme la loi l’impose. Le ministre Marceau reste en poste."
       ],
       fakes: {
         media: [
