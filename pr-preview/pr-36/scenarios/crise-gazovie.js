@@ -24,11 +24,11 @@ window.DECLIC_SCENARIOS.push({
   },
   end: "carte:FRANKIA:GAZOVIE",
   refs: [
-    ["Niveau des stocks de gaz","Les réserves de gaz de Frankia sont remplies à 90 %, assez pour plusieurs mois d’hiver. Le niveau est publié chaque semaine."],
-    ["Prix du gaz sur les marchés","Depuis l’incident du détroit, le prix de gros du gaz a augmenté d’environ 8 %."],
-    ["Comment marche une médiation","Les discussions d’une médiation restent confidentielles jusqu’à l’accord. L’accord est ensuite publié en entier et ratifié."],
-    ["Le détroit de Varn","Le détroit mesure 40 km de large à son point le plus étroit."],
-    ["Le port de Port-Varn","Port-Varn compte environ 120 bateaux de pêche, surtout pour la sardine."]
+    ["Bulletin de l’Agence nationale de l’énergie", "Les stocks de gaz de Frankia sont remplis à 90 % ; le chiffre est publié chaque semaine. Gazovie fournit 38 % du gaz du pays. Même avec 20 % de livraisons en moins, les stocks tiennent tout l’hiver."],
+    ["Registre de la préfecture maritime", "La collision du Marie-Lou est la première dans le détroit depuis 2019. Les deux pêcheurs touchés sont légèrement blessés. Le garde-côte de Gazovie a lui-même donné l’alerte."],
+    ["Cours de la Bourse de l’énergie", "Depuis l’incident, le prix de gros du gaz a monté d’environ 8 %. Le gaz liquéfié des autres fournisseurs coûte environ 30 % plus cher que celui de Gazovie."],
+    ["Le détroit de Varn", "Le détroit fait 22 km de large à son point le plus étroit. Il est bordé de falaises du côté de Gazovie."],
+    ["Le port de Port-Varn", "Port-Varn compte environ 120 bateaux de pêche, surtout pour la sardine."]
   ],
   rounds: [
     {

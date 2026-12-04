@@ -24,11 +24,11 @@ window.DECLIC_SCENARIOS.push({
   },
   end: "ecole:ATELIER ANTI-DEEPFAKE",
   refs: [
-    ["Communiqué de la banque centrale","Les banques de Frankia sont solides. Aucune mesure de blocage des comptes n’existe ni n’est prévue."],
-    ["Agenda du ministre des Finances","Le lundi de la vidéo, le ministre était dans un avion pour Lunebourg de 6 h à 9 h."],
-    ["Fiche : repérer un deepfake","Indices possibles : lèvres mal synchronisées, clignements rares, voix trop régulière, absence de la vidéo sur les comptes officiels. Le plus sûr reste de vérifier auprès de la source officielle."],
-    ["L’ANCF en bref","L’Agence nationale de cybersécurité de Frankia (ANCF) a été créée en 2009. Elle compte 600 agents."],
-    ["Histoire du ministère des Finances","Le ministère des Finances est installé dans le même bâtiment depuis 1989."]
+    ["Communiqué de la banque centrale", "Les banques de Frankia sont solides. Aucun blocage des comptes n’existe ni n’est prévu, et aucune aide d’urgence n’a été versée aux banques."],
+    ["Fiche de l’ANCF : repérer un deepfake", "Indices visibles à l’œil nu : yeux qui clignent peu, lèvres décalées avec le son, détails qui changent (vêtements, bijoux). Le plus sûr reste de vérifier sur les comptes officiels."],
+    ["Ce que prévoit la loi sur l’IA", "Les outils d’IA doivent marquer leurs vidéos, et les réseaux afficher « contenu généré par IA ». Fabriquer un deepfake pour tromper le public devient un délit. Les parodies signalées restent autorisées."],
+    ["L’ANCF en bref", "L’Agence nationale de cybersécurité de Frankia a été créée en 2009 et compte 600 agents."],
+    ["Histoire du ministère des Finances", "Le ministère des Finances est installé dans le même bâtiment depuis 1989."]
   ],
   rounds: [
     {
