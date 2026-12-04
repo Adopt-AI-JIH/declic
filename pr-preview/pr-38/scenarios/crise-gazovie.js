@@ -35,9 +35,9 @@ window.DECLIC_SCENARIOS.push({
       title: "Octobre · L’incident du détroit", scene: "carte:FRANKIA:GAZOVIE",
       headline: "Un garde-côte de Gazovie percute un bateau de pêche de Frankia dans le détroit de Varn.",
       brief: [
-        "Le Marie-Lou, un chalutier de Frankia, est heurté par un navire garde-côte de Gazovie dans le détroit de Varn. Deux pêcheurs sont légèrement blessés.",
-        "Le détroit est disputé : les deux pays revendiquent ses eaux poissonneuses. Chacun accuse l’autre d’avoir provoqué la collision.",
-        "Frankia importe 38 % de son gaz de Gazovie. L’hiver commence dans deux mois."
+        "Le Marie-Lou, un chalutier de Frankia, est heurté par un garde-côte de Gazovie dans le détroit de Varn. Deux pêcheurs sont légèrement blessés. Le garde-côte, un patrouilleur non armé qui naviguait seul, donne lui-même l’alerte.",
+        "Le détroit est disputé : les deux pays revendiquent ses eaux poissonneuses. Chacun accuse l’autre d’avoir provoqué la collision, sans publier de données de navigation. C’est la première collision dans le détroit depuis 2019.",
+        "Frankia importe 38 % de son gaz de Gazovie. Ses stocks sont remplis à 90 %. L’hiver commence dans deux mois."
       ],
       fakes: {
         media: [
@@ -87,9 +87,9 @@ window.DECLIC_SCENARIOS.push({
       title: "Octobre · Les ambassadeurs", scene: "mairie:MINISTÈRE DES AFFAIRES ÉTRANGÈRES",
       headline: "Frankia rappelle son ambassadeur. Gazovie menace de réduire ses livraisons de gaz.",
       brief: [
-        "Frankia rappelle son ambassadeur en Gazovie et demande une enquête internationale. Gazovie refuse et exige des excuses.",
-        "Le ministre de l’Énergie de Gazovie évoque une baisse de 40 % des livraisons de gaz. Rien n’est encore décidé.",
-        "Les prix du gaz montent de 8 % sur les marchés. Le gouvernement de Frankia cherche d’autres fournisseurs."
+        "Frankia rappelle son ambassadeur en Gazovie, une décision prise en Conseil des ministres le soir même de la collision, et demande une enquête internationale. Gazovie refuse et exige des excuses.",
+        "Le ministre de l’Énergie de Gazovie évoque une baisse de 40 % des livraisons de gaz. Rien n’est encore décidé, et aucune date n’est fixée.",
+        "Les prix du gaz montent de 8 % sur les marchés. Frankia discute avec trois autres fournisseurs : un premier navire de gaz liquéfié est attendu en novembre. Dans le détroit, la pêche continue normalement."
       ],
       fakes: {
         media: [
@@ -139,9 +139,9 @@ window.DECLIC_SCENARIOS.push({
       title: "Novembre · Le gaz réduit", scene: "tv:FLASH SPÉCIAL · GAZ",
       headline: "Gazovie réduit de 20 % ses livraisons de gaz à Frankia.",
       brief: [
-        "Gazovie réduit ses livraisons de 20 %, moitié moins que ce qu’elle avait menacé. Frankia puise dans ses stocks.",
-        "Le gouvernement annonce une aide pour les ménages modestes et demande de baisser le chauffage d’un degré dans les bâtiments publics.",
-        "Un premier navire de gaz liquéfié arrive d’un autre fournisseur."
+        "Gazovie réduit ses livraisons de 20 %, moitié moins que ce qu’elle avait menacé, sans avoir annoncé de travaux. Frankia puise dans ses stocks : selon l’Agence de l’énergie, ils tiennent tout l’hiver à ce rythme.",
+        "Le gouvernement crée une aide à l’énergie pour les ménages modestes, calculée selon leurs revenus, et fait baisser le chauffage d’un degré dans les bâtiments publics.",
+        "Un premier navire de gaz liquéfié, plein, décharge au port de Merbourg. Ce gaz coûte environ 30 % plus cher que celui de Gazovie."
       ],
       fakes: {
         media: [
@@ -191,9 +191,9 @@ window.DECLIC_SCENARIOS.push({
       title: "Décembre · La médiation d’Europa", scene: "parlement:EUROPA · MÉDIATION",
       headline: "Europa organise une médiation entre Frankia et Gazovie.",
       brief: [
-        "Europa, l’union dont Frankia fait partie, propose une médiation. Les deux pays acceptent de se parler à Lunebourg.",
-        "Une enquête technique internationale sur la collision est enfin acceptée par Gazovie.",
-        "Le député Corbel organise une manifestation pour « refuser toute négociation ». Elle réunit 4 000 personnes."
+        "Europa propose une médiation. Les deux pays acceptent de se parler à Lunebourg ; les discussions sont confidentielles.",
+        "Gazovie accepte enfin une enquête technique internationale, confiée au Bureau international des enquêtes maritimes, avec des experts de pays neutres. La pêche continue dans le détroit pendant l’enquête.",
+        "Le député Corbel organise une manifestation pour « refuser toute négociation » : elle réunit 4 000 personnes. Selon l’institut Ipsa, 64 % des Frankiens soutiennent la médiation. Thermigaz, de son côté, annonce des profits record."
       ],
       fakes: {
         media: [
@@ -243,9 +243,9 @@ window.DECLIC_SCENARIOS.push({
       title: "Janvier · L’accord", scene: "carte:FRANKIA:GAZOVIE",
       headline: "Accord de Lunebourg : le gaz est rétabli et le détroit partagé.",
       brief: [
-        "L’enquête montre que le garde-côte de Gazovie a changé de cap au dernier moment. Gazovie reconnaît « une erreur de manœuvre » et indemnise les pêcheurs.",
-        "Les deux pays signent l’accord de Lunebourg : des zones de pêche partagées et une ligne de communication directe entre les marines. Les livraisons de gaz reviennent à la normale.",
-        "Frankia garde ses nouveaux fournisseurs et réduit sa dépendance à Gazovie de 38 % à 25 %."
+        "L’enquête montre que le garde-côte de Gazovie a changé de cap au dernier moment. Gazovie reconnaît « une erreur de manœuvre », sans excuses officielles, et indemnise les pêcheurs.",
+        "Les deux pays signent l’accord de Lunebourg, publié en entier : des zones de pêche partagées et une ligne de communication directe entre les marines. Les livraisons de gaz reviennent à la normale.",
+        "Frankia garde ses nouveaux fournisseurs et réduit sa dépendance à Gazovie de 38 % à 25 %. Les prix du gaz baissent de 12 % depuis la signature."
       ],
       fakes: {
         media: [
