@@ -35,27 +35,27 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["Selon un expert, le centre de Montclair serait la zone la plus polluée du pays.", "Radio Montclair, « selon un expert »", "autorite", "L’expert n’est pas nommé et ce classement n’existe pas. La radio est financée par la chambre de commerce, qui veut la rocade."],
-          ["Sans rocade, tous les commerces du centre fermeront d’ici un an !", "Éditorial de Radio Montclair", "urgence emotion", "Aucune étude ne le prévoit. La peur sert le camp que soutiennent les financeurs de la radio."],
+          ["Selon des commerçants, un magasin sur trois du centre-ville pourrait fermer sans la rocade.","Éditorial de Radio Montclair","autorite emotion","Aucune étude ne le prévoit, et les commerçants ne sont pas nommés. La peur sert le camp que soutiennent les financeurs de la radio."],
           ["Tout Montclair attend la rocade depuis vingt ans.", "Radio Montclair", "consensus", "Les habitants sont partagés, d’où le référendum. Le faux consensus prépare le oui."]
         ],
         reseaux: [
           ["La maire aurait déjà signé avec une entreprise : le référendum serait bidon.", "Story de @MontclairMood, « d’après un ami à la mairie »", "autorite", "Aucun contrat n’est signé : l’appel d’offres n’a pas eu lieu. La rumeur fait réagir."],
-          ["Ils vont raser la forêt la semaine prochaine ! Partagez vite !", "Vidéo de @MontclairMood", "urgence emotion", "Rien ne peut commencer avant le référendum et les autorisations. L’urgence fait des vues."],
+          ["Des bûcherons auraient déjà été vus en train de marquer les arbres de la Brière.","Vidéo de @MontclairMood","emotion urgence","Rien ne peut commencer avant le référendum et les autorisations. La rumeur fait des vues."],
           ["Tout le monde à Montclair dit non à la rocade.", "Sondage dans les commentaires de @MontclairMood", "consensus", "Un sondage dans ses commentaires ne représente pas la ville. Le faux consensus fait réagir."]
         ],
         entreprises: [
           ["Selon nos ingénieurs, la rocade réduira le trafic du centre de 90 %.", "Brochure de Routex", "autorite", "L’étude officielle prévoit environ 60 %. Les ingénieurs de l’entreprise candidate ne sont pas neutres."],
-          ["Tous les habitants du centre réclament la rocade.", "Communiqué de Routex", "consensus", "Rien ne le montre. Le faux consensus sert l’entreprise qui veut le chantier."],
+          ["Une large majorité d’habitants du centre réclamerait la rocade, selon notre enquête.","Communiqué de Routex","consensus","Aucune enquête sérieuse ne le montre ; celle-ci est faite par l’entreprise qui veut le chantier."],
           ["Soit la rocade, soit un camion écrasera un jour un enfant devant l’école.", "Publicité de Routex", "dilemme emotion", "D’autres solutions existent, comme interdire les camions aux heures d’école. Le faux dilemme joue sur la peur."]
         ],
         association: [
           ["Selon un biologiste, la rocade ferait disparaître toutes les espèces de la forêt.", "Sauvons la Brière, « selon un biologiste »", "autorite", "La rocade traverse 40 hectares sur 600, et le biologiste n’est pas nommé. L’exagération sert la cause."],
-          ["Dans un an, il n’y aura plus un seul arbre dans la Brière !", "Pétition de Sauvons la Brière", "emotion urgence", "Le projet touche une partie de la forêt, pas toute la forêt. La peur sert la pétition."],
+          ["La rocade ferait disparaître près de la moitié de la forêt de la Brière.","Pétition de Sauvons la Brière","emotion","La rocade traverse 40 hectares sur 600. L’exagération sert la pétition."],
           ["Tous les scientifiques s’opposent aux rocades.", "Tract de Sauvons la Brière", "consensus", "Les scientifiques n’ont pas d’avis unique sur les rocades. Le faux consensus sert la cause."]
         ],
         politique: [
           ["Selon un document interne, la maire aurait des parts dans Routex.", "Équipe de Julien Prost, « un document interne »", "autorite", "Le document n’est pas montré, et la déclaration d’intérêts de la maire ne mentionne pas Routex. L’accusation sert l’opposant."],
-          ["Ce référendum est un piège : votez non avant qu’il soit trop tard !", "Tract de Julien Prost", "urgence", "Le vote a lieu en mai, et chacun a le temps de s’informer. L’urgence pousse au rejet sans débat."],
+          ["Le résultat du référendum serait déjà décidé : la mairie aurait signé avec une entreprise.","Tract de Julien Prost","polarisation","Aucun contrat n’est signé et l’appel d’offres n’a pas eu lieu. L’accusation pousse au rejet."],
           ["Soit vous votez Prost, soit vous votez pour le béton.", "Affiche de Julien Prost", "dilemme polarisation", "Le référendum et l’élection municipale sont deux votes différents. Le faux dilemme mélange tout."]
         ],
         etranger: [
@@ -87,12 +87,12 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["Selon nos auditeurs, le camp du oui aurait largement gagné le débat.", "Radio Montclair, « selon nos auditeurs »", "autorite consensus", "Les appels d’auditeurs ne mesurent pas un débat. La radio favorise le camp que soutiennent ses financeurs."],
-          ["Le tracé alternatif coûterait 1 000 € à chaque famille !", "Éditorial de Radio Montclair", "emotion", "Le surcoût de 15 millions est payé surtout par l’État et la région, pas 1 000 € par famille. L’émotion sert le tracé voulu par les commerçants."],
+          ["Le tracé alternatif ferait augmenter les impôts locaux de 10 %.","Éditorial de Radio Montclair","emotion","Le surcoût de 15 millions est payé surtout par l’État et la région. Le chiffre fait peur pour servir le oui."],
           ["Soit la rocade d’origine, soit rien du tout.", "Radio Montclair", "dilemme", "Un tracé alternatif existe justement. Le faux dilemme écarte cette option."]
         ],
         reseaux: [
           ["Une militante aurait giflé un commerçant pendant le débat.", "Story de @MontclairMood", "emotion", "Aucun incident n’a été signalé. La rumeur choque et fait des vues."],
-          ["Le débat est truqué, le vote aura lieu demain en secret ! Partagez !", "Vidéo de @MontclairMood", "urgence", "Le référendum a lieu le 18 mai, publiquement. L’urgence fait partager."],
+          ["La date du référendum aurait été avancée en secret.","Vidéo de @MontclairMood","urgence","Le référendum a lieu le 18 mai, comme annoncé publiquement. La rumeur fait partager."],
           ["Toute la salle a quitté le débat en criant au scandale.", "Story de @MontclairMood", "consensus", "Le débat s’est terminé normalement après trois heures. Le faux consensus fait réagir."]
         ],
         entreprises: [
@@ -112,7 +112,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         etranger: [
           ["Selon un rapport européen, le tracé alternatif augmenterait les accidents de 50 %.", "Rapport diffusé par le groupe Ostrav", "autorite", "Aucun rapport européen ne le dit. Le transporteur veut le tracé le plus court pour ses camions."],
-          ["Chaque mois de retard coûte des milliers d’emplois : votez oui au tracé court, vite !", "Publicité ciblée payée par Ostrav", "urgence", "Aucune étude ne chiffre ces pertes. L’urgence sert le transporteur."],
+          ["Selon une étude européenne, chaque mois de retard ferait perdre des centaines d’emplois à la région.","Publicité ciblée payée par Ostrav","autorite urgence","Aucune étude ne chiffre ces pertes. Le message sert le transporteur."],
           ["Soit le tracé court, soit Montclair restera coupée du monde.", "Comptes liés au groupe Ostrav", "dilemme", "Montclair est déjà desservie par des routes et une gare. Le faux dilemme sert le transporteur."]
         ]
       },
@@ -144,7 +144,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         reseaux: [
           ["L’étude aurait été écrite par Routex, selon un lanceur d’alerte.", "Vidéo de @MontclairMood", "autorite", "L’étude a été commandée par la préfecture à un bureau indépendant. Le « lanceur d’alerte » n’est pas nommé."],
-          ["Les cerfs vont envahir la ville si la rocade est construite !", "Story de @MontclairMood", "emotion", "L’étude parle d’un couloir de passage coupé, pas d’une invasion. L’exagération fait le buzz."],
+          ["L’étude prévoirait des cerfs dans les rues de Montclair si la rocade est construite.","Story de @MontclairMood","emotion","L’étude parle d’un couloir de passage coupé, pas d’une invasion. L’exagération fait le buzz."],
           ["Personne n’a lu l’étude, c’est évident.", "Story de @MontclairMood", "consensus", "L’étude a été téléchargée 8 000 fois. Le faux consensus est démenti."]
         ],
         entreprises: [
@@ -154,12 +154,12 @@ window.DECLIC_SCENARIOS.push({
         ],
         association: [
           ["Selon nos experts, la forêt mourrait entièrement en dix ans avec la rocade.", "Sauvons la Brière, « selon nos experts »", "autorite", "L’étude ne dit rien de tel, et les experts ne sont pas nommés. L’exagération sert la cause."],
-          ["Les cerfs écrasés seront sur votre conscience : votez non !", "Tract de Sauvons la Brière", "emotion", "Le tracé alternatif prévoit des passages pour la faune. L’émotion sert le non."],
+          ["Aucun passage pour les animaux ne serait prévu sur le tracé.","Tract de Sauvons la Brière","emotion","Le tracé alternatif prévoit des passages pour la faune. L’émotion sert le non."],
           ["Tous les naturalistes du pays soutiennent notre combat.", "Communiqué de Sauvons la Brière", "consensus", "Les naturalistes ont des avis variés, certains soutiennent le tracé alternatif. Le faux consensus sert la cause."]
         ],
         politique: [
           ["Selon nos informations, la maire aurait caché un chapitre de l’étude.", "Équipe de Julien Prost, « selon nos informations »", "autorite", "L’étude complète est en ligne sur le site de la préfecture. L’accusation est fausse."],
-          ["Si la rocade passe, la mairie ruinera la ville pour vingt ans !", "Tract de Julien Prost", "emotion urgence", "La rocade est financée surtout par l’État et la région. La peur sert l’opposant."],
+          ["La rocade obligerait la mairie à s’endetter pendant vingt ans.","Tract de Julien Prost","emotion","La rocade est financée surtout par l’État et la région. La peur sert l’opposant."],
           ["Tout le monde a compris que l’étude donne raison à Julien Prost.", "Page de Julien Prost", "consensus", "L’étude ne donne raison à personne : elle compare des options. Le faux consensus sert la campagne."]
         ],
         etranger: [
@@ -191,12 +191,12 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["Selon un sondage, le oui l’emporterait largement.", "Radio Montclair, « selon un sondage »", "autorite", "Le sondage n’a ni institut ni méthode. La radio favorise le camp de ses financeurs."],
-          ["Si le non gagne, les camions passeront devant les écoles pour toujours !", "Éditorial de Radio Montclair", "emotion urgence", "D’autres mesures restent possibles même si le non gagne. La peur sert le oui."],
+          ["Si le non gagne, aucun autre projet contre les camions ne pourrait être lancé avant dix ans.","Éditorial de Radio Montclair","dilemme urgence","D’autres mesures restent possibles même si le non gagne. Le faux dilemme sert le oui."],
           ["Toute la ville a déjà choisi le oui.", "Radio Montclair", "consensus", "Les sondages sérieux donnent les camps à égalité. Le faux consensus crée un effet d’entraînement."]
         ],
         reseaux: [
           ["Les bulletins « non » seraient imprimés plus petit pour être moins lisibles.", "Story de @MontclairMood", "emotion", "Les bulletins sont identiques et contrôlés par la préfecture. La rumeur crée la méfiance."],
-          ["Dernière chance pour sauver la forêt, partagez avant samedi minuit !", "Vidéo de @MontclairMood", "urgence", "Le vote a lieu dimanche et chacun peut s’informer jusqu’au bout. L’urgence fait partager."],
+          ["Les bureaux de vote fermeraient à midi dimanche.","Vidéo de @MontclairMood","urgence","Les bureaux restent ouverts toute la journée. La rumeur fait partager et peut empêcher de voter."],
           ["Tous les influenceurs de la région appellent à voter non.", "Story de @MontclairMood", "consensus", "Rien ne le montre. Le faux consensus fait réagir."]
         ],
         entreprises: [
@@ -206,17 +206,17 @@ window.DECLIC_SCENARIOS.push({
         ],
         association: [
           ["Selon nos calculs, la rocade coûterait 300 millions, et non 100.", "Sauvons la Brière, « selon nos calculs »", "autorite", "Le coût officiel est de 100 millions avec le tracé alternatif. Les calculs ne sont pas publiés."],
-          ["Votez non, ou vos enfants ne verront jamais de forêt !", "Affiche de Sauvons la Brière", "emotion", "La forêt resterait en grande partie intacte. L’émotion sert le non."],
+          ["Les enfants de Montclair ne pourraient plus se promener dans la Brière si la rocade passe.","Affiche de Sauvons la Brière","emotion","La forêt resterait en grande partie intacte et ouverte. L’émotion sert le non."],
           ["Tous les habitants qui aiment la Brière voteront non.", "Tract de Sauvons la Brière", "consensus", "On peut aimer la forêt et voter oui au tracé alternatif. Le faux consensus simplifie."]
         ],
         politique: [
           ["Selon un juriste, le référendum serait illégal.", "Julien Prost, « selon un juriste »", "autorite", "La préfecture a validé l’organisation du référendum, et le juriste n’est pas nommé."],
-          ["Avec ce vote, la maire veut faire oublier ses échecs : ne tombez pas dans le piège !", "Tract de Julien Prost", "polarisation", "Le référendum porte sur la rocade, pas sur le bilan de la maire. Le message mélange tout."],
+          ["Selon l’opposition, la maire aurait organisé ce référendum pour faire oublier ses échecs.","Tract de Julien Prost","polarisation","Le référendum porte sur la rocade, pas sur le bilan de la maire. Le message mélange tout."],
           ["Soit vous votez non, soit vous donnez un chèque en blanc à la maire.", "Affiche de Julien Prost", "dilemme", "Voter oui ou non ne dit rien du soutien à la maire. Le faux dilemme sert l’opposant."]
         ],
         etranger: [
           ["Selon un institut, un non ferait fuir les investisseurs étrangers de toute la région.", "Étude diffusée par le groupe Ostrav", "autorite", "L’institut est financé par Ostrav, et rien ne le montre."],
-          ["Les camions passeront de toute façon : votez oui pour qu’ils passent vite, avant l’hiver !", "Publicité ciblée payée par Ostrav", "urgence", "Le chantier prendrait plusieurs années. L’urgence sert le transporteur."],
+          ["Les camions continueront de passer quoi qu’il arrive : voter oui ferait au moins gagner du temps avant l’hiver.","Publicité ciblée payée par Ostrav","dilemme","Le chantier prendrait plusieurs années. Le faux dilemme sert le transporteur."],
           ["Partout en Europa, les villes qui refusent les routes déclinent.", "Comptes liés au groupe Ostrav", "consensus", "De nombreuses villes se développent sans nouvelles routes. Le faux consensus sert le transporteur."]
         ]
       },
@@ -243,12 +243,12 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["Selon nos informations, les travaux commenceraient dès le mois prochain.", "Radio Montclair, « selon nos informations »", "autorite", "La maire annonce un début dans deux ans. Le scoop invérifiable fait de l’audience."],
-          ["Victoire historique : Montclair est sauvée !", "Titre de Radio Montclair", "emotion", "Le résultat est serré : 52 %. L’exagération sert le camp que soutient la radio."],
+          ["Le oui l’aurait emporté largement dans tous les quartiers.","Titre de Radio Montclair","consensus","Le résultat est serré : 52 %. L’exagération sert le camp que soutient la radio."],
           ["Tout le monde accepte le résultat sans discuter.", "Radio Montclair", "consensus", "Une association annonce un recours. Le faux consensus efface les opposants."]
         ],
         reseaux: [
           ["Des urnes auraient été retrouvées dans une poubelle.", "Story de @MontclairMood", "emotion", "La préfecture n’a relevé aucune irrégularité. La rumeur fait réagir."],
-          ["Le vote va être annulé cette nuit, partagez !", "Vidéo de @MontclairMood", "urgence", "Aucune annulation n’est prévue. L’urgence fait des vues."],
+          ["Le vote serait annulé à cause d’urnes mal scellées.","Vidéo de @MontclairMood","polarisation","La préfecture n’a relevé aucune irrégularité. La rumeur fait des vues."],
           ["Tout le monde regrette déjà son vote.", "Story de @MontclairMood", "consensus", "Rien ne le montre. Le faux consensus fait le buzz."]
         ],
         entreprises: [
@@ -263,7 +263,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         politique: [
           ["Selon nos calculs, la maire aurait gagné grâce à des procurations douteuses.", "Équipe de Julien Prost", "autorite", "La préfecture n’a relevé aucune irrégularité, et les calculs ne sont pas publiés."],
-          ["Il faut un nouveau vote, tout de suite !", "Discours de Julien Prost", "urgence", "Le vote est validé. L’urgence sert l’opposant."],
+          ["Selon un juriste, un résultat à 52 % obligerait à revoter.","Discours de Julien Prost","autorite","Aucune règle n’impose de revoter, et le vote est validé. Le juriste n’est pas nommé."],
           ["Soit la maire démissionne, soit elle trahit la moitié de la ville.", "Tract de Julien Prost", "dilemme polarisation", "Un vote à 52 % est valable. Le faux dilemme divise."]
         ],
         etranger: [

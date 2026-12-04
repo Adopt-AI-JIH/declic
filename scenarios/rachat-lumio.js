@@ -35,22 +35,22 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["Sans cette vente, Lumio ferait faillite d’ici un an, selon des analystes.", "L’Économiste de Frankia, « selon des analystes »", "autorite", "Lumio est rentable, ses comptes le montrent. Le magazine appartient à la banque Castel, qui touchera une commission sur la vente."],
-          ["Une offre pareille ne se refuse pas : il faut signer avant qu’Orifund change d’avis !", "Éditorial de L’Économiste de Frankia", "urgence", "Aucune date limite n’a été fixée. L’urgence empêche le débat sur la souveraineté."],
+          ["Orifund aurait fixé une date limite à la fin du mois pour accepter l’offre.","Éditorial de L’Économiste de Frankia","urgence","Aucune date limite n’a été fixée. L’urgence empêche le débat sur la souveraineté."],
           ["Tous les économistes sérieux approuvent la vente.", "L’Économiste de Frankia", "consensus", "Plusieurs économistes alertent au contraire sur la perte d’une technologie clé. Le faux consensus sert la banque."]
         ],
         reseaux: [
           ["Chaque salarié de Lumio toucherait un million d’euros grâce à la vente.", "Vidéo de @StartupMaster, « d’après un salarié »", "autorite emotion", "Seuls les actionnaires touchent l’argent de la vente. Le chiffre fou fait des vues."],
-          ["Le deal du siècle ! Abonnez-vous, je vous dis tout avant la signature cette nuit !", "Vidéo de @StartupMaster", "urgence", "Aucune signature n’est prévue. L’urgence sert à gagner des abonnés."],
+          ["Chaque salarié de Lumio toucherait une prime de 100 000 € si la vente se fait.","Vidéo de @StartupMaster","emotion","Seuls les actionnaires touchent l’argent de la vente. Le chiffre fou fait des vues."],
           ["Tous les entrepreneurs du pays rêvent de vendre à Oriana.", "Vidéo de @StartupMaster", "consensus", "Rien ne le montre. Le faux consensus fait du contenu viral."]
         ],
         entreprises: [
           ["Deux autres géants étrangers seraient prêts à surenchérir, selon les fondateurs.", "Fondateurs de Lumio", "autorite", "Aucune autre offre n’existe. Inventer des concurrents fait monter le prix."],
-          ["Si l’État bloque la vente, Lumio devra licencier tout le monde.", "Lettre des fondateurs aux salariés", "dilemme emotion", "Lumio est rentable et d’autres investisseurs existent. Le faux dilemme met la pression."],
+          ["Sans l’argent d’Orifund, Lumio devrait supprimer un tiers de ses emplois.","Lettre des fondateurs aux salariés","dilemme emotion","Lumio est rentable et d’autres investisseurs existent. Le faux dilemme met la pression sur l’État."],
           ["Tous les salariés soutiennent la vente à Orifund.", "Communiqué de Lumio", "consensus", "Aucun vote des salariés n’a eu lieu, et beaucoup sont inquiets. Le faux consensus sert le prix de vente."]
         ],
         association: [
           ["Selon un ingénieur, Oriana pourrait espionner nos satellites grâce aux puces Lumio dès demain.", "Souveraineté Tech, « selon un ingénieur »", "autorite", "Le rachat n’est pas fait et l’État contrôle déjà la sécurité des satellites. L’ingénieur anonyme sert à faire peur."],
-          ["Si Lumio est vendue, plus aucune entreprise ne restera en Frankia : agissons maintenant !", "Pétition de Souveraineté Tech", "urgence emotion", "Un rachat ne fait pas partir toutes les entreprises. L’urgence sert la cause de l’association."],
+          ["Trois entreprises de Frankia rachetées par Oriana auraient déjà fermé leur usine l’an dernier.","Pétition de Souveraineté Tech","emotion","Aucun cas de ce type n’est connu l’an dernier. Le chiffre inventé sert la cause de l’association."],
           ["Tous les économistes demandent d’interdire les rachats étrangers.", "Communiqué de Souveraineté Tech", "consensus", "Les économistes sont partagés, et beaucoup d’investissements étrangers sont utiles. Le faux consensus sert la cause."]
         ],
         etranger: [
@@ -60,7 +60,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         politique: [
           ["Selon nos informations, l’armée aurait déjà perdu ses secrets à cause de Lumio.", "Inès Garnier, « selon nos informations »", "autorite emotion", "Aucune fuite n’est connue. L’alarme sert à faire parler de la sénatrice."],
-          ["Il faut nationaliser Lumio dès demain, sinon Frankia est perdue !", "Discours d’Inès Garnier", "urgence dilemme", "D’autres outils existent, comme le contrôle des investissements étrangers. L’urgence sert sa visibilité."],
+          ["Selon la sénatrice, des plans des satellites de Frankia auraient déjà été envoyés en Oriana.","Discours d’Inès Garnier","autorite urgence","Aucune fuite n’est connue, et le rachat n’est pas fait. L’alarme sert à faire parler de la sénatrice."],
           ["Tout le Sénat est derrière moi sur ce dossier.", "Inès Garnier", "consensus", "Les sénateurs sont divisés. Le faux consensus gonfle son poids."]
         ]
       },
@@ -87,12 +87,12 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["Le ministère serait sur le point d’autoriser la vente, selon des sources proches.", "L’Économiste de Frankia, « sources proches »", "autorite", "L’examen vient de commencer et rien n’est décidé. Le magazine pousse vers la vente."],
-          ["Chaque jour d’examen fait fuir les investisseurs : Frankia se tire une balle dans le pied !", "Éditorial de L’Économiste de Frankia", "urgence emotion", "Les investissements étrangers en Frankia sont stables. Dramatiser sert la vente."],
+          ["Plusieurs investisseurs étrangers auraient gelé leurs projets en Frankia depuis l’annonce de l’examen.","Éditorial de L’Économiste de Frankia","consensus emotion","Les investissements étrangers en Frankia sont stables. Dramatiser sert la vente."],
           ["Les marchés sont unanimes : bloquer Lumio serait une catastrophe.", "L’Économiste de Frankia", "consensus", "Les marchés n’ont pas réagi. Le faux consensus sert la banque Castel."]
         ],
         reseaux: [
           ["Le ministre aurait reçu un cadeau d’Oriana, selon un insider.", "Vidéo de @StartupMaster", "autorite emotion", "Aucune preuve. La rumeur fait réagir et partager."],
-          ["Réagissez vite : la vente sera bloquée ce soir, voilà comment en profiter en Bourse !", "Vidéo de @StartupMaster", "urgence", "L’examen dure 45 jours. Le conseil boursier pousse à agir sans réfléchir."],
+          ["La décision de bloquer la vente serait déjà prise, selon un initié.","Vidéo de @StartupMaster","autorite urgence","L’examen dure 45 jours et rien n’est décidé. Le conseil boursier pousse à agir sans réfléchir."],
           ["Tout le monde sait que l’État bloque toutes les ventes, c’est fichu pour Lumio.", "Vidéo de @StartupMaster", "consensus", "L’État autorise la grande majorité des rachats étrangers. Le faux consensus fait des vues."]
         ],
         entreprises: [
@@ -112,7 +112,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         politique: [
           ["Le ministre aurait caché un rapport secret sur Lumio, selon nos informations.", "Inès Garnier", "autorite", "Le rapport des services est confidentiel par nature, pas caché. L’accusation sert la sénatrice."],
-          ["Si la décision n’est pas prise cette semaine, Oriana aura nos secrets !", "Discours d’Inès Garnier", "urgence emotion", "Aucune donnée n’est transmise pendant l’examen. La peur sert sa visibilité."],
+          ["Pendant l’examen, Orifund aurait déjà accès aux brevets de Lumio.","Discours d’Inès Garnier","emotion","Aucune donnée n’est transmise pendant l’examen. La peur sert la visibilité de la sénatrice."],
           ["Soit on bloque toutes les ventes à l’étranger, soit Frankia devient une colonie.", "Tract d’Inès Garnier", "dilemme", "La loi permet d’examiner au cas par cas. Le faux dilemme simplifie à l’extrême."]
         ]
       },
@@ -139,12 +139,12 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["L’offre de Valtek ne serait pas financée, selon un banquier.", "L’Économiste de Frankia, « un banquier »", "autorite", "Le financement est garanti par Frankia Tech, c’est public. Le magazine discrédite l’offre qui ne rapporte pas à Castel."],
-          ["700 millions contre 1 milliard : refuser serait une folie, décidez vite !", "Éditorial de L’Économiste de Frankia", "urgence dilemme", "Le prix n’est pas le seul critère pour une entreprise stratégique. Le faux dilemme sert la vente à Orifund."],
+          ["Le financement de la contre-offre de Valtek ne serait pas garanti, selon des banquiers.","Éditorial de L’Économiste de Frankia","autorite","Le financement est garanti par Frankia Tech, c’est public, et les banquiers ne sont pas nommés. Le magazine discrédite l’offre."],
           ["Tous les patrons du pays trouvent la contre-offre ridicule.", "L’Économiste de Frankia", "consensus", "Plusieurs patrons la soutiennent publiquement. Le faux consensus sert la banque."]
         ],
         reseaux: [
           ["La pétition des salariés serait signée par des faux noms.", "Vidéo de @StartupMaster", "emotion", "Les signatures ont été vérifiées par l’inspection du travail. La rumeur fait réagir."],
-          ["Le milliard d’Oriana, c’est maintenant ou jamais ! Like si tu vendrais !", "Vidéo de @StartupMaster", "urgence", "Aucune échéance n’existe. L’urgence fait interagir."],
+          ["Selon un sondage en ligne, 8 internautes sur 10 accepteraient l’offre d’Oriana.","Vidéo de @StartupMaster","consensus","Un sondage en ligne n’a aucune valeur scientifique. Le faux consensus fait interagir."],
           ["Tout Internet se moque de Valtek.", "Vidéo de @StartupMaster", "consensus", "Quelques moqueries ne sont pas « tout Internet ». Le faux consensus fait des vues."]
         ],
         entreprises: [
@@ -154,7 +154,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         association: [
           ["Selon nos calculs, Lumio vaudrait 5 milliards, et non 1.", "Souveraineté Tech, « selon nos calculs »", "autorite", "Les calculs ne sont pas publiés, et l’offre la plus haute est d’un milliard. Le chiffre sert à dénoncer toute vente."],
-          ["Les salariés de Lumio pleurent à l’idée de partir en Oriana !", "Vidéo de Souveraineté Tech", "emotion", "Aucun départ de salariés n’est prévu dans les offres. L’émotion sert la mobilisation."],
+          ["Les salariés de Lumio devraient déménager en Oriana si l’offre d’Orifund l’emporte.","Vidéo de Souveraineté Tech","emotion","Aucun départ de salariés n’est prévu dans les offres. L’émotion sert la mobilisation."],
           ["Tout le pays a signé notre pétition contre Orifund.", "Communiqué de Souveraineté Tech", "consensus", "La pétition compte quelques milliers de signatures. Le faux consensus gonfle l’association."]
         ],
         etranger: [
@@ -164,7 +164,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         politique: [
           ["C’est la sénatrice Garnier qui a trouvé l’offre de Valtek.", "Équipe d’Inès Garnier", "autorite", "Valtek a annoncé son offre seule, avec Frankia Tech. La sénatrice s’attribue le mérite."],
-          ["Il faut voter une loi d’urgence cette nuit pour protéger Lumio !", "Discours d’Inès Garnier", "urgence", "La loi existante suffit pour bloquer la vente. L’urgence sert sa visibilité."],
+          ["Sans nouvelle loi, l’État ne pourrait pas légalement bloquer la vente.","Discours d’Inès Garnier","urgence","La loi existante permet déjà de bloquer la vente. L’urgence sert la visibilité de la sénatrice."],
           ["Tous les salariés de Lumio me remercient personnellement.", "Inès Garnier", "consensus", "La pétition ne mentionne pas la sénatrice. Le faux consensus gonfle son rôle."]
         ]
       },
@@ -191,12 +191,12 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["L’industrie automobile s’arrêterait dans quinze jours, selon un expert.", "L’Économiste de Frankia, « un expert »", "autorite", "Les industriels ont trois mois de stock. L’alarme pousse à céder sur Lumio."],
-          ["Lumio contre l’industrie entière : l’État doit choisir vite !", "Une de L’Économiste de Frankia", "dilemme urgence", "D’autres fournisseurs de terres rares existent, et Lumio n’est pas un échange contre des métaux. Le faux dilemme sert la vente."],
+          ["Sans les terres rares d’Oriana, les usines de Frankia s’arrêteraient dans deux semaines.","Une de L’Économiste de Frankia","dilemme urgence","Les industriels ont trois mois de stock et d’autres fournisseurs existent. L’alarme pousse à céder sur Lumio."],
           ["Tout le patronat supplie le gouvernement de laisser vendre Lumio.", "L’Économiste de Frankia", "consensus", "Les organisations patronales sont divisées. Le faux consensus fait pression."]
         ],
         reseaux: [
           ["Plus de téléphones ni de voitures électriques dès le mois prochain, selon un ingénieur.", "Vidéo de @StartupMaster", "autorite emotion", "Les stocks et d’autres fournisseurs existent. La panique fait des vues."],
-          ["Achetez vite vos appareils avant la pénurie ! Liens dans ma bio !", "Vidéo de @StartupMaster", "urgence", "Aucune pénurie n’est annoncée. L’urgence sert des liens sponsorisés."],
+          ["Les prix des téléphones auraient déjà augmenté de 20 % à cause des terres rares.","Vidéo de @StartupMaster","urgence","Aucune hausse de ce type n’est constatée. L’alerte sert des liens sponsorisés."],
           ["Tout le monde vide les magasins d’électronique.", "Vidéo de @StartupMaster", "consensus", "Les ventes sont normales. Le faux consensus crée la panique qu’il décrit."]
         ],
         entreprises: [
@@ -206,7 +206,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         association: [
           ["Selon un expert, Frankia n’aurait plus aucun téléphone dans un mois sans terres rares.", "Souveraineté Tech, « selon un expert »", "autorite", "Les industriels ont trois mois de stock et d’autres fournisseurs existent. L’expert sert à dramatiser."],
-          ["Le chantage d’Oriana prouve qu’il faut couper tout commerce avec elle aujourd’hui !", "Appel de Souveraineté Tech", "urgence", "Couper tout commerce d’un coup ferait du tort à Frankia. L’urgence pousse à une décision extrême."],
+          ["Oriana menacerait aussi de couper ses exportations de médicaments vers Frankia.","Appel de Souveraineté Tech","emotion","Oriana n’a menacé que les terres rares. L’info fausse pousse à une rupture totale du commerce."],
           ["Soit on bloque Lumio, soit on accepte de vivre à genoux devant Oriana.", "Tract de Souveraineté Tech", "dilemme emotion", "La décision se prend sur des critères de sécurité, pas d’orgueil. Le faux dilemme simplifie."]
         ],
         etranger: [
@@ -216,7 +216,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         politique: [
           ["Oriana serait prête à couper aussi les médicaments, selon nos informations.", "Inès Garnier", "autorite emotion", "Aucune menace de ce type n’existe. L’exagération sert la sénatrice."],
-          ["Il faut riposter maintenant : interdisons tous les produits d’Oriana !", "Discours d’Inès Garnier", "urgence", "Une interdiction totale ferait plus de mal à Frankia. L’urgence sert sa visibilité."],
+          ["Selon la sénatrice, Oriana préparerait d’autres sanctions contre les entreprises de Frankia.","Discours d’Inès Garnier","autorite urgence","Aucune autre sanction n’est annoncée. L’alarme sert sa visibilité."],
           ["Soit on frappe Oriana, soit on accepte de devenir son vassal.", "Tract d’Inès Garnier", "dilemme", "La diversification et la négociation sont d’autres voies. Le faux dilemme simplifie."]
         ]
       },
@@ -243,12 +243,12 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["Selon nos calculs, Frankia aurait perdu 10 milliards d’investissements à cause de cette décision.", "L’Économiste de Frankia, « nos calculs »", "autorite", "Le calcul n’est pas publié et aucun investisseur n’est parti. Le magazine se venge d’une vente ratée."],
-          ["Les fondateurs ruinés : le drame de la décision de l’État !", "Une de L’Économiste de Frankia", "emotion", "Les fondateurs ont vendu 780 millions. Le drame est inventé."],
+          ["Les fondateurs de Lumio auraient perdu près de la moitié de leur fortune à cause de la décision.","Une de L’Économiste de Frankia","emotion","Les fondateurs ont vendu 780 millions, presque deux fois la valeur estimée. Le drame est inventé."],
           ["Tous les investisseurs fuient désormais Frankia.", "L’Économiste de Frankia", "consensus", "Les investissements étrangers restent stables. Le faux consensus sert la banque."]
         ],
         reseaux: [
           ["Les salariés de Lumio vont tous démissionner, selon un insider.", "Vidéo de @StartupMaster", "autorite", "Lumio embauche. La rumeur fait réagir."],
-          ["Dernière chance : investissez dans Valtek avant que l’action explose !", "Vidéo de @StartupMaster", "urgence", "Personne ne peut prédire la Bourse. L’urgence sert à faire des vues, parfois à manipuler les cours."],
+          ["L’action Valtek devrait doubler dans l’année, selon des analystes.","Vidéo de @StartupMaster","autorite urgence","Personne ne peut prédire la Bourse, et les analystes ne sont pas nommés. Le conseil sert à faire des vues."],
           ["Tout le pays fête la victoire contre Oriana dans la rue.", "Vidéo de @StartupMaster", "consensus emotion", "Aucune fête n’a eu lieu. L’exagération fait le buzz."]
         ],
         entreprises: [
@@ -268,7 +268,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         politique: [
           ["C’est grâce à la sénatrice Garnier que l’État a bloqué la vente.", "Équipe d’Inès Garnier", "autorite", "La décision vient de l’examen du ministère, prévu par la loi. La sénatrice s’en attribue le mérite."],
-          ["Il faut maintenant nationaliser toutes les entreprises de puces, vite !", "Discours d’Inès Garnier", "urgence", "Le contrôle des rachats suffit souvent. L’urgence sert sa campagne."],
+          ["Selon la sénatrice, d’autres entreprises de puces seraient déjà visées par Oriana.","Discours d’Inès Garnier","autorite emotion","Aucun autre rachat n’est annoncé, et le contrôle des rachats existe. L’alarme sert sa campagne."],
           ["Tous les sénateurs me soutiennent pour la présidence du Sénat après ce succès.", "Inès Garnier", "consensus", "Aucun vote n’a eu lieu. Le faux consensus crée un élan."]
         ]
       },

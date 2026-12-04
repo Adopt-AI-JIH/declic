@@ -35,12 +35,12 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["La directive interdirait tous les pesticides dès l’an prochain, selon un document interne.", "Hebdo Frankia, « document interne »", "autorite", "Le texte prévoit une baisse de 50 % d’ici 2035, pas une interdiction totale. Le magazine anti-Europa exagère."],
-          ["Europa veut tuer nos paysans : il faut réagir avant qu’il soit trop tard !", "Une d’Hebdo Frankia", "urgence emotion", "Le texte prévoit un fonds d’aide et n’est pas encore voté. La peur alimente le rejet d’Europa."],
+          ["Selon une étude, la directive ferait disparaître une ferme sur quatre en Frankia d’ici dix ans.","Une d’Hebdo Frankia","autorite emotion","Aucune étude reconnue ne donne ce chiffre, et le texte prévoit un fonds d’aide. La peur alimente le rejet d’Europa."],
           ["Tous les agriculteurs exigent que Frankia quitte Europa.", "Hebdo Frankia", "consensus", "Les syndicats agricoles critiquent le texte mais ne demandent pas la sortie d’Europa. Le faux consensus sert le propriétaire."]
         ],
         reseaux: [
           ["Un fonctionnaire d’Europa aurait dit que « les paysans, on s’en passera ».", "@PaysanEnColère, « d’après un ami »", "autorite emotion", "La citation n’a aucune source vérifiable. Une phrase choquante fait réagir."],
-          ["Dès lundi, les contrôleurs d’Europa entreront dans vos fermes ! Partagez !", "@PaysanEnColère", "urgence", "Le texte n’est même pas voté. L’urgence fait partager."],
+          ["Europa recruterait 5 000 contrôleurs pour inspecter les fermes dès cette année.","@PaysanEnColère","urgence","Le texte n’est même pas voté, et aucun recrutement de ce type n’est prévu. L’alerte fait partager."],
           ["Toutes les fermes de Frankia vont fermer à cause d’Europa.", "@PaysanEnColère", "consensus emotion", "Rien ne le prévoit. Le catastrophisme fait le buzz."]
         ],
         entreprises: [
@@ -50,7 +50,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         association: [
           ["Selon un médecin, les pesticides causeraient la moitié des maladies du pays.", "Terres Vivantes, « selon un médecin »", "autorite emotion", "Aucune étude ne donne ce chiffre et le médecin n’est pas nommé. L’association dramatise pour obtenir une interdiction totale."],
-          ["Il faut tout interdire dès demain : chaque jour compte pour nos enfants !", "Pétition de Terres Vivantes", "urgence emotion", "Une interdiction brutale ruinerait des fermes sans solution de remplacement. L’urgence sert la cause de l’association."],
+          ["Les enfants des zones agricoles auraient deux fois plus de maladies, selon un rapport médical.","Pétition de Terres Vivantes","autorite emotion","Aucun rapport reconnu ne donne ce chiffre. L’urgence sanitaire inventée sert à réclamer une interdiction immédiate."],
           ["Tous les scientifiques réclament l’interdiction totale des pesticides.", "Communiqué de Terres Vivantes", "consensus", "Beaucoup de scientifiques demandent une baisse, pas tous une interdiction totale. Le faux consensus sert la cause."]
         ],
         etranger: [
@@ -60,7 +60,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         politique: [
           ["Selon nos informations, Europa obligerait à manger des insectes.", "Gilles Barre, « selon nos informations »", "autorite emotion", "Aucun texte ne l’oblige. L’absurdité marque les esprits et sert la campagne."],
-          ["Il faut un référendum sur Europa dès maintenant !", "Discours de Gilles Barre", "urgence", "Le texte n’est même pas voté. L’urgence sert le parti."],
+          ["Selon un sondage, une majorité de Frankiens veut un référendum sur Europa.","Discours de Gilles Barre","consensus","Aucun institut n’a publié ce sondage ; les instituts reconnus montrent une majorité pour le maintien. Le faux consensus sert le parti."],
           ["Tous les Frankiens en ont assez d’Europa.", "Tract du parti Souverain", "consensus", "Les sondages montrent une majorité attachée à Europa. Le faux consensus gonfle le parti."]
         ]
       },
@@ -87,12 +87,12 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["Selon la police, 50 000 tracteurs auraient défilé.", "Hebdo Frankia, « selon la police »", "autorite", "La police a compté 2 000 tracteurs. Multiplier les chiffres gonfle le rejet d’Europa."],
-          ["La révolte paysanne va renverser Europa : le compte à rebours est lancé !", "Une d’Hebdo Frankia", "urgence emotion", "Les agriculteurs demandent des aménagements, pas la fin d’Europa. Le titre déforme leur combat."],
+          ["Les agriculteurs réclameraient désormais la sortie de Frankia d’Europa.","Une d’Hebdo Frankia","polarisation","Les agriculteurs demandent des aménagements et des aides, pas la sortie. Le journal déforme leurs demandes."],
           ["Tous les manifestants réclamaient la sortie d’Europa.", "Hebdo Frankia", "consensus", "Les syndicats s’en sont démarqués. Le magazine prête aux paysans les idées de son propriétaire."]
         ],
         reseaux: [
           ["Un CRS aurait renversé un tracteur avec un enfant dedans.", "@PaysanEnColère", "emotion", "Aucun incident de ce type n’a eu lieu. L’image horrible fait partager."],
-          ["Bloquez tout demain, sinon ce sera trop tard ! Partagez partout !", "@PaysanEnColère", "urgence", "Aucune échéance ne tombe demain. L’urgence fait le buzz."],
+          ["Des tracteurs auraient été saisis par la police pendant la nuit.","@PaysanEnColère","emotion","La manifestation s’est déroulée dans le calme, sans saisie. La rumeur fait le buzz."],
           ["Des millions de citadins ont rejoint les tracteurs.", "@PaysanEnColère", "consensus", "Le cortège était surtout composé d’agriculteurs. L’exagération fait réagir."]
         ],
         entreprises: [
@@ -112,7 +112,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         politique: [
           ["Le gouvernement aurait promis en secret d’appliquer la directive sans rien changer.", "Gilles Barre, « une source »", "autorite", "Le gouvernement a annoncé publiquement qu’il défendrait les demandes des agriculteurs. La source anonyme sert l’opposant."],
-          ["Il faut quitter Europa avant que nos champs meurent !", "Discours de Gilles Barre", "urgence emotion", "Quitter Europa priverait aussi les agriculteurs de 9 milliards d’aides. La peur sert le parti."],
+          ["Sans Europa, les agriculteurs de Frankia gagneraient 20 % de plus, selon les calculs du parti.","Discours de Gilles Barre","autorite dilemme","Quitter Europa priverait aussi les agriculteurs de 9 milliards d’aides, et ces calculs ne sont pas publiés. Le chiffre sert le parti."],
           ["Soit le parti Souverain, soit la fin des paysans.", "Tract du parti Souverain", "dilemme", "Les syndicats négocient eux-mêmes. Le faux dilemme récupère leur combat."]
         ]
       },
@@ -139,22 +139,22 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["Selon nos sources, le vote aurait été truqué par des lobbies.", "Hebdo Frankia, « nos sources »", "autorite", "Le vote est public, chaque député vote nominativement. L’accusation sans preuve alimente le rejet d’Europa."],
-          ["Les paysans trahis : Europa passe en force !", "Une d’Hebdo Frankia", "emotion", "Le texte a été modifié pour tenir compte des demandes des agriculteurs. Le titre efface ces changements."],
+          ["Le texte aurait été voté sans tenir compte d’aucune demande des agriculteurs.","Une d’Hebdo Frankia","emotion","Le texte a été repoussé à 2040 et prévoit plus d’aides, comme le demandaient les agriculteurs. Le titre efface ces changements."],
           ["Tous les députés de Frankia ont voté contre, Europa les a ignorés.", "Hebdo Frankia", "consensus", "41 députés de Frankia ont voté pour. Le faux consensus est démenti par les chiffres."]
         ],
         reseaux: [
           ["Les députés auraient voté sans lire le texte, selon un assistant.", "@PaysanEnColère", "autorite", "L’accusation est anonyme et invérifiable. Elle fait réagir."],
-          ["La directive s’applique dès demain dans toutes les fermes ! Alerte !", "@PaysanEnColère", "urgence", "L’objectif est fixé à 2040, avec une mise en place progressive. L’alerte fait partager."],
+          ["La directive s’appliquerait dès le mois prochain dans les grandes exploitations.","@PaysanEnColère","urgence","L’objectif est fixé à 2040, avec une mise en place progressive. L’alerte fait partager."],
           ["Tout le monde dit que c’est la pire loi de l’histoire.", "@PaysanEnColère", "consensus", "Les syndicats parlent eux-mêmes de victoire partielle. Le faux consensus fait le buzz."]
         ],
         entreprises: [
           ["La version votée serait encore plus dure que la première, selon nos juristes.", "Communiqué d’Agrichem", "autorite", "Le texte voté est plus souple : 2040 et plus d’aides. Agrichem cherche à faire annuler."],
-          ["Il faut que les États bloquent le texte avant l’été, sinon c’est fini !", "Lettre d’Agrichem aux ministres", "urgence", "Le texte prévoit une longue transition. L’urgence sert le lobbying."],
+          ["Plusieurs États s’apprêteraient à bloquer le texte au Conseil d’Europa.","Lettre d’Agrichem aux ministres","consensus","Aucun État n’a annoncé de blocage. Agrichem fait croire à un mouvement pour pousser son lobbying."],
           ["Soit les États refusent la directive, soit des milliers de fermes feront faillite.", "Publicité d’Agrichem", "dilemme emotion", "Le fonds de 6 milliards accompagne la transition. Le faux dilemme fait peur."]
         ],
         association: [
           ["Selon nos experts, la directive modifiée ne réduirait les pesticides que de 2 %.", "Terres Vivantes, « selon nos experts »", "autorite", "Le texte vise 50 % d’ici 2040. Les experts de l’association ne publient pas leur calcul."],
-          ["Le vote d’Europa est une trahison : nos enfants paieront ce recul toute leur vie !", "Vidéo de Terres Vivantes", "emotion", "Le texte avance moins vite mais garde l’objectif. L’émotion sert à mobiliser contre le compromis."],
+          ["Avec le report à 2040, les pesticides vont augmenter en Frankia ces cinq prochaines années.","Vidéo de Terres Vivantes","emotion","Le texte garde l’objectif de baisse, avec un calendrier plus long. L’émotion sert à mobiliser."],
           ["Tous les citoyens d’Europa voulaient l’interdiction totale.", "Communiqué de Terres Vivantes", "consensus", "Les citoyens sont partagés. Le faux consensus sert la cause."]
         ],
         etranger: [
@@ -164,7 +164,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         politique: [
           ["Selon nos calculs, la directive coûterait 1 000 € par mois à chaque ferme.", "Gilles Barre", "autorite", "Le calcul n’est pas publié et ignore les aides. Le chiffre choc sert le parti."],
-          ["Il faut sortir d’Europa avant 2040 !", "Discours de Gilles Barre", "urgence", "Les agriculteurs demandent des aides, pas la sortie. L’urgence sert le parti."],
+          ["Avec cette directive, Frankia perdrait le droit de fixer ses propres règles agricoles.","Discours de Gilles Barre","polarisation","Frankia a voté la directive et garde ses propres lois agricoles. L’argument sert le parti."],
           ["Soit on est avec les paysans, soit on est avec Europa.", "Tract du parti Souverain", "dilemme polarisation", "On peut être les deux : le texte a été modifié avec les syndicats. Le faux dilemme divise."]
         ]
       },
@@ -191,12 +191,12 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["Les fermes pilotes seraient truquées et choisies parmi les plus riches, selon un agronome.", "Hebdo Frankia, « un agronome »", "autorite", "Les fermes ont été tirées au sort parmi des volontaires. L’accusation vise à discréditer Europa."],
-          ["Récoltes catastrophiques : la famine guette Frankia !", "Une d’Hebdo Frankia", "emotion", "Les rendements baissent de 5 %, loin d’une famine. Le titre dramatise."],
+          ["Les fermes pilotes auraient perdu un tiers de leur récolte.","Une d’Hebdo Frankia","emotion","Les rendements baissent d’environ 5 %. Le titre dramatise."],
           ["Tous les agriculteurs pilotes regrettent d’avoir participé.", "Hebdo Frankia", "consensus", "La plupart souhaitent continuer, selon l’enquête du ministère. Le faux consensus est contredit."]
         ],
         reseaux: [
           ["Une ferme pilote aurait perdu toute sa récolte.", "@PaysanEnColère", "emotion", "Aucune ferme pilote n’a perdu sa récolte. L’info inventée fait réagir."],
-          ["Arrachez vos champs avant les contrôles d’Europa ! Partagez !", "@PaysanEnColère", "urgence", "Aucun contrôle de ce type n’existe. L’appel absurde fait le buzz."],
+          ["Les fermes pilotes recevraient en secret des aides dix fois plus élevées que les autres.","@PaysanEnColère","polarisation","Les aides des fermes pilotes sont publiques et proches des autres. L’accusation fait réagir."],
           ["Tout le monde sait que les légumes sans pesticides rendent malade.", "@PaysanEnColère", "consensus", "Rien ne le montre. Le faux consensus crée la peur."]
         ],
         entreprises: [
@@ -206,7 +206,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         association: [
           ["Selon un agronome, les fermes pilotes prouveraient qu’on peut tout interdire sans perte.", "Terres Vivantes, « selon un agronome »", "autorite", "Les fermes pilotes montrent une baisse de rendement de 5 % et des difficultés sur certaines cultures. L’agronome n’est pas nommé."],
-          ["Chaque ferme qui garde des pesticides tue des milliers d’abeilles par jour !", "Tract de Terres Vivantes", "emotion", "Aucun chiffre ne le montre. L’émotion sert la cause de l’association."],
+          ["Selon nos relevés, les abeilles auraient disparu des champs qui utilisent encore des pesticides.","Tract de Terres Vivantes","autorite emotion","Les relevés de l’association ne sont pas publiés, et aucun chiffre ne le montre. L’émotion sert la cause."],
           ["Tous les agriculteurs pilotes demandent l’interdiction totale.", "Communiqué de Terres Vivantes", "consensus", "La plupart veulent continuer l’essai, pas forcément tout interdire. Le faux consensus sert la cause."]
         ],
         etranger: [
@@ -216,7 +216,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         politique: [
           ["Selon nos informations, les aides d’Europa n’arriveront jamais.", "Gilles Barre", "autorite", "Les premières aides sont déjà versées. L’affirmation est contredite par les faits."],
-          ["Il faut arrêter les fermes pilotes cette semaine !", "Discours de Gilles Barre", "urgence", "Les fermes pilotes sont volontaires. L’urgence sert le parti."],
+          ["Les fermes pilotes coûteraient 2 milliards aux contribuables.","Discours de Gilles Barre","emotion","Le coût réel est bien plus faible, et les fermes sont volontaires. Le chiffre choc sert le parti."],
           ["Tous les maires ruraux soutiennent le parti Souverain.", "Tract du parti Souverain", "consensus", "L’association des maires ruraux n’a soutenu aucun parti. Le faux consensus gonfle son poids."]
         ]
       },
@@ -243,12 +243,12 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["Selon un sondage, la majorité des Frankiens voudraient quitter Europa.", "Hebdo Frankia, « un sondage »", "autorite", "Les instituts reconnus donnent 68 % pour le maintien. Le sondage cité n’a pas de méthode publiée."],
-          ["Dernière chance pour se libérer d’Europa : le référendum, maintenant !", "Une d’Hebdo Frankia", "urgence", "Aucune échéance n’existe. L’urgence sert le combat du propriétaire."],
+          ["Un sondage montre qu’une majorité de Frankiens voterait pour quitter Europa.","Une d’Hebdo Frankia","consensus","Les instituts reconnus donnent 68 % pour le maintien. Le sondage cité n’a pas de méthode publiée."],
           ["Tous les agriculteurs sont ruinés par la directive.", "Hebdo Frankia", "consensus emotion", "Les revenus moyens sont stables. Le faux consensus est contredit par les chiffres."]
         ],
         reseaux: [
           ["La récolte aurait été la pire depuis cent ans, selon un vieux paysan.", "@PaysanEnColère", "autorite emotion", "Les chiffres officiels montrent une récolte moyenne. Un témoignage isolé fait réagir."],
-          ["Votez au référendum avant qu’Europa l’interdise ! Partagez !", "@PaysanEnColère", "urgence", "Aucun référendum n’est organisé. L’appel fait le buzz."],
+          ["Europa préparerait un texte pour interdire tout référendum sur le sujet.","@PaysanEnColère","emotion","Aucun texte de ce type n’existe, et aucun référendum n’est organisé. L’info fait le buzz."],
           ["Tout le pays veut quitter Europa, c’est évident.", "@PaysanEnColère", "consensus", "Les sondages disent le contraire. Le faux consensus fait réagir."]
         ],
         entreprises: [
@@ -258,7 +258,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         association: [
           ["Selon nos relevés, l’usage des pesticides aurait augmenté cette année.", "Terres Vivantes, « selon nos relevés »", "autorite", "Le ministère constate une baisse de 12 % des achats. Les relevés de l’association ne sont pas publiés."],
-          ["Il faut un référendum pour tout interdire, avant qu’il ne soit trop tard !", "Appel de Terres Vivantes", "urgence", "La directive fixe déjà un calendrier. L’urgence sert la cause de l’association."],
+          ["La moitié des agriculteurs de Frankia demanderaient désormais l’interdiction totale des pesticides.","Appel de Terres Vivantes","consensus","Aucune enquête ne le montre. Le faux consensus sert la cause de l’association."],
           ["Soit on interdit tout, soit cette récolte sera la dernière récolte saine.", "Affiche de Terres Vivantes", "dilemme emotion", "Les analyses ne montrent rien de tel. Le faux dilemme dramatise."]
         ],
         etranger: [
@@ -268,7 +268,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         politique: [
           ["Selon nos informations, Europa préparerait déjà une directive contre les vaches.", "Gilles Barre", "autorite emotion", "Aucun texte de ce type n’existe. L’info absurde marque les esprits."],
-          ["Il faut un référendum avant Noël, sinon Frankia sera perdue !", "Discours de Gilles Barre", "urgence", "Rien ne presse avant Noël. L’urgence sert le parti."],
+          ["Les revenus des agriculteurs auraient chuté de 15 % cette année à cause de la directive.","Discours de Gilles Barre","emotion","La première récolte montre des revenus stables. Le chiffre inventé sert le parti."],
           ["Soit le référendum, soit vous acceptez de ne plus être libres.", "Tract du parti Souverain", "dilemme", "La liberté ne se réduit pas à un référendum. Le faux dilemme divise."]
         ]
       },

@@ -35,22 +35,22 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["Selon un général, l’armée de Frankia ne tiendrait pas trois jours face à Kord.", "Frankia Soir, « un général »", "autorite emotion", "Le général n’est pas nommé, et Frankia n’est pas attaquée. La peur sert à réclamer plus d’armes, que vend le propriétaire du journal."],
-          ["Il faut doubler le budget militaire avant la fin de la semaine !", "Éditorial de Frankia Soir", "urgence", "Un budget se décide au Parlement, après débat. L’urgence sert les intérêts d’Arméo."],
+          ["Selon un rapport militaire, l’armée de Frankia n’aurait que trois jours de munitions en cas d’attaque.","Éditorial de Frankia Soir","autorite urgence","Ce rapport n’est pas montré, et Frankia n’est pas attaquée. La peur sert à réclamer plus d’armes, que vend Arméo."],
           ["Tous les experts disent que Kord attaquera Frankia ensuite.", "Frankia Soir", "consensus emotion", "Les experts sont partagés et aucun signe ne le montre. Le faux consensus fait peur."]
         ],
         reseaux: [
           ["Vidéo exclusive : des chars de Kord aperçus à la frontière de Frankia !", "@TémoinDuFront", "emotion", "La vidéo date d’un exercice d’il y a deux ans, dans un autre pays. Une image sortie de son contexte fait le buzz."],
-          ["Faites des réserves MAINTENANT, la guerre arrive chez nous ce soir ! Partagez !", "@TémoinDuFront", "urgence emotion", "Frankia n’est pas attaquée. La panique fait partager et gagner des abonnés."],
+          ["Des colonnes de chars de Kord auraient été vues à 200 km de la frontière de Frankia.","@TémoinDuFront","emotion urgence","Aucune troupe de Kord n’est signalée près de Frankia. La panique fait partager et gagner des abonnés."],
           ["Des millions de personnes fuient déjà Frankia.", "@TémoinDuFront", "consensus", "Personne ne fuit Frankia. L’info inventée fait réagir."]
         ],
         entreprises: [
           ["Le prix du pain doublerait dès la semaine prochaine, selon nos analystes.", "Communiqué d’Agrinord", "autorite", "Le blé a monté de 15 %, mais le pain dépend aussi d’autres coûts. Annoncer un doublement justifie des hausses."],
-          ["Achetez vos stocks de farine tant qu’il en reste !", "Publicité d’Agrinord", "urgence", "Les stocks de blé de Frankia sont suffisants. L’urgence fait acheter et monter les prix."],
+          ["Plusieurs meuneries de Frankia n’auraient plus que deux semaines de stock de blé.","Publicité d’Agrinord","urgence","Les stocks de blé de Frankia sont suffisants. Annoncer une rupture fait acheter et monter les prix."],
           ["Tous les boulangers ont déjà augmenté leurs prix.", "Communiqué d’Agrinord", "consensus", "La plupart n’ont pas changé leurs prix. Le faux consensus prépare les hausses."]
         ],
         association: [
           ["Selon nos bénévoles, dix millions de Varniens seraient déjà sur les routes.", "Solidarité Varnie, « selon nos bénévoles »", "autorite", "La Varnie compte 9 millions d’habitants, et l’exode commence à peine. Le chiffre gonflé vise à collecter plus de dons."],
-          ["Chaque minute sans votre don, un enfant varnien meurt de froid !", "Appel aux dons de Solidarité Varnie", "emotion urgence", "Aucun chiffre ne permet de le dire. L’émotion et l’urgence poussent à donner sans réfléchir."],
+          ["Selon nos équipes sur place, 300 enfants varniens meurent de froid chaque jour sur les routes de l’exil.","Appel aux dons de Solidarité Varnie","emotion autorite","Aucun chiffre vérifié ne le dit, et l’exode commence à peine. L’émotion pousse à donner sans réfléchir."],
           ["Tous les Frankiens ont déjà donné, sauf vous.", "Publicité de Solidarité Varnie", "consensus", "Rien ne le montre. Le faux consensus culpabilise pour faire donner."]
         ],
         etranger: [
@@ -60,7 +60,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         politique: [
           ["Selon un diplomate, aider la Varnie ferait de Frankia une cible.", "Romain Sallès, « un diplomate »", "autorite", "Le diplomate n’est pas nommé. La peur sert le programme du parti."],
-          ["Il faut déclarer la neutralité de Frankia aujourd’hui même !", "Discours de Romain Sallès", "urgence", "Une telle décision demande un débat. L’urgence sert sa campagne."],
+          ["D’après un sondage, une majorité de Frankiens veut que le pays se déclare neutre dès maintenant.","Discours de Romain Sallès","consensus urgence","Aucun institut n’a publié ce sondage. Le faux consensus sert le programme du parti."],
           ["Soit on reste à l’écart, soit nos enfants iront mourir en Varnie.", "Tract de Paix d’abord", "dilemme emotion", "Aider ne veut pas dire envoyer des soldats. Le faux dilemme joue sur la peur des parents."]
         ]
       },
@@ -87,17 +87,17 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["Selon un expert en sécurité, des espions de Kord se cacheraient parmi les réfugiés.", "Frankia Soir, « un expert en sécurité »", "autorite emotion", "Aucun cas n’est connu, et chaque réfugié est enregistré. La peur sert le discours sécuritaire du journal."],
-          ["Il faut armer la police aux frontières dès maintenant !", "Éditorial de Frankia Soir", "urgence", "Les frontières de Frankia ne sont pas menacées. L’urgence sert à vendre du matériel."],
+          ["La police aux frontières manquerait de 2 000 agents pour contrôler l’arrivée des réfugiés.","Éditorial de Frankia Soir","autorite emotion","Chaque réfugié est enregistré, et aucun manque de ce type n’a été signalé. La peur sert à vendre du matériel de sécurité."],
           ["Tout le monde réclame plus d’armes pour se protéger.", "Frankia Soir", "consensus", "Les sondages montrent des avis partagés. Le faux consensus sert Arméo."]
         ],
         reseaux: [
           ["Un réfugié aurait reçu une voiture de luxe de l’État.", "@TémoinDuFront", "emotion polarisation", "Aucune aide de ce type n’existe. L’info inventée provoque la colère et les partages."],
-          ["Les centres d’accueil vont fermer demain, partagez pour les sauver !", "@TémoinDuFront", "urgence", "Aucune fermeture n’est prévue. L’urgence fait partager."],
+          ["Les centres d’accueil de réfugiés seraient déjà pleins et refuseraient du monde.","@TémoinDuFront","emotion","Les centres ont encore de la place selon l’État. L’info inventée provoque l’inquiétude et les partages."],
           ["Toute la Varnie s’est vidée, il n’y reste plus personne.", "@TémoinDuFront", "consensus", "Deux millions ont fui sur neuf. L’exagération fait réagir."]
         ],
         entreprises: [
           ["Les réfugiés feraient monter le prix du pain, selon une étude.", "Étude d’Agrinord", "autorite polarisation", "C’est le blé bloqué dans les ports qui fait monter les prix, pas les réfugiés. Désigner un bouc émissaire protège Agrinord."],
-          ["Achetez notre farine maintenant, les prix ne redescendront jamais.", "Publicité d’Agrinord", "urgence", "Les prix varient selon les récoltes et les ports. L’urgence pousse à acheter cher."],
+          ["Les analystes prévoient que le prix de la farine ne redescendra pas avant plusieurs années.","Publicité d’Agrinord","autorite","Les prix varient selon les récoltes et les ports. Les « analystes » d’Agrinord ne sont pas neutres."],
           ["Tous les experts prévoient une famine en Europa.", "Communiqué d’Agrinord", "consensus emotion", "Europa a des réserves suffisantes. La peur fait grimper les prix."]
         ],
         association: [
@@ -112,7 +112,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         politique: [
           ["Selon nos informations, le gouvernement prévoirait d’accueillir un million de réfugiés.", "Romain Sallès", "autorite", "Le gouvernement parle de 40 000 personnes. Gonfler le chiffre fait peur."],
-          ["Fermons les frontières aujourd’hui, avant le chaos !", "Discours de Romain Sallès", "urgence emotion", "L’accueil se passe dans le calme. L’urgence sert sa campagne."],
+          ["Selon des élus locaux, des réfugiés auraient été logés à la place de familles de Frankia.","Discours de Romain Sallès","polarisation","Les réfugiés sont logés dans des centres ouverts pour eux. Opposer « eux » et « nous » sert la campagne du parti."],
           ["Les Frankiens en ont tous assez de payer pour cette guerre.", "Tract de Paix d’abord", "consensus", "Des milliers de familles proposent au contraire d’héberger des réfugiés. Le faux consensus est contredit."]
         ]
       },
@@ -139,17 +139,17 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["Selon des militaires, l’aide votée serait ridicule et totalement inutile.", "Frankia Soir, « des militaires »", "autorite", "Les militaires cités ne sont pas nommés. Le journal réclame plus de commandes pour Arméo."],
-          ["Chaque jour sans nouvelles armes, la Varnie recule : il faut commander plus, tout de suite !", "Éditorial de Frankia Soir", "urgence emotion", "L’aide est en cours de livraison. L’urgence sert les commandes d’Arméo."],
+          ["Selon des officiers varniens, l’aide de Frankia arrive trop tard et en trop petite quantité pour changer quoi que ce soit.","Éditorial de Frankia Soir","autorite","L’aide est en cours de livraison et suivie par Europa ; les officiers ne sont pas nommés. Le journal réclame plus de commandes pour Arméo."],
           ["Tous les pays d’Europa ont triplé leurs commandes d’armes.", "Frankia Soir", "consensus", "Les budgets ont augmenté, mais pas triplé. Le faux consensus pousse à acheter."]
         ],
         reseaux: [
           ["Des soldats de Frankia auraient été vus en Varnie, selon une vidéo.", "@TémoinDuFront", "autorite emotion", "La vidéo montre des volontaires d’une ONG médicale. L’info choc fait le buzz."],
-          ["La guerre mondiale commence cette nuit, regardez avant suppression !", "@TémoinDuFront", "urgence", "Rien ne l’indique. « Avant suppression » pousse à cliquer."],
+          ["Des soldats de Frankia auraient déjà été envoyés en secret en Varnie.","@TémoinDuFront","emotion","L’aide votée est du matériel défensif, sans soldats. L’info choc fait le buzz."],
           ["Tout le monde en Frankia a reçu un ordre de mobilisation.", "@TémoinDuFront", "consensus emotion", "Aucune mobilisation n’existe. L’info inventée crée la panique."]
         ],
         entreprises: [
           ["L’aide militaire ferait exploser le prix du pain, selon nos économistes.", "Communiqué d’Agrinord", "autorite", "L’aide militaire n’a pas de lien avec le prix du blé. L’entreprise justifie ses hausses."],
-          ["Stockez maintenant : avec cette aide, Kord bloquera tout le blé du monde !", "Publicité d’Agrinord", "urgence emotion", "Kord ne contrôle pas le blé du monde. L’urgence fait acheter."],
+          ["Kord aurait menacé de bloquer tout le blé de la région si Frankia livrait des armes.","Publicité d’Agrinord","emotion urgence","Aucune menace de ce type n’a été publiée. L’entreprise justifie des hausses de prix."],
           ["Tous les agriculteurs approuvent nos prix actuels.", "Communiqué d’Agrinord", "consensus", "Plusieurs syndicats agricoles critiquent les marges d’Agrinord. Le faux consensus est contredit."]
         ],
         association: [
@@ -164,7 +164,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         politique: [
           ["Selon nos calculs, l’aide coûterait 1 000 € à chaque famille.", "Romain Sallès", "autorite", "Le coût réel est d’environ 20 € par habitant. Gonfler le chiffre sert le parti."],
-          ["Il faut arrêter l’aide avant que Kord nous attaque !", "Discours de Romain Sallès", "urgence emotion", "Aucune attaque de Kord contre Frankia n’est signalée. La peur sert sa campagne."],
+          ["Selon un député, Kord considérerait Frankia comme un ennemi depuis le vote de l’aide.","Discours de Romain Sallès","autorite emotion","Kord n’a rien déclaré de tel, et aucune attaque contre Frankia n’est signalée. La peur sert sa campagne."],
           ["Soit la paix avec Paix d’abord, soit la guerre avec les autres partis.", "Tract de Paix d’abord", "dilemme", "Les autres partis ne veulent pas la guerre. Le faux dilemme caricature les adversaires."]
         ]
       },
@@ -191,12 +191,12 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["Selon des stratèges, seule une flotte armée pourrait débloquer les ports.", "Frankia Soir, « des stratèges »", "autorite", "Un accord diplomatique est en négociation. Le journal pousse vers une solution qui rapporterait à Arméo."],
-          ["Famine en vue : il faut réarmer avant que tout manque !", "Une de Frankia Soir", "urgence emotion", "Frankia produit du blé et n’est pas menacée de famine. La peur sert le réarmement."],
+          ["Avec le blé bloqué, Frankia pourrait connaître des pénuries alimentaires dès cet hiver.","Une de Frankia Soir","emotion urgence","Frankia produit plus de blé qu’elle n’en consomme. La peur sert le réarmement."],
           ["Tous les experts s’accordent : la diplomatie a échoué.", "Frankia Soir", "consensus", "Les négociations continuent au Conseil des Nations. Le faux consensus sert la solution militaire."]
         ],
         reseaux: [
           ["La baguette coûterait 5 € la semaine prochaine, selon un boulanger.", "@TémoinDuFront", "autorite emotion", "La hausse moyenne est de 6 centimes. Le chiffre absurde fait réagir."],
-          ["Videz les supermarchés avant la pénurie ! Partagez !", "@TémoinDuFront", "urgence", "Aucune pénurie n’existe. L’appel crée la ruée qu’il annonce."],
+          ["Plusieurs supermarchés limiteraient déjà la vente de farine à deux paquets par client.","@TémoinDuFront","consensus urgence","Aucune limite de ce type n’existe. La rumeur crée la ruée qu’elle annonce."],
           ["Tout le monde fait déjà son pain avec de la farine de criquets.", "@TémoinDuFront", "consensus", "C’est inventé. L’info absurde fait le buzz."]
         ],
         entreprises: [
@@ -206,7 +206,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         association: [
           ["Selon nos experts, la famine tuerait déjà des millions de personnes à cause du blé bloqué.", "Solidarité Varnie, « selon nos experts »", "autorite emotion", "L’Organisation pour l’alimentation parle de hausse des prix, pas de millions de morts. Les experts ne sont pas nommés."],
-          ["Donnez avant la fin de la semaine, sinon notre convoi de blé ne partira jamais !", "Appel aux dons de Solidarité Varnie", "urgence", "Aucun convoi de l’association n’est prévu, et les ports sont bloqués. L’urgence sert la collecte."],
+          ["Notre convoi de blé pour la Varnie est prêt, mais il ne partira pas si nous n’atteignons pas 50 000 € cette semaine.","Appel aux dons de Solidarité Varnie","urgence","Aucun convoi de l’association n’est prévu, et les ports sont bloqués. L’urgence sert la collecte."],
           ["Soit vous nous aidez, soit vous laissez mourir la Varnie.", "Publicité de Solidarité Varnie", "dilemme emotion", "Beaucoup d’acteurs aident la Varnie. Le faux dilemme culpabilise pour faire donner."]
         ],
         etranger: [
@@ -216,7 +216,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         politique: [
           ["Selon une étude, l’aide à la Varnie aurait fait monter le prix du pain.", "Romain Sallès", "autorite", "C’est le blocus des ports qui fait monter le blé. Lier les deux sert le parti."],
-          ["Il faut arrêter de soutenir la Varnie avant que les Frankiens aient faim !", "Discours de Romain Sallès", "urgence emotion", "Les Frankiens ne sont pas menacés de faim. La peur sert sa campagne."],
+          ["La hausse du pain viendrait surtout de l’argent envoyé à la Varnie.","Discours de Romain Sallès","polarisation","C’est le blocus des ports par Kord qui fait monter le blé. Désigner l’aide comme coupable sert le parti."],
           ["Tous les boulangers soutiennent Paix d’abord.", "Page de Paix d’abord", "consensus", "La fédération des boulangers n’a soutenu aucun parti. Le faux consensus gonfle son poids."]
         ]
       },
@@ -243,22 +243,22 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["Selon des généraux, le cessez-le-feu ne tiendra pas un mois.", "Frankia Soir, « des généraux »", "autorite", "Personne ne peut le savoir, et les généraux ne sont pas nommés. Le journal entretient la demande d’armes."],
-          ["Il faut réarmer plus que jamais, avant que Kord frappe de nouveau !", "Éditorial de Frankia Soir", "urgence", "Le cessez-le-feu vient d’être signé. L’urgence sert les ventes d’Arméo."],
+          ["Selon des généraux, Kord profiterait du cessez-le-feu pour préparer une nouvelle offensive.","Éditorial de Frankia Soir","autorite urgence","Le cessez-le-feu tient selon le Conseil des Nations, et les généraux ne sont pas nommés. La peur sert les ventes d’Arméo."],
           ["Tout le monde sait que la paix est impossible avec Kord.", "Frankia Soir", "consensus", "Des négociations de paix ont commencé. Le faux consensus sert le réarmement."]
         ],
         reseaux: [
           ["Une vidéo prouverait que le cessez-le-feu est déjà rompu.", "@TémoinDuFront", "autorite emotion", "La vidéo date de trois mois. Une image sortie de son contexte fait le buzz."],
-          ["La guerre reprend cette nuit, restez connectés !", "@TémoinDuFront", "urgence", "Rien ne l’indique. L’urgence garde les abonnés."],
+          ["Des tirs auraient repris cette nuit le long de la ligne de cessez-le-feu.","@TémoinDuFront","urgence","Le Conseil des Nations confirme que le cessez-le-feu tient. La rumeur garde les abonnés connectés."],
           ["Tous les soldats de Kord ont déserté en même temps.", "@TémoinDuFront", "consensus", "C’est inventé. L’info spectaculaire fait partager."]
         ],
         entreprises: [
           ["Le prix du blé ne baissera pas avant des années, selon nos analystes.", "Communiqué d’Agrinord", "autorite", "Le prix a déjà baissé de 20 %. Les analystes de l’entreprise ne sont pas neutres."],
-          ["Sans Agrinord, le couloir du blé n’aurait jamais ouvert.", "Publicité d’Agrinord", "emotion", "Le couloir a été négocié par le Conseil des Nations. L’entreprise s’attribue un rôle."],
+          ["Le couloir du blé a pu ouvrir grâce aux négociations menées par Agrinord avec les deux camps.","Publicité d’Agrinord","autorite","Le couloir a été négocié par le Conseil des Nations. L’entreprise s’attribue un rôle."],
           ["Tous les clients préfèrent garder les prix actuels par sécurité.", "Communiqué d’Agrinord", "consensus", "Personne ne veut payer plus cher. Le faux consensus justifie des prix hauts."]
         ],
         association: [
           ["Selon nos équipes, le cessez-le-feu serait déjà rompu partout.", "Solidarité Varnie, « selon nos équipes »", "autorite", "Le Conseil des Nations confirme que le cessez-le-feu tient. L’association entretient l’urgence pour garder les dons."],
-          ["La paix ne change rien : sans vos dons, les réfugiés ne rentreront jamais chez eux !", "Appel aux dons de Solidarité Varnie", "emotion urgence", "Une partie des réfugiés commence déjà à rentrer. L’émotion sert à prolonger la collecte."],
+          ["Malgré le cessez-le-feu, aucun réfugié ne pourrait rentrer chez lui avant des années.","Appel aux dons de Solidarité Varnie","emotion","Une partie des réfugiés commence déjà à rentrer. L’émotion sert à prolonger la collecte."],
           ["Tous les réfugiés remercient notre association, et elle seule.", "Communiqué de Solidarité Varnie", "consensus", "De nombreux acteurs ont aidé, État compris. L’association s’attribue tout le mérite pour attirer des dons."]
         ],
         etranger: [
@@ -268,7 +268,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         politique: [
           ["Selon nos informations, la paix a été obtenue malgré Frankia, pas grâce à elle.", "Romain Sallès", "autorite", "L’aide défensive a fait partie du rapport de forces. L’affirmation sert le parti."],
-          ["Il faut retirer toute aide maintenant, la guerre est finie !", "Discours de Romain Sallès", "urgence", "Un cessez-le-feu n’est pas la paix, et la reconstruction commence. L’urgence sert sa campagne."],
+          ["La guerre est finie : continuer d’aider la Varnie, c’est jeter l’argent des Frankiens.","Discours de Romain Sallès","dilemme","Un cessez-le-feu n’est pas la paix, et la reconstruction commence. Le faux dilemme sert sa campagne."],
           ["Tout le monde reconnaît que Paix d’abord avait raison.", "Page de Paix d’abord", "consensus", "Rien ne le montre. Le faux consensus réécrit l’histoire."]
         ]
       },

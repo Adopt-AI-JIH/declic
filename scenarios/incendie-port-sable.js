@@ -35,12 +35,12 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["Selon un pompier, l’entrepôt contiendrait des produits chimiques militaires.", "TV Littoral, « selon un pompier »", "autorite", "La liste des stocks, transmise à la préfecture, ne contient rien de tel, et le pompier n’est pas nommé. Le direct spectaculaire fait de l’audience."],
-          ["Restez avec nous : l’explosion peut arriver d’une minute à l’autre !", "Bandeau de TV Littoral", "urgence emotion", "Les pompiers ne signalent aucun risque d’explosion. L’urgence garde les téléspectateurs devant l’écran."],
+          ["Selon un pompier, l’entrepôt contiendrait des produits qui pourraient exploser dans la nuit.","Bandeau de TV Littoral","autorite urgence","Les pompiers ne signalent aucun risque d’explosion, et le pompier n’est pas nommé. L’alerte garde les téléspectateurs devant l’écran."],
           ["Toute la ville a fui en pleine nuit.", "TV Littoral", "consensus", "Seuls deux quartiers sont confinés, et personne n’a été évacué. Le faux consensus dramatise."]
         ],
         reseaux: [
           ["Un ami pompier dit que l’air est mortel dans toute la ville.", "Publication de @AlertePortSablé", "autorite emotion", "Les premières mesures ne montrent pas de seuil dangereux hors de la zone proche. Le témoin anonyme fait peur."],
-          ["Fuyez Port-Sablé MAINTENANT, partagez à tous vos contacts !", "Publication de @AlertePortSablé", "urgence", "La consigne officielle est de rester chez soi, pas de fuir. Partir sur les routes dans la fumée serait plus dangereux."],
+          ["Des habitants quittent déjà Port-Sablé en voiture, la préfecture n’aurait pas encore osé le conseiller.","Publication de @AlertePortSablé","consensus urgence","La consigne officielle est de rester chez soi. Partir sur les routes dans la fumée est plus dangereux."],
           ["Tout le monde sait que l’entrepôt a été incendié volontairement.", "Publication de @AlertePortSablé", "consensus", "La cause n’est pas encore connue. « Tout le monde sait » remplace la preuve."]
         ],
         entreprises: [
@@ -50,12 +50,12 @@ window.DECLIC_SCENARIOS.push({
         ],
         association: [
           ["Selon un médecin, la fumée provoquera des cancers chez tous les habitants.", "Air Pur Port-Sablé, « selon un médecin »", "autorite emotion", "Aucune donnée ne permet de le dire, et le médecin n’est pas nommé. L’association dramatise pour faire fermer la zone industrielle."],
-          ["Il faut fermer toutes les usines de la zone dès demain !", "Appel d’Air Pur Port-Sablé", "urgence", "Un incendie dans un entrepôt ne prouve rien sur les autres entreprises. L’urgence sert la cause de l’association."],
+          ["Ce serait le troisième incendie dans cette zone industrielle en cinq ans.","Appel d’Air Pur Port-Sablé","emotion","Aucun autre incendie n’est recensé dans la zone. Le chiffre inventé sert à réclamer sa fermeture."],
           ["Tous les riverains exigent le départ de la zone industrielle.", "Communiqué d’Air Pur Port-Sablé", "consensus", "Beaucoup de riverains travaillent dans la zone. Le faux consensus sert la cause."]
         ],
         politique: [
           ["Selon nos informations, le préfet aurait été prévenu du danger il y a un an.", "Équipe de Gilles Morvan, « selon nos informations »", "autorite", "Aucun document n’est montré. L’accusation sert le député d’opposition."],
-          ["Le gouvernement laisse brûler nos villes : il faut réagir cette nuit !", "Message de Gilles Morvan", "urgence polarisation", "Les secours sont mobilisés en masse. L’urgence sert la communication du député."],
+          ["Les pompiers auraient mis plus d’une heure à arriver, faute de moyens.","Message de Gilles Morvan","polarisation","Les secours sont arrivés en quelques minutes et sont mobilisés en masse. L’accusation sert le député."],
           ["Soit le préfet démissionne, soit les habitants ne seront jamais protégés.", "Message de Gilles Morvan", "dilemme", "La protection des habitants dépend de règles et de contrôles, pas d’une démission. Le faux dilemme simplifie."]
         ],
         etranger: [
@@ -87,12 +87,12 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["Selon nos informations, les mesures auraient été truquées par la préfecture.", "TV Littoral, « selon nos informations »", "autorite", "Les mesures sont faites par un organisme indépendant et publiées. Le soupçon sans preuve fait de l’audience."],
-          ["La suie toxique va empoisonner nos enfants pendant des années !", "Bandeau de TV Littoral", "emotion", "Les analyses sont en cours, et la précaution sur les potagers dure deux semaines. Le bandeau dramatise."],
+          ["Selon un médecin, la suie de l’incendie pourrait rester toxique dans les jardins pendant des années.","Bandeau de TV Littoral","autorite emotion","Les analyses sont en cours, et la précaution sur les potagers dure deux semaines. Le médecin n’est pas nommé."],
           ["Soit on ferme les écoles jusqu’à l’été, soit les enfants seront contaminés.", "Débat sur TV Littoral", "dilemme", "Le nettoyage des cours et les analyses sont une autre option, celle qui a été choisie. Le faux dilemme dramatise."]
         ],
         reseaux: [
           ["Mon voisin chimiste dit que la suie contient de l’amiante.", "Publication de @AlertePortSablé", "autorite", "Les analyses n’ont rien trouvé de tel, et le voisin n’est pas nommé. La rumeur fait peur."],
-          ["Jetez tous les légumes de votre jardin ET de votre frigo, vite !", "Publication de @AlertePortSablé", "urgence", "La consigne concerne seulement les légumes du potager, par précaution. L’exagération fait partager."],
+          ["La préfecture recommanderait de jeter aussi les légumes achetés au marché cette semaine.","Publication de @AlertePortSablé","urgence","La consigne concerne seulement les légumes des potagers proches. L’exagération fait partager."],
           ["Tout le monde a mal à la gorge depuis hier.", "Publication de @AlertePortSablé", "consensus", "Les médecins n’ont pas constaté de hausse importante des consultations. Le faux consensus inquiète."]
         ],
         entreprises: [
@@ -102,7 +102,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         association: [
           ["Selon nos analyses, la suie contiendrait des métaux lourds à des niveaux énormes.", "Air Pur Port-Sablé, « selon nos analyses »", "autorite", "Les analyses de l’association ne sont pas publiées, et les premiers résultats officiels sont rassurants. Le chiffre sert la cause."],
-          ["Nos enfants respirent du poison depuis vingt ans à cause de cette zone !", "Tract d’Air Pur Port-Sablé", "emotion", "L’incendie est un accident ; les mesures habituelles de l’air de la ville sont bonnes. L’émotion sert la cause."],
+          ["Les cancers seraient deux fois plus nombreux à Port-Sablé qu’ailleurs à cause de la zone industrielle.","Tract d’Air Pur Port-Sablé","autorite emotion","Aucune donnée de santé ne le montre, et les mesures habituelles de l’air sont bonnes. Le chiffre sert la cause."],
           ["Soit on ferme la zone industrielle, soit le prochain incendie fera des morts.", "Pétition d’Air Pur Port-Sablé", "dilemme", "Des contrôles et des règles plus strictes sont d’autres options. Le faux dilemme sert la cause."]
         ],
         politique: [
@@ -139,12 +139,12 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["Selon nos sources, Logimax aurait volontairement coupé les extincteurs pour économiser.", "TV Littoral, « selon nos sources »", "autorite", "L’enquête dit que les extincteurs étaient en panne, pas coupés volontairement. Le scoop invérifiable fait de l’audience."],
-          ["Une bombe à retardement au cœur de la ville : l’enquête qui fait peur !", "Bandeau de TV Littoral", "emotion", "L’entrepôt est en zone industrielle, et l’enquête parle d’une négligence. Le bandeau dramatise."],
+          ["Une dizaine d’entrepôts de Port-Sablé auraient aussi des extincteurs en panne.","Bandeau de TV Littoral","emotion","L’enquête parle d’une négligence dans un seul entrepôt, et les contrôles de la zone commencent. Le chiffre fait peur."],
           ["Tous les entrepôts de la région sont des bombes à retardement.", "Débat sur TV Littoral", "consensus", "Aucun contrôle ne le montre. Le faux consensus généralise."]
         ],
         reseaux: [
           ["Le directeur de Logimax aurait été arrêté à l’aéroport.", "Publication de @AlertePortSablé", "emotion", "Le directeur a été entendu par les enquêteurs et n’a pas été arrêté. La rumeur fait réagir."],
-          ["Il y a un autre entrepôt identique à côté de chez vous, partagez pour alerter !", "Publication de @AlertePortSablé", "urgence", "Aucune information ne signale un autre risque. L’urgence fait partager."],
+          ["Un entrepôt identique à celui de Logimax se trouverait à côté du collège.","Publication de @AlertePortSablé","emotion urgence","Aucune information ne signale un tel entrepôt. La rumeur fait partager."],
           ["Tout le monde savait que les extincteurs ne marchaient pas.", "Publication de @AlertePortSablé", "consensus", "Seuls Logimax et son fournisseur le savaient. Le faux consensus déforme l’enquête."]
         ],
         entreprises: [
@@ -154,12 +154,12 @@ window.DECLIC_SCENARIOS.push({
         ],
         association: [
           ["Selon un ancien salarié, d’autres entrepôts de la zone n’auraient aucun extincteur.", "Air Pur Port-Sablé, « selon un ancien salarié »", "autorite", "Aucun contrôle ne le montre, et le témoin n’est pas nommé. L’association veut faire fermer la zone."],
-          ["Combien de temps avant le prochain incendie ? Fermez la zone maintenant !", "Pétition d’Air Pur Port-Sablé", "urgence emotion", "La préfecture a lancé des contrôles dans toute la zone. L’urgence sert la cause."],
+          ["Les contrôles de sécurité de la zone n’auraient pas été faits depuis dix ans.","Pétition d’Air Pur Port-Sablé","emotion","La préfecture a lancé des contrôles dans toute la zone, et l’inspection les fait régulièrement. L’accusation sert la cause."],
           ["Tous les entrepreneurs de la zone sont des irresponsables.", "Message d’Air Pur Port-Sablé", "polarisation", "L’enquête vise une entreprise, pas toutes. La généralisation divise."]
         ],
         politique: [
           ["Selon nos informations, le ministère aurait supprimé les contrôles d’entrepôts l’an dernier.", "Équipe de Gilles Morvan", "autorite", "Les contrôles existent toujours ; ils sont faits par l’inspection. L’accusation est fausse."],
-          ["Il faut une loi d’urgence avant la fin de la semaine !", "Discours de Gilles Morvan", "urgence", "Une loi demande un débat. L’urgence sert la communication du député."],
+          ["Le gouvernement aurait supprimé les inspections des entrepôts l’an dernier.","Discours de Gilles Morvan","polarisation","Les contrôles existent toujours ; ils sont faits par l’inspection. L’accusation sert le député."],
           ["Soit on vote ma loi, soit on accepte que nos villes brûlent.", "Message de Gilles Morvan", "dilemme", "D’autres mesures existent, comme renforcer les contrôles. Le faux dilemme sert le député."]
         ],
         etranger: [
@@ -191,12 +191,12 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["Selon un biologiste, tout le golfe serait contaminé pour des années.", "TV Littoral, « selon un biologiste »", "autorite", "Les analyses montrent une pollution limitée au bassin du port. Le biologiste n’est pas nommé."],
-          ["Marée noire à Port-Sablé : des images terribles !", "Bandeau de TV Littoral", "emotion", "Il n’y a pas de marée noire : la pollution est limitée et surveillée. Le bandeau dramatise."],
+          ["La pollution du port aurait atteint les plages voisines.","Bandeau de TV Littoral","emotion","La pollution est limitée au bassin du port et surveillée. Le bandeau dramatise."],
           ["Plus personne n’achète de poisson de Port-Sablé.", "TV Littoral", "consensus", "Les ventes ont baissé, mais la pêche hors du bassin continue. Le faux consensus nuit aux pêcheurs."]
         ],
         reseaux: [
           ["Un pêcheur dit avoir vu des poissons à deux têtes dans le port.", "Publication de @AlertePortSablé", "autorite emotion", "Aucun cas de ce type n’a été signalé. Le témoignage anonyme fait le buzz."],
-          ["Ne vous baignez plus nulle part sur la côte cet été, partagez !", "Publication de @AlertePortSablé", "urgence", "La restriction concerne le bassin du port, pas les plages. L’exagération fait partager."],
+          ["La baignade serait interdite sur toute la côte cet été.","Publication de @AlertePortSablé","urgence","La restriction concerne le bassin du port, pas les plages. L’exagération fait partager."],
           ["Tout le monde a vu l’eau du port devenir noire.", "Publication de @AlertePortSablé", "consensus", "Les photos montrent l’eau habituelle du port. « Tout le monde a vu » remplace la preuve."]
         ],
         entreprises: [
@@ -206,12 +206,12 @@ window.DECLIC_SCENARIOS.push({
         ],
         association: [
           ["Selon nos analyses, le port serait cent fois plus pollué que ce que dit la préfecture.", "Air Pur Port-Sablé, « selon nos analyses »", "autorite", "Les analyses de l’association ne sont pas publiées, ni leur méthode. Le chiffre sert la cause."],
-          ["Les pêcheurs vont tous perdre leur métier à cause de la zone industrielle !", "Tract d’Air Pur Port-Sablé", "emotion", "La pêche reprend dans un mois, et les pêcheurs sont indemnisés. L’émotion sert la cause."],
+          ["Les pêcheurs ne seraient pas indemnisés pour la suspension de la pêche.","Tract d’Air Pur Port-Sablé","emotion","Les pêcheurs sont indemnisés, et la pêche reprend dans un mois. L’émotion sert la cause."],
           ["Soit la zone industrielle part, soit la mer mourra.", "Banderole d’Air Pur Port-Sablé", "dilemme", "Mieux traiter les eaux d’incendie est une autre option. Le faux dilemme sert la cause."]
         ],
         politique: [
           ["Selon nos sources, la préfecture aurait laissé couler les eaux polluées exprès.", "Équipe de Gilles Morvan", "autorite", "L’eau a coulé pendant l’extinction du feu, ce qui était la priorité. L’accusation est fausse."],
-          ["Le gouvernement abandonne nos pêcheurs : réagissons maintenant !", "Message de Gilles Morvan", "urgence polarisation", "Les pêcheurs sont indemnisés. Le message sert le député."],
+          ["Selon le député, la préfecture aurait laissé couler les eaux polluées pour gagner du temps.","Message de Gilles Morvan","polarisation","L’eau a coulé pendant l’extinction du feu, qui était la priorité. L’accusation sert le député."],
           ["Tous les pêcheurs soutiennent Gilles Morvan.", "Page de Gilles Morvan", "consensus", "Le comité des pêches ne soutient aucun élu. Le faux consensus sert le député."]
         ],
         etranger: [
@@ -243,12 +243,12 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["Selon nos informations, Logimax aurait obtenu son permis grâce à des pressions.", "TV Littoral, « selon nos informations »", "autorite", "Aucune preuve n’est apportée. Le scoop invérifiable fait de l’audience."],
-          ["Port-Sablé vit dans la peur : notre enquête choc ce soir !", "Bandeau de TV Littoral", "emotion", "La vie a repris normalement et les contrôles sont faits. Le bandeau dramatise."],
+          ["Selon un sondage, la moitié des habitants envisagerait de quitter Port-Sablé.","Bandeau de TV Littoral","consensus emotion","Aucun institut n’a publié ce sondage, et la vie a repris normalement. Le chiffre fait de l’audience."],
           ["Tous les habitants veulent déménager.", "TV Littoral", "consensus", "Rien ne le montre. Le faux consensus dramatise."]
         ],
         reseaux: [
           ["Le nouvel entrepôt stockerait deux fois plus de batteries qu’avant.", "Publication de @AlertePortSablé", "autorite", "Les nouvelles règles réduisent au contraire les stocks. La rumeur fait réagir."],
-          ["Le nouvel entrepôt ouvre demain, mobilisez-vous ce soir !", "Publication de @AlertePortSablé", "urgence", "La reconstruction prendra plus d’un an. L’urgence fait partager."],
+          ["Logimax rouvrirait son entrepôt le mois prochain, sans nouveaux contrôles.","Publication de @AlertePortSablé","urgence","La reconstruction prendra plus d’un an, sous les nouvelles règles. La rumeur fait partager."],
           ["Tout le monde sait qu’un autre incendie va arriver.", "Publication de @AlertePortSablé", "consensus", "Personne ne peut le savoir, et les contrôles ont été renforcés. Le faux consensus inquiète."]
         ],
         entreprises: [
@@ -258,12 +258,12 @@ window.DECLIC_SCENARIOS.push({
         ],
         association: [
           ["Selon nos relevés, la zone des Sables resterait la plus dangereuse du pays.", "Air Pur Port-Sablé, « selon nos relevés »", "autorite", "Les contrôles officiels n’ont fermé aucun entrepôt. Les relevés ne sont pas publiés."],
-          ["Tant que la zone existe, nos enfants sont en danger !", "Tract d’Air Pur Port-Sablé", "emotion", "Des règles et des contrôles ont été renforcés. L’émotion sert la cause."],
+          ["Les nouvelles règles ne s’appliqueraient qu’aux entrepôts construits après 2030.","Tract d’Air Pur Port-Sablé","emotion","Les règles s’appliquent aux entrepôts existants, avec des contrôles renforcés. L’info fausse sert la cause."],
           ["Tous les habitants rejoignent notre comité.", "Communiqué d’Air Pur Port-Sablé", "consensus", "Le comité officiel compte des habitants de tous avis. Le faux consensus sert l’association."]
         ],
         politique: [
           ["Selon un rapport, les contrôles de la préfecture seraient bidon.", "Gilles Morvan, « selon un rapport »", "autorite", "Le rapport n’est pas cité, et les résultats des contrôles sont publics."],
-          ["Le gouvernement a oublié Port-Sablé : votez pour le changement !", "Tract de Gilles Morvan", "polarisation", "Des mesures ont été prises et suivies. Le message sert le député."],
+          ["Port-Sablé n’aurait reçu aucune aide de l’État depuis l’incendie.","Tract de Gilles Morvan","polarisation","Des aides et des mesures ont été prises et suivies. Le message sert le député."],
           ["Soit on vote Morvan, soit le prochain incendie arrivera.", "Affiche de Gilles Morvan", "dilemme", "La sécurité dépend des contrôles, pas d’un vote. Le faux dilemme simplifie."]
         ],
         etranger: [

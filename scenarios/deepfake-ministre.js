@@ -35,12 +35,12 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["Selon un banquier, la vidéo serait authentique et le blocage déjà programmé.", "Le Réveil, « un banquier »", "autorite", "Le banquier n’est pas nommé et aucune banque ne confirme. Le scoop fait des clics."],
-          ["Retirez votre argent avant midi : tout ce qu’on sait en direct !", "Titre du Réveil", "urgence", "Rien n’est vérifié. Le titre pousse à la panique, et à cliquer."],
+          ["Selon nos informations, plusieurs banques auraient déjà limité les retraits ce matin.","Titre du Réveil","autorite urgence","Aucune banque ne confirme, et la banque centrale dit que les banques sont solides. Le scoop non vérifié pousse à la panique, et à cliquer."],
           ["Tout le pays se rue sur les distributeurs.", "Le Réveil", "consensus emotion", "Des files se forment dans certaines villes, pas partout. L’exagération entretient la panique."]
         ],
         reseaux: [
           ["Mon analyse le prouve : la vidéo est 100 % réelle.", "Vidéo de @NeoTech", "autorite", "Il ne montre aucune analyse vérifiable. Se tromper vite attire quand même des vues."],
-          ["Inscrivez-vous à ma formation avant ce soir pour ne plus jamais vous faire avoir !", "Vidéo de @NeoTech", "urgence", "La formation n’aide pas à comprendre cette vidéo maintenant. L’urgence vend la formation."],
+          ["Je l’ai analysée image par image : cette vidéo du ministre est authentique.","Vidéo de @NeoTech","autorite","Aucune analyse vérifiable n’est montrée, et la vidéo est un faux fabriqué par IA. Se poser en expert sert à vendre sa formation."],
           ["Tous les experts tech me demandent conseil sur cette vidéo.", "Vidéo de @NeoTech", "consensus", "Rien ne le montre. Se mettre en avant sert à vendre."]
         ],
         entreprises: [
@@ -50,7 +50,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         association: [
           ["Selon un expert, aucune vidéo truquée ne peut tromper plus de quelques minutes.", "Liberté Numérique, « selon un expert »", "autorite", "La vidéo a été vue 2 millions de fois avant d’être démentie. L’association minimise le danger pour éviter une loi."],
-          ["Attention : le gouvernement va profiter de cette vidéo pour couper Internet cette semaine !", "Message de Liberté Numérique", "urgence emotion", "Aucune mesure de ce type n’est prévue. La peur sert à mobiliser contre une future loi."],
+          ["Le gouvernement préparerait un décret pour couper certains réseaux sociaux en cas de nouvelle vidéo.","Message de Liberté Numérique","emotion","Aucune mesure de ce type n’est prévue. La peur sert à mobiliser contre une future loi."],
           ["Tout le monde sait que les deepfakes ne trompent personne.", "Communiqué de Liberté Numérique", "consensus", "Des files se sont formées devant les distributeurs à cause de la vidéo. Le faux consensus minimise le problème."]
         ],
         etranger: [
@@ -60,7 +60,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         politique: [
           ["Selon nos informations, le gouvernement préparait bien une mesure de ce type.", "Claire Vasseur, « selon nos informations »", "autorite", "Aucune mesure n’est prévue. L’ambiguïté sert à attaquer le ministre."],
-          ["Le ministre doit démissionner dans l’heure !", "Message de Claire Vasseur", "urgence", "On ne sait même pas encore si la vidéo est vraie. L’urgence sert l’opposition."],
+          ["D’après un proche du ministère, l’annonce de la vidéo était bien à l’étude.","Message de Claire Vasseur","autorite","Aucune mesure de blocage n’existe ni n’est prévue. L’insinuation sert l’opposition."],
           ["Tous les Frankiens ont perdu confiance dans ce gouvernement.", "Message de Claire Vasseur", "consensus", "Aucun sondage ne le montre. Le faux consensus sert l’opposition."]
         ]
       },
@@ -87,12 +87,12 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["Selon un expert, c’est le démenti qui serait un deepfake.", "Le Réveil, « un expert »", "autorite", "Le ministre a parlé en direct devant des dizaines de journalistes. L’hypothèse choc fait des clics."],
-          ["Vrai ou faux ? Le mystère s’épaissit, suivez notre direct !", "Titre du Réveil", "urgence", "Le faux est démontré. Entretenir le doute fait cliquer."],
+          ["Des spécialistes s’interrogent : le démenti du ministre serait lui-même généré par IA.","Titre du Réveil","autorite","Le ministre a parlé en direct devant des dizaines de journalistes. Entretenir le doute fait cliquer."],
           ["Personne ne croit le démenti du ministre.", "Le Réveil", "consensus", "Les retraits sont revenus à la normale, signe que beaucoup l’ont cru. Le faux consensus fait des clics."]
         ],
         reseaux: [
           ["J’avais repéré le faux dès la première seconde, comme mes élèves.", "Vidéo de @NeoTech", "autorite", "Il affirmait le matin que la vidéo était réelle. Il réécrit l’histoire pour vendre sa formation."],
-          ["Dernières places pour ma formation à prix réduit, avant le prochain deepfake !", "Vidéo de @NeoTech", "urgence", "Aucune limite réelle de places. L’urgence fait vendre."],
+          ["Selon mes sources, un deuxième deepfake d’un autre ministre sortira cette semaine.","Vidéo de @NeoTech","urgence autorite","Aucune source n’est donnée, et rien ne l’annonce. L’urgence sert à vendre sa formation."],
           ["Tout le monde s’inscrit à ma formation après cette affaire.", "Vidéo de @NeoTech", "consensus", "Aucun chiffre ne le montre. Le faux consensus pousse à acheter."]
         ],
         entreprises: [
@@ -112,7 +112,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         politique: [
           ["Selon nos sources, le ministère aurait réagi trois heures trop tard volontairement.", "Claire Vasseur, « nos sources »", "autorite", "Le ministre était en avion. L’accusation sans preuve sert l’opposition."],
-          ["Le gouvernement est incapable de nous protéger : il faut des élections tout de suite !", "Discours de Claire Vasseur", "urgence", "Un deepfake ne justifie pas des élections anticipées. L’urgence sert l’opposition."],
+          ["Selon un sondage, deux Frankiens sur trois ne croient pas au démenti du ministre.","Discours de Claire Vasseur","consensus","Aucun institut n’a publié ce sondage. Le faux consensus sert l’opposition."],
           ["Soit le ministre démissionne, soit le pays restera sans défense.", "Message de Claire Vasseur", "dilemme", "La défense contre les deepfakes ne dépend pas d’un seul ministre. Le faux dilemme vise sa démission."]
         ]
       },
@@ -139,12 +139,12 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["Selon nos informations, d’autres deepfakes du gouvernement seraient prêts à sortir.", "Le Réveil, « nos informations »", "autorite", "Aucune preuve n’est apportée. La menace fait des clics."],
-          ["Votre visage pourrait être volé dès ce soir : comment vous protéger, à lire d’urgence !", "Titre du Réveil", "urgence emotion", "Le risque existe mais ne tombe pas « ce soir ». L’urgence fait cliquer."],
+          ["Une simple photo de profil suffirait désormais à fabriquer un deepfake de n’importe qui en une minute.","Titre du Réveil","emotion","Le risque existe, mais il faut en général bien plus d’images et de temps. L’exagération fait cliquer."],
           ["Tout le monde a désormais peur de publier des photos.", "Le Réveil", "consensus", "Rien ne le montre. Le faux consensus nourrit l’angoisse."]
         ],
         reseaux: [
           ["Selon mes sources, l’ANCF utiliserait elle-même Synthia.", "Vidéo de @NeoTech", "autorite", "Aucune preuve. L’info inventée fait réagir et vendre."],
-          ["Il ne reste que 24 h pour protéger vos photos : ma méthode en lien !", "Vidéo de @NeoTech", "urgence", "Aucune échéance de 24 h n’existe. L’urgence vend sa méthode."],
+          ["Les pirates auraient aussi volé les photos de milliers de comptes de Frankia.","Vidéo de @NeoTech","emotion urgence","L’ANCF n’a signalé aucun vol de ce type. La peur vend sa méthode de protection."],
           ["Tous les jeunes savent repérer un deepfake, sauf les vieux.", "Vidéo de @NeoTech", "polarisation consensus", "Tout le monde peut se faire avoir, à tout âge. Opposer jeunes et vieux divise."]
         ],
         entreprises: [
@@ -154,7 +154,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         association: [
           ["Selon nos experts, l’enquête de l’ANCF serait truquée pour justifier une loi.", "Liberté Numérique, « selon nos experts »", "autorite", "L’ANCF a publié ses preuves techniques. Les experts de l’association ne sont pas nommés."],
-          ["Une loi arrive : demain, vos photos de vacances seront interdites !", "Vidéo de Liberté Numérique", "emotion urgence", "Aucune loi n’interdit les photos de vacances. L’exagération sert à mobiliser contre la loi."],
+          ["La future loi obligerait chacun à faire vérifier ses photos avant de les publier.","Vidéo de Liberté Numérique","emotion","Aucun projet ne prévoit cela : le texte vise les contenus trompeurs créés par IA. L’exagération sert à mobiliser."],
           ["Tous les informaticiens refusent qu’on touche aux outils d’IA.", "Communiqué de Liberté Numérique", "consensus", "Beaucoup d’informaticiens soutiennent la marque invisible. Le faux consensus sert la cause."]
         ],
         etranger: [
@@ -164,7 +164,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         politique: [
           ["Selon nos sources, le ministre connaissait Synthia et l’aurait protégée.", "Claire Vasseur, « nos sources »", "autorite", "Aucune preuve n’est apportée. L’accusation vise le ministre."],
-          ["Il faut interdire toutes les IA cette semaine !", "Discours de Claire Vasseur", "urgence", "Interdire toutes les IA serait disproportionné. L’urgence sert l’opposition."],
+          ["L’ANCF aurait été prévenue d’une attaque une semaine avant la vidéo.","Discours de Claire Vasseur","polarisation","Rien ne le montre, et l’ANCF a remonté la piste en deux semaines. L’accusation sert l’opposition."],
           ["Tous les Frankiens réclament la démission du gouvernement.", "Message de Claire Vasseur", "consensus", "Aucun sondage ne le montre. Le faux consensus sert l’opposition."]
         ]
       },
@@ -191,12 +191,12 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["Selon un juriste, la loi interdirait toutes les parodies.", "Le Réveil, « un juriste »", "autorite", "Le texte autorise les parodies signalées. Le titre trompeur fait des clics."],
-          ["Votez contre avant qu’on vous interdise de rire ! Signez vite !", "Titre du Réveil", "urgence emotion", "L’humour reste autorisé. L’urgence fait cliquer."],
+          ["La loi obligerait les humoristes à faire valider leurs vidéos par l’État.","Titre du Réveil","emotion","Le texte autorise les parodies, à condition de les signaler. Le titre trompeur fait des clics."],
           ["Tout le monde trouve cette loi liberticide.", "Le Réveil", "consensus", "Les sondages montrent une majorité favorable. Le faux consensus est démenti."]
         ],
         reseaux: [
           ["Selon un député, la loi obligerait chacun à acheter un détecteur de deepfakes.", "Vidéo de @NeoTech", "autorite", "Aucun article ne prévoit cela. L’info fausse prépare la vente de sa formation."],
-          ["Formez-vous avant que la loi rende tout plus compliqué !", "Vidéo de @NeoTech", "urgence", "La loi simplifie au contraire le repérage. L’urgence fait vendre."],
+          ["Avec la loi, chaque vidéo publiée devra être accompagnée d’un certificat payant.","Vidéo de @NeoTech","urgence","La loi demande seulement d’étiqueter les contenus créés par IA, gratuitement. L’info fausse prépare la vente de sa formation."],
           ["Tous les créateurs vont quitter Frankia à cause de la loi.", "Vidéo de @NeoTech", "consensus", "Rien ne le montre. Le faux consensus fait réagir."]
         ],
         entreprises: [
@@ -206,7 +206,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         association: [
           ["Selon un juriste, la loi permettrait d’emprisonner les humoristes.", "Liberté Numérique, « selon un juriste »", "autorite", "Le texte autorise les parodies signalées. Le juriste n’est pas nommé."],
-          ["Si cette loi passe, plus personne n’osera rien publier !", "Appel de Liberté Numérique", "emotion", "La loi vise les deepfakes trompeurs, pas les publications ordinaires. La peur sert la cause."],
+          ["Selon des juristes, la loi permettrait de supprimer n’importe quelle vidéo jugée gênante.","Appel de Liberté Numérique","autorite emotion","La loi vise les deepfakes trompeurs, pas les publications ordinaires, et les juristes ne sont pas nommés. La peur sert la mobilisation."],
           ["Tous les pays libres ont refusé ce type de loi.", "Communiqué de Liberté Numérique", "consensus", "Europa prépare la même règle et d’autres pays l’appliquent déjà. Le faux consensus est démenti."]
         ],
         etranger: [
@@ -216,7 +216,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         politique: [
           ["Selon nos calculs, la loi arriverait trop tard pour le prochain deepfake.", "Claire Vasseur", "autorite", "Le calcul n’est pas publié. L’argument sert à critiquer le gouvernement."],
-          ["Il faut voter la loi cette nuit, sans débat !", "Discours de Claire Vasseur", "urgence", "Une loi sur les libertés mérite un débat. L’urgence sert l’opposition."],
+          ["Le gouvernement voudrait faire voter la loi en procédure accélérée pour éviter le débat.","Discours de Claire Vasseur","polarisation","Le texte suit la procédure normale, avec débat dans les deux chambres. L’accusation sert l’opposition."],
           ["L’opposition a écrit toute la loi, le gouvernement n’a rien fait.", "Message de Claire Vasseur", "consensus", "Le texte est porté par le gouvernement, avec des amendements de tous les groupes. L’opposition s’attribue le mérite."]
         ]
       },
@@ -243,12 +243,12 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["Selon un expert, la loi n’aurait servi à rien : le nouveau deepfake a trompé tout le monde.", "Le Réveil, « un expert »", "autorite", "Le deepfake a été repéré en vingt minutes. Le titre contredit les faits pour faire des clics."],
-          ["Nouveau deepfake : la panique revient, toutes les infos en direct !", "Titre du Réveil", "urgence emotion", "Aucune panique n’a eu lieu. L’urgence fait cliquer."],
+          ["Le nouveau deepfake aurait de nouveau provoqué des retraits massifs dans plusieurs villes.","Titre du Réveil","emotion","Le deepfake a été repéré en vingt minutes et aucune panique n’a eu lieu. Le titre contredit les faits pour faire de l’audience."],
           ["Tout le monde se moque des ateliers dans les écoles.", "Le Réveil", "consensus", "Les parents et les enseignants les jugent utiles, selon une enquête. Le faux consensus est démenti."]
         ],
         reseaux: [
           ["Selon mes tests, les ateliers des écoles ne marchent pas.", "Vidéo de @NeoTech", "autorite", "Ses « tests » ne sont pas publiés. Il dénigre la concurrence gratuite de sa formation payante."],
-          ["Ma formation complète, dernière chance avant hausse des prix !", "Vidéo de @NeoTech", "urgence", "L’urgence est inventée. Elle sert à vendre."],
+          ["Les outils gratuits de détection se trompent une fois sur deux, d’après mes tests.","Vidéo de @NeoTech","autorite","Ses tests ne sont pas publiés, et le deepfake a été repéré en vingt minutes. Il dénigre les outils gratuits pour vendre sa formation."],
           ["Tous les profs utilisent en secret ma méthode.", "Vidéo de @NeoTech", "consensus", "Les ateliers suivent un programme officiel. Le faux consensus gonfle son importance."]
         ],
         entreprises: [
@@ -268,7 +268,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         politique: [
           ["Selon nos sources, le ministre Marceau serait encore visé par une enquête.", "Claire Vasseur", "autorite", "Aucune enquête ne vise le ministre, il est la victime du deepfake. L’insinuation vise à le salir."],
-          ["Il faut une commission d’enquête immédiate sur le ministre !", "Discours de Claire Vasseur", "urgence", "Le ministre n’a rien fait de mal. L’urgence sert l’opposition."],
+          ["Le ministre aurait été au courant du premier deepfake avant sa diffusion.","Discours de Claire Vasseur","polarisation","Aucune enquête ne vise le ministre, il est la victime du deepfake. L’insinuation sert l’opposition."],
           ["Tous les Frankiens doutent encore du ministre.", "Message de Claire Vasseur", "consensus", "Aucun sondage ne le montre. Le faux consensus entretient le soupçon."]
         ]
       },

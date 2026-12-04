@@ -35,12 +35,12 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["Méridia serait au bord de la faillite et ne passerait pas l’été, selon des sources financières.", "La Voix de Sorvelle, « sources financières »", "autorite", "Les comptes publiés montrent une entreprise en difficulté, pas en faillite. Le journal appartient à Kalto, qui veut racheter l’usine à bas prix."],
-          ["Les machines de Méridia sont des antiquités : plus personne n’en voudra, il faut vendre vite.", "Éditorial de La Voix de Sorvelle", "urgence", "Les lignes ont été modernisées il y a quatre ans. Pousser à vendre vite fait baisser le prix pour Kalto."],
+          ["Selon un expert du secteur, les machines de Méridia seraient trop vieilles pour intéresser un repreneur.","Éditorial de La Voix de Sorvelle","autorite","Les lignes ont été modernisées il y a quatre ans, et l’expert n’est pas nommé. Le journal pousse à vendre vite et pas cher."],
           ["Tous les experts s’accordent : seule une reprise par Kalto peut sauver Sorvelle.", "La Voix de Sorvelle", "consensus dilemme", "Aucun expert n’est cité, et d’autres solutions existent. Le journal fait la promotion de son propre propriétaire."]
         ],
         reseaux: [
           ["La direction de Méridia aurait fêté l’annonce au restaurant le soir même.", "Story de @TotoSorvelle, « un serveur m’a dit »", "autorite emotion", "Aucune preuve, et le témoin est anonyme. La colère fait partager la vidéo."],
-          ["L’usine ferme DEMAIN, tout le monde dehors ! Partagez avant que ça soit supprimé !", "Vidéo de @TotoSorvelle", "urgence emotion", "Le plan prévoit 220 départs étalés sur un an, pas une fermeture. L’urgence fait des vues."],
+          ["L’usine fermerait complètement avant l’été, selon un salarié.","Vidéo de @TotoSorvelle","urgence emotion","Le plan prévoit 220 départs étalés sur un an, pas une fermeture. Le salarié n’est pas nommé."],
           ["Toute la ville va déménager : Sorvelle sera une ville fantôme dans six mois.", "Vidéo de @TotoSorvelle", "consensus emotion", "Rien ne le montre. Le scénario catastrophe attire l’attention et les abonnés."]
         ],
         entreprises: [
@@ -50,7 +50,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         association: [
           ["Selon un chimiste, les batteries Méridia polluent la nappe d’eau de toute la vallée.", "Les Amis de la Vallée, « selon un chimiste »", "autorite", "Le chimiste n’est pas nommé et les contrôles de l’eau sont bons. L’association profite du plan social pour pousser sa cause."],
-          ["Les enfants de Sorvelle respirent des métaux lourds chaque jour : il faut fermer l’usine maintenant !", "Tract des Amis de la Vallée", "emotion urgence", "Les mesures de l’air ne montrent pas de pollution de ce type. La peur pour les enfants sert à réclamer la fermeture."],
+          ["Des relevés montreraient des métaux lourds dans l’air près de l’école de Sorvelle.","Tract des Amis de la Vallée","autorite emotion","Les mesures de l’air ne montrent pas de pollution de ce type, et les relevés ne sont pas publiés. La peur pour les enfants sert la cause."],
           ["Tous les habitants de Sorvelle veulent que l’usine ferme.", "Pétition des Amis de la Vallée", "consensus", "La pétition compte quelques centaines de signatures, et beaucoup d’habitants vivent de l’usine. Le faux consensus sert la cause."]
         ],
         etranger: [
@@ -60,7 +60,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         politique: [
           ["Le député Delaunay a obtenu un rendez-vous d’urgence avec le ministre, selon son entourage.", "Entourage de Marc Delaunay", "autorite", "Le ministère n’a aucun rendez-vous prévu. Le député s’attribue une action pour paraître indispensable."],
-          ["Sans Delaunay, Sorvelle perdrait 600 emplois dès la semaine prochaine !", "Tract de Marc Delaunay", "urgence emotion", "Le plan prévoit 220 départs étalés sur un an. La peur sert l’image du député sauveur."],
+          ["Selon le député Delaunay, le plan social toucherait en réalité 400 postes.","Tract de Marc Delaunay","emotion","Le plan prévoit 220 départs. Le chiffre gonflé sert l’image du député sauveur."],
           ["Tous les maires de la région supplient Delaunay de prendre le dossier en main.", "Page de Marc Delaunay", "consensus", "Aucun maire ne s’est exprimé en ce sens. Le faux consensus gonfle son rôle."]
         ]
       },
@@ -92,7 +92,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         reseaux: [
           ["La police arriverait cette nuit pour déloger les grévistes.", "Story de @TotoSorvelle", "urgence", "La préfecture n’a prévu aucune intervention. La rumeur fait réagir et partager."],
-          ["Un gréviste s’est enchaîné à une machine depuis trois jours, sans manger !", "Vidéo de @TotoSorvelle", "emotion", "Personne n’est enchaîné, les grévistes se relaient. L’émotion fait des vues."],
+          ["Un gréviste serait enchaîné à une machine depuis trois jours.","Vidéo de @TotoSorvelle","emotion","Personne n’est enchaîné, les grévistes se relaient. L’histoire fait des vues."],
           ["Des stars du pays entier sont venues soutenir la grève cette nuit.", "Montage de @TotoSorvelle", "consensus autorite", "Aucune célébrité n’est venue. Le montage invente un soutien pour faire le buzz."]
         ],
         entreprises: [
@@ -112,7 +112,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         politique: [
           ["Le député Delaunay a dormi avec les grévistes devant l’usine.", "Page de Marc Delaunay", "emotion", "Il est passé une heure, photo à l’appui, puis est reparti. Le récit héroïque sert sa réélection."],
-          ["Si le gouvernement ne bouge pas cette semaine, ce sera trop tard pour Sorvelle !", "Discours de Marc Delaunay", "urgence", "Aucune échéance n’existe cette semaine. L’urgence le place au centre du jeu."],
+          ["Le gouvernement aurait jusqu’à vendredi pour sauver l’usine, selon Delaunay.","Discours de Marc Delaunay","urgence","Aucune échéance de ce type n’existe. L’urgence place le député au centre du jeu."],
           ["Tous les grévistes ont demandé que Delaunay négocie à leur place.", "Communiqué de Marc Delaunay", "consensus", "Les syndicats négocient eux-mêmes et n’ont rien demandé de tel. Le faux consensus gonfle son rôle."]
         ]
       },
@@ -144,7 +144,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         reseaux: [
           ["Le patron de Kalto aurait été vu en train de visiter l’usine en cachette, la nuit.", "Story de @TotoSorvelle", "emotion", "La visite a eu lieu en plein jour avec les syndicats. Le mystère inventé fait des vues."],
-          ["Méridia vendue à Gazovie ce soir ! C’est fini pour Sorvelle ! Partagez !", "Vidéo de @TotoSorvelle", "urgence emotion", "Aucune décision n’est prise et le gouvernement doit donner son avis. L’alerte fait partager."],
+          ["La vente à Gazovia Industrie serait déjà signée, selon un syndicaliste.","Vidéo de @TotoSorvelle","autorite urgence","Aucune décision n’est prise et le gouvernement doit donner son avis. Le syndicaliste n’est pas nommé."],
           ["Un milliardaire mystère va racheter l’usine et offrir une voiture à chaque salarié.", "Vidéo de @TotoSorvelle", "emotion", "Rien de tel n’existe. Une histoire extraordinaire attire les abonnés."]
         ],
         entreprises: [
@@ -154,7 +154,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         association: [
           ["Kalto aurait déjà été condamné pour pollution dans trois pays, selon un rapport.", "Les Amis de la Vallée, « selon un rapport »", "autorite", "Le rapport n’est pas cité et aucune condamnation n’est connue. L’accusation vise à faire capoter la reprise."],
-          ["Si un repreneur arrive, la vallée sera polluée pour cinquante ans !", "Tract des Amis de la Vallée", "emotion urgence", "Une reprise ne change pas les règles environnementales, contrôlées par l’État. La peur sert la cause de l’association."],
+          ["Gazovia Industrie aurait été condamnée pour pollution dans deux autres pays.","Tract des Amis de la Vallée","autorite emotion","Aucune condamnation n’est connue, et une reprise ne change pas les règles contrôlées par l’État. L’accusation sert la cause."],
           ["Tous les scientifiques disent que les usines de batteries sont des bombes chimiques.", "Vidéo des Amis de la Vallée", "consensus emotion", "Les usines de batteries sont encadrées et contrôlées. « Tous les scientifiques » est un faux consensus."]
         ],
         etranger: [
@@ -164,7 +164,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         politique: [
           ["Le député Delaunay a personnellement fait venir les deux repreneurs.", "Page de Marc Delaunay", "autorite", "Les offres ont été trouvées par une banque mandatée par Méridia. Le député s’attribue le mérite."],
-          ["Il faut voter Delaunay pour que l’usine ne parte pas en Gazovie : vite, avant les législatives !", "Tract de Marc Delaunay", "urgence dilemme", "Le choix du repreneur ne dépend pas de l’élection. Le faux dilemme mélange les deux pour gagner des voix."],
+          ["Si Delaunay perd les législatives, l’offre de Kalto serait retirée.","Tract de Marc Delaunay","dilemme","Le choix du repreneur ne dépend pas de l’élection. Le faux dilemme mélange les deux."],
           ["Toute la ville remercie Delaunay pour l’offre de Kalto.", "Page de Marc Delaunay", "consensus", "Rien ne le montre, et Delaunay n’est pas à l’origine de l’offre. Le faux consensus sert sa campagne."]
         ]
       },
@@ -196,7 +196,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         reseaux: [
           ["L’accord serait annulé dès la semaine prochaine.", "Story de @TotoSorvelle", "urgence", "L’accord est signé et validé par l’État. La rumeur fait réagir."],
-          ["Les 90 salariés licenciés ont été tirés au sort dans un chapeau !", "Vidéo de @TotoSorvelle", "emotion", "Les départs sont volontaires et encadrés. L’histoire choquante fait des vues."],
+          ["Les 90 salariés licenciés auraient été choisis sans critère.","Vidéo de @TotoSorvelle","emotion polarisation","Les départs sont volontaires et encadrés. L’histoire choquante fait des vues."],
           ["Tous les habitants de Sorvelle vont recevoir une prime de 1 000 €.", "Vidéo de @TotoSorvelle", "consensus", "Rien de tel n’est prévu. L’annonce fait partager la vidéo."]
         ],
         entreprises: [
@@ -216,7 +216,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         politique: [
           ["C’est Delaunay qui a obtenu les 8 millions de la région, selon son équipe.", "Équipe de Marc Delaunay", "autorite", "L’aide a été votée par le conseil régional, où Delaunay ne siège pas. Il s’attribue le mérite."],
-          ["Sans Delaunay réélu, l’accord sera déchiré dès septembre !", "Tract de Marc Delaunay", "urgence dilemme", "L’accord est signé et ne dépend pas de l’élection. La peur sert sa campagne."],
+          ["L’accord pourrait être annulé à la rentrée si Delaunay n’est pas réélu.","Tract de Marc Delaunay","dilemme","L’accord est signé, validé par l’État, et ne dépend pas de l’élection. La peur sert sa campagne."],
           ["Les salariés de Méridia votent tous Delaunay.", "Page de Marc Delaunay", "consensus", "Le vote est secret et aucun sondage n’existe. Le faux consensus crée un effet d’entraînement."]
         ]
       },
@@ -248,17 +248,17 @@ window.DECLIC_SCENARIOS.push({
         ],
         reseaux: [
           ["Les batteries recyclées pourraient exploser, selon un ancien salarié.", "Story de @TotoSorvelle", "autorite emotion", "Le recyclage suit des normes de sécurité contrôlées. Un témoin anonyme fait peur pour faire des vues."],
-          ["Kalto va tout fermer à Noël, c’est sûr à 100 % ! Partagez !", "Vidéo de @TotoSorvelle", "urgence", "Kalto vient d’investir et d’embaucher. L’urgence fait partager."],
+          ["Kalto aurait déjà prévu de fermer l’usine dans un an.","Vidéo de @TotoSorvelle","urgence","Kalto vient d’investir et d’embaucher. La rumeur fait partager."],
           ["Toute la planète parle de Sorvelle et de ses batteries recyclées !", "Vidéo de @TotoSorvelle", "consensus", "Quelques médias régionaux en ont parlé. Gonfler la notoriété attire les abonnés."]
         ],
         entreprises: [
           ["La ligne de recyclage rendra l’usine 100 % écologique dès l’an prochain.", "Publicité de Méridia", "autorite", "Le recyclage ne concerne qu’une partie de la production. L’entreprise embellit son image."],
-          ["Tous les anciens salariés ont retrouvé un emploi grâce à Méridia.", "Communiqué de Méridia", "consensus", "40 embauches ne couvrent pas les 90 départs. L’entreprise efface ceux qui cherchent encore."],
+          ["La quasi-totalité des anciens salariés aurait retrouvé un emploi grâce à la nouvelle ligne.","Communiqué de Méridia","consensus","40 embauches ne couvrent pas les 90 départs. L’entreprise efface ceux qui cherchent encore."],
           ["Soit vous achetez des batteries Méridia, soit vous laissez mourir l’industrie de Frankia.", "Publicité de Méridia", "dilemme emotion", "Acheter ailleurs ne tue pas l’industrie. Ce faux dilemme culpabilise les clients."]
         ],
         association: [
           ["Le recyclage des batteries rejetterait des gaz toxiques, selon un ingénieur.", "Les Amis de la Vallée, « selon un ingénieur »", "autorite", "La ligne de recyclage suit des normes contrôlées, et l’ingénieur n’est pas nommé. L’association s’oppose par principe à l’usine."],
-          ["La nouvelle ligne va transformer Sorvelle en décharge géante : réagissez avant Noël !", "Pétition des Amis de la Vallée", "urgence emotion", "La ligne recycle de vieilles batteries, elle ne stocke pas de déchets. L’urgence sert à remplir la pétition."],
+          ["La ligne de recyclage stockerait des milliers de batteries usagées à côté des maisons.","Pétition des Amis de la Vallée","emotion","La ligne recycle de vieilles batteries sans les stocker en masse, selon des normes contrôlées. La peur sert la cause."],
           ["Soit on ferme l’usine, soit on accepte d’empoisonner nos enfants.", "Tract des Amis de la Vallée", "dilemme emotion", "D’autres choix existent : contrôles, normes, transparence. Le faux dilemme réduit le débat à la peur."]
         ],
         etranger: [

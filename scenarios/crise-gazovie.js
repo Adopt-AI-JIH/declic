@@ -35,22 +35,22 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["Selon un expert militaire, la collision serait un acte de guerre.", "Canal 24, « un expert militaire »", "autorite emotion", "Aucun gouvernement ne parle de guerre, et l’expert n’est pas nommé. Le mot choc fait monter l’audience."],
-          ["Restez avec nous : la situation peut basculer d’une minute à l’autre !", "Bandeau de Canal 24", "urgence", "Rien n’indique une escalade imminente. L’urgence garde les téléspectateurs devant l’écran."],
+          ["Selon un ancien amiral, Gazovie aurait mis plusieurs navires de guerre en alerte dans le détroit.","Bandeau de Canal 24","autorite urgence","La marine de Frankia ne voit aucun mouvement de ce type, et l’amiral n’est pas nommé. L’alerte garde les téléspectateurs devant l’écran."],
           ["Tout le pays a peur d’une guerre, d’après nos téléspectateurs.", "Canal 24", "consensus emotion", "Quelques appels de téléspectateurs ne représentent pas le pays. Le faux consensus entretient l’angoisse."]
         ],
         reseaux: [
           ["D’après mes sources militaires, Gazovie a déjà envoyé dix navires de guerre.", "Vidéo de @GeoDecrypt", "autorite", "La marine de Frankia ne voit aucun mouvement de ce type. Les « sources » invérifiables servent à paraître expert."],
-          ["URGENT : abonnez-vous, je vous explique avant tout le monde ce qui va se passer cette nuit !", "Vidéo de @GeoDecrypt", "urgence", "Personne ne sait ce qui va se passer. L’urgence sert à gagner des abonnés."],
+          ["Ce n’est pas la première fois : Gazovie aurait déjà percuté trois bateaux de Frankia cette année.","Vidéo de @GeoDecrypt","emotion","Aucune autre collision n’a eu lieu cette année. La rumeur sert à paraître bien informé et à gagner des abonnés."],
           ["Tous les experts sérieux me donnent raison : la guerre est inévitable.", "Vidéo de @GeoDecrypt", "consensus dilemme", "Les diplomates parlent de négociation. Le faux consensus gonfle son statut d’expert."]
         ],
         entreprises: [
           ["Les stocks de gaz de Frankia ne tiendraient que trois semaines, selon nos calculs.", "Communiqué de Thermigaz", "autorite", "Les stocks sont remplis à 90 %, assez pour plusieurs mois. Faire peur justifie des prix plus hauts."],
-          ["Signez vite un contrat à prix fixe avant que les prix triplent !", "Publicité de Thermigaz", "urgence", "Rien ne prévoit un triplement. L’urgence pousse à signer des contrats chers."],
+          ["Les fournisseurs d’énergie prévoient une hausse de 30 % des factures de gaz dès le mois prochain.","Publicité de Thermigaz","urgence","Les stocks sont remplis à 90 % et les prix de marché bougent peu. Annoncer une hausse prépare des contrats plus chers."],
           ["Tous les foyers prudents ont déjà fait le plein de gaz.", "Publicité de Thermigaz", "consensus", "Rien ne le montre. Le faux consensus pousse à acheter."]
         ],
         association: [
           ["Selon un capitaine, le navire de Gazovie a foncé volontairement sur le Marie-Lou.", "Pêcheurs du Détroit, « selon un capitaine »", "autorite", "L’enquête n’a pas commencé et le capitaine n’est pas nommé. L’association veut faire chasser les navires de Gazovie du détroit."],
-          ["Nos pêcheurs risquent leur vie chaque jour : il faut fermer le détroit aux étrangers ce soir !", "Appel des Pêcheurs du Détroit", "emotion urgence", "Aucune autre collision n’a eu lieu, et une fermeture ne se décide pas en une nuit. L’urgence sert la revendication de l’association."],
+          ["Depuis la collision, les pêcheurs de Port-Varn n’osent plus sortir : la pêche serait à l’arrêt.","Appel des Pêcheurs du Détroit","emotion","La pêche continue dans le détroit. L’émotion sert à réclamer la fermeture du détroit aux navires étrangers."],
           ["Tous les pêcheurs de Frankia exigent l’expulsion des bateaux de Gazovie.", "Communiqué des Pêcheurs du Détroit", "consensus", "Le comité national des pêches appelle au calme. Le faux consensus gonfle la revendication."]
         ],
         etranger: [
@@ -60,7 +60,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         politique: [
           ["Selon nos informations, le gouvernement savait que Gazovie préparait une attaque.", "Yann Corbel, « selon nos informations »", "autorite", "Rien ne le montre. L’accusation sert à paraître plus ferme que le gouvernement."],
-          ["Il faut envoyer la marine dans le détroit dès ce soir !", "Discours de Yann Corbel", "urgence", "Une réaction militaire précipitée risquerait l’escalade. L’urgence sert sa popularité."],
+          ["Selon un sondage, sept Frankiens sur dix veulent une riposte militaire dans le détroit.","Discours de Yann Corbel","consensus urgence","Aucun institut n’a publié ce sondage. Le faux consensus pousse vers une réponse militaire."],
           ["Soit la manière forte, soit Frankia sera humiliée pour toujours.", "Tract de Fierté nationale", "dilemme", "La diplomatie n’est pas une humiliation. Le faux dilemme réduit les choix à la force."]
         ]
       },
@@ -87,17 +87,17 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["Selon nos sources, l’ambassade de Gazovie à Frankia serait évacuée cette nuit.", "Canal 24, « nos sources »", "autorite", "L’ambassade fonctionne normalement. Le scoop invérifiable fait monter l’audience."],
-          ["Gaz : la pénurie commence, les Frankiens se ruent dans les magasins !", "Bandeau de Canal 24", "emotion urgence", "Aucune pénurie n’existe, les stocks sont pleins. L’image de panique fait de l’audience."],
+          ["Des supermarchés signalent une ruée sur les radiateurs électriques et les bougies.","Bandeau de Canal 24","consensus emotion","Aucune hausse notable des ventes n’est signalée, et les stocks de gaz sont pleins. L’image de panique fait de l’audience."],
           ["Tous les spécialistes s’attendent au pire cet hiver.", "Canal 24", "consensus", "Les spécialistes sont partagés et soulignent les stocks élevés. Le faux consensus inquiète pour retenir le public."]
         ],
         reseaux: [
           ["Un diplomate m’a confié que les négociations sont mortes.", "Vidéo de @GeoDecrypt", "autorite", "Les contacts continuent, selon les deux ministères. Le « diplomate » anonyme sert à paraître bien informé."],
-          ["Ma carte exclusive : voici où les missiles pourraient tomber. Partagez !", "Vidéo de @GeoDecrypt", "emotion urgence", "Personne ne parle de missiles. Une carte alarmante fait le buzz."],
+          ["Des images satellites qui circulent montreraient des missiles de Gazovie déplacés vers la côte.","Vidéo de @GeoDecrypt","autorite emotion","Aucune image vérifiée ne le montre, et personne ne parle de missiles. L’image floue fait le buzz."],
           ["Tout le monde suit mes analyses, même le gouvernement.", "Vidéo de @GeoDecrypt", "consensus autorite", "Rien ne le montre. Se donner de l’importance attire des abonnés."]
         ],
         entreprises: [
           ["Thermigaz devra augmenter ses prix de 50 % dès le mois prochain, selon ses contrats.", "Communiqué de Thermigaz", "autorite", "Les prix de marché ont monté de 8 %. Annoncer 50 % prépare des hausses injustifiées."],
-          ["Les autres fournisseurs ne pourront jamais remplacer Gazovie.", "Directeur de Thermigaz", "consensus", "D’autres pays proposent du gaz, même s’il coûte plus cher. Le faux consensus justifie des prix hauts."],
+          ["Les experts du secteur sont d’accord : aucun autre fournisseur ne pourra livrer Frankia avant deux ans.","Directeur de Thermigaz","consensus autorite","D’autres pays proposent du gaz, plus cher mais disponible. Le faux consensus justifie des prix hauts."],
           ["Soit vous payez plus cher, soit vous aurez froid.", "Publicité de Thermigaz", "dilemme emotion", "Des aides et d’autres fournisseurs existent. Le faux dilemme pousse à accepter la hausse."]
         ],
         association: [
@@ -112,7 +112,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         politique: [
           ["L’ambassadeur aurait été rappelé seulement après la pression de Fierté nationale.", "Yann Corbel", "autorite", "Le rappel a été décidé avant toute déclaration du parti. Corbel s’attribue le mérite."],
-          ["Chaque jour sans riposte rend Gazovie plus dangereuse !", "Discours de Yann Corbel", "urgence emotion", "La riposte diplomatique est en cours. L’urgence sert à paraître plus ferme."],
+          ["Selon le parti de Corbel, Gazovie préparerait déjà une deuxième provocation dans le détroit.","Discours de Yann Corbel","emotion urgence","Aucun renseignement ne le montre. La peur sert à paraître plus ferme que le gouvernement."],
           ["Les Frankiens veulent tous la fermeté : les diplomates sont des lâches.", "Tract de Fierté nationale", "consensus polarisation", "Les avis sont partagés. Traiter les diplomates de lâches divise."]
         ]
       },
@@ -139,22 +139,22 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["Selon un document confidentiel, des coupures d’électricité seraient programmées.", "Canal 24, « document confidentiel »", "autorite", "Le réseau électrique ne prévoit aucune coupure. Le document n’est pas montré."],
-          ["Hiver de l’angoisse : les familles se préparent à avoir froid !", "Bandeau de Canal 24", "emotion", "Les stocks et les nouveaux fournisseurs couvrent les besoins. Le drame fait de l’audience."],
+          ["Un ménage sur trois aurait déjà du mal à se chauffer, selon une association de consommateurs.","Bandeau de Canal 24","autorite emotion","Aucune enquête de ce type n’a été publiée, et les stocks couvrent les besoins. Le chiffre fait de l’audience."],
           ["Tout le monde a déjà acheté un chauffage d’appoint.", "Canal 24", "consensus", "Quelques magasins ont vu des ventes en hausse. Le faux consensus nourrit l’inquiétude."]
         ],
         reseaux: [
           ["Mes informateurs confirment que le navire de gaz liquéfié est vide.", "Vidéo de @GeoDecrypt", "autorite", "Le déchargement a été suivi par les autorités du port. L’info inventée sert à se démarquer."],
-          ["Préparez-vous MAINTENANT : bougies, conserves, eau. Lien dans ma bio !", "Vidéo de @GeoDecrypt", "urgence emotion", "Rien ne justifie de stocker. La peur sert à vendre des kits en lien sponsorisé."],
+          ["Les magasins seraient déjà en rupture de couvertures de survie et de bougies.","Vidéo de @GeoDecrypt","consensus urgence","Aucune rupture n’est signalée. La peur sert à vendre les kits du lien sponsorisé."],
           ["Tous mes abonnés ont déjà quitté les villes pour la campagne.", "Vidéo de @GeoDecrypt", "consensus", "Personne ne quitte les villes. L’info absurde fait réagir."]
         ],
         entreprises: [
           ["La baisse de 20 % équivaut en réalité à une coupure totale, selon nos ingénieurs.", "Communiqué de Thermigaz", "autorite", "20 % de moins, c’est 80 % des livraisons maintenues. Exagérer justifie des hausses."],
-          ["Signez notre offre « hiver serein » avant samedi, les prix vont exploser !", "Publicité de Thermigaz", "urgence", "Rien ne prévoit une explosion des prix samedi. L’urgence pousse à signer."],
+          ["Avec 20 % de gaz en moins, les prix devraient doubler d’ici Noël, selon nos analystes.","Publicité de Thermigaz","autorite urgence","80 % des livraisons sont maintenues et les prix de marché ont peu bougé. Les « analystes » de l’entreprise ne sont pas neutres."],
           ["Soit le gaz Thermigaz au prix fort, soit rien du tout.", "Publicité de Thermigaz", "dilemme", "D’autres fournisseurs et des aides existent. Le faux dilemme sert ses ventes."]
         ],
         association: [
           ["Selon un économiste, chaque pêcheur perdrait 5 000 € par mois à cause de la crise.", "Pêcheurs du Détroit, « selon un économiste »", "autorite", "L’économiste n’est pas nommé, et la pêche continue dans le détroit. Le chiffre sert à réclamer des aides."],
-          ["Nos familles n’ont plus de quoi se chauffer cet hiver !", "Vidéo des Pêcheurs du Détroit", "emotion", "Les stocks de gaz sont pleins et des aides existent pour les ménages modestes. L’émotion sert à attirer l’attention."],
+          ["Les familles de pêcheurs de Port-Varn seraient exclues des aides à l’énergie.","Vidéo des Pêcheurs du Détroit","emotion","Les aides dépendent des revenus, pas du métier. L’info fausse sert à réclamer des aides."],
           ["Tout le pays soutient notre blocus du port de Merbourg.", "Communiqué des Pêcheurs du Détroit", "consensus", "Le blocus a réuni quelques dizaines de bateaux. Le faux consensus gonfle l’action."]
         ],
         etranger: [
@@ -164,7 +164,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         politique: [
           ["Selon un rapport secret, le gouvernement aurait vendu nos stocks à l’étranger.", "Yann Corbel", "autorite", "Les stocks sont publics et suivis chaque semaine. L’accusation sans preuve sert l’opposant."],
-          ["Il faut couper tout lien avec Gazovie aujourd’hui, avant qu’il ne soit trop tard !", "Discours de Yann Corbel", "urgence", "Couper tout d’un coup priverait Frankia de 80 % de ce gaz. L’urgence sert sa popularité."],
+          ["Gazovie aurait déjà annoncé une nouvelle baisse de 50 % pour janvier.","Discours de Yann Corbel","urgence","Gazovie n’a rien annoncé de tel. L’alarme sert à réclamer une rupture totale."],
           ["Soit on frappe fort, soit on se met à genoux.", "Tract de Fierté nationale", "dilemme", "La diplomatie et la diversification sont d’autres voies. Le faux dilemme réduit tout à la force."]
         ]
       },
@@ -191,12 +191,12 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["Selon nos informations, la médiation aurait déjà échoué.", "Canal 24, « nos informations »", "autorite", "Les discussions continuent, selon Europa. Le scoop invérifiable entretient le suspense."],
-          ["Lunebourg sous haute tension : la médiation pourrait dégénérer à tout instant !", "Bandeau de Canal 24", "urgence emotion", "Les échanges sont calmes. La tension inventée retient les téléspectateurs."],
+          ["Selon un diplomate, Frankia serait prête à céder la moitié de ses zones de pêche.","Bandeau de Canal 24","autorite emotion","Les discussions sont confidentielles et rien ne le confirme. Le diplomate n’est pas nommé ; le suspense retient le public."],
           ["Tout le monde dit que Frankia a déjà cédé sur tout.", "Canal 24", "consensus", "Aucun accord n’est conclu. Le faux consensus crée le débat sur le plateau."]
         ],
         reseaux: [
           ["Un participant m’a envoyé la liste des concessions de Frankia.", "Vidéo de @GeoDecrypt", "autorite", "La liste n’est pas montrée et les discussions sont confidentielles. Le faux secret attire des abonnés."],
-          ["Live ce soir : je révèle qui va gagner la médiation, soyez là !", "Vidéo de @GeoDecrypt", "urgence", "Personne ne peut le savoir. L’urgence fait venir les abonnés."],
+          ["Un document de la médiation qui a fuité montre que Frankia renoncerait à toute indemnisation.","Vidéo de @GeoDecrypt","autorite","Les discussions sont confidentielles et aucun document vérifié n’a fuité. Le faux secret attire des abonnés."],
           ["Tous les médias me copient depuis le début de la crise.", "Vidéo de @GeoDecrypt", "consensus", "Rien ne le montre. Se mettre en avant sert à attirer des abonnés."]
         ],
         entreprises: [
@@ -206,7 +206,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         association: [
           ["Selon nos informations, la médiation prévoit de donner tout le détroit à Gazovie.", "Pêcheurs du Détroit, « selon nos informations »", "autorite", "Les discussions sont confidentielles et rien ne le prévoit. L’information invérifiable sert à faire pression."],
-          ["Si l’accord est signé, ce sera la fin de la pêche à Port-Varn : bloquons tout maintenant !", "Appel des Pêcheurs du Détroit", "urgence emotion", "Rien n’annonce la fin de la pêche. L’urgence pousse à agir avant de connaître l’accord."],
+          ["L’accord ouvrirait les zones de pêche de Port-Varn aux chalutiers de Gazovie.","Appel des Pêcheurs du Détroit","emotion","Rien ne l’annonce : l’accord n’est pas encore connu. L’association fait pression avant la signature."],
           ["Les négociateurs n’ont jamais vu un bateau de leur vie.", "Discours d’un porte-parole des Pêcheurs du Détroit", "polarisation", "Les représentants des pêcheurs sont consultés. Caricaturer les négociateurs divise."]
         ],
         etranger: [
@@ -216,7 +216,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         politique: [
           ["Selon un sondage, 80 % des Frankiens refuseraient la médiation.", "Yann Corbel, « selon un sondage »", "autorite", "Aucun institut n’a publié ce chiffre. La fausse donnée sert sa manifestation."],
-          ["Si on négocie aujourd’hui, Gazovie nous envahira demain !", "Discours de Yann Corbel", "emotion urgence", "Rien ne l’indique. La peur mobilise ses soutiens."],
+          ["Les experts militaires sont unanimes : accepter la médiation, c’est montrer à Gazovie qu’elle peut tout se permettre.","Discours de Yann Corbel","consensus dilemme","Les experts ne sont pas unanimes, et une médiation n’est pas une capitulation. Le faux consensus mobilise ses soutiens."],
           ["Des centaines de milliers de patriotes ont manifesté contre la médiation.", "Page de Fierté nationale", "consensus", "La manifestation a réuni 4 000 personnes. Gonfler le chiffre crée un faux consensus."]
         ]
       },
@@ -243,12 +243,12 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["Selon un juriste, l’accord serait illégal et annulé sous peu.", "Canal 24, « un juriste »", "autorite", "Le juriste n’est pas nommé et l’accord a été ratifié. La polémique sert l’audience."],
-          ["L’accord ne tiendra pas une semaine, restez connectés !", "Bandeau de Canal 24", "urgence", "Rien ne l’indique. Le suspense artificiel retient le public."],
+          ["Gazovie aurait déjà réduit ses livraisons malgré l’accord.","Bandeau de Canal 24","emotion","Le gaz est rétabli et aucune baisse n’est signalée. Le suspense artificiel retient le public."],
           ["Tout le pays est furieux contre cet accord.", "Canal 24", "consensus emotion", "Les sondages montrent une majorité soulagée. Le faux consensus crée du débat."]
         ],
         reseaux: [
           ["Mes sources confirment une clause secrète dans l’accord.", "Vidéo de @GeoDecrypt", "autorite", "L’accord est publié en entier. La clause secrète inventée attire l’attention."],
-          ["Ce que personne ne vous dira sur l’accord : vidéo à voir avant suppression !", "Vidéo de @GeoDecrypt", "urgence", "L’accord est public et commenté partout. « Avant suppression » fait cliquer."],
+          ["Les pêcheurs n’auraient touché aucune indemnisation malgré l’accord.","Vidéo de @GeoDecrypt","emotion","L’accord prévoit que Gazovie indemnise les pêcheurs, et rien ne montre qu’elle s’y refuse. La rumeur fait cliquer."],
           ["J’avais tout prédit depuis le premier jour, comme tout le monde le reconnaît.", "Vidéo de @GeoDecrypt", "consensus", "Il annonçait une guerre inévitable. Réécrire ses prédictions sert sa réputation."]
         ],
         entreprises: [
@@ -268,7 +268,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         politique: [
           ["Selon nos sources, le gouvernement a payé Gazovie en secret.", "Yann Corbel", "autorite", "C’est Gazovie qui indemnise les pêcheurs. L’accusation inverse la réalité."],
-          ["Cet accord est une trahison : il faut le déchirer maintenant !", "Discours de Yann Corbel", "urgence emotion", "L’accord protège les pêcheurs et rétablit le gaz. L’indignation sert sa popularité."],
+          ["L’accord obligerait Frankia à acheter le gaz de Gazovie pendant vingt ans.","Discours de Yann Corbel","emotion polarisation","L’accord rétablit les livraisons sans obligation d’achat de cette durée ; il est publié en entier. L’indignation sert sa popularité."],
           ["Soit on est patriote, soit on soutient cet accord de la honte.", "Tract de Fierté nationale", "dilemme polarisation", "On peut aimer son pays et soutenir un accord. Le faux dilemme divise."]
         ]
       },
