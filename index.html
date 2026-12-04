@@ -582,7 +582,6 @@ body.dk .chatbox .chat { max-height: 520px; }
 const DELIB_SECONDS = 180;
 /* Les messages des bots arrivent pendant la première minute, pour que le joueur ait le débat avant de voter. */
 const CHAT_SECONDS = 60;
-const BOT_THINK_SECONDS = 5;
 
 const POLES = [
   { id: "media", name: "Média" },
@@ -753,9 +752,9 @@ function confirmPick() {
   });
   S.table = shuffle(entries);
   S.botVotes = {};
-  POLES.forEach(p => { if (p.id !== S.player && p.id !== D && active(p.id)) S.botVotes[p.id] = botVote(p.id); });
-  const iAmD = S.player === D;
-  const secs = iAmD ? BOT_THINK_SECONDS : DELIB_SECONDS;
+  /* Le désinformateur vote aussi (bot ou joueur) : il peut orienter le vote pour détourner les soupçons. */
+  POLES.forEach(p => { if (p.id !== S.player && active(p.id)) S.botVotes[p.id] = botVote(p.id); });
+  const secs = DELIB_SECONDS;
   S.deadline = Date.now() + secs * 1000;
   S.chat = buildChat(Math.min(secs, CHAT_SECONDS));
   S.phase = "flux";
@@ -811,7 +810,7 @@ function scoreLineText(l) {
 function resolveRound() {
   const r = cur(), D = desinfo();
   const votes = { ...S.botVotes };
-  if (S.player !== D) votes[S.player] = { card: S.vote.all ? null : S.vote.card, techs: S.vote.techs.slice(), pole: S.vote.pole };
+  votes[S.player] = { card: S.vote.all ? null : S.vote.card, techs: S.vote.techs.slice(), pole: S.vote.pole };
   const voters = Object.keys(votes);
   const d = Object.fromEntries(POLES.map(p => [p.id, { conf: 0, int: 0, lines: [] }]));
   const add = (id, c, i, k, extra = {}) => { d[id].conf += c; d[id].int += i; d[id].lines.push({ c, i, k, ...extra }); };
@@ -828,6 +827,7 @@ function resolveRound() {
       else add(e.owner, 0, 0, "fakeUnmasked");
       e.accusers.forEach(v => {
         const vo = votes[v];
+        if (v === D) return; /* le vote du désinformateur compte pour démasquer, mais ne lui rapporte ni ne lui coûte rien */
         if (vo.pole === e.owner) { add(e.owner, -1, 0, "unmaskedBy", { p: v }); add(v, 1, 0, "goodCulprit"); }
         else if (vo.pole) { add(v, -1, 0, "wronglyAccused", { p: vo.pole }); add(vo.pole, 1, 0, "wronglyAccusedBy", { p: v }); }
         const good = vo.techs.filter(t => e.card.techs.includes(t)).length;
@@ -836,10 +836,10 @@ function resolveRound() {
     } else {
       if (!e.unmasked) add(e.owner, 0, pts, "truePassed");
       else add(e.owner, 0, 0, "trueTakenFake");
-      e.accusers.forEach(v => add(v, -2, 0, "accusedTrue"));
+      e.accusers.forEach(v => { if (v !== D) add(v, -2, 0, "accusedTrue"); });
     }
   });
-  if (fakeOnTable) voters.forEach(id => { if (votes[id].card === null) add(id, -2, 0, "saidAllTrueWrong"); });
+  if (fakeOnTable) voters.forEach(id => { if (id !== D && votes[id].card === null) add(id, -2, 0, "saidAllTrueWrong"); });
   const newlyOut = [];
   POLES.forEach(p => {
     const s = S.scores[p.id];
@@ -1065,17 +1065,16 @@ function gameHTML() {
     const complete = v.all || (chosen && v.techs.length && v.pole);
     /* Spec 04 · Table de flux : cartes blanches au cadre neutre, vote en trois bandeaux, délibération à droite. */
     const table = S.table.map((e, i) => {
-      const mine = e.owner === S.player, sel = !iAmD && v.card === i && !v.all;
-      return `<button type="button" class="hcard flux${mine ? " mine" : ""}" data-act="vcard" data-i="${i}" aria-pressed="${sel}" ${iAmD || mine ? "disabled" : ""}>
+      const mine = e.owner === S.player, sel = v.card === i && !v.all;
+      return `<button type="button" class="hcard flux${mine ? " mine" : ""}" data-act="vcard" data-i="${i}" aria-pressed="${sel}" ${mine ? "disabled" : ""}>
           ${mine ? `<span class="mine-tag">${tr.yourCardChip}</span>` : `<span class="fcert">${tr.cardCert}</span>`}
           <span class="htxt">${e.card.text}</span>
           <span class="hsrc">${tr.sourcePrefix} ${e.card.src}</span>
         </button>`;
     }).join("");
     const step = (n, title, hint, inner) => `<div class="vstep"><div class="vhead"><span class="vnum">${n}</span><h3>${title.replace(/^[^·]*·\s*/, "")}</h3></div>${hint ? `<p class="vhint">${hint}</p>` : ""}${inner}</div>`;
-    const votePanel = iAmD
-      ? `<div class="banner red">${tr.youAreDesinfo}</div><p class="vhint center">${tr.desinfoNoVoteText}</p>`
-      : `${step(1, tr.vote1Title, tr.vote1Hint, `<div class="vopts"><button type="button" class="vpill" data-act="vall" aria-pressed="${v.all}">${tr.allTrueBtn}</button></div>`)}
+    const votePanel = `${iAmD ? `<div class="banner red">${tr.youAreDesinfo}</div><p class="vhint center">${tr.desinfoNoVoteText}</p>` : ""}
+        ${step(1, tr.vote1Title, tr.vote1Hint, `<div class="vopts"><button type="button" class="vpill" data-act="vall" aria-pressed="${v.all}">${tr.allTrueBtn}</button></div>`)}
         ${chosen ? step(2, tr.vote2Title, tr.vote2Hint, `<div class="vopts">${TK.map(t => `<button type="button" class="vpill" data-act="vtech" data-id="${t}" title="${techDesc(t)}" aria-pressed="${v.techs.includes(t)}" ${!v.techs.includes(t) && v.techs.length >= 2 ? "disabled" : ""}>${techName(t)}</button>`).join("")}</div>`)
           + step(3, tr.vote3Title, tr.vote3Hint, `<div class="vtiles">${others.map(p => `<button type="button" class="tile mini" data-act="vpole" data-id="${p.id}" aria-pressed="${v.pole === p.id}"><b>${poleName(p.id)}</b>${POLE_ICON[p.id]}<small>${INTEREST[p.id]}</small></button>`).join("")}</div>`) : ""}
         <div class="vgo"><button type="button" class="gobtn" data-act="submit" ${complete ? "" : "disabled"}>${tr.submitVoteBtn}</button>
@@ -1091,7 +1090,7 @@ function gameHTML() {
           <div class="vote">${votePanel}</div>
         </div>
         <section class="panel chatbox">
-          <h3>${iAmD ? tr.polesThinking : tr.deliberation}</h3>
+          <h3>${tr.deliberation}</h3>
           <div class="chat" id="chat">${chatHTML()}</div>
         </section>
       </div>`;
@@ -1354,7 +1353,6 @@ setInterval(() => {
   const now = Date.now();
   if (!S.timeUp && now >= S.deadline) {
     S.timeUp = true;
-    if (S.player === desinfo()) { resolveRound(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
     render();
     return;
   }
