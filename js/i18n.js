@@ -258,7 +258,7 @@
       rulesItems: (secs) => [
         "Chaque manche, ORACLE publie la suite de l’affaire. Chaque pôle encore en jeu lui confie une carte, et ORACLE les publie toutes sans auteur.",
         "Chaque pôle a un intérêt à faire passer pendant toute la partie, connu de tous. Le contexte aide à deviner à qui une info profite.",
-        "À chaque manche, un pôle tiré au sort et gardé secret est le désinformateur : il peut glisser une fausse info qui sert son intérêt. Plus elle est invraisemblable, plus elle rapporte d’Intérêt (+3, +5 ou +8). Le désinformateur ne vote pas.",
+        "À chaque manche, un pôle tiré au sort et gardé secret est le désinformateur : il peut glisser une fausse info qui sert son intérêt. Plus elle est invraisemblable, plus elle rapporte d’Intérêt (+3, +5 ou +8). Le désinformateur ne vote pas. Contre l’IA, vous êtes le désinformateur de la première manche.",
         `Les autres pôles délibèrent ${Math.round(secs / 60)} minutes au plus, puis votent : quelle info est fausse, avec quelles techniques, et quel pôle l’a injectée pour servir quel intérêt. On peut aussi déclarer « toutes vraies ». Contre l’IA, vous pouvez voter dès que vous êtes prêt : votre vote clôt la manche.`,
         "Une carte est démasquée si au moins la moitié des votants la désignent. Sinon, elle passe et rapporte son Intérêt (+1 ou +2 pour une info vraie).",
         "Trouver la fausse info et son auteur fait perdre 1 Confiance à l’auteur et rapporte +1 Confiance. Chaque technique juste rapporte aussi +1 Confiance.",
@@ -537,7 +537,7 @@
       rulesItems: (secs) => [
         "Each round, ORACLE publishes the next chapter of the case. Every active faction submits one card, and ORACLE publishes them all anonymously.",
         "Each faction has a permanent public interest throughout the game. Context helps you figure out who benefits from a lie.",
-        "Each round, one randomly chosen secret faction is the disinformer: it can slip in a fake story serving its interest. The more implausible it is, the more Interest it scores (+3, +5, or +8). The disinformer does not vote.",
+        "Each round, one randomly chosen secret faction is the disinformer: it can slip in a fake story serving its interest. The more implausible it is, the more Interest it scores (+3, +5, or +8). The disinformer does not vote. Against the AI, you are the disinformer in the first round.",
         `The other factions deliberate for up to ${Math.round(secs / 60)} minutes, then vote on which story is fake, which techniques it uses, and which faction injected it. You can also declare “all true”. Against the AI, you can vote as soon as you are ready: your vote closes the round.`,
         "A card is unmasked if at least half of eligible voters pick it. Otherwise it gets through and scores its Interest (+1 or +2 for a true story).",
         "Finding the fake story and its author costs the author 1 Trust and earns you +1 Trust. Each correct technique also earns +1 Trust.",
