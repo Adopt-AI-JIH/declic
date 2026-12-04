@@ -35,27 +35,27 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["Selon un médecin de l’hôpital, des enfants seraient encore dans un état grave.", "Le Journal de Ravel, « selon un médecin »", "autorite emotion", "L’hôpital indique que tous les enfants sont sortis. Le médecin n’est pas nommé ; le titre alarmant fait vendre."],
-          ["Cantines de Ravel : vos enfants sont-ils en danger ce midi ? Lisez vite !", "Une du Journal de Ravel", "urgence emotion", "Les repas sont contrôlés et l’enquête est en cours. L’urgence sert à vendre le journal."],
+          ["D’autres écoles de Ravel pourraient être touchées dès ce midi, selon une source à la mairie.","Une du Journal de Ravel","urgence autorite","Seules trois écoles sont touchées, toutes après le repas de jeudi. La source anonyme et l’urgence servent à vendre le journal."],
           ["Tous les parents retirent leurs enfants de la cantine.", "Le Journal de Ravel", "consensus", "La fréquentation a baissé de 15 %, pas plus. Le faux consensus dramatise."]
         ],
         reseaux: [
           ["Un employé de Restaurel m’a confié que la viande avait trois semaines.", "Vidéo de @ChefKevin, « un employé m’a confié »", "autorite", "Le repas de jeudi ne contenait pas de viande, et l’employé n’est pas nommé. La rumeur sert à vendre ses paniers repas."],
-          ["Ne donnez plus jamais à manger à la cantine à vos enfants : commandez mes paniers dès ce soir !", "Vidéo de @ChefKevin", "urgence dilemme", "D’autres solutions existent en attendant l’enquête. La peur sert à vendre."],
+          ["Tant que l’enquête n’est pas finie, le seul choix sûr est de ne plus mettre ses enfants à la cantine.","Vidéo de @ChefKevin","dilemme urgence","D’autres solutions existent, et l’enquête vise un seul repas. Le faux dilemme pousse vers les paniers repas de @ChefKevin."],
           ["Toutes les cantines du pays empoisonnent les enfants, tout le monde le sait.", "Vidéo de @ChefKevin", "consensus emotion", "Les intoxications de cantine sont rares et surveillées. Le faux consensus fait peur pour vendre."]
         ],
         entreprises: [
           ["Selon nos contrôles internes, aucun de nos repas ne peut être en cause.", "Communiqué de Restaurel", "autorite", "Les analyses du laboratoire ne sont pas encore connues. Les contrôles de l’entreprise ne remplacent pas l’enquête."],
-          ["Les enfants ont sûrement attrapé un virus de l’hiver, comme tout le monde.", "Directeur de Restaurel", "consensus", "Les malades ont tous mangé le même repas, ce qui oriente vers une cause alimentaire. Le faux consensus détourne l’attention."],
+          ["Les médecins de la région voient une épidémie de gastro cette semaine : les cas de Ravel en font sans doute partie.","Directeur de Restaurel","consensus","Les 62 malades ont tous mangé le même repas jeudi, ce qui oriente vers une cause alimentaire. L’entreprise cherche à se dédouaner."],
           ["Soit on garde Restaurel, soit les enfants n’auront plus de cantine du tout.", "Lettre de Restaurel à la mairie", "dilemme", "D’autres fournisseurs existent. Le faux dilemme protège le contrat."]
         ],
         association: [
           ["Selon une nutritionniste, les repas industriels rendraient malades un enfant sur dix.", "Bien Manger à Ravel, « selon une nutritionniste »", "autorite", "Aucune étude ne donne ce chiffre, et la nutritionniste n’est pas nommée. L’association veut des repas bio et locaux."],
-          ["Nos enfants mangent du poison chaque jour : signez la pétition avant vendredi !", "Pétition de Bien Manger à Ravel", "emotion urgence", "Un repas a posé problème ; les autres sont contrôlés. L’urgence et l’émotion servent à remplir la pétition."],
+          ["C’est la troisième intoxication en deux ans dans les cantines de Ravel.","Pétition de Bien Manger à Ravel","emotion","Aucune autre intoxication n’a été recensée à Ravel, et les contrôles de Restaurel étaient bons. Le chiffre inventé sert la pétition."],
           ["Tous les parents veulent une cantine 100 % bio.", "Tract de Bien Manger à Ravel", "consensus", "Les parents ont des avis variés, notamment sur le prix. Le faux consensus sert la cause."]
         ],
         politique: [
           ["Selon une source à la mairie, le maire savait que Restaurel avait déjà eu des problèmes.", "Équipe d’Arnaud Vidal, « une source à la mairie »", "autorite", "Les contrôles sanitaires de Restaurel étaient bons jusqu’ici. La source anonyme sert l’opposant."],
-          ["Le maire met vos enfants en danger : il doit démissionner aujourd’hui !", "Message d’Arnaud Vidal", "urgence emotion", "L’enquête vient de commencer. L’urgence sert l’opposant."],
+          ["Selon Arnaud Vidal, le maire a refusé l’an dernier un contrôle sanitaire supplémentaire de la cuisine centrale.","Message d’Arnaud Vidal","autorite polarisation","Aucune demande de contrôle n’a été refusée : les contrôles suivent le calendrier officiel. L’opposant accuse sans preuve pour prendre la mairie."],
           ["Soit Vidal, soit des enfants malades.", "Affiche d’Arnaud Vidal", "dilemme", "La sécurité des repas ne dépend pas d’un seul élu. Le faux dilemme simplifie."]
         ],
         etranger: [
@@ -87,12 +87,12 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["Selon nos informations, la bactérie aurait été trouvée dans tous les plats.", "Le Journal de Ravel, « selon nos informations »", "autorite", "Le laboratoire ne l’a trouvée que dans le gâteau aux œufs. Le scoop faux fait vendre."],
-          ["Bactérie tueuse dans nos cantines !", "Une du Journal de Ravel", "emotion", "Les salmonelles rendent malade, et tous les enfants sont guéris. « Tueuse » dramatise pour vendre."],
+          ["La souche de salmonelle trouvée à Ravel serait l’une des plus dangereuses connues.","Une du Journal de Ravel","emotion","Le laboratoire n’a rien dit de tel, et tous les enfants sont guéris. Le conditionnel dramatise pour vendre."],
           ["Soit on ferme toutes les cantines, soit d’autres enfants tomberont malades.", "Éditorial du Journal de Ravel", "dilemme", "Supprimer le dessert en cause et renforcer les contrôles sont d’autres options. Le faux dilemme dramatise."]
         ],
         reseaux: [
           ["Un laborantin m’a dit que les résultats étaient pires que ce qu’on vous dit.", "Vidéo de @ChefKevin", "autorite", "Les résultats sont publiés par l’agence de santé, et le laborantin n’est pas nommé. La rumeur sert à vendre."],
-          ["URGENT : jetez tous vos œufs ce soir ! Partagez !", "Story de @ChefKevin", "urgence", "Le problème concerne un lot d’œufs livré à la cuisine centrale, pas les œufs du commerce. La panique fait des vues."],
+          ["Les œufs contaminés viendraient d’un élevage qui livre aussi les supermarchés de la région.","Story de @ChefKevin","urgence emotion","Le lot contaminé a été livré à la seule cuisine centrale. L’alerte pousse à la panique, et vers les paniers de @ChefKevin."],
           ["Tout le monde a été malade cette semaine à Ravel, pas seulement les enfants.", "Vidéo de @ChefKevin", "consensus", "Aucune hausse de cas n’a été signalée chez les adultes. Le faux consensus dramatise."]
         ],
         entreprises: [
@@ -107,7 +107,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         politique: [
           ["Selon nos sources, le maire aurait caché les résultats pendant deux jours.", "Équipe d’Arnaud Vidal", "autorite", "Les résultats ont été publiés le jour même par l’agence de santé. L’accusation est fausse."],
-          ["Il faut un audit de toutes les cantines cette nuit !", "Discours d’Arnaud Vidal", "urgence", "Un contrôle renforcé est déjà en place. L’urgence sert l’opposant."],
+          ["La préfecture aurait demandé au maire de fermer les cantines, et il aurait refusé.","Discours d’Arnaud Vidal","autorite emotion","La préfecture n’a rien demandé de tel ; un contrôle renforcé est déjà en place. L’opposant invente un refus pour attaquer le maire."],
           ["Tous les parents d’élèves soutiennent Arnaud Vidal.", "Page d’Arnaud Vidal", "consensus", "Rien ne le montre. Le faux consensus sert la campagne."]
         ],
         etranger: [
@@ -139,12 +139,12 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["Selon un ancien salarié, les frigos de Restaurel tomberaient en panne chaque semaine.", "Le Journal de Ravel, « selon un ancien salarié »", "autorite", "Les contrôles n’ont relevé qu’une seule panne. Le témoin anonyme sert à faire vendre."],
-          ["Restaurel savait et a laissé manger les enfants !", "Une du Journal de Ravel", "emotion", "L’entreprise a signalé la panne trop tard, mais rien ne montre qu’elle connaissait la contamination. Le titre déforme."],
+          ["Restaurel connaissait la panne du frigo deux jours avant le repas, selon des documents internes.","Une du Journal de Ravel","autorite emotion","La panne a été signalée trop tard, mais rien ne prouve que Restaurel la connaissait avant le repas. Les « documents » ne sont pas montrés."],
           ["Tout le monde réclame la fermeture de Restaurel.", "Le Journal de Ravel", "consensus", "Les avis sont partagés, notamment chez les salariés. Le faux consensus dramatise."]
         ],
         reseaux: [
           ["Restaurel aurait déjà été condamné dix fois à l’étranger.", "Vidéo de @ChefKevin", "autorite", "Restaurel est une entreprise locale qui n’opère pas à l’étranger. La rumeur sert à vendre."],
-          ["Mes paniers sont les seuls repas sûrs : dernière livraison avant la rupture de stock !", "Story de @ChefKevin", "urgence", "Aucune rupture de stock n’est prouvée, et la cantine reste contrôlée. L’urgence fait vendre."],
+          ["Restaurel aurait déjà été sanctionnée pour hygiène il y a cinq ans, mais l’affaire aurait été étouffée.","Story de @ChefKevin","emotion","Les contrôles de Restaurel étaient bons jusqu’ici et aucune sanction n’existe. Le secret « étouffé » rend la rumeur invérifiable."],
           ["Tous les chefs du pays boycottent les cuisines centrales.", "Vidéo de @ChefKevin", "consensus", "Rien ne le montre. Le faux consensus sert son commerce."]
         ],
         entreprises: [
@@ -154,7 +154,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         association: [
           ["Selon nos calculs, une cuisine bio sur place coûterait moins cher que Restaurel.", "Bien Manger à Ravel, « selon nos calculs »", "autorite", "Les calculs ne sont pas publiés, et l’étude de la mairie annonce un surcoût. Le chiffre sert la cause."],
-          ["Chaque jour avec Restaurel, c’est un risque de plus pour nos enfants !", "Tract de Bien Manger à Ravel", "emotion urgence", "La cuisine est désormais sous contrôle renforcé. La peur sert la cause."],
+          ["Le frigo en panne n’aurait pas été remplacé : les repas de cette semaine sont préparés dans les mêmes conditions.","Tract de Bien Manger à Ravel","emotion urgence","La cuisine est sous contrôle renforcé et le frigo a été changé. La peur sert la cause de l’association."],
           ["Tous les parents exigent une cuisine 100 % bio dès la rentrée.", "Communiqué de Bien Manger à Ravel", "consensus", "Aucune consultation ne le montre. Le faux consensus sert la cause."]
         ],
         politique: [
@@ -191,12 +191,12 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["Selon nos informations, le maire aurait déjà choisi de garder Restaurel en secret.", "Le Journal de Ravel, « selon nos informations »", "autorite", "Le conseil n’a pas encore voté, et aucune source n’est citée. Le scoop fait vendre."],
-          ["La cantine va coûter 10 € par jour à chaque famille !", "Une du Journal de Ravel", "emotion", "Le surcoût étudié est de 1,20 € par repas, en partie payé par la ville. Le titre exagère pour vendre."],
+          ["Le passage au bio coûterait près de 4 € de plus par repas, selon une estimation qui circule à la mairie.","Une du Journal de Ravel","autorite emotion","Le surcoût étudié est de 1,20 € par repas, en partie payé par la ville. Le chiffre gonflé fait réagir pour vendre."],
           ["Tous les parents veulent revenir aux repas faits à la maison.", "Le Journal de Ravel", "consensus", "La plupart des familles gardent la cantine. Le faux consensus dramatise."]
         ],
         reseaux: [
           ["Le conseil aurait voté en cachette avant la séance.", "Story de @ChefKevin", "emotion", "Le vote a lieu en séance publique. La rumeur crée la méfiance."],
-          ["Inscrivez vos enfants à mes paniers avant la fin du mois, après ce sera trop tard !", "Vidéo de @ChefKevin", "urgence", "Rien ne justifie cette date limite. L’urgence fait vendre."],
+          ["Plusieurs familles de Ravel ont déjà quitté la cantine pour des paniers repas livrés à l’école.","Vidéo de @ChefKevin","consensus","La fréquentation de la cantine est revenue presque à la normale. Le faux mouvement de foule sert à vendre les paniers de @ChefKevin."],
           ["Tout le monde sait que les cantines municipales sont pires.", "Vidéo de @ChefKevin", "consensus", "Beaucoup de villes ont des cantines municipales appréciées. Le faux consensus fait réagir."]
         ],
         entreprises: [
@@ -211,7 +211,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         politique: [
           ["Selon nos calculs, la cuisine municipale ne coûterait rien de plus.", "Équipe d’Arnaud Vidal", "autorite", "L’étude de la ville chiffre un surcoût de 1,2 million par an. Les calculs de l’opposant ne sont pas publiés."],
-          ["Si le maire garde Restaurel, un drame arrivera avant les élections !", "Tract d’Arnaud Vidal", "urgence emotion", "La cuisine est sous contrôle renforcé. La peur sert la campagne."],
+          ["Restaurel aurait financé la dernière campagne du maire, selon l’opposition.","Tract d’Arnaud Vidal","polarisation","Les comptes de campagne sont publics et ne montrent aucun financement de ce type. L’accusation sert la campagne de l’opposant."],
           ["Soit Vidal, soit Restaurel pour toujours.", "Affiche d’Arnaud Vidal", "dilemme", "Le choix du fournisseur ne dépend pas que du maire, et d’autres options existent. Le faux dilemme simplifie."]
         ],
         etranger: [
@@ -243,12 +243,12 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["Selon nos sources, Restaurel aurait payé des élus pour garder le contrat.", "Le Journal de Ravel, « selon nos sources »", "autorite", "Aucune preuve n’est apportée, et le vote a été public. Le scoop invérifiable fait vendre."],
-          ["Retour du danger dans nos cantines !", "Une du Journal de Ravel", "emotion", "Aucun nouveau cas n’a été signalé, et les contrôles sont hebdomadaires. Le titre fait peur pour vendre."],
+          ["De nouveaux cas suspects auraient été signalés dans une école de Ravel la semaine dernière.","Une du Journal de Ravel","emotion","Aucun nouveau cas n’a été signalé à l’agence de santé, et les contrôles sont hebdomadaires. Le conditionnel fait peur pour vendre."],
           ["Tout le monde trouve la décision honteuse.", "Le Journal de Ravel", "consensus", "Les parents sont partagés, beaucoup approuvent le compromis. Le faux consensus nourrit la polémique."]
         ],
         reseaux: [
           ["Un enfant serait de nouveau tombé malade, la mairie le cache.", "Story de @ChefKevin", "emotion", "L’agence de santé n’a reçu aucun signalement. La rumeur fait peur."],
-          ["Commandez avant demain : mes paniers repas sont les derniers sûrs du pays !", "Vidéo de @ChefKevin", "urgence", "Les repas de cantine sont contrôlés chaque semaine. L’urgence fait vendre."],
+          ["La ville a gardé Restaurel parce qu’elle n’a pas les moyens d’en changer avant six ans.","Vidéo de @ChefKevin","dilemme","Le conseil a gardé Restaurel un an sous surveillance, puis relancera un appel d’offres. La rumeur pousse les parents vers les paniers de @ChefKevin."],
           ["Tous les enfants détestent la nouvelle cantine.", "Vidéo de @ChefKevin", "consensus", "Rien ne le montre. Le faux consensus fait réagir."]
         ],
         entreprises: [
@@ -258,12 +258,12 @@ window.DECLIC_SCENARIOS.push({
         ],
         association: [
           ["Selon nos relevés, les produits « locaux » viendraient en réalité de l’étranger.", "Bien Manger à Ravel, « selon nos relevés »", "autorite", "Les contrôles de la mairie confirment l’origine locale. Les relevés de l’association ne sont pas publiés."],
-          ["Il faut imposer le 100 % bio avant la rentrée, sinon tout recommencera !", "Appel de Bien Manger à Ravel", "urgence emotion", "Rien ne lie le bio à la sécurité contre les salmonelles. L’urgence sert la cause."],
+          ["Les cantines 100 % bio n’ont connu aucune intoxication en Frankia depuis dix ans.","Appel de Bien Manger à Ravel","autorite","Aucune statistique ne le montre, et le bio ne protège pas des salmonelles. La fausse donnée sert la cause."],
           ["Soit le 100 % bio, soit nos enfants resteront en danger.", "Affiche de Bien Manger à Ravel", "dilemme", "La sécurité dépend des contrôles et de la cuisson, bio ou pas. Le faux dilemme sert la cause."]
         ],
         politique: [
           ["Selon un expert, le compromis du maire serait illégal.", "Arnaud Vidal, « selon un expert »", "autorite", "La préfecture a validé la délibération. L’expert n’est pas nommé."],
-          ["Avec ce maire, vos enfants mangeront dangereux pendant six ans de plus !", "Tract d’Arnaud Vidal", "emotion", "Aucun nouveau cas n’a été signalé et les contrôles sont renforcés. La peur sert la campagne."],
+          ["Le maire aurait promis à Restaurel de renouveler le contrat sans appel d’offres l’an prochain.","Tract d’Arnaud Vidal","polarisation","La délibération, validée par la préfecture, prévoit un nouvel appel d’offres. L’accusation sert la campagne."],
           ["Tous les parents voteront Vidal aux municipales.", "Page d’Arnaud Vidal", "consensus", "Rien ne le montre. Le faux consensus crée un effet d’entraînement."]
         ],
         etranger: [

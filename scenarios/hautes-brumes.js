@@ -40,17 +40,17 @@ window.DECLIC_SCENARIOS.push({
         ],
         reseaux: [
           ["Les touristes annulent déjà leurs vacances à NordTerre à cause du projet d’éoliennes.", "Story de @LeoNordVlog, « d’après des hôteliers »", "autorite", "Aucun hôtelier n’est nommé et l’office du tourisme ne note aucune annulation. Une source vague sert de caution à une rumeur qui fait réagir."],
-          ["Les éoliennes vont bloquer la mer : plus aucun bateau ne pourra sortir du port ! Partagez vite !", "Vidéo de @LeoNordVlog", "urgence emotion", "Le parc est à 18 km des côtes et des couloirs de navigation sont prévus. La peur et « partagez vite » servent à faire des vues."],
+          ["Les bateaux de pêche devraient faire un détour de deux heures pour contourner le parc.","Vidéo de @LeoNordVlog","emotion","Le parc est à 18 km des côtes et des couloirs de navigation sont prévus. La peur fait partager."],
           ["Tout NordTerre est contre le parc : 100 % des habitants interrogés disent non !", "Sondage dans les commentaires de @LeoNordVlog", "consensus", "Un sondage dans ses propres commentaires ne représente pas la ville. « 100 % » et « tout NordTerre » fabriquent un faux consensus."]
         ],
         entreprises: [
           ["Le parc des Hautes-Brumes fera baisser les factures d’électricité de 40 % dès son ouverture.", "Brochure de Ventura Énergie", "autorite", "Aucune étude ne promet une telle baisse ; le régulateur parle d’un effet léger. La brochure d’une entreprise n’est pas une source neutre."],
-          ["Tous les pêcheurs de NordTerre soutiennent le projet, nous l’avons vérifié.", "Communiqué de Ventura Énergie", "consensus", "Les pêcheurs sont au contraire inquiets. Affirmer que « tous » soutiennent le projet efface les opposants."],
+          ["Une large majorité des pêcheurs de NordTerre soutient le projet, selon notre enquête.","Communiqué de Ventura Énergie","consensus autorite","Les pêcheurs sont au contraire inquiets, et l’enquête est faite par Ventura. Le faux consensus sert l’entreprise."],
           ["Soit on construit le parc, soit NordTerre restera dans le noir : il n’y a pas d’autre option.", "Publicité de Ventura Énergie", "dilemme", "D’autres sources d’énergie existent. Le faux dilemme coupe court au débat."]
         ],
         association: [
           ["Selon un biologiste, le bruit des éoliennes fera fuir tous les poissons du golfe.", "Communiqué du collectif Mer Vivante, « selon un biologiste »", "autorite", "Le biologiste n’est pas nommé, et les études publiées montrent un effet limité et temporaire. Le collectif grossit le danger pour faire annuler le parc."],
-          ["Signez vite : dans un an, il n’y aura plus un seul pêcheur à NordTerre !", "Pétition du collectif Mer Vivante", "urgence emotion", "Les pêcheurs sont indemnisés pendant les travaux et la pêche reste autorisée. L’urgence et la peur servent à remplir la pétition."],
+          ["La pêche serait interdite dans toute la zone du parc pendant vingt ans.","Pétition du collectif Mer Vivante","emotion","La pêche reste autorisée et les pêcheurs sont indemnisés pendant les travaux. La peur sert la pétition."],
           ["Tous les scientifiques du monde s’opposent aux éoliennes en mer.", "Tract du collectif Mer Vivante", "consensus", "De nombreux scientifiques étudient et soutiennent l’éolien en mer. « Tous les scientifiques » est un faux consensus au service de la cause du collectif."]
         ],
         etranger: [
@@ -60,7 +60,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         politique: [
           ["La maire Hélène Varlin a signé le projet sans consulter le conseil municipal.", "« Un proche de la mairie », sous couvert d’anonymat", "autorite", "Le projet est décidé par l’État, et le conseil municipal en a débattu. La source anonyme ne peut pas être vérifiée."],
-          ["Avec Varlin, NordTerre perdra son port et ses pêcheurs : changeons de maire avant qu’il soit trop tard !", "Tract de Bruno Tessaud", "urgence emotion", "Le port reste ouvert et des couloirs de navigation sont prévus. La peur et l’urgence servent la campagne."],
+          ["Le port de NordTerre perdrait la moitié de ses bateaux d’ici cinq ans à cause du parc.","Tract de Bruno Tessaud","emotion","Le port reste ouvert et des couloirs de navigation sont prévus. Le chiffre inventé sert l’opposition."],
           ["Soit Tessaud, soit des éoliennes partout : NordTerre doit choisir.", "Affiche de Bruno Tessaud", "dilemme", "Le parc est en mer, à 18 km, et le maire ne décide pas seul du projet. Le faux dilemme réduit l’élection à un seul sujet."]
         ]
       },
@@ -92,7 +92,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         reseaux: [
           ["En direct de la réunion : Ventura Énergie avoue que les éoliennes ne marcheront pas !", "Live de @LeoNordVlog", "emotion", "Personne n’a dit cela : la phrase est coupée et sortie de son contexte. Un titre choc rapporte des vues."],
-          ["URGENT : la mairie veut interdire la pêche dès l’an prochain. Partagez avant qu’ils effacent tout !", "Story de @LeoNordVlog", "urgence", "Aucune interdiction n’est prévue, les pêcheurs sont même indemnisés. « Avant qu’ils effacent tout » pousse à partager sans vérifier."],
+          ["La mairie préparerait un arrêté pour limiter la pêche près du parc dès l’an prochain.","Story de @LeoNordVlog","urgence","Aucune limitation n’est prévue, les pêcheurs sont même indemnisés. La rumeur fait partager."],
           ["Tout le monde a vu la maire pleurer en quittant la salle !", "Commentaires sous la vidéo de @LeoNordVlog", "consensus", "Aucune image ne le montre. « Tout le monde a vu » remplace la preuve et fait cliquer."]
         ],
         entreprises: [
@@ -102,7 +102,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         association: [
           ["Les fondations du parc vont détruire 90 % des fonds marins du golfe, selon une étude.", "Collectif Mer Vivante, « selon une étude »", "autorite", "L’étude n’est pas citée ; les fondations occupent une toute petite surface et servent même de récif. Le chiffre sert la cause du collectif."],
-          ["Les partisans du parc sont des citadins qui n’ont jamais vu la mer.", "Discours d’un porte-parole de Mer Vivante", "polarisation", "Les partisans du projet vivent aussi à NordTerre. Caricaturer l’autre camp divise au lieu de débattre."],
+          ["La plupart des partisans du parc ne vivent pas à NordTerre.","Discours d’un porte-parole de Mer Vivante","polarisation","Beaucoup de partisans vivent aussi à NordTerre. Opposer « eux » et « nous » divise au lieu de débattre."],
           ["Soit on arrête le parc, soit NordTerre perd son âme de port de pêche pour toujours.", "Banderole du collectif Mer Vivante", "dilemme emotion", "Le port reste ouvert et la pêche continue. Le faux dilemme simplifie un débat plus nuancé."]
         ],
         etranger: [
@@ -139,12 +139,12 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["Selon nos informations, d’autres éoliennes du parc menacent de s’effondrer.", "Le Courrier de NordTerre, « selon nos informations »", "autorite", "Selon la préfecture, aucune autre éolienne n’est concernée. « Selon nos informations » ne cite aucune source ; le journal de Thermigaz a intérêt à faire peur."],
-          ["La pale aurait pu tomber sur une école : nos enfants sont en danger !", "Une du Courrier de NordTerre", "emotion", "Le chantier est en mer, à 18 km de toute école. L’émotion remplace les faits."],
+          ["Des morceaux de la pale auraient été retrouvés sur la plage, près d’une école.","Une du Courrier de NordTerre","emotion","La pale est tombée en mer, sur le chantier à 18 km des côtes. L’émotion remplace les faits."],
           ["Soit on démonte tout le parc, soit le prochain accident fera des morts.", "Éditorial du Courrier de NordTerre", "dilemme urgence", "Une enquête et des contrôles sont d’autres options. Le faux dilemme pousse vers le gaz de Thermigaz."]
         ],
         reseaux: [
           ["Vidéo exclusive : la pale est tombée sur un bateau de pêche !", "Vidéo de @LeoNordVlog", "emotion", "Aucun bateau n’a été touché : la vidéo montre une autre scène, tournée ailleurs. L’image choc fait des vues."],
-          ["URGENT : la préfecture cache des blessés. Partagez avant la censure !", "Story de @LeoNordVlog", "urgence", "Personne n’a été blessé et la préfecture a tout publié. « Avant la censure » pousse à partager sans vérifier."],
+          ["Plusieurs ouvriers auraient été blessés lors de la chute de la pale.","Story de @LeoNordVlog","emotion","Personne n’a été blessé et la préfecture a tout publié. La rumeur fait des vues."],
           ["Tout le monde le dit : la tempête Ondine a été provoquée par les éoliennes elles-mêmes.", "Live de @LeoNordVlog", "consensus", "Les éoliennes ne créent pas de tempêtes. « Tout le monde le dit » remplace la preuve."]
         ],
         entreprises: [
@@ -154,7 +154,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         association: [
           ["Selon un ingénieur, toutes les pales du parc casseront à la prochaine tempête.", "Collectif Mer Vivante, « selon un ingénieur »", "autorite", "L’enquête porte sur un seul lot de boulons, et aucune autre éolienne n’est concernée. L’ingénieur anonyme sert à faire peur."],
-          ["Des milliers de poissons morts après la chute de la pale : regardez !", "Photo partagée par le collectif Mer Vivante", "emotion", "La photo date d’une autre année et vient d’un autre port. L’image choquante sert la cause du collectif."],
+          ["Après la chute de la pale, des pêcheurs disent avoir vu des poissons morts flotter près du chantier.","Photo partagée par le collectif Mer Vivante","emotion","Aucun signalement de ce type n’a été confirmé, et les pêcheurs ne sont pas nommés. L’image sert la cause."],
           ["Il faut tout arrêter cette nuit, avant la catastrophe !", "Appel du collectif Mer Vivante", "urgence", "Le chantier est déjà suspendu et une enquête est en cours. L’urgence pousse à agir sans réfléchir."]
         ],
         etranger: [
@@ -196,7 +196,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         reseaux: [
           ["Un candidat aurait été vu en train d’arracher les affiches de son adversaire !", "Story de @LeoNordVlog, « d’après un abonné »", "autorite", "Aucune image, aucun nom. « D’après un abonné » n’est pas une source : c’est une rumeur qui fait des vues."],
-          ["URGENT : le débat télévisé est annulé à cause de menaces ! Partagez !", "Story de @LeoNordVlog", "urgence", "Le débat a bien eu lieu jeudi. L’urgence pousse à partager avant de vérifier."],
+          ["Le débat télévisé des municipales aurait été annulé à cause de menaces.","Story de @LeoNordVlog","urgence","Le débat a bien eu lieu jeudi. L’info fausse pousse à partager avant de vérifier."],
           ["Tout le monde le sait : l’élection est déjà truquée.", "Live de @LeoNordVlog", "consensus", "Aucun élément ne le montre. « Tout le monde le sait » remplace la preuve et fait réagir."]
         ],
         entreprises: [
@@ -206,7 +206,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         association: [
           ["Les pêcheurs de NordTerre ont perdu 70 % de leurs revenus depuis le début du chantier.", "Collectif Mer Vivante, « d’après nos adhérents »", "autorite", "Les pêcheurs sont indemnisés pendant les travaux. Des témoignages d’adhérents ne remplacent pas une étude."],
-          ["Tous les pêcheurs voteront contre le parc et contre la maire.", "Tract du collectif Mer Vivante", "consensus", "Le vote est secret et les pêcheurs sont partagés. Le faux consensus sert la cause du collectif."],
+          ["Les pêcheurs de NordTerre ont annoncé qu’ils voteront contre la maire.","Tract du collectif Mer Vivante","consensus","Le vote est secret et les pêcheurs sont partagés. Le faux consensus sert la cause."],
           ["Voter pour le parc, c’est voter contre la mer.", "Affiche du collectif Mer Vivante", "polarisation dilemme", "On peut soutenir l’énergie éolienne et protéger la mer. Le slogan réduit un choix complexe à deux camps."]
         ],
         etranger: [
@@ -248,22 +248,22 @@ window.DECLIC_SCENARIOS.push({
         ],
         reseaux: [
           ["Le ministre est reparti de l’inauguration en hélicoptère, sous les huées !", "Story de @LeoNordVlog", "emotion", "Le ministre est reparti en voiture, sans incident. Le récit dramatique fait des vues."],
-          ["URGENT : une éolienne vient de prendre feu ! Partagez vite !", "Vidéo de @LeoNordVlog", "urgence", "La vidéo montre un coucher de soleil derrière une éolienne. L’urgence pousse à partager sans regarder."],
+          ["Une vidéo tournée hier soir montrerait une éolienne en feu au large de NordTerre.","Vidéo de @LeoNordVlog","emotion","La vidéo montre un coucher de soleil derrière une éolienne. L’image mal comprise fait le buzz."],
           ["Tout le monde le dit : les éoliennes font tomber les oiseaux par milliers.", "Live de @LeoNordVlog", "consensus", "L’observatoire n’a relevé aucune hausse de mortalité des oiseaux. « Tout le monde le dit » remplace la preuve."]
         ],
         entreprises: [
           ["Le parc a déjà fait baisser les factures de 25 %, selon un expert.", "Communiqué de Ventura Énergie", "autorite", "Le parc tourne depuis une semaine : aucun effet n’est encore mesurable. L’expert n’est pas nommé."],
-          ["L’accident de la tempête n’a jamais existé : ce sont les opposants qui l’ont inventé.", "Compte officiel de Ventura Énergie", "polarisation", "Le rapport d’enquête confirme l’accident. Accuser les opposants détourne l’attention."],
+          ["Selon Ventura, l’accident de la tempête aurait été largement exagéré par les opposants.","Compte officiel de Ventura Énergie","polarisation","Le rapport d’enquête confirme l’accident. Accuser les opposants détourne l’attention."],
           ["Tous les habitants remercient Ventura Énergie : 100 % de satisfaits !", "Sondage de Ventura Énergie", "consensus", "Un sondage fait par l’entreprise elle-même n’est pas neutre. « 100 % » fabrique un faux consensus."]
         ],
         association: [
           ["Selon des plongeurs, plus aucun poisson ne vit autour des éoliennes.", "Collectif Mer Vivante, « selon des plongeurs »", "autorite", "L’observatoire marin constate au contraire l’arrivée de poissons et de homards. Les plongeurs ne sont pas nommés."],
-          ["Les éoliennes ont déjà tué des centaines de dauphins depuis lundi !", "Story relayée par le collectif Mer Vivante", "emotion", "Aucun dauphin mort n’a été signalé. L’émotion sert à garder la mobilisation."],
+          ["Des dauphins auraient été retrouvés morts sur la plage depuis la mise en service.","Story relayée par le collectif Mer Vivante","emotion","Aucun dauphin mort n’a été signalé, et l’observatoire marin constate l’arrivée de poissons. L’émotion garde la mobilisation."],
           ["Toute la côte rejoint notre recours : le parc sera démonté avant l’été.", "Communiqué du collectif Mer Vivante", "consensus urgence", "Le recours concerne quelques habitants et rien ne prévoit de démonter le parc. Le faux consensus entretient la mobilisation."]
         ],
         etranger: [
           ["Selon un rapport international, le parc produit trois fois moins que prévu.", "Télévision d’État de Gazovie", "autorite", "Le parc tourne depuis une semaine : aucun rapport sérieux ne peut encore le dire."],
-          ["Frankia va manquer de gaz cet hiver à cause de ses éoliennes : faites des stocks maintenant !", "Comptes anonymes partagés en masse", "urgence emotion", "Les réserves de gaz sont pleines. Pousser à la panique sert le vendeur de gaz."],
+          ["Avec ses éoliennes, Frankia risquerait de manquer de gaz cet hiver, selon un analyste.","Comptes anonymes partagés en masse","autorite urgence","Les réserves de gaz sont pleines, et l’analyste n’est pas nommé. Pousser à la panique sert le vendeur de gaz."],
           ["En Frankia, les riches profitent de l’éolien pendant que les pauvres paient.", "Télévision d’État de Gazovie", "polarisation", "Les prix baissent pour tout le monde. Opposer riches et pauvres divise le pays voisin."]
         ],
         politique: [

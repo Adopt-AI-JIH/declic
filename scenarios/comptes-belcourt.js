@@ -35,32 +35,32 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["Selon nos informations, la maire aurait elle-même signé toutes les factures suspectes.", "Belcourt Infos, « selon nos informations »", "autorite", "Le rapport ne cite que l’adjoint Olivier Ravant, chargé des travaux. Le scoop invérifiable sert à vendre des abonnements."],
-          ["Scandale à Belcourt : vos impôts ont payé des vacances de luxe ! Abonnez-vous pour tout savoir.", "Titre de Belcourt Infos", "emotion urgence", "Le rapport parle de factures mal justifiées, pas de vacances. Le titre choc sert à vendre des abonnements."],
+          ["Une partie des 1,4 million aurait servi à payer des voyages d’élus, selon nos informations.","Titre de Belcourt Infos","emotion autorite","Le rapport parle de factures mal justifiées sur le chantier, pas de voyages. Le « selon nos informations » invérifiable sert à vendre des abonnements."],
           ["Tous les habitants exigent la démission immédiate de toute l’équipe municipale.", "Belcourt Infos", "consensus", "Aucun sondage ne le montre. Le faux consensus gonfle le scandale."]
         ],
         reseaux: [
           ["L’adjoint Ravant aurait été vu en train de brûler des dossiers dans son jardin.", "Story de @BelcourtSansFiltre, « d’après un voisin »", "autorite emotion", "Aucune preuve, et le voisin n’est pas nommé. La rumeur fait des vues."],
-          ["URGENT : la piscine va fermer pour toujours, partagez avant que la mairie supprime l’info !", "Publication de @BelcourtSansFiltre", "urgence", "Aucune fermeture n’est prévue, les travaux continuent. L’urgence fait partager."],
+          ["La mairie envisagerait de fermer la piscine pour de bon afin d’enterrer l’affaire.","Publication de @BelcourtSansFiltre","emotion","Aucune fermeture n’est prévue, les travaux continuent. La rumeur fait partager."],
           ["Tout Belcourt sait que la mairie vole depuis vingt ans.", "Publication de @BelcourtSansFiltre", "consensus polarisation", "Le rapport porte sur un seul chantier. « Tout Belcourt sait » remplace la preuve."]
         ],
         entreprises: [
           ["Selon un expert indépendant, toutes nos factures sont parfaitement justifiées.", "Communiqué de BTP Moreau", "autorite", "L’expert a été payé par BTP Moreau, et le rapport public dit le contraire. Il n’est pas indépendant."],
-          ["Tous les chantiers publics coûtent plus cher que prévu, tout le monde le sait.", "Directeur de BTP Moreau", "consensus", "Des dépassements existent, mais cela n’explique pas 1,4 million de factures mal justifiées. Le faux consensus banalise."],
+          ["Selon la fédération du bâtiment, les chantiers de piscines dépassent en moyenne leur budget de 40 %.","Directeur de BTP Moreau","consensus autorite","Aucune étude de la fédération ne donne ce chiffre, et un dépassement n’explique pas des factures mal justifiées. BTP Moreau noie l’affaire dans une généralité."],
           ["Soit on nous laisse finir le chantier, soit la piscine ne rouvrira jamais.", "Lettre de BTP Moreau à la mairie", "dilemme", "La mairie peut faire terminer les travaux par une autre entreprise. Le faux dilemme protège le contrat."]
         ],
         association: [
           ["Selon nos calculs, chaque famille de Belcourt aurait perdu 500 € dans l’affaire.", "Belcourt Transparence, « selon nos calculs »", "autorite", "1,4 million réparti sur la ville fait environ 100 € par foyer, et l’argent n’est pas forcément perdu. Le chiffre gonflé sert la cause de l’association."],
-          ["Si on ne réagit pas maintenant, vos impôts locaux vont doubler l’an prochain !", "Pétition de Belcourt Transparence", "urgence emotion", "Aucune hausse n’est votée. La peur sert à remplir la pétition."],
+          ["Pour combler le trou de la piscine, la mairie prévoit une hausse de 15 % des impôts locaux.","Pétition de Belcourt Transparence","emotion","Aucune hausse n’est votée ni prévue au budget. La peur sert à remplir la pétition."],
           ["Tous les élus sont des voleurs, à Belcourt comme ailleurs.", "Tract de Belcourt Transparence", "polarisation consensus", "Le rapport vise un chantier et un adjoint, pas tous les élus. La généralisation divise."]
         ],
         politique: [
           ["Un document interne prouverait que la maire savait tout depuis deux ans.", "Équipe de Nadia Ferhat, « un document interne »", "autorite", "Le document n’est pas montré, et la chambre des comptes ne met pas en cause la maire."],
-          ["Il faut une élection anticipée dès ce mois-ci, avant que les preuves disparaissent !", "Discours de Nadia Ferhat", "urgence", "Les preuves sont entre les mains de la chambre des comptes et de l’audit. L’urgence sert l’opposition."],
+          ["Des factures de la piscine auraient disparu des archives de la mairie la semaine dernière.","Discours de Nadia Ferhat","polarisation","Les factures sont entre les mains de la chambre des comptes et de l’audit. L’accusation sert la demande d’élection anticipée."],
           ["Soit Ferhat, soit la corruption.", "Affiche de Nadia Ferhat", "dilemme polarisation", "On peut voter autrement sans soutenir la corruption. Le faux dilemme simplifie le choix."]
         ],
         etranger: [
           ["Selon un cabinet international, les piscines gérées par le privé coûtent deux fois moins cher.", "Rapport diffusé par le fonds Altamira", "autorite", "Le « cabinet » est financé par Altamira, qui veut gérer des services publics. Les comparaisons sérieuses sont bien plus nuancées."],
-          ["Les mairies de Frankia gaspillent votre argent : confiez vos services à des pros, vite !", "Publicité ciblée payée par Altamira", "urgence polarisation", "Un rapport sur un chantier ne prouve pas que toutes les mairies gaspillent. La campagne sert les intérêts du fonds."],
+          ["Les villes qui confient leur piscine au privé paient en moyenne 30 % de moins, selon un comparatif européen.","Publicité ciblée payée par Altamira","autorite consensus","Les comparaisons sérieuses donnent des résultats très variables selon les villes. Le chiffre sert Altamira, qui veut gérer des services publics."],
           ["Partout en Europa, les villes privatisent leurs piscines.", "Comptes liés au fonds Altamira", "consensus", "La plupart des piscines d’Europa restent publiques. Le faux consensus sert le fonds."]
         ]
       },
@@ -87,12 +87,12 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["Selon nos sources, Ravant aurait déjà avoué en privé.", "Belcourt Infos, « selon nos sources »", "autorite", "Ravant affirme publiquement son innocence, et aucune source n’est nommée. Le scoop sert l’audience."],
-          ["Séance de folie : des élus en sont presque venus aux mains !", "Titre de Belcourt Infos", "emotion", "La séance a été tendue, sans violence. L’exagération fait cliquer."],
+          ["Selon plusieurs élus présents, la maire aurait quitté la séance en larmes.","Titre de Belcourt Infos","emotion","La séance a été tendue, mais la maire l’a présidée jusqu’au bout. Le détail inventé fait cliquer."],
           ["Ravant renonce, donc il est coupable : toute la ville l’a compris.", "Éditorial de Belcourt Infos", "dilemme consensus", "Renoncer à ses délégations n’est pas un aveu. Le raisonnement saute aux conclusions."]
         ],
         reseaux: [
           ["Une vidéo montrerait la maire en train de déchirer le rapport.", "Vidéo de @BelcourtSansFiltre", "emotion", "La vidéo montre la maire qui range des feuilles. L’image sortie de son contexte fait le buzz."],
-          ["Ce soir, la police va arrêter la moitié du conseil municipal ! Partagez !", "Publication de @BelcourtSansFiltre", "urgence", "Aucune arrestation n’est prévue, le parquet n’a même pas ouvert d’enquête. L’urgence fait des vues."],
+          ["D’après un proche du dossier, le parquet s’apprête à placer plusieurs élus en garde à vue.","Publication de @BelcourtSansFiltre","autorite urgence","Le parquet n’a même pas ouvert d’enquête à ce stade. La rumeur fait des vues."],
           ["Toute la salle a hué la maire pendant une heure.", "Publication de @BelcourtSansFiltre", "consensus", "Une partie de la salle a protesté, d’autres ont applaudi. Le faux consensus déforme la séance."]
         ],
         entreprises: [
@@ -139,12 +139,12 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["Selon nos informations, la maire serait la prochaine à être perquisitionnée.", "Belcourt Infos, « selon nos informations »", "autorite", "Le parquet indique que la maire n’est pas visée. Le scoop invérifiable fait des abonnés."],
-          ["Belcourt, capitale de la corruption : la honte de tout un pays !", "Titre de Belcourt Infos", "emotion", "L’enquête porte sur un chantier et quelques personnes. L’exagération sert l’audience."],
+          ["Après la piscine, les enquêteurs s’intéresseraient à d’autres chantiers de la région.","Titre de Belcourt Infos","emotion","L’enquête porte sur un seul chantier. Le conditionnel grossit l’affaire pour l’audience."],
           ["Tous les experts le disent : l’affaire va faire tomber dix élus.", "Belcourt Infos", "consensus", "Aucun expert n’est cité, et l’enquête vise deux personnes. Le faux consensus gonfle l’affaire."]
         ],
         reseaux: [
           ["Le beau-frère de Ravant aurait fui à l’étranger avec l’argent.", "Publication de @BelcourtSansFiltre", "emotion", "Le gérant a été entendu par les enquêteurs et reste à Belcourt. La rumeur fait réagir."],
-          ["Ils vont étouffer l’affaire cette nuit ! Partagez avant qu’il soit trop tard !", "Publication de @BelcourtSansFiltre", "urgence", "L’enquête est menée par la justice et ne peut pas être « étouffée » en une nuit. L’urgence fait des vues."],
+          ["BTP Moreau aurait été prévenue de la perquisition la veille.","Publication de @BelcourtSansFiltre","polarisation","Une perquisition n’est pas annoncée à l’avance, et rien ne montre une fuite. Le soupçon fait réagir."],
           ["Tout le monde a vu les camions de la mairie emporter des cartons la veille.", "Publication de @BelcourtSansFiltre", "consensus", "Aucun témoin, aucune image. « Tout le monde a vu » remplace la preuve."]
         ],
         entreprises: [
@@ -159,12 +159,12 @@ window.DECLIC_SCENARIOS.push({
         ],
         politique: [
           ["Selon nos sources, la maire aurait été placée sur écoute.", "Équipe de Nadia Ferhat, « selon nos sources »", "autorite", "Le parquet n’a rien annoncé de tel, et la maire n’est pas visée. La rumeur sert l’opposition."],
-          ["Belcourt doit voter maintenant, avant qu’on découvre pire !", "Discours de Nadia Ferhat", "urgence", "Rien n’indique d’autres découvertes. L’urgence sert la demande d’élection anticipée."],
+          ["La maire aurait été entendue six heures par les enquêteurs.","Discours de Nadia Ferhat","emotion","Le parquet indique que la maire n’est pas visée. La rumeur sert la demande d’élection anticipée."],
           ["Soit vous êtes avec nous, soit vous protégez les voleurs.", "Tract de Nadia Ferhat", "dilemme polarisation", "On peut attendre la justice sans protéger personne. Le faux dilemme divise."]
         ],
         etranger: [
           ["Selon un institut, une gestion privée aurait évité toute fraude à Belcourt.", "Institut financé par le fonds Altamira", "autorite", "Le privé n’est pas à l’abri de la fraude : ici, c’est un sous-traitant privé qui est en cause. L’institut n’est pas neutre."],
-          ["En Frankia, l’argent public disparaît : investisseurs, fuyez !", "Comptes liés au fonds Altamira", "emotion polarisation", "Une affaire locale ne dit rien de tout le pays. Le message vise à discréditer les services publics."],
+          ["Un institut international classe Frankia parmi les pays d’Europa les plus touchés par la corruption locale.","Comptes liés au fonds Altamira","autorite polarisation","Aucun classement ne place Frankia ainsi, et une affaire locale ne dit rien de tout le pays. Le message vise à discréditer les services publics."],
           ["Toutes les grandes villes d’Europa sont passées au privé.", "Publicité payée par Altamira", "consensus", "La plupart restent publiques. Le faux consensus sert le fonds."]
         ]
       },
@@ -191,17 +191,17 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["Selon un plongeur professionnel, le bassin fuirait déjà.", "Belcourt Infos, « selon un plongeur »", "autorite", "Le contrôle de réception n’a relevé aucune fuite, et le plongeur n’est pas nommé. Le scoop sert l’audience."],
-          ["Réouverture de la honte : les familles boycottent la piscine !", "Titre de Belcourt Infos", "emotion consensus", "La piscine a accueilli 1 200 personnes le premier week-end. Le titre invente un boycott."],
+          ["La fréquentation de la piscine aurait chuté de moitié depuis la réouverture.","Titre de Belcourt Infos","consensus","La piscine a accueilli 1 200 personnes dès le premier week-end. Le chiffre inventé sert l’audience."],
           ["Soit la maire part, soit le scandale continuera.", "Éditorial de Belcourt Infos", "dilemme", "La mairie a changé ses règles et la justice suit son cours. Le faux dilemme simplifie."]
         ],
         reseaux: [
           ["Des baigneurs seraient tombés malades à cause de l’eau.", "Publication de @BelcourtSansFiltre", "emotion", "L’agence de santé n’a reçu aucun signalement et l’eau est contrôlée. La rumeur fait peur."],
-          ["Dernier jour avant la fermeture définitive, foncez !", "Publication de @BelcourtSansFiltre", "urgence", "Aucune fermeture n’est prévue. L’urgence fait partager."],
+          ["La piscine pourrait refermer le mois prochain à cause de malfaçons, selon un employé.","Publication de @BelcourtSansFiltre","autorite urgence","La commission de sécurité a donné son accord et aucune fermeture n’est prévue. L’employé n’est pas nommé."],
           ["Tout le monde trouve la piscine moche et ratée.", "Publication de @BelcourtSansFiltre", "consensus", "Les avis sont partagés et la fréquentation est forte. Le faux consensus fait réagir."]
         ],
         entreprises: [
           ["Selon un architecte, notre piscine serait la plus belle de la région.", "Publicité de BTP Moreau", "autorite", "L’architecte n’est pas nommé et aucun classement n’existe. L’entreprise soigne son image avant le procès."],
-          ["Sans BTP Moreau, vos enfants n’auraient jamais eu de piscine.", "Publicité de BTP Moreau", "emotion", "La piscine a été payée par la ville, et d’autres entreprises auraient pu la construire. L’entreprise exagère son rôle."],
+          ["Sans les équipes de BTP Moreau, la piscine aurait rouvert avec un an de retard, pas six mois.","Publicité de BTP Moreau","emotion","Rien ne le montre : une partie du retard vient du chantier de BTP Moreau lui-même. L’entreprise soigne son image avant le procès."],
           ["Tous les nageurs nous remercient.", "Publicité de BTP Moreau", "consensus", "Aucune enquête ne le montre. Le faux consensus soigne l’image."]
         ],
         association: [
@@ -211,12 +211,12 @@ window.DECLIC_SCENARIOS.push({
         ],
         politique: [
           ["Selon nos informations, la maire a fait ouvrir la piscine trop tôt, au mépris de la sécurité.", "Équipe de Nadia Ferhat", "autorite", "La commission de sécurité a donné son accord. L’accusation invérifiable sert la campagne."],
-          ["Avec Arnoux, chaque chantier deviendra un scandale.", "Tract de Nadia Ferhat", "emotion", "La mairie a renforcé ses contrôles. Faire peur sert la campagne."],
+          ["Les contrôles promis par la mairie n’auraient jamais été mis en place.","Tract de Nadia Ferhat","polarisation","La mairie a renforcé ses contrôles, inscrits au budget. L’accusation sert la campagne."],
           ["Tous les clubs de natation soutiennent Nadia Ferhat.", "Page de Nadia Ferhat", "consensus", "Les clubs n’ont soutenu aucune candidate. Le faux consensus gonfle son poids."]
         ],
         etranger: [
           ["Selon une étude, les piscines privées attirent trois fois plus de nageurs.", "Étude financée par Altamira", "autorite", "L’étude est payée par le fonds. Elle n’est pas neutre."],
-          ["Les services publics de Frankia s’effondrent : la piscine n’est qu’un début !", "Comptes liés au fonds Altamira", "emotion", "La piscine vient de rouvrir. Le catastrophisme vise à discréditer le service public."],
+          ["Selon une étude, deux piscines municipales sur trois en Frankia fermeront d’ici dix ans, faute d’entretien.","Comptes liés au fonds Altamira","autorite emotion","Aucune étude sérieuse ne le prévoit. Le catastrophisme vise à discréditer le service public au profit d’Altamira."],
           ["Soit Belcourt privatise ses services, soit elle fera faillite.", "Publicité payée par Altamira", "dilemme", "La ville a des comptes équilibrés. Le faux dilemme sert le fonds."]
         ]
       },
@@ -243,12 +243,12 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["Selon nos informations, Ravant ferait appel pour accuser la maire.", "Belcourt Infos, « selon nos informations »", "autorite", "Ravant n’a fait aucune déclaration de ce type. Le scoop sert l’audience."],
-          ["Verdict scandaleux : il ne fera pas un jour de prison !", "Titre de Belcourt Infos", "emotion", "Le sursis et l’inéligibilité sont des sanctions réelles. Le titre joue sur l’indignation."],
+          ["Olivier Ravant échappe à la prison et pourra se représenter aux prochaines élections.","Titre de Belcourt Infos","emotion","Il est condamné avec sursis et déclaré inéligible : il ne peut pas se représenter. Le titre déforme pour indigner."],
           ["Tout le monde trouve la peine ridicule.", "Belcourt Infos", "consensus", "Les avis sont partagés. Le faux consensus nourrit l’indignation."]
         ],
         reseaux: [
           ["Le juge serait un ami d’enfance de la maire.", "Publication de @BelcourtSansFiltre", "emotion polarisation", "Aucun lien n’est connu. L’accusation sans preuve fait réagir."],
-          ["Ce soir, toute la vérité sur l’affaire, avant qu’on m’oblige à me taire !", "Publication de @BelcourtSansFiltre", "urgence", "Personne ne menace ce compte. L’urgence attire l’attention."],
+          ["La peine de Ravant aurait été allégée grâce à ses relations à la préfecture.","Publication de @BelcourtSansFiltre","polarisation","Aucun lien de ce type n’est connu, et le jugement est public et motivé. L’accusation sans preuve fait réagir."],
           ["Tous les habitants veulent quitter Belcourt après ce scandale.", "Publication de @BelcourtSansFiltre", "consensus", "Rien ne le montre. Le faux consensus dramatise."]
         ],
         entreprises: [
@@ -258,17 +258,17 @@ window.DECLIC_SCENARIOS.push({
         ],
         association: [
           ["Selon nos calculs, la ville ne récupérera jamais un seul euro.", "Belcourt Transparence, « selon nos calculs »", "autorite", "Le tribunal a ordonné le remboursement de 400 000 €. Le calcul de l’association est faux."],
-          ["Votez contre tous les sortants, ce sont tous les mêmes !", "Tract de Belcourt Transparence", "polarisation", "Les élus sortants n’ont pas tous été mis en cause. La généralisation divise."],
+          ["Selon l’association, huit élus sortants sur dix ont un lien avec l’affaire de la piscine.","Tract de Belcourt Transparence","consensus polarisation","Seul l’ancien adjoint a été condamné. Le chiffre inventé généralise pour diviser."],
           ["Tous les contribuables exigent une baisse d’impôts en dédommagement.", "Communiqué de Belcourt Transparence", "consensus", "Aucune consultation ne le montre. Le faux consensus sert la cause de l’association."]
         ],
         politique: [
           ["Selon un juriste, la maire aurait dû être condamnée elle aussi.", "Nadia Ferhat, « selon un juriste »", "autorite", "La justice n’a jamais poursuivi la maire, et le juriste n’est pas nommé."],
-          ["Si Arnoux est réélue, Belcourt replongera dans le scandale !", "Tract de Nadia Ferhat", "emotion urgence", "La mairie a renforcé ses contrôles. La peur sert la campagne."],
+          ["La maire Arnoux aurait signé elle-même les avenants au contrat de BTP Moreau.","Tract de Nadia Ferhat","polarisation","La justice n’a jamais mis en cause la maire ; c’est l’adjoint Ravant qui gérait les travaux. L’accusation sert la campagne."],
           ["Soit Ferhat, soit la honte pour six ans de plus.", "Affiche de Nadia Ferhat", "dilemme", "D’autres choix existent. Le faux dilemme simplifie l’élection."]
         ],
         etranger: [
           ["Selon un rapport international, la justice de Frankia serait trop clémente avec ses élus.", "Rapport relayé par des comptes liés à Altamira", "autorite", "Le rapport n’est pas cité. Discréditer la justice affaiblit la confiance dans les institutions."],
-          ["En Frankia, les élus volent et ne vont jamais en prison : réveillez-vous !", "Comptes liés au fonds Altamira", "polarisation emotion", "L’élu a été condamné et rendu inéligible. Le message déforme pour diviser."],
+          ["En Frankia, moins d’un élu condamné sur dix rembourse vraiment l’argent, selon un rapport.","Comptes liés au fonds Altamira","autorite polarisation","Le tribunal a ordonné le remboursement de 400 000 €, et ce rapport n’existe pas. Le message vise à saper la confiance dans les institutions."],
           ["Partout ailleurs, ces élus auraient été remplacés par des gestionnaires privés.", "Publicité payée par Altamira", "consensus", "Ce n’est pas le cas ailleurs. Le faux consensus sert le fonds."]
         ]
       },

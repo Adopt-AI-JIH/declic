@@ -40,17 +40,17 @@ window.DECLIC_SCENARIOS.push({
         ],
         reseaux: [
           ["L’école fermera dès Noël, sans attendre la rentrée prochaine.", "Publication de @MamanDuVal, « d’après une maîtresse »", "autorite", "La fermeture annoncée concerne la rentrée prochaine. Une source anonyme rend crédible une rumeur qui fait réagir."],
-          ["Nos enfants vont passer 2 heures par jour dans des cars sans ceinture ! Partagez avant qu’il soit trop tard !", "Vidéo de @MamanDuVal", "urgence emotion", "Le trajet prévu est de 25 minutes et les cars scolaires ont des ceintures. La peur et le « partagez » servent à faire des vues."],
+          ["Selon un chauffeur, le trajet jusqu’à Sermoise prendrait plus d’une heure les jours de neige.","Vidéo de @MamanDuVal","autorite emotion","Le rectorat prévoit 25 minutes, et le chauffeur n’est pas nommé. La peur fait partager."],
           ["100 % des parents du Val vont retirer leurs enfants de l’école publique.", "Sondage dans les commentaires de @MamanDuVal", "consensus", "Un sondage dans ses propres commentaires ne représente personne. « 100 % » fabrique un faux consensus qui fait grimper l’audience."]
         ],
         entreprises: [
           ["Le trajet vers Sermoise prendra à peine 10 minutes avec les nouveaux cars Transvallée.", "Brochure de Transvallée", "autorite", "Le rectorat prévoit 25 minutes. La brochure d’une entreprise candidate au contrat n’est pas une source neutre."],
-          ["Tous les parents trouvent le car plus sûr que la route de l’école à pied.", "Communiqué de Transvallée", "consensus", "Personne n’a interrogé les parents. « Tous les parents » sert à vendre le contrat de cars."],
+          ["La plupart des parents du village préfèrent déjà le car à la route de l’école à pied.","Communiqué de Transvallée","consensus","Personne n’a interrogé les parents. Le faux consensus sert à vendre le contrat de Transvallée."],
           ["Soit les enfants prennent nos cars, soit ils n’iront plus du tout à l’école.", "Publicité de Transvallée", "dilemme", "D’autres solutions existent, comme garder une classe au village. Ce faux dilemme pousse vers le contrat de Transvallée."]
         ],
         association: [
           ["Selon un pédiatre, 25 minutes de car par jour font chuter les notes de moitié.", "Association des parents d’élèves du Val, « selon un pédiatre »", "autorite", "Le pédiatre n’est pas nommé et aucune étude ne montre un tel effet. L’association grossit le risque pour sauver ses deux classes."],
-          ["Nos enfants vont se lever à 5 h du matin tout l’hiver : signez avant vendredi !", "Pétition de l’association des parents d’élèves", "urgence emotion", "Le trajet prévu dure 25 minutes : personne ne se lèvera à 5 h. L’urgence et l’émotion servent à remplir la pétition."],
+          ["Avec le car, certains enfants devront partir de chez eux avant 7 h tout l’hiver.","Pétition de l’association des parents d’élèves","emotion","Le trajet prévu dure 25 minutes : aucun enfant ne partira si tôt. L’émotion sert la pétition."],
           ["Tous les villages qui ont perdu leur école sont devenus des villages fantômes.", "Tract de l’association des parents d’élèves", "consensus", "Beaucoup de villages ont gardé leurs habitants après une fermeture. « Tous les villages » est un faux consensus au service de la cause."]
         ],
         etranger: [
@@ -60,7 +60,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         politique: [
           ["La maire Claire Dumesnil savait depuis un an et n’a rien dit.", "« Un conseiller municipal », sous couvert d’anonymat", "autorite", "Le rectorat a prévenu la mairie il y a trois semaines, courrier à l’appui. La source anonyme ne peut pas être vérifiée."],
-          ["Avec Dumesnil, Valbrune va perdre son école, puis sa poste, puis sa boulangerie : il faut agir maintenant !", "Tract de Paul Ferrand", "urgence emotion", "Rien n’annonce la fermeture de la poste ou de la boulangerie. La peur en cascade sert la campagne de Ferrand."],
+          ["Après l’école, ce serait au tour de la poste de Valbrune de fermer, selon un proche de la mairie.","Tract de Paul Ferrand","autorite emotion","Rien n’annonce la fermeture de la poste. La peur en cascade sert l’opposant."],
           ["Soit Ferrand, soit la mort du village.", "Affiche de Paul Ferrand", "dilemme", "Le maire ne décide pas seul de la carte scolaire. Ce faux dilemme réduit l’élection à un seul sujet."]
         ]
       },
@@ -92,7 +92,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         reseaux: [
           ["La maîtresse de CP a démissionné en pleine réunion.", "Story de @MamanDuVal", "emotion", "L’enseignante est toujours en poste. Une fausse info qui choque fait réagir et partager."],
-          ["URGENT : le rectorat a décidé en secret, la réunion n’était qu’un spectacle ! Partagez !", "Publication de @MamanDuVal", "urgence", "Le rectorat a présenté plusieurs pistes, dont une classe gardée au village. L’urgence pousse à partager sans vérifier."],
+          ["La décision de fermer l’école aurait été prise avant même la réunion des parents.","Publication de @MamanDuVal","polarisation","Le rectorat a présenté plusieurs pistes, dont une classe gardée au village. Le soupçon fait réagir."],
           ["Des milliers de parents de tout le pays vont venir bloquer Valbrune samedi.", "Vidéo de @MamanDuVal", "consensus emotion", "Aucun appel national n’existe. Gonfler la mobilisation fait grimper l’audience de la page."]
         ],
         entreprises: [
@@ -139,22 +139,22 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["L’entretien du bâtiment coûtera 400 000 € par an à la commune, d’après des chiffres internes.", "L’Écho du Val, « chiffres internes »", "autorite", "Le budget voté prévoit 30 000 € par an. Des « chiffres internes » invérifiables servent à décrier le choix de garder l’école."],
-          ["Valbrune refuse l’argent d’Immobel : le village va s’endetter pour des décennies !", "Une de L’Écho du Val", "emotion urgence", "La commune n’a pas emprunté pour garder le bâtiment. Le journal dramatise pour défendre l’offre de son propriétaire."],
+          ["Garder l’école va coûter à la commune plus de 100 000 € par an.","Une de L’Écho du Val","emotion","Le budget voté prévoit 30 000 € par an, sans emprunt. Le journal dramatise pour défendre la vente à Immobel."],
           ["Les habitants ne veulent plus de cette école : ils réclament des logements neufs à la place.", "Éditorial de L’Écho du Val", "consensus", "La pétition et le vote du conseil disent le contraire. Le faux consensus sert le projet immobilier."]
         ],
         reseaux: [
           ["La classe qui reste n’aura pas de maîtresse avant Pâques.", "Story de @MamanDuVal", "emotion", "Une enseignante est nommée dès la rentrée. Une rumeur inquiétante fait réagir les parents."],
-          ["Les cars Transvallée sont tombés en panne trois fois cette semaine : vos enfants sont en danger !", "Vidéo de @MamanDuVal", "emotion urgence", "Un seul retard a été signalé, sans panne. Exagérer le danger attire les vues."],
+          ["Les cars Transvallée seraient tombés en panne plusieurs fois cette semaine.","Vidéo de @MamanDuVal","emotion","Un seul retard a été signalé, sans panne. Exagérer le danger attire les vues."],
           ["Tous les parents du Val boycottent le car demain matin !", "Publication de @MamanDuVal", "consensus urgence", "Aucun boycott n’est organisé. Le faux consensus et l’urgence font monter l’audience."]
         ],
         entreprises: [
           ["Depuis l’arrivée des cars Transvallée, les retards d’élèves ont baissé de 80 %.", "Communiqué de Transvallée", "autorite", "Les cars ne roulent que depuis trois semaines et aucun chiffre officiel n’existe. L’entreprise se fait sa propre publicité."],
-          ["Les parents réclament que tous les élèves prennent le car, même les petits.", "Brochure de Transvallée", "consensus", "Personne ne le demande. Étendre le service rapporterait plus à Transvallée."],
+          ["De plus en plus de parents demandent que les plus petits prennent aussi le car.","Brochure de Transvallée","consensus","Personne ne le demande. Étendre le service rapporterait plus à Transvallée."],
           ["Soit on supprime la dernière classe et tout le monde prend nos cars, soit le village paiera deux écoles.", "Lettre de Transvallée aux élus", "dilemme", "Valbrune ne paie pas l’école de Sermoise. Ce faux dilemme sert l’extension du contrat."]
         ],
         association: [
           ["Une classe à trois niveaux, c’est un an de retard garanti pour chaque élève, selon une enseignante.", "Association des parents d’élèves, « selon une enseignante »", "autorite", "Les classes à plusieurs niveaux ont des résultats proches de la moyenne. Un témoignage anonyme n’est pas une étude."],
-          ["Les cars Transvallée roulent trop vite : un drame va arriver !", "Message de l’association aux parents", "emotion urgence", "Aucun excès de vitesse ni incident grave n’a été relevé. La peur sert à relancer la mobilisation."],
+          ["Des parents disent avoir vu les cars Transvallée dépasser la vitesse autorisée.","Message de l’association aux parents","emotion","Aucun excès de vitesse ni incident n’a été relevé, et les parents ne sont pas nommés. La peur sert à relancer la mobilisation."],
           ["Tous les parents du Val refusent la classe unique.", "Pétition de l’association des parents d’élèves", "consensus", "Beaucoup de parents ont accepté le compromis. Le faux consensus gonfle le poids de l’association."]
         ],
         etranger: [
@@ -164,7 +164,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         politique: [
           ["La maire a refusé l’offre d’Immobel sans même la lire.", "« Un élu du conseil », anonyme", "autorite", "L’offre a été étudiée en commission et débattue en séance. La source anonyme ne peut pas être vérifiée."],
-          ["Dumesnil gaspille votre argent pour un bâtiment vide : la faillite approche !", "Tract de Paul Ferrand", "emotion urgence", "Le bâtiment accueille une classe et une bibliothèque, et les comptes sont équilibrés. La peur sert la campagne."],
+          ["Selon un conseiller, le bâtiment de l’école resterait vide la moitié de la semaine.","Tract de Paul Ferrand","autorite","Le bâtiment accueille une classe et une bibliothèque, et les comptes sont équilibrés. Le conseiller n’est pas nommé."],
           ["Les habitants ne font plus confiance à la maire : tout le village soutient Ferrand.", "Page de Paul Ferrand", "consensus", "Aucun sondage ne le montre. « Tout le village » invente un consensus avant l’élection."]
         ]
       },
@@ -191,17 +191,17 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["Selon un sondage, Paul Ferrand serait largement en tête.", "L’Écho du Val, « selon un sondage »", "autorite", "Aucun institut ni aucune méthode ne sont cités. Le journal favorise le candidat ouvert à la vente du bâtiment."],
-          ["Si Dumesnil est réélue, la commune devra vendre la mairie pour payer l’école !", "Une de L’Écho du Val", "emotion urgence", "Rien ne le prévoit dans le budget. La peur sert à faire basculer le vote."],
+          ["Si Dumesnil est réélue, les impôts locaux augmenteraient pour payer l’école.","Une de L’Écho du Val","emotion","Aucune hausse n’est prévue au budget. La peur sert à faire basculer le vote."],
           ["Tout Valbrune veut tourner la page de l’école : place au logement.", "Éditorial de L’Écho du Val", "consensus", "Rien ne le montre, et la pétition dit le contraire. Le faux consensus prépare la vente à Immobel."]
         ],
         reseaux: [
           ["Le dépouillement aura lieu en secret, sans observateurs.", "Story de @MamanDuVal", "emotion", "Le dépouillement est public, tout le monde peut y assister. La rumeur crée de la méfiance et de l’audience."],
-          ["ALERTE : des bulletins déjà remplis circulent ! Partagez pour sauver l’élection !", "Vidéo de @MamanDuVal", "urgence emotion", "Aucune fraude n’a été signalée par la préfecture. L’alerte sert surtout à faire des vues."],
+          ["Des procurations suspectes auraient été déposées à la mairie la veille du vote.","Vidéo de @MamanDuVal","emotion","La préfecture n’a reçu aucun signalement. La rumeur crée de la méfiance et des vues."],
           ["Toutes les célébrités du pays soutiennent Ferrand.", "Montage publié par @MamanDuVal", "consensus autorite", "Aucune célébrité ne s’est exprimée. Le montage invente un faux consensus pour faire réagir."]
         ],
         entreprises: [
           ["Ferrand a promis de doubler le nombre de cars, a confirmé son équipe à Transvallée.", "Communiqué de Transvallée", "autorite", "L’équipe de Ferrand ne l’a jamais dit publiquement. L’entreprise se sert de l’élection pour son contrat."],
-          ["Tous les chauffeurs de cars voteront contre la maire.", "Affiche dans les cars Transvallée", "consensus", "Personne ne sait pour qui votent les chauffeurs. L’entreprise fait campagne dans ses propres cars."],
+          ["La majorité des chauffeurs de cars soutient Paul Ferrand.","Affiche dans les cars Transvallée","consensus","Personne ne sait pour qui votent les chauffeurs. L’entreprise fait campagne dans ses cars."],
           ["Soit plus de cars, soit les enfants marcheront 14 km sous la pluie.", "Publicité de Transvallée", "dilemme emotion", "Le contrat existant couvre déjà tous les élèves. Ce faux dilemme fait peur pour vendre plus de cars."]
         ],
         association: [
@@ -216,7 +216,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         politique: [
           ["La maire a utilisé le car scolaire pour sa campagne.", "« Un témoin », anonyme", "autorite", "La préfecture n’a reçu aucun signalement. Une accusation anonyme sert à salir la rivale."],
-          ["Dernière chance pour sauver Valbrune : demain, il sera trop tard !", "Message de Paul Ferrand", "urgence emotion", "Rien de grave n’arrivera le lendemain du vote. L’urgence pousse à voter sous le coup de l’émotion."],
+          ["Un sondage donnerait Ferrand largement en tête à Valbrune.","Message de Paul Ferrand","consensus","Aucun sondage n’a été fait dans un village de 2 300 habitants. Le faux consensus pousse à voter avec la majorité supposée."],
           ["Avec Ferrand, les deux classes rouvrent ; avec Dumesnil, l’école ferme pour toujours.", "Tract de Paul Ferrand", "dilemme", "Le maire ne décide pas des classes : c’est le rectorat. Le faux dilemme promet ce qu’il ne peut pas tenir."]
         ]
       },
@@ -243,12 +243,12 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["La bibliothèque n’a reçu que trois visiteurs en un mois, selon une source à la mairie.", "L’Écho du Val, « source à la mairie »", "autorite", "La mairie a compté 240 visites. La source anonyme sert à prouver que le bâtiment serait inutile."],
-          ["Le bâtiment s’effondre déjà : un drame est évité de justesse !", "Une de L’Écho du Val", "emotion", "Une gouttière est tombée, sans aucun danger. Le journal dramatise pour relancer la vente."],
+          ["Une partie de la toiture de l’école se serait effondrée pendant la fête.","Une de L’Écho du Val","emotion","Une gouttière est tombée, sans aucun danger. Le journal dramatise pour relancer la vente."],
           ["Tout le monde le reconnaît maintenant : il aurait fallu vendre à Immobel.", "Éditorial de L’Écho du Val", "consensus", "Personne ne le dit en dehors du journal. Le faux consensus défend son propriétaire."]
         ],
         reseaux: [
           ["La maîtresse quitte Valbrune à la rentrée, c’est confirmé.", "Story de @MamanDuVal", "emotion", "L’enseignante reste, le rectorat l’a confirmé. Une fausse nouvelle triste fait réagir."],
-          ["Le rectorat va fermer la dernière classe cet été : signez vite !", "Publication de @MamanDuVal", "urgence", "Le rectorat a promis de garder la classe et de revoir la situation selon les naissances. L’urgence fait monter l’audience."],
+          ["Le rectorat aurait déjà prévu de fermer la dernière classe l’an prochain.","Publication de @MamanDuVal","urgence","Le rectorat a promis de garder la classe et de revoir la situation selon les naissances. La rumeur fait réagir."],
           ["Tout le pays parle de la fête de Valbrune : 2 millions de vues !", "Vidéo de @MamanDuVal", "consensus", "La vidéo a fait 18 000 vues. Gonfler les chiffres attire les annonceurs."]
         ],
         entreprises: [
@@ -258,7 +258,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         association: [
           ["Le rectorat aurait promis en secret de rouvrir la deuxième classe en septembre.", "Association des parents d’élèves, « d’après nos sources »", "autorite", "Le rectorat a seulement promis de revoir la situation si les naissances remontent. La source secrète entretient la mobilisation."],
-          ["Si on ne se mobilise pas cet été, la dernière classe fermera à la rentrée !", "Message de l’association aux parents", "urgence", "Aucune fermeture n’est annoncée pour la rentrée. L’urgence sert à garder les parents mobilisés."],
+          ["Les naissances auraient chuté de moitié cette année à Valbrune.","Message de l’association aux parents","emotion","Aucun chiffre ne le montre. L’association s’en sert pour garder les parents mobilisés."],
           ["Grâce à nous, toutes les petites écoles du pays sont désormais protégées.", "Communiqué de l’association des parents d’élèves", "consensus emotion", "Aucune loi nationale n’a changé. L’association exagère sa victoire pour attirer des adhérents."]
         ],
         etranger: [
@@ -268,7 +268,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         politique: [
           ["La réélection de la maire aurait été entachée d’irrégularités, selon un proche du dossier.", "Page de Paul Ferrand", "autorite", "La préfecture n’a relevé aucune irrégularité et aucun recours n’a été déposé. La source anonyme entretient le doute."],
-          ["Avec Dumesnil, Valbrune vient de perdre six ans : réagissons avant qu’il soit trop tard !", "Message de Paul Ferrand", "urgence emotion", "L’élection est passée et le bilan n’est pas catastrophique. L’urgence garde ses soutiens mobilisés."],
+          ["Selon l’opposition, la bibliothèque n’aurait reçu presque aucune visite.","Message de Paul Ferrand","polarisation","La mairie a compté 240 visites. L’opposition minimise pour attaquer la maire."],
           ["Les vrais habitants de Valbrune n’ont pas voté Dumesnil : ce sont les nouveaux arrivants qui l’ont élue.", "Tract de Paul Ferrand", "polarisation", "Tous les habitants inscrits votent de la même façon. Opposer anciens et nouveaux divise le village."]
         ]
       },

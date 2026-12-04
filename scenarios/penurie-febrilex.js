@@ -35,12 +35,12 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["Selon un pédiatre, des enfants seraient déjà morts faute de Fébrilex.", "Info Santé Frankia, « selon un pédiatre »", "autorite emotion", "Aucun décès lié à la pénurie n’a été signalé, et des traitements de remplacement existent. Le pédiatre n’est pas nommé ; le titre fait cliquer."],
-          ["Pénurie totale : plus aucun médicament pour vos enfants cet hiver ! Lisez vite.", "Titre d’Info Santé Frankia", "urgence emotion", "Un seul médicament manque, et il peut être remplacé. Le titre alarmant fait des clics."],
+          ["Selon un pharmacien, d’autres antibiotiques pour enfants commenceraient aussi à manquer.","Titre d’Info Santé Frankia","autorite emotion","Un seul médicament manque, et il peut être remplacé ; le pharmacien n’est pas nommé. Le titre alarmant fait des clics."],
           ["Tous les parents font des stocks de médicaments.", "Info Santé Frankia", "consensus", "Rien ne le montre, et faire des stocks aggraverait la pénurie. Le faux consensus pousse à la panique."]
         ],
         reseaux: [
           ["Une pharmacienne m’a confié que les antibiotiques ne servent à rien contre les angines.", "Vidéo de @MamanNaturo, « une pharmacienne m’a confié »", "autorite", "Les antibiotiques sont utiles contre les angines bactériennes, selon les médecins. La source anonyme sert à vendre ses produits."],
-          ["Commandez mon sirop au miel ce soir, avant la rupture de stock !", "Vidéo de @MamanNaturo", "urgence", "Le miel peut calmer la gorge mais ne remplace pas un antibiotique. L’urgence sert à vendre."],
+          ["Des pédiatres recommanderaient désormais le miel plutôt que les antibiotiques pour les angines.","Vidéo de @MamanNaturo","autorite","Le miel peut calmer la gorge mais ne remplace pas un antibiotique quand il est nécessaire. Le message sert à vendre son sirop."],
           ["Toutes les mamans du pays sont passées aux remèdes naturels.", "Vidéo de @MamanNaturo", "consensus", "Rien ne le montre. Le faux consensus sert son commerce."]
         ],
         entreprises: [
@@ -50,12 +50,12 @@ window.DECLIC_SCENARIOS.push({
         ],
         association: [
           ["Selon nos adhérents, les médecins refuseraient de soigner les enfants sans Fébrilex.", "Familles en Santé, « selon nos adhérents »", "autorite", "Les médecins prescrivent les traitements de remplacement. Des témoignages d’adhérents ne sont pas une étude."],
-          ["Nos enfants souffrent pendant que l’État ne fait rien : signez avant demain !", "Pétition de Familles en Santé", "emotion urgence", "Un plan d’urgence est en préparation. L’urgence sert la pétition."],
+          ["Le gouvernement n’aurait encore pris aucune mesure contre la pénurie.","Pétition de Familles en Santé","emotion","Un plan d’urgence est en préparation et les remplacements sont remboursés. L’accusation sert la pétition."],
           ["Tous les traitements de remplacement sont dangereux pour les enfants.", "Tract de Familles en Santé", "consensus", "Les médecins utilisent ces traitements depuis longtemps. Le faux consensus fait peur pour obtenir des remboursements."]
         ],
         politique: [
           ["Selon nos informations, le gouvernement savait depuis un an et n’a rien fait.", "Hugo Dalmas, « selon nos informations »", "autorite", "Les premières alertes datent de septembre. L’accusation exagère pour servir sa campagne."],
-          ["Il faut nationaliser l’industrie pharmaceutique cette semaine !", "Discours d’Hugo Dalmas", "urgence", "Une telle décision demande des mois de débat. L’urgence sert sa communication."],
+          ["Frankia aurait fermé sa dernière usine d’antibiotiques il y a seulement deux ans.","Discours d’Hugo Dalmas","polarisation","La production a quitté Frankia il y a des décennies. L’info fausse sert à accuser le gouvernement actuel."],
           ["Soit on vote Dalmas, soit nos enfants n’auront plus de médicaments.", "Affiche d’Hugo Dalmas", "dilemme", "L’approvisionnement en médicaments ne dépend pas d’un seul élu. Le faux dilemme simplifie."]
         ],
         etranger: [
@@ -87,12 +87,12 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["Selon un expert, les stocks de l’État ne dureraient que trois jours.", "Info Santé Frankia, « selon un expert »", "autorite", "Le ministère publie un stock de deux mois. L’expert n’est pas nommé ; le titre fait cliquer."],
-          ["Le plan du gouvernement va tuer vos enfants !", "Titre d’Info Santé Frankia", "emotion", "Le plan libère des stocks et autorise des traitements reconnus. Le titre choque pour faire des clics."],
+          ["Les traitements de remplacement autorisés par le plan seraient moins sûrs pour les enfants, selon un expert.","Titre d’Info Santé Frankia","autorite emotion","Ces traitements sont reconnus et utilisés depuis des décennies, et l’expert n’est pas nommé. Le titre fait peur pour cliquer."],
           ["Tous les médecins trouvent le plan inutile.", "Info Santé Frankia", "consensus", "L’ordre des médecins soutient le plan. Le faux consensus est démenti."]
         ],
         reseaux: [
           ["Une infirmière m’a dit que les traitements de remplacement rendent les enfants malades.", "Vidéo de @MamanNaturo", "autorite emotion", "Ces traitements sont utilisés depuis des décennies et surveillés. La source anonyme sert à vendre ses remèdes."],
-          ["Dernière chance : mon kit « immunité » avant Noël, quantités limitées !", "Vidéo de @MamanNaturo", "urgence", "Aucun kit ne remplace un antibiotique quand il est nécessaire. L’urgence sert à vendre."],
+          ["Les médecins conseilleraient de renforcer l’immunité des enfants avec des compléments avant l’hiver.","Vidéo de @MamanNaturo","autorite consensus","Aucune recommandation de ce type n’existe, et aucun complément ne remplace un antibiotique. Le message sert à vendre son kit."],
           ["Tout le monde sait que les médecins sont payés par les laboratoires.", "Vidéo de @MamanNaturo", "consensus polarisation", "Ce soupçon généralisé n’est pas prouvé. Il sert à faire douter des médecins pour vendre."]
         ],
         entreprises: [
@@ -107,7 +107,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         politique: [
           ["Selon nos sources, la ministre aurait gardé des stocks pour sa famille.", "Équipe d’Hugo Dalmas, « nos sources »", "autorite", "Aucune preuve n’est apportée. L’accusation sert la campagne du sénateur."],
-          ["Ce plan est une honte : il faut une commission d’enquête ce soir !", "Discours d’Hugo Dalmas", "urgence", "Le Parlement peut créer une commission selon ses règles. L’urgence sert la communication."],
+          ["Le plan d’urgence aurait été préparé par des laboratoires qui profitent de la pénurie.","Discours d’Hugo Dalmas","polarisation","Le plan a été préparé par le ministère et l’agence du médicament. L’accusation sert la campagne du sénateur."],
           ["Tous les Frankiens réclament la démission de la ministre.", "Message d’Hugo Dalmas", "consensus", "Aucun sondage ne le montre. Le faux consensus sert le sénateur."]
         ],
         etranger: [
@@ -139,12 +139,12 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["Selon nos sources, le gouvernement aurait déjà accepté le prix d’Oriana en secret.", "Info Santé Frankia, « nos sources »", "autorite", "Le gouvernement a refusé publiquement, et aucune source n’est nommée. Le scoop fait cliquer."],
-          ["Le Fébrilex à 100 € le flacon : la ruine pour les familles !", "Titre d’Info Santé Frankia", "emotion", "Le prix pour les familles est fixé et remboursé. Le titre fait peur pour cliquer."],
+          ["Les familles devraient payer jusqu’à trois fois plus cher le Fébrilex importé.","Titre d’Info Santé Frankia","emotion","Le prix pour les familles est fixé par l’État et remboursé. Le titre fait peur pour cliquer."],
           ["Soit on paie le prix d’Oriana, soit les enfants ne seront jamais soignés.", "Info Santé Frankia", "dilemme", "Des traitements de remplacement et d’autres fournisseurs existent. Le faux dilemme dramatise."]
         ],
         reseaux: [
           ["Un médecin m’a dit que le Fébrilex de Kaliria serait de la contrefaçon.", "Vidéo de @MamanNaturo", "autorite", "Tout médicament importé est contrôlé par l’agence du médicament. Le médecin n’est pas nommé."],
-          ["Protégez vos enfants dès ce soir avec mes huiles essentielles, il en reste peu !", "Vidéo de @MamanNaturo", "urgence", "Les huiles essentielles ne soignent pas une angine bactérienne, et certaines sont déconseillées aux enfants. L’urgence sert à vendre."],
+          ["Plusieurs familles auraient soigné l’angine de leurs enfants avec des huiles essentielles.","Vidéo de @MamanNaturo","consensus","Les huiles essentielles ne soignent pas une angine bactérienne, et certaines sont déconseillées aux enfants. L’exemple sert à vendre."],
           ["Tout le monde se soigne désormais sans antibiotiques.", "Vidéo de @MamanNaturo", "consensus", "Les antibiotiques restent nécessaires dans de nombreux cas. Le faux consensus est dangereux."]
         ],
         entreprises: [
@@ -154,12 +154,12 @@ window.DECLIC_SCENARIOS.push({
         ],
         association: [
           ["Selon notre enquête, 9 enfants sur 10 n’auraient reçu aucun traitement depuis novembre.", "Familles en Santé, « notre enquête »", "autorite", "L’enquête n’a pas de méthode publiée, et les traitements de remplacement sont prescrits. Le chiffre sert la revendication."],
-          ["Il faut payer le prix d’Oriana tout de suite : chaque jour compte !", "Appel de Familles en Santé", "urgence emotion", "Les traitements de remplacement permettent d’attendre une meilleure solution. L’urgence pousse à céder."],
+          ["Chaque semaine sans Fébrilex, des centaines d’enfants seraient hospitalisés, selon nos adhérents.","Appel de Familles en Santé","emotion urgence","Aucun chiffre officiel ne le montre, et les traitements de remplacement sont prescrits. L’urgence pousse à payer le prix d’Oriana."],
           ["Tous les parents exigent qu’on achète à n’importe quel prix.", "Communiqué de Familles en Santé", "consensus", "Les parents ont des avis variés. Le faux consensus sert l’association."]
         ],
         politique: [
           ["Selon nos calculs, l’achat groupé coûterait plus cher que le prix d’Oriana.", "Équipe d’Hugo Dalmas", "autorite", "L’achat groupé vise justement à faire baisser les prix. Les calculs ne sont pas publiés."],
-          ["Europa nous vole notre liberté de choisir nos médicaments !", "Discours d’Hugo Dalmas", "polarisation emotion", "Frankia participe librement à l’achat groupé. Le message divise."],
+          ["L’achat groupé avec Europa coûterait plus cher à Frankia que de payer Oriana.","Discours d’Hugo Dalmas","autorite polarisation","L’achat groupé vise justement à faire baisser les prix, et ce calcul n’est pas publié. L’argument sert le sénateur."],
           ["Soit on sort de l’achat groupé, soit on sera toujours à genoux.", "Tract d’Hugo Dalmas", "dilemme", "L’achat groupé renforce au contraire Frankia face aux vendeurs. Le faux dilemme sert le sénateur."]
         ],
         etranger: [
@@ -191,12 +191,12 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["Selon un analyste, l’usine Pharmavia serait prête en trois mois.", "Info Santé Frankia, « selon un analyste »", "autorite", "Pharmavia elle-même parle de 18 mois. L’analyste n’est pas nommé."],
-          ["Enfin la fin de la pénurie : le Fébrilex de Frankia arrive !", "Titre d’Info Santé Frankia", "emotion", "Rien n’est encore décidé, et la production prendrait 18 mois. Le titre trompe pour faire cliquer."],
+          ["Le Fébrilex fabriqué en Frankia serait disponible dès la rentrée.","Titre d’Info Santé Frankia","emotion","Rien n’est décidé, et la production prendrait 18 mois. Le titre trompe pour faire des clics."],
           ["Tout le monde soutient l’usine Pharmavia.", "Info Santé Frankia", "consensus", "Le débat sur le coût et les conditions est ouvert. Le faux consensus simplifie."]
         ],
         reseaux: [
           ["Un ouvrier de Pharmavia m’a dit que l’usine fabriquerait des produits toxiques.", "Vidéo de @MamanNaturo", "autorite emotion", "La production de médicaments est très contrôlée. Le témoin anonyme sert à faire peur."],
-          ["Ne donnez plus jamais de médicaments chimiques à vos enfants, commandez mes tisanes !", "Vidéo de @MamanNaturo", "urgence dilemme", "Les médicaments sont parfois indispensables. Le faux dilemme est dangereux."],
+          ["Les enfants soignés aux tisanes guériraient aussi vite qu’avec des antibiotiques, d’après une maman pharmacienne.","Vidéo de @MamanNaturo","autorite dilemme","Aucune étude ne le montre, et les antibiotiques sont parfois indispensables. Le faux dilemme est dangereux."],
           ["Toutes les familles ont arrêté les antibiotiques cet hiver.", "Vidéo de @MamanNaturo", "consensus", "Les antibiotiques ont continué d’être prescrits. Le faux consensus est faux et dangereux."]
         ],
         entreprises: [
@@ -206,12 +206,12 @@ window.DECLIC_SCENARIOS.push({
         ],
         association: [
           ["Selon nos calculs, l’État économiserait 100 millions en remboursant tout à 100 %.", "Familles en Santé, « nos calculs »", "autorite", "Les calculs ne sont pas publiés, et rembourser plus coûte plus. Le chiffre sert la revendication."],
-          ["Pendant qu’on parle d’usine, nos enfants souffrent !", "Tract de Familles en Santé", "emotion", "Les enfants sont soignés avec des traitements de remplacement, et des livraisons arrivent. L’émotion sert la cause."],
+          ["Les livraisons de remplacement n’arriveraient que dans les grandes villes.","Tract de Familles en Santé","emotion","Les traitements de remplacement sont distribués dans toutes les pharmacies. L’émotion sert la mobilisation."],
           ["Tous les parents exigent des remboursements, pas des usines.", "Communiqué de Familles en Santé", "consensus dilemme", "On peut vouloir les deux. Le faux consensus oppose deux solutions complémentaires."]
         ],
         politique: [
           ["Selon nos informations, le gouvernement aurait déjà promis l’usine à un ami.", "Équipe d’Hugo Dalmas", "autorite", "Aucune décision n’est prise, et aucune preuve n’est apportée. L’accusation sert le sénateur."],
-          ["Il faut voter l’usine cette nuit, avant qu’Oriana nous écrase !", "Discours d’Hugo Dalmas", "urgence", "Une aide de 40 millions demande un examen sérieux. L’urgence sert la communication."],
+          ["Sans vote immédiat, Pharmavia installerait son usine dans un autre pays d’Europa.","Discours d’Hugo Dalmas","urgence dilemme","Pharmavia n’a rien annoncé de tel, et une aide de 40 millions demande un examen sérieux. L’urgence sert la communication."],
           ["Ceux qui doutent de l’usine sont du côté d’Oriana.", "Message d’Hugo Dalmas", "polarisation", "On peut discuter du coût sans soutenir Oriana. L’accusation divise."]
         ],
         etranger: [
@@ -243,12 +243,12 @@ window.DECLIC_SCENARIOS.push({
       fakes: {
         media: [
           ["Selon nos sources, une nouvelle pénurie serait prévue pour l’hiver prochain.", "Info Santé Frankia, « nos sources »", "autorite", "Aucune source n’est nommée, et des stocks obligatoires de quatre mois sont désormais imposés. Le scoop fait cliquer."],
-          ["Le Fébrilex est de retour… mais est-il dangereux ? Notre enquête choc !", "Titre d’Info Santé Frankia", "emotion", "Les lots importés sont contrôlés par l’agence du médicament. Le titre sème le doute pour cliquer."],
+          ["Des lots de Fébrilex importés auraient été retirés de la vente pour un défaut de fabrication.","Titre d’Info Santé Frankia","emotion","Aucun lot n’a été retiré, et les lots importés sont contrôlés par l’agence du médicament. Le titre sème le doute."],
           ["Tous les pharmaciens ont peur de la prochaine crise.", "Info Santé Frankia", "consensus", "Les pharmaciens saluent les nouvelles règles de stock. Le faux consensus inquiète."]
         ],
         reseaux: [
           ["Un pharmacien m’a confié que le nouveau Fébrilex contenait des ingrédients cachés.", "Vidéo de @MamanNaturo", "autorite", "La composition est publique et contrôlée. Le témoin anonyme sert à vendre ses produits."],
-          ["Avant de donner ce Fébrilex, essayez mon kit naturel, offre valable 48 h !", "Vidéo de @MamanNaturo", "urgence", "Retarder un traitement nécessaire peut être dangereux. L’urgence sert à vendre."],
+          ["Le nouveau Fébrilex aurait une formule différente, avec plus d’effets secondaires.","Vidéo de @MamanNaturo","autorite emotion","La composition est la même, publique et contrôlée. Retarder un traitement nécessaire peut être dangereux."],
           ["Tout le monde dit que les remèdes naturels ont mieux marché cet hiver.", "Vidéo de @MamanNaturo", "consensus", "Aucune donnée ne le montre. Le faux consensus est dangereux."]
         ],
         entreprises: [
@@ -263,7 +263,7 @@ window.DECLIC_SCENARIOS.push({
         ],
         politique: [
           ["Selon nos calculs, l’aide à Pharmavia aurait coûté 100 millions.", "Équipe d’Hugo Dalmas", "autorite", "L’aide est de 25 millions, votée publiquement. Les calculs ne sont pas publiés."],
-          ["Le gouvernement a laissé souffrir nos enfants tout l’hiver !", "Discours d’Hugo Dalmas", "emotion polarisation", "Des traitements de remplacement ont été remboursés tout l’hiver. Le message sert sa campagne."],
+          ["Les remplacements du Fébrilex n’auraient pas été remboursés cet hiver.","Discours d’Hugo Dalmas","polarisation","Des traitements de remplacement ont été remboursés tout l’hiver. Le message sert sa campagne."],
           ["Tous les parents voteront Dalmas après cette crise.", "Message d’Hugo Dalmas", "consensus", "Aucun sondage ne le montre. Le faux consensus crée un effet d’entraînement."]
         ],
         etranger: [
