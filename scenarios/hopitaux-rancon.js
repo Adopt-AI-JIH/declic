@@ -23,6 +23,13 @@ window.DECLIC_SCENARIOS.push({
     politique: "Faire tomber la ministre de la Santé"
   },
   end: "hopital:CHU DE LORVAL",
+  refs: [
+    ["Fonctionnement du CHU en mode dégradé","Pendant l’attaque, les urgences et les soins vitaux continuent sur papier. Les machines médicales, comme la réanimation, fonctionnent sans le réseau informatique."],
+    ["Conseil de l’ANCF sur les rançons","L’ANCF déconseille de payer : payer ne garantit pas la récupération des données et finance d’autres attaques. Beaucoup d’hôpitaux redémarrent grâce à leurs sauvegardes."],
+    ["Ce que contient la fuite","Les données publiées concernent 10 000 patients : noms, adresses et téléphones. Pas de dossiers médicaux complets ni de codes bancaires. Le CHU ne demande jamais d’informations par lien ou par téléphone."],
+    ["Le CHU de Lorval en bref","Le CHU de Lorval compte 1 800 lits et emploie 7 000 personnes. Il a ouvert en 1972."],
+    ["Les rançongiciels, une histoire","Le premier rançongiciel connu circulait en 1989 sur des disquettes."]
+  ],
   rounds: [
     {
       title: "Dimanche 3 h · L’attaque", scene: "alerte:CHU DE LORVAL BLOQUÉ",

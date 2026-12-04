@@ -23,6 +23,13 @@ window.DECLIC_SCENARIOS.push({
     etranger: "Obtenir un itinéraire rapide pour ses camions à travers Frankia"
   },
   end: "champs:FORÊT DE LA BRIÈRE",
+  refs: [
+    ["Le projet en chiffres","La rocade traverserait 40 hectares de la forêt de la Brière, qui en compte 600. Le tracé alternatif, plus long, coûterait 15 millions de plus, payés surtout par l’État et la région."],
+    ["Règles du référendum","Le référendum a lieu le 18 mai. Les bulletins sont identiques et contrôlés par la préfecture. Le dépouillement est public."],
+    ["L’étude indépendante","L’étude a été commandée par la préfecture à un bureau indépendant. Elle est en ligne en entier sur le site de la préfecture."],
+    ["Montclair en bref","Montclair compte 42 000 habitants. Son beffroi date du XVe siècle."],
+    ["La forêt de la Brière","La forêt de la Brière est surtout plantée de chênes et de hêtres. On y organise une course à pied chaque automne."]
+  ],
   rounds: [
     {
       title: "Janvier · L’annonce", scene: "mairie:MAIRIE DE MONTCLAIR",

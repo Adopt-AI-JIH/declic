@@ -53,6 +53,7 @@ Scénarios prédéfinis (8 par module, 16 au total) :
 - Le désinformateur change à chaque manche et reste secret (avec 6 pôles et 5 manches, un pôle ne l'est pas de la partie). Il a 3 fausses infos (crédible +3, douteuse +5, invraisemblable +8) et 2 vraies (+1). Il ne vote pas.
 - Les autres pôles ont 5 vraies infos (+1 ou +2).
 - Bien démasquer la fausse info et son auteur rapporte de la Confiance. Accuser à tort en coûte. On peut aussi déclarer « toutes vraies ».
+- Cartes de référence : chaque scénario a 5 faits vérifiés, face cachée. Sur toute la partie, on en retourne 3 au plus, choisies d’après leur titre. Aucune n’est fausse, mais certaines ne servent à rien.
 - À 0 Confiance, un pôle est discrédité et ne joue plus. Après 5 manches, le pôle encore en jeu avec le plus d'Intérêt gagne.
 
 ## Contribuer
@@ -79,8 +80,9 @@ Dans le code :
    - un titre, une scène (`"usine:TEXTE DU PANNEAU"`), un titre d'annonce et 3 paragraphes de contexte ;
    - pour chaque pôle, 3 fausses infos qui servent son intérêt, de la plus crédible à la moins crédible : `[texte, source, "techniques", pourquoi c'est faux]` ;
    - 9 vraies infos : `[niveau, texte, source]`, avec le niveau `b` (banale), `s` (surprenante) ou `i` (invraisemblable mais vraie).
-5. Ajoutez une ligne `<script src="scenarios/mon-fichier.js"></script>` dans `index.html`, à côté des autres.
-6. Lancez `node scripts/validate.mjs` (qui exécute automatiquement `checkScenarios()` et les smoke tests) et vérifiez que tout est `✅`.
+5. Écrivez 5 cartes de référence `refs: [[titre, fait vérifié], …]` (spec 07) : des faits vrais du scénario, dont certains aident à démasquer les fausses infos et d’autres ne servent à rien. Le titre doit donner envie sans dire si la carte est utile.
+6. Ajoutez une ligne `<script src="scenarios/mon-fichier.js"></script>` dans `index.html`, à côté des autres.
+7. Lancez `node scripts/validate.mjs` (qui exécute automatiquement `checkScenarios()` et les smoke tests) et vérifiez que tout est `✅`.
 7. Ouvrez une Pull Request et testez le lien de preview généré automatiquement.
 
 Les techniques possibles sont `emotion`, `urgence`, `autorite`, `consensus`, `polarisation` et `dilemme`.

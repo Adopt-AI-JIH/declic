@@ -23,6 +23,13 @@ window.DECLIC_SCENARIOS.push({
     etranger: "Faire croire que l’État de Frankia ne protège pas ses habitants"
   },
   end: "usine:ZONE DES SABLES",
+  refs: [
+    ["Consignes de la préfecture","Pendant l’incendie, la consigne est de rester chez soi, fenêtres fermées. Par précaution, ne pas manger les légumes des potagers proches pendant deux semaines."],
+    ["Mesures de l’air","Les mesures sont faites par un organisme indépendant et publiées. Elles ne montrent pas de seuil dangereux hors de la zone proche, et sont redevenues normales après l’incendie."],
+    ["Rapport d’enquête","L’incendie est parti d’un chargeur défectueux. Les extincteurs automatiques de l’entrepôt Logimax étaient en panne. La préfecture contrôle les autres entrepôts de la zone."],
+    ["Port-Sablé en bref","Port-Sablé compte 34 000 habitants. Son port de commerce a été agrandi en 1990."],
+    ["Les pompiers de Frankia","Frankia compte environ 250 000 pompiers, dont près de 8 sur 10 sont volontaires."]
+  ],
   rounds: [
     {
       title: "Nuit · Le feu", scene: "usine:ENTREPÔT LOGIMAX",

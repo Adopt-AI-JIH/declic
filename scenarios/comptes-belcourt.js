@@ -23,6 +23,13 @@ window.DECLIC_SCENARIOS.push({
     etranger: "Faire confier les services de la ville à des sociétés qu’il contrôle"
   },
   end: "mairie:MAIRIE DE BELCOURT",
+  refs: [
+    ["Rapport de la chambre des comptes","Le rapport relève 1,4 million d’euros de dépenses mal justifiées sur le chantier de la piscine. Il met en cause la gestion des travaux par l’adjoint chargé du chantier, pas la maire."],
+    ["Communiqué du parquet","L’enquête porte sur 600 000 € de factures du chantier de la piscine. La maire n’est pas visée."],
+    ["Qu’est-ce que l’inéligibilité ?","Un élu déclaré inéligible ne peut se présenter à aucune élection pendant la durée fixée par le tribunal."],
+    ["Fiche technique de la piscine","Bassin de 25 mètres, 6 couloirs, construit en 1976."],
+    ["Horaires de la piscine","La piscine est ouverte du mardi au dimanche, de 9 h à 20 h."]
+  ],
   rounds: [
     {
       title: "Mars · Le rapport", scene: "mairie:MAIRIE DE BELCOURT",

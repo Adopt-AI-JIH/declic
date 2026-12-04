@@ -38,7 +38,8 @@ Chaque fichier dans `scenarios/` doit :
    - `title`, `scene` (valide dans `sceneSVG`), `headline`, `brief` (au moins 2 paragraphes, idéalement 3).
    - `fakes` : pour chacun des 6 pôles, exactement **3 fausses infos** classées de la plus crédible à la moins crédible : `[texte, source, "techniques", pourquoi]`.
    - `trues` : exactement **9 vraies infos** : `[niveau ("b"|"s"|"i"), texte, source]`.
-6. Passer `node scripts/validate.mjs` (qui exécute `checkScenarios()` et vérifie le rendu SVG + démarrage de partie).
+6. Avoir 5 cartes de référence `refs` : `[titre, fait vérifié]` (spec 07). Toutes vraies ; certaines utiles, d’autres non. Optionnel pour les scénarios aléatoires.
+7. Passer `node scripts/validate.mjs` (qui exécute `checkScenarios()` et vérifie le rendu SVG + démarrage de partie).
 
 ## 4. Contraintes techniques
 

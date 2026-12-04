@@ -23,6 +23,13 @@ window.DECLIC_SCENARIOS.push({
     etranger: "Décrocher le marché des cantines de Frankia"
   },
   end: "ecole:CANTINE DE RAVEL",
+  refs: [
+    ["Bulletin de l’agence régionale de santé", "Les 62 malades ont tous mangé à la cantine jeudi. Les neuf enfants hospitalisés sont sortis. Les résultats d’analyse sont publiés le jour même."],
+    ["Fiche : les salmonelles", "Les salmonelles donnent fièvre et vomissements. Elles viennent surtout d’œufs contaminés et se multiplient quand le froid n’est pas respecté. Une cuisson complète les détruit. Le bio ou le local n’en protègent pas."],
+    ["Étude de la mairie sur les cantines", "Une cuisine municipale coûterait 1,20 € de plus par repas, soit 1,2 million d’euros par an. Restaurel emploie 80 personnes et livre 5 000 repas par jour."],
+    ["Histoire de la cuisine centrale", "Restaurel a été créée en 1998 par deux cuisiniers de Ravel."],
+    ["Le jumelage de Ravel", "Ravel est jumelée avec une ville d’Oriana depuis 1987."]
+  ],
   rounds: [
     {
       title: "Lundi · Les enfants malades", scene: "ecole:GROUPE SCOLAIRE JEAN-ROSTAND",

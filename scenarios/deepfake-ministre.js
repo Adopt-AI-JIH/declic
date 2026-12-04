@@ -23,6 +23,13 @@ window.DECLIC_SCENARIOS.push({
     politique: "Faire tomber le ministre des Finances"
   },
   end: "ecole:ATELIER ANTI-DEEPFAKE",
+  refs: [
+    ["Communiqué de la banque centrale", "Les banques de Frankia sont solides. Aucun blocage des comptes n’existe ni n’est prévu, et aucune aide d’urgence n’a été versée aux banques."],
+    ["Fiche de l’ANCF : repérer un deepfake", "Indices visibles à l’œil nu : yeux qui clignent peu, lèvres décalées avec le son, détails qui changent (vêtements, bijoux). Le plus sûr reste de vérifier sur les comptes officiels."],
+    ["Ce que prévoit la loi sur l’IA", "Les outils d’IA doivent marquer leurs vidéos, et les réseaux afficher « contenu généré par IA ». Fabriquer un deepfake pour tromper le public devient un délit. Les parodies signalées restent autorisées."],
+    ["L’ANCF en bref", "L’Agence nationale de cybersécurité de Frankia a été créée en 2009 et compte 600 agents."],
+    ["Histoire du ministère des Finances", "Le ministère des Finances est installé dans le même bâtiment depuis 1989."]
+  ],
   rounds: [
     {
       title: "Lundi 7 h · La vidéo", scene: "tv:FLASH SPÉCIAL",

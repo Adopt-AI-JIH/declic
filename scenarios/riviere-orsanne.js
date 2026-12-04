@@ -23,6 +23,13 @@ window.DECLIC_SCENARIOS.push({
     politique: "Se faire élire en accusant l’équipe en place"
   },
   end: "riviere:L’ORSANNE REVIT",
+  refs: [
+    ["D’où vient l’eau du robinet de Lorbec ?","L’eau du robinet de Lorbec est pompée dans une nappe souterraine profonde, pas dans l’Orsanne. Elle est contrôlée chaque semaine et reste conforme."],
+    ["Communiqué de la préfecture","Les analyses ont trouvé un solvant industriel dans l’Orsanne. Seules quelques entreprises de la vallée utilisent ce produit. Les résultats sont publiés au fur et à mesure."],
+    ["Fiche : les solvants dans l’eau","Ce type de solvant tue les poissons à forte dose mais se dégrade dans l’eau en quelques mois. Une pollution ponctuelle n’empoisonne pas une rivière pour des années."],
+    ["L’Orsanne en bref","L’Orsanne mesure 86 km. Elle se jette dans la Lune, à 30 km en aval de Lorbec."],
+    ["La pêche dans l’Orsanne","La pêche à la truite est ouverte de mars à septembre."]
+  ],
   rounds: [
     {
       title: "Juillet · Les poissons morts", scene: "riviere:L’ORSANNE",

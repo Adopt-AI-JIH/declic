@@ -23,6 +23,13 @@ window.DECLIC_SCENARIOS.push({
     politique: "Gagner des voix en accusant Europa de tous les maux"
   },
   end: "champs:RÉCOLTE",
+  refs: [
+    ["Le texte de la directive","Objectif : réduire de moitié l’usage des pesticides, d’abord d’ici 2035, puis d’ici 2040 après le vote. Un fonds d’aide accompagne les agriculteurs. Aucun produit n’est interdit du jour au lendemain."],
+    ["Les aides d’Europa à l’agriculture","Chaque année, les agriculteurs de Frankia reçoivent environ 9 milliards d’euros d’aides d’Europa."],
+    ["Bilan des fermes pilotes","Les fermes pilotes sont des volontaires tirées au sort. Premier bilan : rendements en baisse d’environ 5 %, coûts de production en baisse."],
+    ["Les capitales d’Europa","Europa réunit 27 pays. Ses institutions siègent dans trois villes, dont Lunebourg."],
+    ["Le blé dans le monde","Le blé est la céréale la plus cultivée au monde après le maïs."]
+  ],
   rounds: [
     {
       title: "Janvier · La proposition", scene: "parlement:EUROPA",

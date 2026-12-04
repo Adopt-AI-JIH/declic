@@ -23,6 +23,13 @@ window.DECLIC_SCENARIOS.push({
     politique: "Se faire un nom en défendant la souveraineté"
   },
   end: "usine:LUMIO RESTE EN FRANKIA",
+  refs: [
+    ["Le contrôle des investissements étrangers","La loi permet à l’État d’examiner pendant 45 jours le rachat d’une entreprise stratégique par un investisseur étranger, et de le bloquer. Pendant l’examen, aucune donnée n’est transmise."],
+    ["Statuts d’Orifund","Orifund est un fonds qui appartient à l’État d’Oriana."],
+    ["Stocks de terres rares","Les industriels de Frankia ont environ trois mois de stock de terres rares. D’autres pays en produisent aussi."],
+    ["Lumio en bref","Lumio a été fondée en 2011 par deux ingénieurs. Son siège est à Grenelle, près de la capitale."],
+    ["Qu’est-ce qu’une puce ?","Une puce électronique est un petit circuit gravé sur du silicium. Un smartphone en contient plusieurs dizaines."]
+  ],
   rounds: [
     {
       title: "Mars · L’offre", scene: "usine:LUMIO",

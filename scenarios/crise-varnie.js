@@ -23,6 +23,13 @@ window.DECLIC_SCENARIOS.push({
     politique: "Gagner des voix en promettant de rester à l’écart"
   },
   end: "carte:VARNIE:KORD",
+  refs: [
+    ["Point de situation du ministère des Armées","Frankia n’est ni attaquée ni menacée directement. Aucune troupe de Kord n’est signalée près de ses frontières."],
+    ["Les chiffres de l’accueil","Frankia accueille 40 000 réfugiés varniens. Chacun est enregistré à son arrivée dans un centre d’accueil de l’État."],
+    ["Le marché du blé","Le blocage des ports de Varnie a fait monter le prix du blé. Frankia produit plus de blé qu’elle n’en consomme ; le prix du pain dépend aussi de l’énergie et des salaires."],
+    ["La Varnie en bref","La Varnie compte 9 millions d’habitants. Sa capitale est Varna, et sa monnaie le florin varnien."],
+    ["Le Conseil des Nations","Le Conseil des Nations réunit 40 pays et siège à Genève depuis 1946."]
+  ],
   rounds: [
     {
       title: "Jour 1 · L’invasion", scene: "frontiere:FRONTIÈRE VARNIE",
