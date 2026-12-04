@@ -583,6 +583,8 @@ const DELIB_SECONDS = 180;
 /* Les messages des bots arrivent pendant la première minute, pour que le joueur ait le débat avant de voter. */
 const CHAT_SECONDS = 60;
 const BOT_THINK_SECONDS = 5;
+/* Probabilité qu’un bot désinformateur bluffe avec une vraie info : la manche n’a alors aucune fausse info, et « toutes vraies » est la bonne réponse. */
+const BOT_BLUFF_RATE = 0.3;
 
 const POLES = [
   { id: "media", name: "Média" },
@@ -740,13 +742,15 @@ function setupRound() {
 function confirmPick() {
   const r = cur(), D = desinfo();
   const entries = [{ card: S.hand[S.pick], owner: S.player }];
-  /* Avec 6 pôles, il faut garder une vraie info pour chaque bot honnête : le désinformateur ne bluffe que s’il en reste assez. */
+  /* Les vraies infos que le joueur n’a pas posées retournent dans la pioche : sans cela, avec 6 pôles, il n’en restait jamais assez pour que le bot désinformateur bluffe. */
+  S.pool = shuffle(S.pool.concat(S.hand.filter((c, i) => i !== S.pick && c.kind === "vrai")));
+  /* Il faut garder une vraie info pour chaque bot honnête : le désinformateur ne bluffe que s’il en reste assez. */
   const honest = POLES.filter(p => p.id !== S.player && p.id !== D && active(p.id)).length;
   POLES.forEach(p => {
     if (p.id === S.player || !active(p.id)) return;
     let card;
     if (p.id === D) {
-      if (rnd() < 0.1 && S.pool.length > honest) card = S.pool.pop();
+      if (rnd() < BOT_BLUFF_RATE && S.pool.length > honest) card = S.pool.pop();
       else { const x = rnd(); card = r.fakes[D][x < 0.4 ? 0 : x < 0.75 ? 1 : 2]; }
     } else card = S.pool.pop();
     entries.push({ card, owner: p.id });
