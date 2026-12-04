@@ -725,7 +725,10 @@ function startGame() {
   useScenario(sc.id);
   S = {
     v: 5, screen: "game", player: S.player, round: 0, mode: "virtuel", module: S.module, choice, theme: sc.theme, scen: sc.id,
-    dorder: shuffle(POLES.map(p => p.id)),
+    /* Spec 08 : le joueur est le désinformateur de la manche 1, puis les autres pôles sont tirés au sort. */
+    dorder: POLES.some(p => p.id === S.player)
+      ? [S.player, ...shuffle(POLES.map(p => p.id).filter(id => id !== S.player))]
+      : shuffle(POLES.map(p => p.id)),
     scores: Object.fromEntries(POLES.map(p => [p.id, { conf: 10, int: 0, out: false }])),
     vig: Object.fromEntries(POLES.map(p => [p.id, 0.35 + rnd() * 0.35])),
     dossier: []
