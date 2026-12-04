@@ -72,7 +72,7 @@ Plus une fausse info est invraisemblable, plus elle est dure à faire passer, et
 7. **Vote 3 : qui, et pour quel intérêt ?** — Chaque équipe désigne le pôle qu’elle soupçonne ; son intérêt connu explique pourquoi il a menti.
 8. **Révélation** — ORACLE révèle la fausse info (ou annonce qu’il n’y en avait pas), son auteur, ses techniques et pourquoi elle est fausse. On applique les points.
 
-Le désinformateur ne vote pas. Un pôle tombé à 0 Confiance ne pose plus de carte et ne vote plus.
+Le désinformateur vote aussi : il essaie d’orienter le vote pour que sa carte passe (son vote compte pour démasquer, mais ne lui fait ni gagner ni perdre de Confiance). Un pôle tombé à 0 Confiance ne pose plus de carte et ne vote plus.
 
 ## Points de Confiance et d'Intérêt
 

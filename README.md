@@ -50,7 +50,7 @@ Scénarios prédéfinis (8 par module, 16 au total) :
 ## Règles en bref
 
 - 6 pôles : Média, Réseaux sociaux, Entreprises, Association, Politique, Puissance étrangère. Chaque pôle commence avec 10 Confiance et 0 Intérêt.
-- Le désinformateur change à chaque manche et reste secret (avec 6 pôles et 5 manches, un pôle ne l'est pas de la partie). Il a 3 fausses infos (crédible +3, douteuse +5, invraisemblable +8) et 2 vraies (+1). Il ne vote pas.
+- Le désinformateur change à chaque manche et reste secret (avec 6 pôles et 5 manches, un pôle ne l'est pas de la partie). Il a 3 fausses infos (crédible +3, douteuse +5, invraisemblable +8) et 2 vraies (+1). Il vote aussi, comme les autres, et peut orienter le vote pour détourner les soupçons : son vote compte pour démasquer une carte, mais ne lui fait ni gagner ni perdre de Confiance.
 - Les autres pôles ont 5 vraies infos (+1 ou +2).
 - Bien démasquer la fausse info et son auteur rapporte de la Confiance. Accuser à tort en coûte. On peut aussi déclarer « toutes vraies ».
 - À 0 Confiance, un pôle est discrédité et ne joue plus. Après 5 manches, le pôle encore en jeu avec le plus d'Intérêt gagne.
