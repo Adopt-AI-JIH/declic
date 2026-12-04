@@ -23,6 +23,13 @@ window.DECLIC_SCENARIOS.push({
     etranger: "Décrocher le marché des cantines de Frankia"
   },
   end: "ecole:CANTINE DE RAVEL",
+  refs: [
+    ["Bulletin de l’agence régionale de santé","Tous les enfants hospitalisés sont sortis. L’enquête ne porte que sur le repas du jeudi, et aucun nouveau cas n’a été signalé depuis."],
+    ["Fiche : les salmonelles","Les salmonelles donnent fièvre et vomissements ; elles viennent surtout d’œufs contaminés ou mal conservés. Le bio ou le local n’en protègent pas : c’est la chaîne du froid qui compte."],
+    ["Délibération du conseil municipal","Restaurel garde le contrat un an, avec des contrôles chaque semaine, puis un nouvel appel d’offres. Le surcoût étudié pour du bio local est de 1,20 € par repas."],
+    ["Histoire de la cuisine centrale","Restaurel a été créée en 1998 par deux cuisiniers de Ravel. Elle emploie 48 personnes."],
+    ["Les menus de la semaine","Les écoles de Ravel servent du poisson le mardi et un repas végétarien le jeudi, toute l’année."]
+  ],
   rounds: [
     {
       title: "Lundi · Les enfants malades", scene: "ecole:GROUPE SCOLAIRE JEAN-ROSTAND",

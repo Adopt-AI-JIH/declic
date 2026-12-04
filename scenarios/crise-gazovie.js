@@ -23,6 +23,13 @@ window.DECLIC_SCENARIOS.push({
     politique: "Gagner en popularité en réclamant la manière forte"
   },
   end: "carte:FRANKIA:GAZOVIE",
+  refs: [
+    ["Niveau des stocks de gaz","Les réserves de gaz de Frankia sont remplies à 90 %, assez pour plusieurs mois d’hiver. Le niveau est publié chaque semaine."],
+    ["Prix du gaz sur les marchés","Depuis l’incident du détroit, le prix de gros du gaz a augmenté d’environ 8 %."],
+    ["Comment marche une médiation","Les discussions d’une médiation restent confidentielles jusqu’à l’accord. L’accord est ensuite publié en entier et ratifié."],
+    ["Le détroit de Varn","Le détroit mesure 40 km de large à son point le plus étroit."],
+    ["Le port de Port-Varn","Port-Varn compte environ 120 bateaux de pêche, surtout pour la sardine."]
+  ],
   rounds: [
     {
       title: "Octobre · L’incident du détroit", scene: "carte:FRANKIA:GAZOVIE",

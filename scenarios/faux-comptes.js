@@ -23,6 +23,13 @@ window.DECLIC_SCENARIOS.push({
     politique: "Faire gagner Hugo Vernet à la présidentielle"
   },
   end: "mairie:COMMISSION D’ENQUÊTE",
+  refs: [
+    ["Rapport de l’ANCF","L’agence de cybersécurité a identifié un réseau de 4 000 faux comptes coordonnés, attribué à Horizon, une société liée à Gazovie. Elle publie ses preuves techniques."],
+    ["Comment on vote en Frankia","Le vote se fait au bureau de vote, avec des bulletins papier et des urnes transparentes. Le dépouillement est public. Aucune machine ni connexion Internet n’intervient."],
+    ["Mesures d’audience du débat","Le débat Leclerc–Vernet a réuni 12 millions de téléspectateurs, selon la mesure officielle d’audience."],
+    ["Les présidentielles de Frankia","Le président de Frankia est élu pour cinq ans. La première élection au suffrage universel direct date de 1965."],
+    ["Bzzt en chiffres","Bzzt revendique 18 millions d’utilisateurs en Frankia. Le réseau a été lancé en 2016."]
+  ],
   rounds: [
     {
       title: "J-90 · Les comptes suspects", scene: "ecrans:#PRÉSIDENTIELLE",

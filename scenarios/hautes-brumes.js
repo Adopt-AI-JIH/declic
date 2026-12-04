@@ -23,6 +23,13 @@ window.DECLIC_SCENARIOS.push({
     politique: "Prendre la mairie à Hélène Varlin"
   },
   end: "inauguration",
+  refs: [
+    ["Plan officiel du parc","Les 60 éoliennes sont installées à 18 km des côtes. Des couloirs de navigation sont prévus, et la pêche reste autorisée entre les machines."],
+    ["Accord avec les pêcheurs","Les pêcheurs de NordTerre sont indemnisés pendant toute la durée des travaux."],
+    ["Rapport d’enquête sur la tempête","La pale brisée venait d’un lot de boulons défectueux. Aucune autre éolienne n’est concernée, et personne n’a été blessé."],
+    ["Qu’est-ce qu’une éolienne en mer ?","Une éolienne en mer mesure environ 200 mètres de haut. Ses pales tournent à une dizaine de tours par minute."],
+    ["NordTerre en bref","NordTerre est un port de pêche de 11 000 habitants, célèbre pour son festival de la coquille Saint-Jacques."]
+  ],
   rounds: [
     {
       title: "Semaine 1 · L’annonce", scene: "annonce",

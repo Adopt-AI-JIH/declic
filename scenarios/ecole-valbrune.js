@@ -23,6 +23,13 @@ window.DECLIC_SCENARIOS.push({
     politique: "Prendre la mairie à Claire Dumesnil"
   },
   end: "ecole:FÊTE DE L’ÉCOLE",
+  refs: [
+    ["Courrier du rectorat","Le trajet en car jusqu’à Sermoise durerait 25 minutes. Le rectorat propose aussi de garder une classe à Valbrune, et de revoir la situation selon les naissances."],
+    ["Budget de la commune","Le conseil municipal a inscrit 30 000 € par an pour entretenir le bâtiment de l’école. La commune n’a pas emprunté pour cela."],
+    ["Bilan de la préfecture","La préfecture n’a reçu aucun signalement de fraude ou d’irrégularité pour l’élection municipale de Valbrune."],
+    ["Valbrune en bref","Valbrune compte 2 300 habitants. Son église date du XIIe siècle."],
+    ["Le marché de Sermoise","Le marché de Sermoise a lieu chaque samedi matin sur la place de la mairie."]
+  ],
   rounds: [
     {
       title: "Septembre · L’annonce", scene: "ecole:ÉCOLE DE VALBRUNE",

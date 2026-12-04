@@ -23,6 +23,13 @@ window.DECLIC_SCENARIOS.push({
     etranger: "Vendre ses médicaments plus cher et garder Frankia dépendante"
   },
   end: "hopital:PHARMACIE DU CENTRE",
+  refs: [
+    ["Note de l’agence du médicament","Seul le Fébrilex manque. Des antibiotiques de remplacement, utilisés depuis des décennies, peuvent être prescrits par les médecins et sont remboursés."],
+    ["Fiche : les antibiotiques","Un antibiotique soigne les infections bactériennes, comme certaines angines. Il ne sert à rien contre les virus. Miel, tisanes ou huiles essentielles ne le remplacent pas."],
+    ["Le prix des médicaments","Le prix des médicaments remboursés est fixé par l’État. Pour les familles, le prix du Fébrilex ne change pas, même si l’État paie plus cher à l’achat."],
+    ["Oriana en bref","Oriana est le premier fabricant mondial de médicaments génériques. Sa capitale est Tsien."],
+    ["Les pharmacies de Frankia","Frankia compte environ 20 000 pharmacies. La première a ouvert en 1336."]
+  ],
   rounds: [
     {
       title: "Novembre · Les pharmacies vides", scene: "hopital:PHARMACIE DU CENTRE",

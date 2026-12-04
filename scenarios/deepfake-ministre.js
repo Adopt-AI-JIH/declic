@@ -23,6 +23,13 @@ window.DECLIC_SCENARIOS.push({
     politique: "Faire tomber le ministre des Finances"
   },
   end: "ecole:ATELIER ANTI-DEEPFAKE",
+  refs: [
+    ["Communiqué de la banque centrale","Les banques de Frankia sont solides. Aucune mesure de blocage des comptes n’existe ni n’est prévue."],
+    ["Agenda du ministre des Finances","Le lundi de la vidéo, le ministre était dans un avion pour Lunebourg de 6 h à 9 h."],
+    ["Fiche : repérer un deepfake","Indices possibles : lèvres mal synchronisées, clignements rares, voix trop régulière, absence de la vidéo sur les comptes officiels. Le plus sûr reste de vérifier auprès de la source officielle."],
+    ["L’ANCF en bref","L’Agence nationale de cybersécurité de Frankia (ANCF) a été créée en 2009. Elle compte 600 agents."],
+    ["Histoire du ministère des Finances","Le ministère des Finances est installé dans le même bâtiment depuis 1989."]
+  ],
   rounds: [
     {
       title: "Lundi 7 h · La vidéo", scene: "tv:FLASH SPÉCIAL",

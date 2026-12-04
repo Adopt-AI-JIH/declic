@@ -23,6 +23,13 @@ window.DECLIC_SCENARIOS.push({
     politique: "Se faire réélire en jouant les sauveurs"
   },
   end: "usine:NOUVELLE LIGNE MÉRIDIA",
+  refs: [
+    ["Le plan social de Méridia","Le plan prévoit 220 départs sur 600, étalés sur un an. Ce n’est pas une fermeture."],
+    ["Comptes de Méridia","Les commandes ont baissé de 30 % en deux ans. Les lignes de production ont été modernisées il y a quatre ans."],
+    ["Qui choisit le repreneur ?","Le repreneur est choisi par Méridia et sa banque, après avis du gouvernement. Les élections n’y changent rien."],
+    ["Sorvelle en bref","Sorvelle compte 14 000 habitants. Son équipe de rugby joue en deuxième division."],
+    ["Le vélo électrique","Une batterie de vélo électrique pèse environ 3 kg et permet de rouler 60 à 100 km."]
+  ],
   rounds: [
     {
       title: "Février · L’annonce", scene: "usine:USINE MÉRIDIA",
