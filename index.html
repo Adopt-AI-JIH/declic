@@ -1069,7 +1069,7 @@ function gameHTML() {
       return `<button type="button" class="hcard flux${mine ? " mine" : ""}" data-act="vcard" data-i="${i}" aria-pressed="${sel}" ${iAmD || mine ? "disabled" : ""}>
           ${mine ? `<span class="mine-tag">${tr.yourCardChip}</span>` : `<span class="fcert">${tr.cardCert}</span>`}
           <span class="htxt">${e.card.text}</span>
-          <span class="hsrc">${tr.sourcePrefix} ${e.card.src}</span>
+          <span class="hsrc">${tr.sourceHidden}</span>
         </button>`;
     }).join("");
     const step = (n, title, hint, inner) => `<div class="vstep"><div class="vhead"><span class="vnum">${n}</span><h3>${title.replace(/^[^·]*·\s*/, "")}</h3></div>${hint ? `<p class="vhint">${hint}</p>` : ""}${inner}</div>`;
